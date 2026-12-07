@@ -13,7 +13,11 @@
        {"n": "Dark Shadows", "g": "5.8", "u": 0, "src": "Mountain Project GPS; Chasing Shadows, Edge Dressing and Slot Machine start here too"},
        {"n": "Peyote Power", "g": "5.9", "u": 91, "up": 9, "src": "~100 yd right of Dark Shadows (local knowledge; one Mountain Project description says 100 ft), on a terrace ~30 ft up"}
      ]},
-    {"id": "brass-wall", "name": "Brass Wall", "lat": 36.12521, "lon": -115.49109, "src": "OpenBeta area point"},
+    {"id": "brass-wall", "name": "Brass Wall", "lat": 36.12521, "lon": -115.49109, "src": "OpenBeta area point",
+     "routes": [
+       {"n": "Birdland", "g": "5.7+", "u": -38, "src": "Matched a photo topo (Steph Abegg, on Mountain Project) to a lidar render draped with USGS aerial imagery: left side of the buttress left of the big gully, ~10 m right of its left edge, so expect ±15 m. Starts below the left of two long cracks, a few yards above a huge boulder leaning on the cliff (theCrag)."}
+     ],
+     "unplaced": "Most of the wall's ~40 routes are not placed yet. Spectrum starts just right of Birdland, at the corner with a roof 60 ft up."},
     {"id": "flight-path", "name": "Flight Path Area", "lat": 36.12916, "lon": -115.48660, "src": "OpenBeta area point"},
     {"id": "stick-gully", "name": "Stick Gully", "lat": 36.12904, "lon": -115.48780, "src": "OpenBeta area point"},
     {"id": "mescalito-east", "name": "Mescalito East Face", "lat": 36.12301, "lon": -115.49265, "src": "OpenBeta area point"},

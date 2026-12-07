@@ -55,7 +55,7 @@ button,input,select{font:inherit;font-size:16px}
 </style>
 <section class="band" id="top"><div class="wrap">
   <h1 id="h1">Wall sun and shade</h1>
-  <p class="sub">Popular walls in Pine Creek Canyon, Red Rock, modelled from USGS 1&nbsp;m airborne lidar (laser shot top-down from a plane). Shadows from surrounding cliffs and from ridges up to 21&nbsp;km away are included. <span id="status">Loading terrain…</span></p>
+  <p class="sub">Popular walls in Pine Creek Canyon, Red Rock, modelled from USGS airborne lidar (laser shot top-down from a plane, one height every 3&nbsp;ft). Shadows from surrounding cliffs and from ridges up to 13&nbsp;miles away are included. <span id="status">Loading terrain…</span></p>
   <div class="ctl">
     <label>Wall <select id="wall"></select></label>
     <label>Date <input type="date" id="date"></label>
@@ -69,8 +69,8 @@ button,input,select{font:inherit;font-size:16px}
   <div class="read"><div class="big" id="pct">–</div><span id="r1"></span><span id="r2"></span><span id="r3"></span></div>
   <div class="fig" id="faceFig"><canvas id="face"></canvas></div>
   <div class="key" id="key"></div>
-  <table class="rt" id="rtab"><thead><tr><th>Route start<span class="tip star" tabindex="0" role="button" aria-label="About route positions">*<span class="tipbox" role="tooltip">Route starts are inferred from publicly available descriptions and GPS points (for example &ldquo;50&nbsp;ft left of Dark Shadows&rdquo;), so expect them to be off by 10&nbsp;m or so. We&rsquo;ll improve them over time.</span></span></th><th class="n">Sun now, first 30 m</th><th class="n">Sun that day</th></tr></thead><tbody id="rbody"></tbody></table>
-  <p class="unp" id="unp"><span class="tip note" tabindex="0" role="button">* Route positions are approximate<span class="tipbox" role="tooltip">Route starts are inferred from publicly available descriptions and GPS points (for example &ldquo;50&nbsp;ft left of Dark Shadows&rdquo;), so expect them to be off by 10&nbsp;m or so. We&rsquo;ll improve them over time.<span id="unplaced"></span></span></span></p>
+  <table class="rt" id="rtab"><thead><tr><th>Route start<span class="tip star" tabindex="0" role="button" aria-label="About route positions">*<span class="tipbox" role="tooltip">Route starts are inferred from publicly available descriptions and GPS points (for example &ldquo;50&nbsp;ft left of Dark Shadows&rdquo;), so expect them to be off by 30&nbsp;ft or so. We&rsquo;ll improve them over time.</span></span></th><th class="n">Sun now, first ~100 ft</th><th class="n">Sun that day</th></tr></thead><tbody id="rbody"></tbody></table>
+  <p class="unp" id="unp"><span class="tip note" tabindex="0" role="button">* Route positions are approximate<span class="tipbox" role="tooltip">Route starts are inferred from publicly available descriptions and GPS points (for example &ldquo;50&nbsp;ft left of Dark Shadows&rdquo;), so expect them to be off by 30&nbsp;ft or so. We&rsquo;ll improve them over time.<span id="unplaced"></span></span></span></p>
 </div></section>
 
 <style>
@@ -96,7 +96,7 @@ button,input,select{font:inherit;font-size:16px}
 .meth a{color:inherit}
 </style>
 <section class="band" style="padding-top:0"><div class="wrap meth">
-  <div><h3>How it's computed</h3><p>The wall is the steep (over 50°) part of the 1&nbsp;m lidar grid that faces the same way as the rock at the wall's map point, within 120&ndash;170&nbsp;m of it and 140&nbsp;m of its base, sampled every 2&nbsp;m. For each point, the skyline is traced in 180 directions. A point is in sun when the sun is above that skyline and in front of the rock. Sun position: NOAA algorithm, checked against pvlib to 0.02°.</p></div>
+  <div><h3>How it's computed</h3><p>The wall is the steep (over 50°) part of the lidar grid that faces the same way as the rock at the wall's map point, from its base up to where the steep rock ends, sampled about every 7&nbsp;ft. For each point, the skyline is traced in 180 directions. A point is in sun when the sun is above that skyline and in front of the rock. Sun position: NOAA algorithm, checked against pvlib to 0.02°.</p></div>
   <div><h3>Data, all open</h3><p>Terrain: USGS 3DEP 1&nbsp;m lidar (NV_Southern_D23) and the 1/3 arc-second DEM for distant ridges, public domain. Wall names and map points: OpenBeta (CC0). Dark Shadows route starts: placed from Mountain Project descriptions. Times are Pacific, with daylight saving.</p></div>
   <div><h3>Limits</h3><p>Airborne lidar is shot top-down, so it softens vertical rock and misses overhangs; high summer sun reaches the faces more than it really does. The steepness buttons treat faces as at least 80° or vertical to bracket the truth. No trees. Wall outlines are automatic and only roughly checked; the top edge is a 140&nbsp;m cut-off.</p></div>
 </div></section>
@@ -138,12 +138,12 @@ function drawFace(){if(!W)return;const fw=W.faceW,fh=W.faceH;off.width=fw;off.he
     d[p*4]=c[0]*r;d[p*4+1]=c[1]*r;d[p*4+2]=c[2]*r;d[p*4+3]=255}
   ox.putImageData(im,0,0);
   const dpr=devicePixelRatio||1,Wd=fc.clientWidth,Hd=fc.clientHeight;fc.width=Wd*dpr;fc.height=Hd*dpr;const g=fc.getContext('2d');g.scale(dpr,dpr);
-  const pl=Wd<520?6:44,pb=58,pt=8,sc=Math.min((Wd-pl-8)/fw,(Hd-pb-pt)/fh),x0=pl+((Wd-pl-8)-fw*sc)/2,y0=pt+((Hd-pb-pt)-fh*sc);
+  const pl=Wd<520?6:54,pb=58,pt=8,sc=Math.min((Wd-pl-8)/fw,(Hd-pb-pt)/fh),x0=pl+((Wd-pl-8)-fw*sc)/2,y0=pt+((Hd-pb-pt)-fh*sc);
   g.imageSmoothingEnabled=true;g.drawImage(off,x0,y0,fw*sc,fh*sc);
   g.fillStyle='#b7a395';g.font='12px Barlow,system-ui,sans-serif';g.textBaseline='middle';
-  if(Wd>=520)for(let v=Math.ceil(W.vmin/20)*20;v<=W.vmin+fh;v+=20){const yy=y0+(fh-(v-W.vmin))*sc;g.fillText(v+' m',4,yy)}
-  g.textBaseline='top';const step=Wd<520?100:50;
-  for(let u=Math.ceil(W.umin/step)*step;u<=W.umin+fw;u+=step){const xx=x0+(u-W.umin)*sc;g.fillRect(xx,y0+fh*sc+2,1,5);g.fillText((u>0?'+':'')+u+' m',xx-12,y0+fh*sc+38)}
+  if(Wd>=520){const FT=3.28084,st=fh*FT>600?100:50;for(let f=Math.ceil(W.vmin*FT/st)*st;f<=(W.vmin+fh)*FT;f+=st){const yy=y0+(fh-(f/FT-W.vmin))*sc;g.fillText(f+' ft',4,yy)}}
+  g.textBaseline='top';const FT=3.28084,step=Wd<520?400:200;
+  for(let f=Math.ceil(W.umin*FT/step)*step;f<=(W.umin+fw)*FT;f+=step){const xx=x0+(f/FT-W.umin)*sc;g.fillRect(xx,y0+fh*sc+2,1,5);g.textAlign='center';g.fillText((f>0?'+':'')+f+' ft',xx,y0+fh*sc+38);g.textAlign='start'}
   const yb=y0+fh*sc,X=u=>x0+(u-W.umin)*sc;
   if(ROUTES.length){for(const r of ROUTES)if(r.range){g.strokeStyle='#ffd08a';g.setLineDash([4,3]);g.lineWidth=2;g.beginPath();g.moveTo(X(r.range[0]),yb+3);g.lineTo(X(r.range[1]),yb+3);g.stroke();g.setLineDash([])}
   const xs=ROUTES.map((r,k)=>({k,x:X(r.u)})).sort((a,b)=>a.x-b.x),gap=22;for(let k=1;k<xs.length;k++)xs[k].c=Math.max(xs[k].x,(xs[k-1].c??xs[k-1].x)+gap);xs[0].c=xs[0].x;
@@ -186,7 +186,7 @@ function drawPlan(a){if(!P)return;const n=P.size,off2=document.createElement('ca
     if(wallPx[p])c=lam>0?[255,250,235]:[175,200,255];d[p*4]=c[0];d[p*4+1]=c[1];d[p*4+2]=c[2];d[p*4+3]=255}
   ox.putImageData(im,0,0);const dpr=devicePixelRatio||1,S=pc.clientWidth;pc.width=S*dpr;pc.height=S*dpr;const g=pc.getContext('2d');g.scale(dpr,dpr);g.imageSmoothingEnabled=true;g.drawImage(off2,0,0,S,S);
   g.fillStyle='rgba(20,14,10,.7)';g.fillRect(8,8,34,40);g.fillStyle='#fff';g.font='600 14px Barlow,system-ui,sans-serif';g.textAlign='center';g.fillText('N',25,44);g.beginPath();g.moveTo(25,13);g.lineTo(31,27);g.lineTo(19,27);g.fill();
-  const sl=S*.25/(1600/P.res/n*n/n);g.fillRect(S-12-S*.125,S-16,S*.125,3);g.font='12px Barlow,system-ui,sans-serif';g.textAlign='right';g.fillText('200 m',S-12,S-22);
+  const sl=S*.25/(1600/P.res/n*n/n);g.fillRect(S-12-S*152.4/1600,S-16,S*152.4/1600,3);g.font='12px Barlow,system-ui,sans-serif';g.textAlign='right';g.fillText('500 ft',S-12,S-22);
   if(a.alt>0){const cx=S/2+Math.sin(a.az*D2R)*S*.42,cy=S/2-Math.cos(a.az*D2R)*S*.42;g.fillStyle='#ffd08a';g.beginPath();g.arc(cx,cy,9,0,7);g.fill();g.strokeStyle='rgba(20,14,10,.6)';g.lineWidth=2;g.stroke()}
   g.textAlign='start'}
 // --- year calendar
@@ -242,7 +242,7 @@ async function loadWall(id){$('status').textContent='Loading terrain…';
   prepRoutes();prepPlan();prepYear();$('h1').textContent=`${W.name}: sun and shade`;$('wall').value=id;
   if(!st.y){const t=new Date();st.y=t.getFullYear();st.m=t.getMonth();st.d=t.getDate();$('date').value=`${st.y}-${String(st.m+1).padStart(2,'0')}-${String(st.d).padStart(2,'0')}`;
     const row=dayRow();let best=72;for(let s=24;s<124;s++)if(row[s]>row[best])best=s;st.min=row[best]>0?best*10:720;$('time').value=st.min}
-  $('status').textContent=`Faces ${Math.round(W.aspect)}°, ${W.n.toLocaleString()} points at ${W.cell} m spacing.`;update()}
+  $('status').textContent=`Faces ${Math.round(W.aspect)}°, ${W.n.toLocaleString()} points about ${Math.round(W.cell*3.28084)} ft apart.`;update()}
  catch(err){$('status').textContent='Could not load the terrain data.';console.error(err)}}
 const pick=()=>{const h=location.hash.slice(1);return[...$('wall').options].some(o=>o.value===h)?h:'dark-shadows'};
 $('wall').addEventListener('change',e=>{location.hash=e.target.value});
