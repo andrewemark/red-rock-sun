@@ -4,18 +4,18 @@
   "defaults": {"radius": 120, "depth": 300, "below": 15, "height": 450, "min_slope": 50, "aspect_tol": 75, "cell": 2},
   "walls": [
     {"id": "dark-shadows", "name": "Dark Shadows Wall", "lat": 36.1242, "lon": -115.4950, "radius": 170,
-     "src": "Mountain Project GPS for the route Dark Shadows (wall-level OpenBeta point is 36.12399, -115.49506)",
+     "src": "Climber-shared GPS point for the route Dark Shadows (wall-level OpenBeta point is 36.12399, -115.49506)",
      "unplaced": "Chasing Shadows, Edge Dressing and Slot Machine share Dark Shadows' start. Heart of Darkness, Dream Safari and Extra Credit start high on the wall. Negro Blanco is at the far left edge (no distance given). Parental Guidance, Short Circuit and Lost Voices have no usable location yet.",
      "routes": [
        {"n": "Risky Business", "g": "5.10c", "u": -15, "src": "~50 ft left of Dark Shadows, on an island in the creek"},
        {"n": "Excellent Adventure", "g": "5.11b", "u": -10, "src": "at the pools; between Risky Business and Sandstone Sandwich"},
        {"n": "Sandstone Sandwich", "g": "5.10c", "u": -5, "src": "between Excellent Adventure and Dark Shadows"},
-       {"n": "Dark Shadows", "g": "5.8", "u": 0, "src": "Mountain Project GPS; Chasing Shadows, Edge Dressing and Slot Machine start here too"},
-       {"n": "Peyote Power", "g": "5.9", "u": 91, "up": 9, "src": "~100 yd right of Dark Shadows (local knowledge; one Mountain Project description says 100 ft), on a terrace ~30 ft up"}
+       {"n": "Dark Shadows", "g": "5.8", "u": 0, "src": "Climber-shared GPS point; Chasing Shadows, Edge Dressing and Slot Machine start here too"},
+       {"n": "Peyote Power", "g": "5.9", "u": 91, "up": 9, "src": "~100 yd right of Dark Shadows (local knowledge), on a terrace ~30 ft up"}
      ]},
     {"id": "brass-wall", "name": "Brass Wall", "lat": 36.12521, "lon": -115.49109, "src": "OpenBeta area point",
      "routes": [
-       {"n": "Birdland", "g": "5.7+", "u": -38, "src": "Matched a photo topo (Steph Abegg, on Mountain Project) to a lidar render draped with USGS aerial imagery: left side of the buttress left of the big gully, ~10 m right of its left edge, so expect ±15 m. Starts below the left of two long cracks, a few yards above a huge boulder leaning on the cliff (theCrag)."}
+       {"n": "Birdland", "g": "5.7+", "u": -38, "src": "Matched Steph Abegg's photo topo to a lidar render draped with USGS aerial imagery: left side of the buttress left of the big gully, ~30 ft right of its left edge, so expect ±50 ft. Starts below the left of two long cracks, a few yards above a huge boulder leaning on the cliff (theCrag)."}
      ],
      "unplaced": "Most of the wall's ~40 routes are not placed yet. Spectrum starts just right of Birdland, at the corner with a roof 60 ft up."},
     {"id": "flight-path", "name": "Flight Path Area", "lat": 36.12916, "lon": -115.48660, "src": "OpenBeta area point"},
@@ -24,6 +24,6 @@
     {"id": "magic-mountain-north", "name": "Magic Mountain North Face", "lat": 36.12126, "lon": -115.49023, "src": "OpenBeta area point"},
     {"id": "straight-shooter", "name": "Straight Shooter Wall", "lat": 36.12680, "lon": -115.48806, "src": "OpenBeta area point"},
     {"id": "challenger", "name": "Challenger Wall", "lat": 36.11870, "lon": -115.49655, "src": "OpenBeta area point",
-     "height": 180, "height_src": "longest routes ~170 m (Challenger 4 pitches 560 ft, Adventure Punks, X-15; Mountain Project); steep rock continues to ~+370 m unclimbed by these routes"}
+     "height": 180, "height_src": "longest routes ~170 m (Challenger 4 pitches 560 ft, Adventure Punks, X-15); steep rock continues to ~+370 m unclimbed by these routes"}
   ]
 }

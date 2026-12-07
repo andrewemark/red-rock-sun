@@ -76,7 +76,7 @@ uint8 [365 × 144] lit share ×250. Also `aspect` (deg, clockwise from north), `
 | 1 m terrain | USGS 3DEP lidar DEM, project NV_Southern_D23 (airborne) | Public domain |
 | Distant skyline | USGS 3DEP 1/3 arc-second DEM | Public domain |
 | Wall names + anchor points | OpenBeta GraphQL API (one point per wall) | CC0 |
-| Dark Shadows route starts | Mountain Project GPS and written descriptions ("50 ft left of…"), ±10 m | Not open: re-source before publishing |
+| Route starts | Climber-shared GPS points and written descriptions ("50 ft left of…"), Steph Abegg's photo topos (Birdland), local knowledge; ±10–15 m | Check terms before publishing |
 
 ## First run (2 CPU cores)
 
