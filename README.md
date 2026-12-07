@@ -14,10 +14,12 @@ pip install -r requirements.txt                       # numpy scipy pandas raste
 python pipeline/fetch_dem.py 36.1240 -115.4930 2300 data/pc_local.tif data/pc_far.tif
 # 2. build all walls in pipeline/walls.json (~1 min on 2 cores), or name some: build_walls.py brass-wall
 python pipeline/build_walls.py
+# 2b. canyon map for the viewer's landing page (run after build_walls.py)
+python pipeline/build_overview.py
 # 3. check: map of every extracted wall, and browser sun math vs pvlib
 python pipeline/overview_map.py && python tests/check_sun.py
 # 4. view
-cd web && python -m http.server 8000                  # open http://localhost:8000/#dark-shadows
+cd web && python -m http.server 8000                  # open http://localhost:8000 (canyon map) or /#dark-shadows
 ```
 
 Network: `tnmaccess.nationalmap.gov`, `prd-tnm.s3.amazonaws.com` (USGS) and `api.openbeta.io`.
@@ -29,10 +31,12 @@ Behind a TLS-intercepting proxy set `CURL_CA_BUNDLE` (GDAL) and `SSL_CERT_FILE` 
 pipeline/walls.json        region + per-wall config (anchor lat/lon, selection params, optional routes)
 pipeline/fetch_dem.py      finds USGS tiles via TNM API, reads only the needed window of each COG, -> UTM 11N grids
 pipeline/build_walls.py    wall selection, face layout, skyline per point (Numba), year maps, plan view -> web/walls/
+pipeline/build_overview.py canyon map data for the landing page -> web/walls/overview.json
 pipeline/openbeta_areas.py list walls under an OpenBeta area as walls.json stubs
 pipeline/overview_map.py   review image: all walls on a hillshade (data/overview.png)
 tests/check_sun.py         web/sun.js vs pvlib
-web/index.html             viewer (single file; wall picker; reads walls/index.json, walls/<id>.json, walls/<id>.plan.json)
+web/index.html             viewer (single file; canyon map at #map or no hash, wall pages at #<id>; reads walls/index.json,
+                           walls/overview.json, walls/<id>.json, walls/<id>.plan.json)
 web/sun.js                 readable copy of the sun code that index.html inlines
 data/                      downloaded DEMs (not packaged), build_stats.json, overview.png
 ```
