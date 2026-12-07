@@ -66,7 +66,7 @@ Arrays are base64 of little-endian typed arrays.
 `n` points; `nx ny nz` int8 normal ×127; `px py` float32 metres east/north of the anchor; `pz` float32 elevation;
 `hz` uint8 [n × 180] skyline ×2.5 (degrees); `face` int16 [faceH × faceW] point index or −1; `year year80 year90`
 uint8 [365 × 144] lit share ×250. Also `aspect` (deg, clockwise from north), `base`, `umin`, `vmin`, `cell`,
-`hzStep`, `routes` (`n` name, `g` grade, `u` metres along the face, `up` metres above the base, `range`, `src`).
+`hzStep`, `routes` (`n` name, `g` grade, `u` metres along the face, `up` metres above the base, `range`, `src`), `unplaced` (text: routes on the wall not placed yet, and why).
 `<id>.plan.json`: `z` uint16 [size²] (m − zmin) ×10 at `res` m, north up, centred on the anchor; `hzc` uint8 [360] far skyline.
 
 ## Data sources

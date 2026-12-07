@@ -152,7 +152,7 @@ def build(w):
     years = {k: year_map(hzq / 2.5, steepen(N, th)) for k, th in (("year", 0), ("year80", 80), ("year90", 90))}
     t4 = time.time()
     q = lambda v: (v * 127).round().astype(np.int8)
-    out = dict(id=w["id"], name=w["name"], lat=w["lat"], lon=w["lon"], src=w.get("src", ""), routes=w.get("routes", []),
+    out = dict(id=w["id"], name=w["name"], lat=w["lat"], lon=w["lon"], src=w.get("src", ""), routes=w.get("routes", []), unplaced=w.get("unplaced", ""),
                aspect=round(float(asp0), 1), base=round(float(base), 1), cell=cs, n=len(R), faceW=W_, faceH=H_,
                umin=float(umin), vmin=float(vmin), hzStep=2,
                nx=b64(q(N[:, 0])), ny=b64(q(N[:, 1])), nz=b64(q(N[:, 2])),

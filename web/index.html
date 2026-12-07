@@ -49,7 +49,8 @@ button,input,select{font:inherit;font-size:16px}
 #status{color:var(--hot)}
 .rt{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}.rt td,.rt th{padding:7px 8px;border-bottom:1px solid #3a2c22;text-align:left}
 .rt th{color:var(--vmut);font-weight:500;font-size:13px}.rt td.n{text-align:right;white-space:nowrap}.rt .dot{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#ffd08a;color:#1d1511;font-weight:600;font-size:13px;margin-right:8px}
-.rt tr.me td{background:#2a201a}.rt .sm{color:var(--vmut);font-size:13px}@media(max-width:600px){.rt th:nth-child(2),.rt td:nth-child(2){display:none}.rt{font-size:14px}}
+.rt tr.me td{background:#2a201a}.rt .sm{color:var(--vmut);font-size:13px}@media(max-width:600px){.rt{font-size:14px}}
+.tip{position:relative;display:inline-block;cursor:help;color:var(--hot)}.tip.star{font-weight:600;padding:0 6px;margin-left:2px}.tip.note{border-bottom:1px dotted currentColor;color:var(--vmut)}.tipbox{display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:5;width:max-content;max-width:min(320px,80vw);background:#2a201a;color:var(--vink);border:1px solid #4a3a30;border-radius:8px;padding:8px 10px;font-size:13px;font-weight:400;line-height:1.45;text-align:left;white-space:normal;box-shadow:0 4px 14px #0008}.tip:hover .tipbox,.tip:focus .tipbox,.tip.open .tipbox{display:block}
 .unp{color:var(--vmut);font-size:13px;margin:10px 0 0;max-width:80ch}
 </style>
 <section class="band" id="top"><div class="wrap">
@@ -68,8 +69,8 @@ button,input,select{font:inherit;font-size:16px}
   <div class="read"><div class="big" id="pct">–</div><span id="r1"></span><span id="r2"></span><span id="r3"></span></div>
   <div class="fig" id="faceFig"><canvas id="face"></canvas></div>
   <div class="key" id="key"></div>
-  <table class="rt" id="rtab"><thead><tr><th>Route start</th><th>Placed from</th><th class="n">Sun now, first 30 m</th><th class="n">Sun that day</th></tr></thead><tbody id="rbody"></tbody></table>
-  <p class="unp" id="unp">Route starts placed from Mountain Project descriptions (left/right of Dark Shadows, in feet), so expect ±10 m. Not placed: Chasing Shadows, Edge Dressing and Slot Machine share Dark Shadows' start; Heart of Darkness, Dream Safari and Extra Credit start high on the wall; Negro Blanco is at the wall's far left edge (no distance given); Parental Guidance, Short Circuit and Lost Voices have no usable location.</p>
+  <table class="rt" id="rtab"><thead><tr><th>Route start<span class="tip star" tabindex="0" role="button" aria-label="About route positions">*<span class="tipbox" role="tooltip">Route starts are inferred from publicly available descriptions and GPS points (for example &ldquo;50&nbsp;ft left of Dark Shadows&rdquo;), so expect them to be off by 10&nbsp;m or so. We&rsquo;ll improve them over time.</span></span></th><th class="n">Sun now, first 30 m</th><th class="n">Sun that day</th></tr></thead><tbody id="rbody"></tbody></table>
+  <p class="unp" id="unp"><span class="tip note" tabindex="0" role="button">* Route positions are approximate<span class="tipbox" role="tooltip">Route starts are inferred from publicly available descriptions and GPS points (for example &ldquo;50&nbsp;ft left of Dark Shadows&rdquo;), so expect them to be off by 10&nbsp;m or so. We&rsquo;ll improve them over time.<span id="unplaced"></span></span></span></p>
 </div></section>
 
 <style>
@@ -213,10 +214,14 @@ let raf=0;function update(){cancelAnimationFrame(raf);raf=requestAnimationFrame(
     $('r3').innerHTML=a.alt>0&&f===0&&Math.abs(facing)<90?'<b>blocked by terrain</b>':''}
   $('key').innerHTML=st.mode==='day'?'<span><i style="background:#2c344a"></i>no direct sun</span><span><i style="background:#be5c3e"></i>some</span><span><i style="background:#ffd082"></i>most (scale tops out at the day\'s max)</span>':'<span><i style="background:#3c4864"></i>shade</span><span><i style="background:#d6783e"></i>grazing sun</span><span><i style="background:#ffd68c"></i>direct, face-on sun</span><span>Wall seen from the creek; left and right as you face it.</span>';
   computeRouteHours();const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-  $('rtab').style.display=$('unp').style.display=ROUTES.length?'':'none';$('rbody').innerHTML=ROUTES.map((r,j)=>`<tr class="${r.n==='Peyote Power'?'me':''}"><td><span class="dot">${j+1}</span>${esc(r.n)} <span class="sm">${esc(r.g)}</span></td><td class="sm">${esc(r.src)}</td><td class="n">${a.alt>0?Math.round(routeLit(a,r)*100)+'%':'night'}</td><td class="n">${rHours[j].toFixed(1)} h</td></tr>`).join('');
+  $('rtab').style.display=$('unp').style.display=ROUTES.length?'':'none';$('unplaced').textContent=W.unplaced?' Not placed yet: '+W.unplaced:'';$('rbody').innerHTML=ROUTES.map((r,j)=>`<tr class="${r.n==='Peyote Power'?'me':''}"><td><span class="dot">${j+1}</span>${esc(r.n)} <span class="sm">${esc(r.g)}</span><span class="tip star" tabindex="0" role="button" aria-label="Where this start comes from">*<span class="tipbox" role="tooltip">${esc(r.src)}</span></span></td><td class="n">${a.alt>0?Math.round(routeLit(a,r)*100)+'%':'night'}</td><td class="n">${rHours[j].toFixed(1)} h</td></tr>`).join('');
   drawFace();drawDay();drawPlan(a);drawYear()})}
 function setTime(m){st.min=Math.max(240,Math.min(1230,m));$('time').value=st.min;update()}
 $('time').addEventListener('input',e=>setTime(+e.target.value));
+// tooltips: hover or focus on desktop; tap toggles on touch screens, tapping elsewhere closes
+function fitTip(t){const b=t&&t.querySelector('.tipbox');if(!b)return;b.style.left='0';const r=b.getBoundingClientRect(),over=r.right-(document.documentElement.clientWidth-8);if(over>0)b.style.left=-Math.min(over,r.left-8)+'px'}
+document.addEventListener('click',e=>{const t=e.target.closest('.tip');document.querySelectorAll('.tip.open').forEach(o=>{if(o!==t)o.classList.remove('open')});if(t&&!e.target.closest('.tipbox')){t.classList.toggle('open');fitTip(t)}});
+['mouseover','focusin'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target.closest&&e.target.closest('.tip');if(t)fitTip(t)}));
 $('date').addEventListener('change',e=>{const[y,m,d]=e.target.value.split('-').map(Number);if(!y)return;st.y=y;st.m=m-1;st.d=d;update()});
 function applySteep(){const[a,b,c]=W.n0,n=W.n;W.nx=new Float32Array(n);W.ny=new Float32Array(n);W.nz=new Float32Array(n);
   for(let i=0;i<n;i++){let x=a[i]/127,y=b[i]/127,z=c[i]/127;const L=Math.hypot(x,y,z);x/=L;y/=L;z/=L;const sl=Math.acos(z)*R2D;
