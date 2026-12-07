@@ -1,0 +1,8 @@
+numpy
+scipy
+pandas
+rasterio
+pyproj
+pvlib
+numba
+pillow
