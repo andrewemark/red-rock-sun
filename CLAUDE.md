@@ -28,7 +28,7 @@ Read README.md first. These are the conventions and traps that are easy to get w
 
 ## Validating changes
 1. `python tests/check_sun.py`
-2. `python pipeline/build_walls.py dark-shadows` should print sun_h_jun21 ≈ 8.0 and sun_h_dec21 ≈ 0.0
-   (north face; guidebooks call it shady all day in winter). Challenger Wall should face ~355° with 0 h on Dec 21.
+2. `python pipeline/build_walls.py dark-shadows` should print sun_h_jun21 ≈ 9.3 and sun_h_dec21 ≈ 0.1
+   (north face, now including the upper face to the top of Mescalito; guidebooks call it shady all day in winter). Challenger Wall should face ~355° with 0 h on Dec 21.
 3. `python pipeline/overview_map.py`, then look at data/overview.png: each colour must sit on the named face.
 4. Serve `web/` and load `#dark-shadows` and one other wall; no console errors.

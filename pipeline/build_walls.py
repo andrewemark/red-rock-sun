@@ -93,11 +93,12 @@ def year_map(hz, N):
         frac[S_day[sl], S_slot[sl]] = lit.mean(0)
     return np.round(frac * 250).astype(np.uint8)
 
-def build(w):
-    w = {**DEF, **w}; t1 = time.time()
+def select(w):
+    """Wall cells for one wall config (defaults already merged). Returns the full-resolution mask and context."""
     ax, ay = TO_UTM.transform(w["lon"], w["lat"])
     col0, row0 = (int(v) for v in ~T * (ax, ay))
-    r0, r1, c0, c1 = row0 - 260, row0 + 260, col0 - 260, col0 + 260          # work window around the anchor
+    hw = int(max(w["radius"], w["depth"])) + 20                               # work window around the anchor
+    r0, r1, c0, c1 = row0 - hw, row0 + hw, col0 - hw, col0 + hw
     rr, cc = np.mgrid[r0:r1, c0:c1]
     S, A, Z = slope[r0:r1, c0:c1], aspect[r0:r1, c0:c1], z[r0:r1, c0:c1]
     dist = np.hypot(rr - row0, cc - col0)
@@ -106,14 +107,27 @@ def build(w):
     asp0 = (np.degrees(np.arctan2((np.sin(a) * wt).sum(), (np.cos(a) * wt).sum())) + 360) % 360
     base = np.nanpercentile(Z[dist < 60], 2)
     dang = np.abs((A - asp0 + 180) % 360 - 180)
-    mask = (dist < w["radius"]) & (S > w["min_slope"]) & (dang < w["aspect_tol"]) & (Z > base - w["below"]) & (Z < base + w["height"])
+    # search area: a circle of `radius` in front of the anchor, extended `depth` m back into the wall as a strip
+    # 2*radius wide, so tall faces whose tops sit far behind the base are not cut off and the wall does not widen
+    de, dn = cc - col0, row0 - rr                                            # metres east, north of the anchor
+    back = -(de * np.sin(np.radians(asp0)) + dn * np.cos(np.radians(asp0)))  # metres behind the anchor
+    side = de * np.cos(np.radians(asp0)) - dn * np.sin(np.radians(asp0))
+    inside = np.where(back > 0, (np.abs(side) < w["radius"]) & (back < w["depth"]), dist < w["radius"])
+    mask = inside & (S > w["min_slope"]) & (dang < w["aspect_tol"]) & (Z > base - w["below"]) & (Z < base + w["height"])
     mask = ndimage.binary_closing(mask, iterations=2) & (S > 35)
     lab, _ = ndimage.label(mask)
     ids, cnt = np.unique(lab[(dist < 30) & (lab > 0)], return_counts=True)
     if len(ids) == 0: raise RuntimeError("no steep face within 30 m of the anchor: fix lat/lon or parameters")
     mask = lab == ids[np.argmax(cnt)]
-    cs = w["cell"]; mask &= ((rr % cs) == 0) & ((cc % cs) == 0)            # thin to one cell per cs x cs metres
-    R, C = np.nonzero(mask); R += r0; C += c0
+    return dict(mask=mask, rr=rr, cc=cc, dist=dist, Z=Z, ax=ax, ay=ay, row0=row0, col0=col0, asp0=asp0, base=base)
+
+def build(w):
+    w = {**DEF, **w}; t1 = time.time()
+    sel = select(w)
+    mask, rr, cc = sel["mask"], sel["rr"], sel["cc"]
+    ax, ay, row0, col0, asp0, base = (sel[k] for k in ("ax", "ay", "row0", "col0", "asp0", "base"))
+    cs = w["cell"]; mask = mask & ((rr % cs) == 0) & ((cc % cs) == 0)      # thin to one cell per cs x cs metres
+    R, C = rr[mask], cc[mask]
     X = lx0 + C + 0.5; Y = ly0 - R - 0.5; Zc = z[R, C]; N = nrm[R, C]; dd = np.hypot(R - row0, C - col0)
     # face layout
     nh = np.array([np.sin(np.radians(asp0)), np.cos(np.radians(asp0))]); right = np.array([-nh[1], nh[0]])

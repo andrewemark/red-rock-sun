@@ -1,7 +1,7 @@
 {
   "region": {"name": "Pine Creek Canyon", "lat": 36.1240, "lon": -115.4930, "local_half_m": 2300,
              "local_dem": "data/pc_local.tif", "far_dem": "data/pc_far.tif"},
-  "defaults": {"radius": 120, "below": 15, "height": 140, "min_slope": 50, "aspect_tol": 75, "cell": 2},
+  "defaults": {"radius": 120, "depth": 300, "below": 15, "height": 450, "min_slope": 50, "aspect_tol": 75, "cell": 2},
   "walls": [
     {"id": "dark-shadows", "name": "Dark Shadows Wall", "lat": 36.1242, "lon": -115.4950, "radius": 170,
      "src": "Mountain Project GPS for the route Dark Shadows (wall-level OpenBeta point is 36.12399, -115.49506)",
@@ -18,6 +18,7 @@
     {"id": "mescalito-east", "name": "Mescalito East Face", "lat": 36.12301, "lon": -115.49265, "src": "OpenBeta area point"},
     {"id": "magic-mountain-north", "name": "Magic Mountain North Face", "lat": 36.12126, "lon": -115.49023, "src": "OpenBeta area point"},
     {"id": "straight-shooter", "name": "Straight Shooter Wall", "lat": 36.12680, "lon": -115.48806, "src": "OpenBeta area point"},
-    {"id": "challenger", "name": "Challenger Wall", "lat": 36.11870, "lon": -115.49655, "src": "OpenBeta area point"}
+    {"id": "challenger", "name": "Challenger Wall", "lat": 36.11870, "lon": -115.49655, "src": "OpenBeta area point",
+     "height": 180, "height_src": "longest routes ~170 m (Challenger 4 pitches 560 ft, Adventure Punks, X-15; Mountain Project); steep rock continues to ~+370 m unclimbed by these routes"}
   ]
 }

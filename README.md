@@ -43,7 +43,9 @@ The terrain is **airborne lidar: laser pulses fired down from a plane**, gridded
 That sees the tops of cliffs and ridges well and vertical faces poorly.
 
 1. **Wall selection.** Around the wall's anchor point: cells steeper than 50°, within ±75° of the dominant facing
-   direction of steep rock within 40 m of the anchor, within `radius` m of it and `height` m above its base.
+   direction of steep rock within 40 m of the anchor, no more than `height` m (450) above its base, inside the search
+   area: a circle of `radius` m in front of the anchor that continues `depth` m (300) back into the wall as a strip
+   `2 × radius` wide, so a tall face's top, which lies far behind its base, is kept without widening the wall.
    Largest connected patch touching the anchor; thinned to one point per `cell` m (2 m).
 2. **Rock normal.** From the gradient of the lightly smoothed (σ = 1 m) DEM.
 3. **Face layout.** `u` = metres along the wall, increasing to the right of a viewer facing the wall; `v` = elevation.
@@ -89,7 +91,9 @@ uint8 [365 × 144] lit share ×250. Also `aspect` (deg, clockwise from north), `
 | Straight Shooter Wall | 152° | 1,763 | 171x120 | 4.7 | 0.22 | 8.2 | 7.1 |
 | Challenger Wall | 355° | 2,961 | 240x159 | 7.7 | 0.37 | 8.1 | 0.0 |
 
-Sun hours are wall averages, steepness as measured. The first unoptimised NumPy version took 343 s for Dark Shadows at
+Sun hours are wall averages, steepness as measured. These numbers are from before the default `height` went from 140 m
+to 450 m and the strip-shaped search area was added (faces now run to the top of the steep rock); current numbers are in
+`data/build_stats.json`. The first unoptimised NumPy version took 343 s for Dark Shadows at
 1 m / 1° spacing; Numba plus 2 m / 2° spacing brought it to 10 s. Hundreds of walls are an overnight laptop job.
 
 ## Known limits
@@ -98,7 +102,7 @@ Sun hours are wall averages, steepness as measured. The first unoptimised NumPy 
   too much. The steepness setting brackets this; real fix: photogrammetry meshes of the faces.
 - No overhangs or roofs (one height per grid cell), no trees (bare-earth DEM).
 - Wall outlines are automatic. Flight Path overlaps Stick Gully and Brass Wall includes lower-angle rock above the
-  crag: review each wall on `data/overview.png` and tune `radius`/`height`/`aspect_tol` or move the anchor.
+  crag: review each wall on `data/overview.png` and tune `radius`/`depth`/`height`/`aspect_tol` or move the anchor.
 - Route positions: OpenBeta has one point per wall, so only Dark Shadows has routes, placed by hand.
 
 ## Next steps
