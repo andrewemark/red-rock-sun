@@ -19,11 +19,32 @@ python pipeline/build_overview.py
 # 3. check: map of every extracted wall, and browser sun math vs pvlib
 python pipeline/overview_map.py && python tests/check_sun.py
 # 4. view
-cd web && python -m http.server 8000                  # open http://localhost:8000 (canyon map) or /#dark-shadows
+python3 scripts/serve.py                              # open http://localhost:8000 (canyon map) or /dark-shadows
 ```
 
 Network: `tnmaccess.nationalmap.gov`, `prd-tnm.s3.amazonaws.com` (USGS) and `api.openbeta.io`.
 Behind a TLS-intercepting proxy set `CURL_CA_BUNDLE` (GDAL) and `SSL_CERT_FILE` (Python) to its CA bundle.
+
+## Deploy (Vercel, static)
+
+`web/` is uploaded as-is to the Vercel project `red-rock-sun` (https://red-rock-sun.vercel.app); no git host involved.
+Node comes from the Nix dev shell (`flake.nix`); the CLI version is pinned in `scripts/deploy.sh`.
+
+```bash
+scripts/deploy.sh             # production
+scripts/deploy.sh --preview   # separate preview URL
+```
+
+First time on a machine: `nix develop -c npx --yes vercel@68.7.0 login`, then
+`nix develop -c npx --yes vercel@68.7.0 link --yes --project red-rock-sun --cwd web`. `link` writes a token to
+`web/.env.local`: delete it (the script refuses to deploy while it exists; `web/.vercelignore` also excludes `.env*`).
+
+## Addresses
+
+`/` is the canyon map, `/how-it-works` the method page, and `/<wall-id>` a wall (`web/vercel.json` rewrites those paths to `index.html`; locally
+`scripts/serve.py` does the same). The query holds the moment and settings, and updates as you use the page:
+`date=YYYY-MM-DD`, `time=HH:MM` (Las Vegas time), `steep=80|90` (omitted = as measured), `view=hours` (wall
+colouring by hours of sun). Example: `/brass-wall?date=2026-12-21&time=10:30`. Old `#<wall-id>` links redirect.
 
 ## Layout
 
@@ -35,9 +56,10 @@ pipeline/build_overview.py canyon map data for the landing page -> web/walls/ove
 pipeline/openbeta_areas.py list walls under an OpenBeta area as walls.json stubs
 pipeline/overview_map.py   review image: all walls on a hillshade (data/overview.png)
 tests/check_sun.py         web/sun.js vs pvlib
-web/index.html             viewer (single file; canyon map at #map or no hash, wall pages at #<id>; reads walls/index.json,
+web/index.html             viewer (single file; canyon map at /, wall pages at /<id>, see "Addresses"; reads walls/index.json,
                            walls/overview.json, walls/<id>.json, walls/<id>.plan.json)
 web/sun.js                 readable copy of the sun code that index.html inlines
+web/how-it-works.html      public method page (/how-it-works): method, limits, checks, data; update it when the calcs change
 data/                      downloaded DEMs (not packaged), build_stats.json, overview.png
 ```
 
@@ -61,15 +83,23 @@ That sees the tops of cliffs and ridges well and vertical faces poorly.
 5. **Sun test.** Lit when sun altitude > skyline at the sun's azimuth and the rock normal faces the sun (n·s > 0).
    `year*` maps: share of wall lit for 365 days × 144 ten-minute slots (typical year 2027, pvlib positions), for
    three steepness settings: as measured, at least 80°, vertical (normals tilted toward horizontal, skyline unchanged).
-6. **Browser.** Sun position (NOAA algorithm, < 0.02° vs pvlib, US Pacific DST rules) and lit test run live for
-   the chosen moment; day and year charts come from the precomputed maps; plan view ray-marches a 4 m DEM.
+6. **Sun on the rock (W/m², clear sky).** Direct = DNI × cos(incidence) when lit; diffuse = DHI × the point's tilted
+   sky-view factor `svf` ((1/π)∫ max(0, n·d) dΩ over the sky above its skyline: 1 for open flat ground, 0.5 for a
+   vertical wall with a flat horizon); reflected = albedo 0.25 × GHI × (1 − `svf`), which assumes the terrain in view is
+   sunlit, so it runs high in deep shade. DNI/DHI/GHI from the Ineichen model with monthly Linke turbidity
+   (pvlib's climatology, stored per wall as `tl`) at the wall's base elevation. No clouds yet.
+7. **Browser.** Sun position (NOAA algorithm, < 0.02° vs pvlib, US Pacific DST rules), clear-sky irradiance (< 2 W/m²
+   vs pvlib), lit test and W/m² run live for the chosen moment; the day chart, hours and daily energy (kWh/m²) per point
+   and per route come from one live pass over the day in 10-minute steps; the year calendar comes from the precomputed
+   maps; plan view ray-marches a 4 m DEM.
 
 ### `web/walls/<id>.json`
 
 Arrays are base64 of little-endian typed arrays.
 `n` points; `nx ny nz` int8 normal ×127; `px py` float32 metres east/north of the anchor; `pz` float32 elevation;
 `hz` uint8 [n × 180] skyline ×2.5 (degrees); `face` int16 [faceH × faceW] point index or −1; `year year80 year90`
-uint8 [365 × 144] lit share ×250. Also `aspect` (deg, clockwise from north), `base`, `umin`, `vmin`, `cell`,
+uint8 [365 × 144] lit share ×250; `svf svf80 svf90` uint8 [n] tilted sky-view factor ×250 for each steepness
+setting. Also `tl` (12 monthly Linke turbidities, Jan–Dec), `albedo`, `aspect` (deg, clockwise from north), `base`, `umin`, `vmin`, `cell`,
 `hzStep`, `routes` (`n` name, `g` grade, `u` metres along the face, `up` metres above the base, `range`, `src`), `unplaced` (text: routes on the wall not placed yet, and why).
 `<id>.plan.json`: `z` uint16 [size²] (m − zmin) ×10 at `res` m, north up, centred on the anchor; `hzc` uint8 [360] far skyline.
 
@@ -80,7 +110,7 @@ uint8 [365 × 144] lit share ×250. Also `aspect` (deg, clockwise from north), `
 | 1 m terrain | USGS 3DEP lidar DEM, project NV_Southern_D23 (airborne) | Public domain |
 | Distant skyline | USGS 3DEP 1/3 arc-second DEM | Public domain |
 | Wall names + anchor points | OpenBeta GraphQL API (one point per wall) | CC0 |
-| Route starts | Climber-shared GPS points and written descriptions ("50 ft left of…"), Steph Abegg's photo topos (Birdland), local knowledge; ±10–15 m | Check terms before publishing |
+| Route starts | Climber-shared GPS points and written descriptions ("50 ft left of…"), a climber's published photo topo (Birdland), local knowledge; ±10–15 m | Check terms before publishing |
 
 ## First run (2 CPU cores)
 
@@ -116,6 +146,8 @@ to 450 m and the strip-shaped search area was added (faces now run to the top of
 2. More canyons: run `openbeta_areas.py`, add walls, `fetch_dem.py` per canyon, review the overview map.
 3. One skyline pass for the whole region (horizon-sweep algorithm) instead of per wall.
 4. Trees: first-return surface model from the lidar point cloud (PDAL, USGS EPT on AWS).
-5. Radiation (W/m²): direct = DNI × cos incidence (already have both pieces); diffuse = sky-view factor from the
-   stored skylines; reflected ≈ albedo 0.3 × lit terrain in view. DNI/DHI from pvlib clear-sky or Open-Meteo.
+5. Radiation: clear-sky W/m² is in (see "How it works" 6). Still to do: clouds (Open-Meteo), reflected light from
+   only the terrain in view that is actually lit, and an energy version of the year calendar.
 6. Route starts: community-contributed positions, ideally fed back to OpenBeta.
+7. Comfort estimate: add the weather (temperature, wind, cloud) and combine it with the sun and radiation model into a
+   crude "is it comfortable to climb this now" band per route. Notes: [docs/ideas/climbing-comfort.md](docs/ideas/climbing-comfort.md).

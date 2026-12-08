@@ -6,6 +6,8 @@ Per wall:
   3. Horizon (skyline) per cell in 180 directions (2 deg): ray-march through the 1 m lidar DEM nearby and the
      30 m-resampled 1/3" DEM out to ~21 km, with earth curvature + refraction (k = 0.13). Numba, parallel.
   4. Year maps: share of the wall in direct sun, 365 days x 144 ten-minute slots, for three steepness settings.
+     Sky-view factor per point (for each steepness) and monthly Linke turbidity, for the browser's clear-sky
+     irradiance on the rock (W/m2): direct + diffuse sky + light reflected off terrain.
   5. Plan view: 4 m DEM, 1.6 km box, plus the horizon beyond it seen from the anchor.
 Writes web/walls/<id>.json, web/walls/<id>.plan.json and web/walls/index.json.
 
@@ -93,6 +95,36 @@ def year_map(hz, N):
         frac[S_day[sl], S_slot[sl]] = lit.mean(0)
     return np.round(frac * 250).astype(np.uint8)
 
+ALBEDO = 0.25                                                # sandstone and desert ground; written to each wall JSON as `albedo`
+EL = np.radians(np.arange(0.5, 90, 1.0))                    # 1-degree elevation bands for the sky-view integral
+
+def sky_view(hz, N):
+    """Tilted sky-view factor per point: (1/pi) * integral over the sky above the skyline of max(0, n.d) dOmega.
+    1 for flat open ground, 0.5 for a vertical wall with a flat horizon. Diffuse sky light on the rock is
+    DHI * svf (isotropic sky); the rest of the rock's view, 1 - svf, is terrain that reflects ALBEDO * GHI."""
+    az = np.radians(np.arange(NAZ) * 360 / NAZ)
+    D = np.stack([np.sin(az)[:, None] * np.cos(EL), np.cos(az)[:, None] * np.cos(EL), np.broadcast_to(np.sin(EL), (NAZ, len(EL)))], -1)
+    dO = np.cos(EL) * np.radians(1.0) * np.radians(360 / NAZ)
+    out = np.zeros(len(N))
+    for i in range(0, len(N), 400):
+        c = np.einsum("pk,aek->pae", N[i:i + 400], D).clip(0)
+        vis = np.degrees(EL)[None, None, :] > hz[i:i + 400, :, None]
+        out[i:i + 400] = (c * vis * dO).sum((1, 2)) / np.pi
+    return np.clip(out, 0, 1)
+
+def day_energy(hz, N, svf, base, lat, lon, day):
+    """Wall-average clear-sky energy on the rock (kWh/m2) for one day of the typical year, as the browser computes it."""
+    t = pd.date_range(pd.Timestamp("2027-01-01") + pd.Timedelta(days=day), periods=144, freq="10min", tz="America/Los_Angeles")
+    loc = pvlib.location.Location(lat, lon, "America/Los_Angeles", altitude=base)
+    sp = loc.get_solarposition(t); cs = loc.get_clearsky(t, solar_position=sp)
+    m = sp.apparent_elevation.values > 0; alt = sp.apparent_elevation.values[m]; az = sp.azimuth.values[m]
+    s = np.stack([np.sin(np.radians(az)) * np.cos(np.radians(alt)), np.cos(np.radians(az)) * np.cos(np.radians(alt)), np.sin(np.radians(alt))])
+    k = az / (360 / NAZ); k0 = np.floor(k).astype(int) % NAZ; f = k - np.floor(k)
+    h = hz[:, k0] * (1 - f) + hz[:, (k0 + 1) % NAZ] * f
+    cosi = N @ s; lit = (alt[None] > h) & (cosi > 0)
+    E = cs.dni.values[m] * cosi * lit + cs.dhi.values[m] * svf[:, None] + ALBEDO * cs.ghi.values[m] * (1 - svf[:, None])
+    return E.mean(0).sum() / 6 / 1000
+
 def select(w):
     """Wall cells for one wall config (defaults already merged). Returns the full-resolution mask and context."""
     ax, ay = TO_UTM.transform(w["lon"], w["lat"])
@@ -150,6 +182,9 @@ def build(w):
     t3 = time.time()
     hzq = np.clip(np.round(hz * 2.5), 0, 255).astype(np.uint8)
     years = {k: year_map(hzq / 2.5, steepen(N, th)) for k, th in (("year", 0), ("year80", 80), ("year90", 90))}
+    svfs = {k: sky_view(hzq / 2.5, steepen(N, th)) for k, th in (("svf", 0), ("svf80", 80), ("svf90", 90))}
+    tl = pvlib.clearsky.lookup_linke_turbidity(pd.date_range("2027-01-01", periods=12, freq="MS"), w["lat"], w["lon"],
+                                               interp_turbidity=False).round(3).tolist()
     t4 = time.time()
     q = lambda v: (v * 127).round().astype(np.int8)
     out = dict(id=w["id"], name=w["name"], lat=w["lat"], lon=w["lon"], src=w.get("src", ""), routes=w.get("routes", []), unplaced=w.get("unplaced", ""),
@@ -157,7 +192,8 @@ def build(w):
                umin=float(umin), vmin=float(vmin), hzStep=2,
                nx=b64(q(N[:, 0])), ny=b64(q(N[:, 1])), nz=b64(q(N[:, 2])),
                px=b64((X - ax).astype(np.float32)), py=b64((Y - ay).astype(np.float32)), pz=b64(Zc.astype(np.float32)),
-               hz=b64(hzq), face=b64(face.astype(np.int16)), **{k: b64(v) for k, v in years.items()})
+               hz=b64(hzq), face=b64(face.astype(np.int16)), **{k: b64(v) for k, v in years.items()},
+               **{k: b64(np.round(v * 250).astype(np.uint8)) for k, v in svfs.items()}, tl=tl, albedo=ALBEDO)
     json.dump(out, open(f"{OUT}/{w['id']}.json", "w"))
     # plan view
     P, half = 4, 800
@@ -172,7 +208,9 @@ def build(w):
     stats = dict(id=w["id"], name=w["name"], cells=len(R), face_m=f"{W_}x{H_}", aspect=round(float(asp0)),
                  t_select=round(t2 - t1, 1), t_horizon=round(t3 - t2, 1), t_year=round(t4 - t3, 1),
                  mb=round(size / 1e6, 2), mb_gz=round(gz / 1e6, 2),
-                 sun_h_jun21=round(yr[171].sum() / 6, 1), sun_h_dec21=round(yr[354].sum() / 6, 1))
+                 sun_h_jun21=round(yr[171].sum() / 6, 1), sun_h_dec21=round(yr[354].sum() / 6, 1), svf=round(float(svfs["svf"].mean()), 2),
+                 kwh_jun21=round(day_energy(hzq / 2.5, N, np.round(svfs["svf"] * 250) / 250, base, w["lat"], w["lon"], 171), 2),
+                 kwh_dec21=round(day_energy(hzq / 2.5, N, np.round(svfs["svf"] * 250) / 250, base, w["lat"], w["lon"], 354), 2))
     print(stats, flush=True)
     return stats, dict(id=w["id"], name=w["name"], aspect=round(float(asp0)), n=len(R))
 

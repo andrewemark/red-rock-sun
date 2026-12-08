@@ -1,0 +1,5 @@
+# Never upload local secrets or tooling files with the static site
+.env*
+.vercel
+.gitignore
+.DS_Store

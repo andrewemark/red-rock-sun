@@ -1,0 +1,25 @@
+"""Local server for web/ that behaves like the Vercel deployment: /<page> serves web/<page>.html when it exists
+(/how-it-works), other /<wall-id> paths serve index.html (see web/vercel.json), and nothing is cached, so rebuilt wall data shows up on a plain reload.
+usage: python3 scripts/serve.py [port=8000]   (from the repo root)"""
+import functools, http.server, os, re, sys
+
+WEB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "web")
+SLUG = re.compile(r"^/[a-z0-9-]+/?$")              # same rule as the rewrite in web/vercel.json
+
+
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def do_GET(self):
+        path = self.path.split("?", 1)[0]
+        if SLUG.match(path) and os.path.exists(os.path.join(WEB, path.strip("/") + ".html")):
+            self.path = path.rstrip("/") + ".html"
+        elif SLUG.match(path) and not os.path.exists(os.path.join(WEB, path.strip("/"))):
+            self.path = "/index.html"
+        super().do_GET()
+
+    def end_headers(self):
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
+
+port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
+http.server.ThreadingHTTPServer(("", port), functools.partial(Handler, directory=WEB)).serve_forever()

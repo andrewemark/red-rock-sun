@@ -1,6 +1,7 @@
 # Notes for agents working on this repo
 
 Read README.md first. These are the conventions and traps that are easy to get wrong.
+Keep a daily implementation log in docs/implementation-log/ (how: .claude/skills/implementation-log/SKILL.md).
 
 ## Conventions
 - Projected CRS: EPSG:26911 (NAD83 / UTM 11N), metres. x east, y north. DEM row 0 = north edge.
@@ -12,8 +13,15 @@ Read README.md first. These are the conventions and traps that are easy to get w
 - Year maps use a fixed typical year (2027) and are indexed by day-of-year 0..364; Dec 31 of leap years maps to 364.
 
 ## Keep in sync
-- `web/sun.js` is the readable sun code; `web/index.html` inlines a minified copy. Change both, then run
-  `python tests/check_sun.py` (must stay < 0.05°).
+- `web/how-it-works.html` (public page at `/how-it-works`) explains the method, its limits and why they are fine for
+  choosing when to climb, plus the checks and data sources. Whenever you change a calculation, a parameter (spacing,
+  thresholds, albedo, steps), a data source, a check or its numbers, update the matching section of that page in the
+  same change: plain bullets for a non-engineer, specifics under its "* The details". Say so in the day's log.
+- `web/sun.js` is the readable sun code (`sunPos`, `clearSky`); `web/index.html` inlines a minified copy. Change both,
+  then run `python tests/check_sun.py` (position < 0.05°, clear-sky < 10 W/m²; it tests sun.js only, so also diff
+  the inline copy's output, see docs/implementation-log/2026-12-08.md).
+- The W/m² formula (direct + DHI × svf + albedo × GHI × (1 − svf)) exists in `day_energy()` in build_walls.py and
+  `eRock` in index.html; keep them the same.
 - Data format in README "web/walls/<id>.json" must match `build_walls.py` output and `loadWall()` in index.html.
 
 ## Traps
@@ -23,13 +31,16 @@ Read README.md first. These are the conventions and traps that are easy to get w
 - Python urllib to api.openbeta.io needs a User-Agent header (403 without it).
 - Behind a proxy: GDAL /vsicurl/ needs CURL_CA_BUNDLE; Python urllib needs SSL_CERT_FILE.
 - USGS `publicationDate` does not track survey year; `fetch_dem.py` sorts by the survey-year suffix (D23 > A16).
-- Claude artifacts: pages cannot fetch other hosts and cannot register service workers. The viewer only loads its
-  own files by relative path, which works both as an artifact and on any static host.
+- Addresses are paths (`/<wall-id>`) with the moment in the query, so the site needs a server that rewrites
+  wall paths to index.html: `web/vercel.json` on Vercel, `scripts/serve.py` locally (plain `http.server` 404s on
+  `/dark-shadows`). Data is fetched from absolute `/walls/...` paths; the site must be served at a domain root.
 
 ## Validating changes
 1. `python tests/check_sun.py`
-2. `python pipeline/build_walls.py dark-shadows` should print sun_h_jun21 ≈ 9.3 and sun_h_dec21 ≈ 0.1
+2. `python pipeline/build_walls.py dark-shadows` should print sun_h_jun21 ≈ 9.3 and sun_h_dec21 ≈ 0.1,
+   kwh_jun21 ≈ 4.7 and kwh_dec21 ≈ 0.6 (the viewer's "Sun energy" for Jun 21 should show the same 4.7)
    (north face, now including the upper face to the top of Mescalito; guidebooks call it shady all day in winter). Challenger Wall should face ~355° with 0 h on Dec 21.
 3. `python pipeline/overview_map.py`, then look at data/overview.png: each colour must sit on the named face.
-4. Serve `web/` and load the canyon map (no hash), `#dark-shadows` and one other wall; no console errors.
+4. `python3 scripts/serve.py`, load the canyon map (`/`), `/dark-shadows` and one other wall, and an old `#dark-shadows`
+   link; no console errors, and the address keeps up as you move the slider.
    After changing any wall, rerun `python pipeline/build_overview.py` so the map's outlines and sun numbers match.

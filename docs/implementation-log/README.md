@@ -1,0 +1,9 @@
+# Implementation log
+
+One file per day, newest first. How to keep it: [.claude/skills/implementation-log/SKILL.md](../../.claude/skills/implementation-log/SKILL.md).
+
+- [2026-12-08](2026-12-08.md): clear-sky sun strength on the rock (W/m²), daily energy per route, "Sun energy"
+  view, readable day chart; /how-it-works method page; deployed and committed.
+- [2026-12-07](2026-12-07.md): repo set up; walls to the top of their rock; Peyote Power, Birdland and Community
+  Pillar placed from photos; viewer in feet; canyon map landing page; live on Vercel;
+  clean shareable addresses with date and time.

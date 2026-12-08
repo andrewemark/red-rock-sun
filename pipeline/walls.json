@@ -15,13 +15,17 @@
      ]},
     {"id": "brass-wall", "name": "Brass Wall", "lat": 36.12521, "lon": -115.49109, "src": "OpenBeta area point",
      "routes": [
-       {"n": "Birdland", "g": "5.7+", "u": -38, "src": "Matched Steph Abegg's photo topo to a lidar render draped with USGS aerial imagery: left side of the buttress left of the big gully, ~30 ft right of its left edge, so expect ±50 ft. Starts below the left of two long cracks, a few yards above a huge boulder leaning on the cliff (theCrag)."}
+       {"n": "Birdland", "g": "5.7+", "u": -38, "src": "Matched a climber's published photo topo to a lidar render draped with USGS aerial imagery: left side of the buttress left of the big gully, ~30 ft right of its left edge, so expect ±50 ft. Starts below the left of two long cracks, a few yards above a huge boulder leaning on the cliff (theCrag)."}
      ],
      "unplaced": "Most of the wall's ~40 routes are not placed yet. Spectrum starts just right of Birdland, at the corner with a roof 60 ft up."},
     {"id": "flight-path", "name": "Flight Path Area", "lat": 36.12916, "lon": -115.48660, "src": "OpenBeta area point"},
     {"id": "stick-gully", "name": "Stick Gully", "lat": 36.12904, "lon": -115.48780, "src": "OpenBeta area point"},
     {"id": "mescalito-east", "name": "Mescalito East Face", "lat": 36.12301, "lon": -115.49265, "src": "OpenBeta area point"},
-    {"id": "magic-mountain-north", "name": "Magic Mountain North Face", "lat": 36.12126, "lon": -115.49023, "src": "OpenBeta area point"},
+    {"id": "magic-mountain-north", "name": "Magic Mountain North Face", "lat": 36.12126, "lon": -115.49023, "src": "OpenBeta area point",
+     "routes": [
+       {"n": "Community Pillar", "g": "5.9", "u": -20, "src": "Matched theCrag's photo topo of the Magic Triangle Area to a lidar render draped with USGS aerial imagery: base of the left side of the tall varnished pillar, left of the chimney beside the Magic Triangle, so expect ±50 ft. 7 pitches, 800 ft (theCrag)."}
+     ],
+     "unplaced": "Most routes here are not placed yet, including Saucerful of Secrets and the other Magic Triangle Area routes."},
     {"id": "straight-shooter", "name": "Straight Shooter Wall", "lat": 36.12680, "lon": -115.48806, "src": "OpenBeta area point"},
     {"id": "challenger", "name": "Challenger Wall", "lat": 36.11870, "lon": -115.49655, "src": "OpenBeta area point",
      "height": 180, "height_src": "longest routes ~170 m (Challenger 4 pitches 560 ft, Adventure Punks, X-15); steep rock continues to ~+370 m unclimbed by these routes"}

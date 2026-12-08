@@ -30,6 +30,28 @@ function sunPos(utcMs, lat, lon) {
   return { az, alt };
 }
 
+// Clear-sky irradiance, W/m2: Ineichen-Perez as in pvlib (clearsky.ineichen, Kasten-Young air mass from apparent
+// elevation, pressure from altitude, Spencer extraterrestrial radiation, solar constant 1366.1).
+// tl12: monthly Linke turbidity (Jan..Dec), interpolated between mid-month days as pvlib does for non-leap years.
+const TL_MID = [-15.5, 15.5, 45, 74.5, 105, 135.5, 166, 196.5, 227.5, 258, 288.5, 319, 349.5, 380.5];
+function clearSky(utcMs, alt, elev, tl12) {
+  if (alt <= 0) return { dni: 0, dhi: 0, ghi: 0 };
+  const doy = Math.floor((utcMs - Date.UTC(new Date(utcMs).getUTCFullYear(), 0, 1)) / 86400000) + 1;
+  let j = 0; while (doy > TL_MID[j + 1]) j++;
+  const v = k => tl12[(k + 11) % 12];
+  const tl = v(j) + (v(j + 1) - v(j)) * (doy - TL_MID[j]) / (TL_MID[j + 1] - TL_MID[j]);
+  const B = 2 * Math.PI / 365 * (doy - 1);
+  const E0 = 1366.1 * (1.00011 + 0.034221 * Math.cos(B) + 0.00128 * Math.sin(B) + 0.000719 * Math.cos(2 * B) + 0.000077 * Math.sin(2 * B));
+  const cz = Math.sin(alt * D2R);
+  const am = 1 / (cz + 0.50572 * (6.07995 + alt) ** -1.6364) * 100 * ((44331.514 - elev) / 11880.516) ** (1 / 0.1902632) / 101325;
+  const fh1 = Math.exp(-elev / 8000), fh2 = Math.exp(-elev / 1250), cg1 = 5.09e-5 * elev + 0.868, cg2 = 3.92e-5 * elev + 0.0387;
+  const ghi = cg1 * E0 * cz * Math.exp(-cg2 * am * (fh1 + fh2 * (tl - 1)));
+  const bnci = E0 * Math.max(0, (0.664 + 0.163 / fh1) * Math.exp(-0.09 * am * (tl - 1)));
+  const bnci2 = ghi * Math.min(Math.max((1 - (0.1 - 0.2 * Math.exp(-tl)) / (0.1 + 0.882 / fh1)) / cz, 0), 1e20);
+  const dni = Math.min(bnci, bnci2);
+  return { dni, dhi: ghi - dni * cz, ghi };
+}
+
 // US Pacific time: DST from 2nd Sunday of March 02:00 to 1st Sunday of November 02:00.
 function nthSunday(y, m, n) { const d = new Date(Date.UTC(y, m, 1)).getUTCDay(); return 1 + ((7 - d) % 7) + 7 * (n - 1); }
 function pacificOffsetH(y, m, d, minutes) { // m 0-based; returns UTC offset hours (-8 or -7)
@@ -39,4 +61,4 @@ function pacificOffsetH(y, m, d, minutes) { // m 0-based; returns UTC offset hou
 }
 function localToUtcMs(y, m, d, minutes) { return Date.UTC(y, m, d) + (minutes - pacificOffsetH(y, m, d, minutes) * 60) * 60000; }
 
-if (typeof module !== 'undefined') module.exports = { sunPos, localToUtcMs, pacificOffsetH };
+if (typeof module !== 'undefined') module.exports = { sunPos, clearSky, localToUtcMs, pacificOffsetH };
