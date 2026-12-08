@@ -23,7 +23,7 @@ python pipeline/build_overview.py
 # 3. check: map of every extracted wall, and browser sun math vs pvlib
 python pipeline/overview_map.py && python tests/check_sun.py
 # 4. view
-python3 scripts/serve.py                              # open http://localhost:8000 (Pine Creek's map) or /pine-creek/dark-shadows
+python3 scripts/serve.py                              # open http://localhost:8000 (all walls), /pine-creek (map) or /pine-creek/dark-shadows
 ```
 
 Network: `tnmaccess.nationalmap.gov`, `prd-tnm.s3.amazonaws.com` (USGS) and `api.openbeta.io`.
@@ -49,9 +49,9 @@ First time on a machine: `nix develop -c npx --yes vercel@68.7.0 login`, then
 
 ## Addresses
 
-`/<canyon>` is a canyon's map (`/pine-creek`, `/juniper`, `/calico-basin`; `/` shows the first canyon's), `/<canyon>/<wall-id>` a wall,
-and `/how-it-works` the method page (`web/vercel.json` rewrites one- and two-word paths to `index.html`; locally `scripts/serve.py` does the same).
-Every map page lists all walls, grouped by canyon. The query holds the moment and settings, and updates as you use the page:
+`/` is the front page (every wall under its canyon, a name filter, and sun bars for the chosen date), `/<canyon>` a canyon's map with
+its own walls (`/pine-creek`, `/juniper`, `/calico-basin`), `/<canyon>/<wall-id>` a wall,
+and `/how-it-works` the method page (`web/vercel.json` rewrites one- and two-word paths to `index.html`; locally `scripts/serve.py` does the same). The query holds the moment and settings, and updates as you use the page:
 `date=YYYY-MM-DD`, `time=HH:MM` (Las Vegas time), `view=hours|energy` (wall
 colouring by hours of sun or by daily sun energy). Example: `/pine-creek/brass-wall?date=2026-12-21&time=10:30`. Addresses from before the canyons (`/<wall-id>`, `#<wall-id>`) are looked up
 across the canyons and rewritten in the browser, keeping the query; `/<canyon>/<area>` opens the area's first face.
@@ -137,11 +137,12 @@ Walls made from their routes (`from_routes` in the canyon's file) also carry `ca
 `vl` (the line in view pixels as x, y, 1 = in sight / 0 = hidden, repeated), `vt` (pitch marks, view pixels) and
 `cells` (indices of the points the route's numbers average over) besides `n g u`.
 
-`web/walls/index.json` is `{region, canyons, walls}`: `canyons` is `[{id, name}]` in the order the site lists them, and `walls` has one
+`web/walls/index.json` is `{region, lat, lon, canyons, walls}` (`lat`/`lon`: where the front page works out the day's length): `canyons` is `[{id, name}]` in the order the site lists them, and `walls` has one
 row per face in configuration order: `canyon` (id), `area` (id), `id`, `name aspect n`, `routes` (how many routes the face's file has),
-`view` (`[w, h]` of the front view, when there is one), plus `rough` where it applies. `<canyon>/<id>` is the face's address and the
-path of its files. The viewer lays a wall page out from its row (picture shape, route rows, rough-draft banner) and draws the map
-pages' wall list, grouped by canyon, before the larger files arrive. Rows with
+`view` (`[w, h]` of the front view, when there is one), `sun` (uint8 [365]: hours of direct sun ×10, wall average, per day of the
+typical year: the row sums of `year`; the front page's sun bars are this over the day's daylight hours, cut at 5, 25, 50 and 75 %), plus `rough` where it applies. `<canyon>/<id>` is the face's address and the
+path of its files. The viewer lays a wall page out from its row (picture shape, route rows, rough-draft banner), draws the front page from the
+rows alone, and draws a map page's wall list before the larger files arrive. Rows with
 `draft: true` are left out of the wall list and the maps (none at present). `rough: true` (on a wall in the config, its
 `<id>.json`, its `index.json` entry and its `overview.json` entry) is the opposite of hidden: the wall is shown, and labelled
 "Rough draft" on its page (banner under the title), in the wall menu and list, and on its map label: its outline and route
@@ -149,7 +150,7 @@ positions were placed quickly and not checked.
 `<canyon>/overview.json` is one canyon's map: `id name lat lon` (the box's centre), `res` (m per cell: 4, or 2 when the box is under
 1.3 km), `size`, `zmin`, `z` uint16 [size²] (m − zmin) ×10, north up, a square around the canyon's faces plus 350 m, kept inside its terrain
 square; `hzc` uint8 [360] skyline beyond the box; and `walls`: `id name aspect n lx ly` (label anchor, 0–1), `pix` uint32 (map cells the
-face covers), `year year80 year90` as in the face's file, `rough`. A map page reads the other canyons' files too, for their rows in the list.
+face covers), `year year80 year90` as in the face's file, `rough`.
 
 `<canyon>/<id>.plan.json`: `z` uint16 [size²] (m − zmin) ×10 at `res` m, north up, centred on the anchor; `hzc` uint8 [360] far skyline.
 

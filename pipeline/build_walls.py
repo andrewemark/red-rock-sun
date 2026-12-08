@@ -349,7 +349,8 @@ def build(w):
     # routes (how many) and view (front view w, h) let the viewer lay the page out before the wall's own file arrives
     return stats, dict(canyon=w["canyon_id"], area=w["area"], id=w["id"], name=w["name"], aspect=round(float(asp0)), n=len(R), routes=len(out["routes"]),
                        **({"view": [out["view"]["w"], out["view"]["h"]]} if out.get("view") else {}),
-                       **({"draft": True} if w.get("draft") else {}), **({"rough": True} if w.get("rough") else {}))
+                       **({"draft": True} if w.get("draft") else {}), **({"rough": True} if w.get("rough") else {}),
+                       sun=b64(np.clip(np.round(yr.sum(1) / 6 * 10), 0, 255).astype(np.uint8)))   # hours of direct sun (wall average) x10, per day of the typical year
 
 if __name__ == "__main__":
     todo = model.pick(CANYONS, sys.argv[1:]); res = []
@@ -364,5 +365,6 @@ if __name__ == "__main__":
         prev.update({k(e): e for e in new})
         return [prev[i] for i in order if i in prev]
     walls = merged(f"{OUT}/index.json", [e for _, e in res], lambda j: j["walls"])
-    json.dump(dict(region=REGION["name"], canyons=[dict(id=c["id"], name=c["name"]) for c in CANYONS], walls=walls), open(f"{OUT}/index.json", "w"))
+    t0 = REGION["terrain"][CANYONS[0]["terrain"]]
+    json.dump(dict(region=REGION["name"], lat=t0["lat"], lon=t0["lon"], canyons=[dict(id=c["id"], name=c["name"]) for c in CANYONS], walls=walls), open(f"{OUT}/index.json", "w"))
     json.dump(merged("data/build_stats.json", [s for s, _ in res]), open("data/build_stats.json", "w"), indent=1)

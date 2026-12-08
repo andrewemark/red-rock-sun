@@ -142,14 +142,15 @@ the canyon is new): name, `rough: true`, its routes (start, length), one face wi
 About 4 minutes. The links open this branch's copy of the site on port 8001 (launch entry `viewer-branch`, or
 `python3 scripts/serve.py 8001` from this worktree). The live site is the "before".
 
-1. [Front page](http://localhost:8001/?date=2026-12-08&time=13:00): Pine Creek's map as before, with 8 walls on it
-   (Ginger Buttress is no longer on this picture). The list on the right has every wall under three headings: Pine
-   Creek Canyon, Juniper Canyon, Calico Basin. "Not on this map" is gone.
-2. [Calico Basin's map](http://localhost:8001/calico-basin?date=2026-12-08&time=13:00): Funk Rock is outlined on a
-   map of its own, with a dashed "draft" label and the "Rough draft" tag in the list. Tap it: its page opens at
-   `/calico-basin/funk-rock` with the rough-draft banner, and the link above the title goes back to this map.
-3. [Juniper's map](http://localhost:8001/juniper?date=2026-12-08&time=10:00): the two Ginger Buttress faces side
-   by side. Under "Pine Creek Canyon" in the list, "Open its map →" switches maps.
+1. [Front page](http://localhost:8001/?date=2026-12-08&time=13:00): every wall under its canyon (Pine Creek
+   Canyon, Juniper Canyon, Calico Basin), with sun bars and hours for the date. Brass Wall should show 3 bars and
+   6.6 h, Dark Shadows no bars and 0.1 h. Change the date to June 21: Dark Shadows becomes 3 bars, 9.3 h.
+2. Same page: type "jun" in the box. Only Juniper Canyon and its two faces remain. Clear it, then tap "Map →"
+   beside Calico Basin.
+3. [Calico Basin's map](http://localhost:8001/calico-basin?date=2026-12-08&time=13:00): Funk Rock outlined on a
+   map of its own, dashed "draft" label, only Calico Basin's wall in the list. "← All walls" goes back to the
+   front page. Tap Funk Rock: its page is `/calico-basin/funk-rock`, banner in place, and its back link is
+   "← Calico Basin".
 4. Old addresses. Each should end on the new address shown, with the date and time kept:
    [/dark-shadows](http://localhost:8001/dark-shadows?date=2026-06-21&time=12:00&view=energy) →
    `/pine-creek/dark-shadows` (it should read 4.7 kWh/m²);
@@ -160,9 +161,10 @@ About 4 minutes. The links open this branch's copy of the site on port 8001 (lau
    Funk Rock under "Not on this map".
 
 Evidence:
-- ![Front page: Pine Creek's map, all canyons in the list](checks/canyon-data-model/pine-creek-map.jpg)
+- ![Front page: every wall by canyon, with sun bars](checks/canyon-data-model/front-page.jpg)
+- ![Front page at phone width](checks/canyon-data-model/front-page-phone.jpg)
+- ![Pine Creek's map with its own walls](checks/canyon-data-model/pine-creek-map.jpg)
 - ![Calico Basin's map with Funk Rock on it](checks/canyon-data-model/calico-basin-map.jpg)
-- ![Juniper's map with both Ginger Buttress faces](checks/canyon-data-model/juniper-map.jpg)
 - ![Funk Rock's page at its new address, banner in place](checks/canyon-data-model/funk-rock-page.jpg)
 - Every face file and plan file (22 files, 11 faces) is byte-identical before and after; only the folder changed.
   A full rebuild from the new configuration leaves `git status` clean for `web/walls/`.
@@ -183,10 +185,13 @@ Evidence:
   | calico-basin/funk-rock | 19° | 10.7 | 0.1 | 5.22 | 0.48 |
 - Building part of it (`build_walls.py calico-basin juniper/ginger-buttress-northeast flight-path`) left the
   index and every other file unchanged. `tests/check_sun.py`: clear-sky max difference 1.53 W/m².
-- Also opened without console errors: `/pine-creek`, `#map`, `/juniper/ginger-buttress` (opens the East Face),
-  `/no-such-wall` (goes to `/`), the wall menu, and back / forward. Phone width: no sideways scroll on a map page.
+- Also opened without console errors: `/pine-creek`, `/juniper`, `#map` (goes to `/`), the filter with no match,
+  and back / forward. Phone width: no sideways scroll on the front page or a map page.
 
 Not checked:
+- The bar thresholds (5, 25, 50, 75 % of daylight) are my choice; nobody has judged whether they sort walls the
+  way a climber would. `/juniper/ginger-buttress` and `/no-such-wall` were checked before the front page changed
+  and not again after.
 - The Vercel rewrite for two-word paths (`web/vercel.json`) has not run on Vercel; only `scripts/serve.py`'s copy
   of the rule was exercised. Look at `/pine-creek/dark-shadows` on the live site right after the deploy.
 - Wall pages at phone width were not looked at again (their layout was not changed; only the back link's words).
@@ -196,7 +201,9 @@ Not checked:
 Accepted along the way (owner, 2026-12-08, in the conversation, before building):
 - Wall addresses in two parts: "I think I like this approach. I think it will work for sport climbing crags too,
   even if they're not in the canyons. We would just have to make a decision on how to group those."
-- Front page: "Pine Creek map, all listed".
+- Front page: first "Pine Creek map, all listed"; after the send-back, option B from the mockups: "I kind of like
+  B, although we should show some relative indication of total sun on a wall in a given day in this list ...
+  kind of like a signal strength indicator, but a relative sun indicator." Map pages: "Only that canyon".
 - Configuration: "One per canyon".
 
 ## Work log
@@ -303,4 +310,43 @@ Accepted along the way (owner, 2026-12-08, in the conversation, before building)
 - Makes worth doing next: `red-rock-index` (unblocked, and the list now loads every canyon's map data), then
   `wall-sort-filter` / `red-rock-landing`; a batch of quick rough-draft areas can run beside it, one canyon file
   per session.
+
+- **Sent back** (owner, review page, 12:15): "I find the Canyon switcher to be highly unintuitive and confusing."
+  The switch was a small "Open its map →" link in the wall list beside one canyon's map.
+- What followed, in the conversation (owner's words):
+  - First try: a row of canyon buttons above the map. Asked what the list should then hold: "Only that canyon".
+  - Then: "Let's actually explore some design options with crude mockups. Eventually, we're probably going to land
+    on a search page that's going to allow you to filter around Sun or allow you to drill into the canyons. But
+    maybe the landing page for now should just have the various subareas and allow you to drill in." Three crude
+    mockups shown: A area cards, B one list of everything, C region map with pins.
+  - "Would B not work once we add a rapid search filter?" Yes: a filter fixes the length, the canyon headings keep
+    the orientation. Then: "I kind of like B, although we should show some relative indication of total sun on a
+    wall in a given day in this list ... kind of like a signal strength indicator, but a relative sun indicator."
+    Also: "We'll come back to the index later."
+  This replaces the earlier answer "Pine Creek map, all listed" for the front page.
+- Built (B):
+  - `/` is now a front page of its own: every wall under its canyon heading (each heading has "Map →"), a filter
+    box (wall or canyon name, as you type), and per wall its facing and **sun bars** for the chosen date. No map,
+    no time slider there. `/<canyon>` is the map with only that canyon's walls; its "← All walls" link goes to
+    `/`. A wall page's back link still goes to its canyon. The wall menu lists "All walls", then per canyon its
+    map and its walls. The row of canyon buttons from the first try is removed; so are the other canyons' rows on
+    a map page and the fetching of their map data.
+  - Sun bars: `build_walls.py` now writes `sun` on each index row: hours of direct sun (wall average) ×10 for each
+    day of the typical year, the row sums of the face's `year` map, 365 bytes per wall (`index.json` is 7.4 KB for
+    11 walls). The page divides that day's hours by the day's daylight hours (sun above a flat horizon, from
+    `sunPos` at the `lat`/`lon` now in `index.json`) and draws 0 to 4 bars at 5, 25, 50 and 75 %, with the hours
+    beside them. No new sun calculation; face files are still byte-identical after the rebuild.
+    Example, Dec 8: Dark Shadows 0.1 h, no bars; Brass Wall 6.6 h, 3 bars; Mescalito East 1.3 h, 1 bar. Jun 21:
+    Dark Shadows 9.3 h, 3 bars.
+  - Docs: `web/how-it-works.html` ("The bars on the front page"), README (addresses, `index.json`), CLAUDE.md
+    (keep in sync, validating step 4).
+  - Checked on port 8001, no console errors: `/` on Dec 8 and Jun 21; filter "jun" (heading + 2 faces), "brass"
+    (1 wall), "zzz" (the no-match line); `/juniper` (2 rows, back link to `/`); list → Funk Rock → back;
+    `/dark-shadows?…` still lands on `/pine-creek/dark-shadows`; `#map` lands on `/`.
+  - For [red-rock-index](red-rock-index.md): `sun` is a first, coarse piece of its "sun signature" (a day total,
+    no time of day). That task should absorb or replace it.
+- Review notes above still describe the data and addresses. What changed after them: `/` is the list page, map
+  pages hold only their own canyon, and the index carries `sun`. **What this changes**, added: the front page no
+  longer loads any map data (index only, 7.4 KB), so the "about 4 MB for the list" note for red-rock-index is
+  moot; `red-rock-landing` shrinks to "add sun search on top of this list".
 
