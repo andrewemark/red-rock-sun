@@ -128,7 +128,7 @@ This is exploratory (`kind: explore`): answer the questions below, write finding
   work on open face, fail at shared/high starts, corners and long single-anchor walls.
 - **Comparison artifact** for the user (asked mid-task: "show what you learned from RRB walls versus ours, so we can
   check against other sources"): https://claude.ai/artifact/FvTRfoaeXhhAXfpfX2fB3m. Today's timelines side by side,
-  month table, Dark Shadows starts strip and facade, shortlist with MP and guidebook links, six photos, method
+  month table, Dark Shadows starts strip and facade, shortlist with route-page and guidebook links, six photos, method
   comparison. Built from scratch files; not in the repo. Corrected one figure after publishing (210 routes, not 226:
   I had miscounted in an early message).
 - Findings: `docs/ideas/redrockbeta.md`; per-wall route lists generated into `docs/ideas/redrockbeta-routes.md`
@@ -151,7 +151,7 @@ This is exploratory (`kind: explore`): answer the questions below, write finding
   +5), and Mescalito East (their 9:40–10:15 AM window vs our whole-wall shade on Dec 8).
 - Recommendations for existing tasks (apply on main at merge): see "What it means for each photo-topos task" in the
   findings. In short, slot rrb-route-import before place-more-routes, and drop the RRB-photos hope from
-  wall-photos-from-user. Not verified: Mountain Project popularity (tick counts) behind the stars.
+  wall-photos-from-user. Not verified: popularity (tick counts on the published route pages) behind the stars.
 
 **Follow-up analysis (2026-12-08, after the review notes; asked by the user)**
 - Questions: is our model and usability better than RRB's, and can RRB's data place routes with broad brushstrokes?
@@ -170,3 +170,6 @@ This is exploratory (`kind: explore`): answer the questions below, write finding
   range over their uncertainty band.
 - Not verified: any text-to-lidar feature match (needs a photo); the error table uses straight strips and today's
   automatic wall extents.
+- Before merge: reworded the findings, the routes appendix, confirm-trad-shortlist and this file so they follow the
+  repo's naming rules (the route-page site and individual contributors are not named; user's decisions of 2026-12-07
+  and 2026-12-08). Wording only, no numbers changed.

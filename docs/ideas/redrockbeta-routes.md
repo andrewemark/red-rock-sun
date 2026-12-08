@@ -2,7 +2,7 @@
 
 Appendix to [redrockbeta.md](redrockbeta.md), generated from Red Rock Beta's open data (CC0, bundle of
 2026-12-08) by the redrockbeta-explore task. Routes in their left-to-right order (`leftRightIndex`; fractional
-values were squeezed in later). ★ = MP stars. Pitch lengths in metres where all are given. **Start**: P = precise
+values were squeezed in later). ★ = stars (climber ratings from published route pages). Pitch lengths in metres where all are given. **Start**: P = precise
 coordinate, a = approximate (wall pin), – = none. **Bold** = on the proposed big-trad shortlist. Regenerate with the
 importer ([rrb-route-import](../tasks/rrb-route-import.md)) rather than editing by hand.
 

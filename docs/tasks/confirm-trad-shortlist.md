@@ -23,8 +23,8 @@ A proposed list now exists, built from Red Rock Beta's data; it needs the user's
 - [ ] The agreed list is written into [place-more-routes](place-more-routes.md) and the initiative's Decisions.
 
 ## Notes
-- Rule used: Pine Creek trad, 3+ pitches and 100 m+, ≥3.3 MP stars, a few per wall. Stars have no vote counts, so
-  popularity is a guess; MP tick counts would be better if the user wants a stricter rule.
+- Rule used: Pine Creek trad, 3+ pitches and 100 m+, ≥3.3 stars (climber ratings from published route pages), a few per wall. Stars have no vote counts, so
+  popularity is a guess; tick counts from those pages would be better if the user wants a stricter rule.
 - Comparison page with the list and check links: https://claude.ai/artifact/FvTRfoaeXhhAXfpfX2fB3m
 
 ## Work log

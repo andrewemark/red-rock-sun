@@ -6,11 +6,11 @@ https://claude.ai/artifact/FvTRfoaeXhhAXfpfX2fB3m (private to the user; share fr
 
 ## In short
 - **Route lists are the useful part.** Every one of our 8 walls maps to a Red Rock Beta (RRB) area. They list 210 routes on
-  those walls (Stick Gully's two areas included), each with left-to-right order, grade, Mountain Project stars,
+  those walls (Stick Gully's two areas included), each with left-to-right order, grade, stars (climber ratings from published route pages),
   pitches and length, and a written start for most. That replaces piecing lists together from theCrag.
 - **Precise starts are few.** 12 of 286 Pine Creek routes with coordinates aren't `approx`. The 5 on Dark Shadows Wall
   were set by hand by an RRB maintainer and sit at the wall's foot, in our order. They make useful second opinions at
-  about ±10–15 m, but they're not control points for photo registration. The rest are OpenBeta/MP leftovers, and
+  about ±10–15 m, but they're not control points for photo registration. The rest are leftovers from the OpenBeta seed, and
   Birdland's is 43 m from ours and not independent.
 - **Photos are a dead end for registration on our walls.** 80 CC0 photos in Pine Creek, nearly all climbers
   mid-pitch. Only Stickler Tower (part of our Stick Gully) is shown whole. The user's guidebook photos and theCrag
@@ -35,14 +35,14 @@ https://claude.ai/artifact/FvTRfoaeXhhAXfpfX2fB3m (private to the user; share fr
 - Top level: `counts`, `places` (1,123), `climbs` (5,918), `hikes` (398), `peaks` (249), `access` (138 parking or
   trailhead points). The bundle has no licence field of its own. Every `media[]` item carries
   `license: "CC0-1.0"` and a `credit`. The site states that route facts are CC0. Beta used with an author's
-  permission is excluded from the downloads; the bundle's `betaBy` names contributors (Red Rock Beta,
-  Josh Janes, Taylor Fahey, Steph Abegg).
+  permission is excluded from the downloads; the bundle's `betaBy` names who contributed each page's beta (Red Rock
+  Beta itself and three individual climbers).
 - Per-area files weren't needed. The bundle has everything, including `exposure`.
 - Place fields: `areaType`, `elevationM`, `coordinates` (most `approx`), `description`, `exposure`, `approach`,
   `access`, `closures`/`effectiveClosures` (e.g. the Mescalito raptor closure Feb–Jun), `links` (guidebook pages),
   `media`, `openBetaId`.
-- Climb fields beyond those listed in the task: `discipline`, `grade.yds`/`sortKey`, `starsSource: "mp"`, `mpId`,
-  `links` (MP URL, guidebooks with page numbers, blogs), `trad.gearFacts.rack`, `descentFacts` (rappels and rope
+- Climb fields beyond those listed in the task: `discipline`, `grade.yds`/`sortKey`, a stars source and an id for the published route page,
+  `links` (that route page, guidebooks with page numbers, blogs), `trad.gearFacts.rack`, `descentFacts` (rappels and rope
   length), `edits[]` (who changed which field, when), `provenance` (e.g. `openbeta_seed`), and `exposure` on 59
   routes.
 
@@ -82,7 +82,7 @@ are in the appendix [redrockbeta-routes.md](redrockbeta-routes.md), generated fr
 pitch lengths (30 of those sum to `totalM` within 10 %), and 60 have a written start.
 
 **Proposed shortlist (for the user to confirm).** Rule: Pine Creek trad, 3+ pitches and 100 m or more, at least
-3.3 stars (MP stars), a few per wall, plus Cat in the Hat for popularity.
+3.3 stars, a few per wall, plus Cat in the Hat for popularity.
 
 | # | Route | Grade | Stars | Pitches | Length | Our wall | Order on wall |
 |---|---|---|---:|---:|---:|---|---:|
@@ -104,8 +104,8 @@ pitch lengths (30 of those sum to `totalM` within 10 %), and 60 have a written s
 
 Super S (3.1) is in place of a third Brass Wall route because it's the wall's only other 5-pitch classic. Routes
 that rank higher but aren't on our walls: Jet Stream (5.13a, 4.0) and Drifting (5.11c, 4.0) on Jet Stream Wall,
-Fear and Loathing (5.10d, 3.7) in Gemstone Gully. Stars are MP averages without vote counts, so "most climbed" is a
-guess. MP's route pages (ticks) would settle popularity. The biggest Red Rock classics (Crimson Chrysalis, Cloud
+Fear and Loathing (5.10d, 3.7) in Gemstone Gully. Stars are averages of climber ratings without vote counts, so "most climbed" is a
+guess. Tick counts on the published route pages would settle popularity. The biggest Red Rock classics (Crimson Chrysalis, Cloud
 Tower, Ginger Cracks, Olive Oil) are in Juniper Canyon, not Pine Creek.
 
 ## Precise starts (Done when 4)
