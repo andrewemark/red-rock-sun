@@ -1,5 +1,5 @@
 """List candidate walls under an OpenBeta area (e.g. a canyon) with route counts and map points,
-printed as walls.json stubs. OpenBeta data is CC0. Note: OpenBeta usually gives every route on a wall
+printed as stubs to copy into an area of pipeline/canyons/<canyon>.json (id and name on the area; lat, lon and src on its face). OpenBeta data is CC0. Note: OpenBeta usually gives every route on a wall
 the wall's single coordinate, so it is good for wall anchors, not for route positions.
 
   python pipeline/openbeta_areas.py "Pine Creek Canyon" [min_routes] [parent, e.g. "Red Rocks"]

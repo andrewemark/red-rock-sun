@@ -159,3 +159,22 @@ the canyon is new): name, `rough: true`, its routes (start, length), one face wi
   - Dropped stale notes: the pipeline and viewer line counts, and "another session changed index.html on 12-08".
 - Wrote the Design section and put three choices to the owner (wall addresses, the front page, one config file or
   one per canyon).
+- Owner's answers (12-08, in the conversation): addresses in two parts, `/juniper/ginger-buttress-east` ("I think I like
+  this approach. I think it will work for sport climbing crags too, even if they're not in the canyons. We would
+  just have to make a decision on how to group those."); front page = Pine Creek's map with every canyon in the
+  list; one configuration file per canyon. Noted for later: the "canyon" level is really "a group with a map of
+  its own" (Calico Basin already is not a canyon), so sport crags outside the canyons only need a decision on
+  which groups to make.
+- Step 1, configuration and pipeline. `pipeline/walls.json` and `pipeline/walls_calico.json` became
+  `pipeline/region.json` (defaults, two named terrain squares, canyon order) and `pipeline/canyons/{pine-creek,
+  juniper,calico-basin}.json` (converted by script, nothing retyped). New `pipeline/model.py` reads them and hands
+  the build one flat record per face. `build_walls.py` loads one terrain square at a time (`use_terrain`), so one
+  run builds Pine Creek, Juniper and Calico Basin; `WALLS_CONFIG` is gone. Names on the command line: a canyon,
+  `canyon/face`, or a bare face id.
+  Check: rebuilt all 11 faces and the map and compared with the committed files: all 22 face and plan files and
+  `overview.json` are **byte-identical**. `index.json` differs only by `canyon` now being on every row. Numbers
+  (Jun 21 h / Dec 21 h / Jun kWh / Dec kWh): dark-shadows 9.3 / 0.1 / 4.73 / 0.6, challenger 355°, 0.0 h Dec,
+  ginger-buttress-east 7.8 / 2.7, northeast 6.8 / 0.6, funk-rock 10.7 / 0.1, same as before. Whole build: 50 s.
+  Output folders, the index's shape and the viewer are unchanged in this step (`offmap` is still written, from the
+  terrain square, until step 2 gives each canyon a map).
+
