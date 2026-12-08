@@ -21,9 +21,12 @@ What else exists, what it does differently, and what to take from it. Add to thi
 - Community guide to Red Rock and the Spring Mountains run by Route Commons, a small group of local climbers and route
   developers. Free, no account, no ads. Route facts are CC0; a few pages carry beta used with its author's permission,
   marked with their name and left out of the downloads and API.
-- **Shade feature:** the user says it has one. Not found on the home, about, Pine Creek or Dark Shadows pages, nor in
-  the Pine Creek data files (2026-12-08). The `/map` page renders in the browser and wasn't read, so it may be there.
-  Look at it in a browser before claiming ours is better in public.
+- **Shade feature (found 2026-12-08):** the "Sun & shade" section of every area page (`/area/…#sun-shade`): a
+  hand-written exposure note per month range, plus a lidar shade map with a date and time slider and a per-wall bar
+  ("Sun until 3:00 PM, then shade"). Computed in the browser from ~3.9 m DEM tiles at the route pins, terrain
+  shadows only (no face direction, no far skyline, no energy). It agrees with ours on all 8 walls; details in
+  [redrockbeta.md](redrockbeta.md). Say what's different about ours (the face itself, far skylines, energy, per
+  route), not "first".
 - **As a data source it's a goldmine** (checked 2026-12-08 on Pine Creek):
   - Open JSON, no key: `/data/directory.json`, `/data/beta/<area path>.json` (e.g.
     `red-rock/pine-creek-canyon/brass-wall`, `red-rock/pine-creek-canyon/mescalito/dark-shadows-wall`),
