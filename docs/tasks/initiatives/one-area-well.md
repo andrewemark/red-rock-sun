@@ -56,6 +56,11 @@ Out of scope until this is live: the index, sorting and filtering, the landing p
 - 2026-12-08 (user, after two mocks): each face is its own area on the site with its own viewpoint. A view may show
   parts of a neighbouring face for context; that face's route lines need not be drawn there. So Ginger Buttress is
   two pages (east face, north-east face), not one picture with two slices.
+- 2026-12-08 (user): drawing face outlines by hand is not worth the user's time. Proposed by Claude, shown in the
+  mock, not yet accepted: a face is made from its routes. Take the routes' lines in plan, their outline plus a
+  margin (12 m tried), and keep the rock inside it that is steeper than 50° and faces within 60° of the direction
+  the routes' rock faces. The wall's numbers are then about the rock people climb, the face grows as routes are
+  added, and nothing is drawn. The view shows the surrounding formation dimmed, as before.
 
 ## Work log
 ### 2026-12-08
@@ -74,4 +79,10 @@ Out of scope until this is live: the index, sorting and filtering, the landing p
   ([face-outline-control](../face-outline-control.md)); (4) [wall-front-view](../wall-front-view.md). Showing lines
   traced from the photo topos still waits on [topo-photo-permission](../topo-photo-permission.md), which is the
   user's to ask. Nothing from this initiative is on the site yet.
+- Second photo registered by the user (Unimpeachable Groping, seven pairs, 3.2 m leave-one-out); its line is cast.
+  Outline drawing on a photo was added to the picking page and then set aside (Decisions): the user will not draw
+  faces by hand. Faces from routes tried in the mock (`faces-from-routes-mar20-0930.jpg`): east face 2,694 m² in
+  plan, 1561–1792 m, facing 87°, from Unimpeachable Groping, Power Failure and The Life Aquatic; north-east face
+  2,425 m², 1528–1801 m, facing 23°, from Ginger Cracks and Blade Runner. The trial's hand-tuned faces faced 67°
+  and 54° (mean of their rock 72° and 43°). Sun hours for these faces not computed yet.
 

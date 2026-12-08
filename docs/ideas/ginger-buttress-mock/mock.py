@@ -129,6 +129,24 @@ for name, mode in [("Ginger Cracks", "prow"), ("Unimpeachable Groping", "fall"),
     ln = cut(smooth(ln), sum(pl)); routes.append((name, ln, ticks(ln, pl), climbs[name]["grade"].get("yds"), len(pl)))
     print(name, "start", round(sx), round(sy), "pitches", pl, "elev", round(ln[0, 2]), "to", round(ln[-1, 2]), "top at", ln[-1, :2].round(0))
 json.dump({n: l.tolist() for n, l, *_ in routes}, open(OUT + "_lines.json", "w"))
+if os.environ.get("HULL"):
+    # faces made from their routes, no drawing: steep rock facing the same way inside the outline of the routes' lines (in plan), padded
+    from scipy.spatial import ConvexHull
+    from PIL import ImageDraw as _ID
+    PAD = float(os.environ.get("PAD", 12)); groups = json.loads(os.environ["HULL"]); extra = json.loads(os.environ.get("EXTRA", "{}")); lines_by = {n: l for n, l, *_ in routes}
+    for n_, f_ in extra.items(): lines_by[n_] = np.array(json.load(open(f_)))
+    fid[:] = 0; FACES = []
+    for k, (fname, names) in enumerate(groups.items()):
+        pts = np.vstack([lines_by[n_][:, :2] for n_ in names]); cols = pts[:, 0] - x0; rows = y0 - pts[:, 1]
+        hull = pts[ConvexHull(pts).vertices] if len(pts) > 3 else pts; im_ = Image.new("L", (z.shape[1], z.shape[0]), 0)
+        _ID.Draw(im_).polygon([(float(a - x0), float(y0 - b)) for a, b in hull], fill=1); _ID.Draw(im_).line([(float(c), float(r_)) for c, r_ in zip(cols, rows)], fill=1, width=3)
+        m = ndimage.binary_dilation(np.asarray(im_).astype(bool), iterations=int(PAD))
+        asp = np.radians(B.aspect[rows.astype(int), cols.astype(int)]); a0 = np.degrees(np.arctan2(np.sin(asp).mean(), np.cos(asp).mean())) % 360
+        dang = np.abs((B.aspect - a0 + 180) % 360 - 180); m &= (B.slope > 50) & (dang < 60); m = ndimage.binary_closing(m, iterations=2)
+        zz = z[m]; aa = np.radians(B.aspect[m]); print(f"face from routes: {fname}: {int(m.sum())} m2 in plan, {zz.min():.0f}-{zz.max():.0f} m, faces {np.degrees(np.arctan2(np.sin(aa).mean(), np.cos(aa).mean())) % 360:.0f} deg, routes {names}")
+        fid[m & (fid == 0)] = k + 1; FACES.append((fname, [(120, 220, 235), (235, 130, 220)][k % 2], {}))
+        np.save(OUT + f"_face{k}.npy", np.argwhere(m))
+    pf = np.zeros((Hpx, Wpx), np.uint8); pf[ok] = fid[rr, cc]; inface = fid[rr, cc] > 0
 
 def frame(when, lines=True, label=True):
     t = pd.Timestamp(when, tz="America/Los_Angeles"); sp = pvlib.solarposition.get_solarposition(pd.DatetimeIndex([t]), 36.1110, -115.4878, altitude=1600)
