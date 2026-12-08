@@ -1,23 +1,28 @@
 ---
-title: Add a second canyon
+title: Add a canyon that needs new terrain (Black Velvet or Oak Creek)
 status: todo
-priority: 4
-depends: []
+priority: 3
+depends: [juniper-publish]
 area: pipeline
+initiative: red-rock-wide
 created: 2026-12-08
 done:
 waiting: 
 ---
-# Add a second canyon
+# Add a canyon that needs new terrain (Black Velvet or Oak Creek)
 
 ## Why
-Everything is Pine Creek today; the region (lat/lon, DEM paths, overview, page titles) is a single block. Other Red Rock canyons (Juniper, Oak Creek, Black Velvet) would make the site useful to more climbers.
+Juniper, the second canyon, lies inside Pine Creek's lidar square, so it doesn't test fetching terrain for a new place ([red-rock-wide](initiatives/red-rock-wide.md)). The third canyon does: Black Velvet and Oak Creek hold many of Red Rock's best-known long routes and need their own 1 m terrain.
 
 ## Done when
-- [ ] A second canyon's walls build and show in the viewer, with its own canyon map.
-- [ ] What had to change to support several regions is written in the work log and README.
+- [ ] The canyon is chosen with the user, and its 1 m terrain is fetched with `fetch_dem.py` without code changes specific to it (or the changes are made general).
+- [ ] The far terrain's margin is checked for a canyon at the south end of Red Rock, and extended if needed.
+- [ ] Its areas go through the same steps as Juniper: photo topos collected, one verified route start and a checked wall per area ([verification-standard](verification-standard.md)), then published under the canyon's address.
+- [ ] What had to change is written in the work log and README.
 
 ## Notes
-See the code walkthrough session's modularity notes when they exist.
+- Retitled 2026-12-08 from "Add a second canyon": that is now [juniper-trial](juniper-trial.md), [canyon-data-model](canyon-data-model.md) and [juniper-publish](juniper-publish.md).
+- Checkable starts in Red Rock Beta's data: Black Velvet 5 precise (1 set by hand), Oak Creek 4 (1). Linked trip-report pages with photo topos: Black Velvet 24 routes on 14 pages, Oak Creek 12 on 8 ([topo-photos-from-trip-reports](topo-photos-from-trip-reports.md)). On that count Black Velvet is the better third canyon.
+- See the code walkthrough session's modularity notes when they exist.
 
 ## Work log

@@ -5,7 +5,7 @@ priority: 1
 depends: []
 area: viewer
 kind: build
-initiative:
+initiative: red-rock-wide
 created: 2026-12-08
 done:
 waiting:
@@ -39,5 +39,6 @@ which is the default when you open the site.
   many wall-days fall in each class.
 - Icons: simple inline SVG in the site's palette (sun, half-sun left/right, cloud or shade). No icon font.
 - [wall-sort-filter](wall-sort-filter.md) will filter on these classes, so keep the classification in one function.
+- Part of [red-rock-wide](initiatives/red-rock-wide.md) since 2026-12-08. It can land before the cross-canyon index ([red-rock-index](red-rock-index.md)); write the classification so it takes a day's lit share as input, whatever file that came from, because the index will feed it later.
 
 ## Work log

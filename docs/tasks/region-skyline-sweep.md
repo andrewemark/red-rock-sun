@@ -4,6 +4,7 @@ status: todo
 priority: 5
 depends: []
 area: pipeline
+initiative: red-rock-wide
 created: 2026-12-08
 done:
 waiting: 
@@ -18,5 +19,6 @@ Skylines are computed per wall point by ray-marching (about 5 s per large wall).
 
 ## Notes
 README next step 3.
+- Part of [red-rock-wide](initiatives/red-rock-wide.md) since 2026-12-08, as a later step: worth doing when the number of walls makes builds slow, not before.
 
 ## Work log

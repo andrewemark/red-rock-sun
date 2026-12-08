@@ -61,3 +61,8 @@ Out of scope: per-pitch sun numbers (a follow-up once lines have pitch breaks), 
   place-more-routes, world-anchored-routes, wall-outline-from-photos and wall-photos-from-user. New tasks:
   rrb-route-import, confirm-trad-shortlist (waiting on the user), shortlist-walls, and rrb-sun-check (outside the
   initiative).
+- New initiative [red-rock-wide](red-rock-wide.md) (several canyons, verified walls, sorting across canyons). It
+  uses this initiative's tools (world-anchored-routes, photo-registration, wall-outline-from-photos) to verify one
+  route start and one wall per area. Breadth before depth (proposed by Claude, accepted by the user as the plan):
+  place-more-routes, the 15 Pine Creek routes with topo lines, comes after that. Photo topos now have a source:
+  [topo-photos-from-trip-reports](../topo-photos-from-trip-reports.md).
