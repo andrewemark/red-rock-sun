@@ -35,6 +35,14 @@ skip it if the file is missing). What it is: `/Users/andrewmark/local-projects/r
   `web/how-it-works.html` never name a source for route or wall positions, and never say what is verified.
   `build_walls.py` drops `src` from what it writes. (User, 2026-12-08.)
 
+## Adding an area
+- Two ways (user, 2026-12-08; decision in docs/tasks/initiatives/photo-topos.md). **Detailed** for big, popular multi-pitch
+  trad walls: photos registered to the lidar (`tools/route_match/pick.py`), route lines traced with pitch marks, the
+  face made from those lines, a front view, the user's check. Ginger Buttress is the example. **Quick** for sport
+  crags and same-day answers: starts by eye, fall lines, published as a rough draft. Funk Rock is the example.
+- Do not give a big trad wall the quick treatment because it is faster. If unsure which a wall is, ask the user.
+  Steps for both are to be written in docs/adding-an-area.md (task `area-procedure`).
+
 ## Traps
 - Do not name a script `inspect.py` (shadows the stdlib module and breaks numpy/attrs imports).
 - `np.max(...)` / `Math.max(...arr)` on a 160k-element array overflows the JS stack: use a loop (see `prepPlan`).

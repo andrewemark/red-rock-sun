@@ -44,6 +44,11 @@ drawn on a photo turned into a point on the rock. Solving the photo's camera doe
   `009`). Reading topos by eye left The Nightcrawler and Olive Oil at ±25–30 m:
   [juniper-photo-verify](juniper-photo-verify.md) waits on this task.
 
+- 2026-12-08 (user): this is not a one-off. It is the first step of the detailed way of adding an area, which big
+  trad walls get (decision in the [initiative](initiatives/photo-topos.md)). The open boxes here (a second wall,
+  held-out points, Birdland and Community Pillar) are the proof that it repeats; steps go in
+  [area-procedure](area-procedure.md).
+
 ## Work log
 ### 2026-12-08
 - Started on main, uncommitted, from the one-area-well session. `tools/route_match/register.py` written: `solve` fits

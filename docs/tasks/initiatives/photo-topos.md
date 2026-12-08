@@ -39,9 +39,34 @@ reordered. Added: [rrb-route-import](../rrb-route-import.md) (small, P3, before 
 [shortlist-walls](../shortlist-walls.md) (after the shortlist is confirmed). Within route-topo-lines, scoring placed
 routes over their full length comes first: it needs no new placement.
 
+Revised 2026-12-08 (afternoon), after Ginger Buttress and Funk Rock were published. Built and live: photo
+registration by picked point pairs (`tools/route_match/pick.py`, two photos of one formation, 3.0 and 3.2 m), lines
+cast from a registered photo onto the rock, faces made from their routes, the front view, traced lines with pitch
+marks and whole-route sun numbers ([wall-front-view](../wall-front-view.md)). What the detailed way still needs
+before it is a pipeline and not a memory:
+1. [photo-registration](../photo-registration.md)'s open boxes: a second wall, points held out of the solve, and
+   Birdland and Community Pillar inside their error bars. This is the proof that it repeats.
+2. [area-procedure](../area-procedure.md): both ways written down step by step, with the tools, the time each takes
+   and what the user has to do.
+3. Then the shortlist's walls the detailed way: [shortlist-walls](../shortlist-walls.md) and
+   [place-more-routes](../place-more-routes.md), which wait on the user's list
+   ([confirm-trad-shortlist](../confirm-trad-shortlist.md)) and photos
+   ([wall-photos-from-user](../wall-photos-from-user.md), or topos we have permission for).
+[route-topo-lines](../route-topo-lines.md) and [world-anchored-routes](../world-anchored-routes.md) are partly
+built by the above and stay open for the older Pine Creek routes. New walls land in the canyon structure from
+[canyon-data-model](../canyon-data-model.md), which is the main line now; steps 1 and 2 can run beside it.
+
 Out of scope: per-pitch sun numbers (a follow-up once lines have pitch breaks), other canyons.
 
 ## Decisions
+- 2026-12-08 (user): there are two ways to add an area, and big, popular trad walls get the detailed one.
+  **Quick** (Funk Rock, about 11 minutes): route starts by eye to about 20 m, lengths, fall lines, the face made
+  from its routes, published as a rough draft. Right for sport crags and for getting an answer today.
+  **Detailed** (Ginger Buttress): photos registered to the lidar, route lines traced from them with pitch marks,
+  the face made from those lines, a front view, checked by the user. Right for big multi-pitch trad walls, where
+  the sun differs along a route and where seeing the line is the point. The registration and tracing work is
+  kept and improved for this; it is not a one-off. User: mapping the topo lines "was very fruitful", and it
+  should go faster now the process is understood.
 - 2026-12-08: route lines carry a `fit` (traced ±5 m / approx, with a width) so rough placement is honest; a broad
   band is fine on open face but not at corners and aretes.
 - 2026-12-08: photos (guidebook scans, web photos) stay out of git and the deploy (`data/photos/`, gitignored); only

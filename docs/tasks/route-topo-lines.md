@@ -54,4 +54,8 @@ location ("up the left side of the buttress"), so the format has to say how well
   (index: `pipeline/photos/trip-reports.json`). Showing traced lines waits on
   [topo-photo-permission](topo-photo-permission.md).
 
+- 2026-12-08: lines with `fit`, pitch marks and whole-route sun numbers were built for Ginger Buttress in
+  [wall-front-view](wall-front-view.md) (`select_routes`, `drawView`). Still open here: lines for Dark Shadows,
+  Birdland and Community Pillar, and the soft band for approximate lines on the older unrolled picture.
+
 ## Work log

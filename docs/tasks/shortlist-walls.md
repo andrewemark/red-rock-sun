@@ -28,4 +28,7 @@ Buttress), and, if the user wants them, Jet Stream Wall's 4-star routes. A route
 - Cat in the Hat's start (36.121952, −115.493321, OpenBeta-seeded) is 38 m from our Mescalito East cells, at the top of
   its gully; check it on a render before using it as an anchor.
 
+- 2026-12-08 (user): these are big trad walls, so each is added the detailed way (registered photos, traced lines,
+  front view), not the quick way used for Funk Rock. Steps: [area-procedure](area-procedure.md).
+
 ## Work log

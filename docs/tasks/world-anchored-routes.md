@@ -34,4 +34,7 @@ whatever the wall's settings are.
 - Keep a `src` per point. Red Rock Beta's five hand-set starts on Dark Shadows Wall can be stored as a second source
   at ±15 m where we have none (Parental Guidance, Slot Machine); its other coordinates are wall pins ([findings](../ideas/redrockbeta.md)).
 
+- 2026-12-08: the Ginger Buttress and Funk Rock routes are stored as lines on the ground. The seven older Pine Creek
+  routes still use `u` from the wall's anchor; migrating them is what is left here.
+
 ## Work log
