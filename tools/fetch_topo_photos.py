@@ -163,13 +163,16 @@ def size_of(path):
 
 
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    flags = [a for a in sys.argv[1:] if a.startswith("--")]
-    dry, pages_only = "--dry-run" in flags, "--pages-only" in flags
+    argv = sys.argv[1:]
     pause = 2.0
-    if "--pause" in flags:                                   # "--pause 5": the number lands in args
-        pause = float(args.pop())
-    if not args:
+    if "--pause" in argv:                                    # seconds between requests
+        i = argv.index("--pause")
+        pause = float(argv[i + 1])
+        del argv[i:i + 2]
+    args = [a for a in argv if not a.startswith("--")]
+    flags = [a for a in argv if a.startswith("--")]
+    dry, pages_only = "--dry-run" in flags, "--pages-only" in flags
+    if not args or set(flags) - {"--dry-run", "--pages-only"}:
         sys.exit(__doc__)
     bundle = json.load(open(BUNDLE))
     net = Net(pause)
