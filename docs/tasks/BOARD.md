@@ -9,7 +9,6 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-08). Don'
 
 ## In progress
 - [true-rock-steepness](true-rock-steepness.md) Get rock steepness right (lidar makes cliffs look too gentle) — branch task/true-rock-steepness, 2 commits ahead of main, 0/5 done-when ticked, last log 2026-12-08
-- [viewer-layout-shift](viewer-layout-shift.md) Stop page elements shifting when sliders move and buttons are clicked — branch amark/task-viewer-layout-shift, 1 commits ahead of main, 0/5 done-when ticked, last log 2026-12-08
 
 ## Ready
 - P1 [photo-registration](photo-registration.md) Register a photo of a wall to the lidar, so anything drawn on it lands on the rock [photo-topos](initiatives/photo-topos.md)
@@ -65,3 +64,4 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-08). Don'
 - [sun-strength](sun-strength.md) Clear-sky sun strength on the rock (W/m²) (2026-12-08)
 - [topo-photos-from-trip-reports](topo-photos-from-trip-reports.md) Collect the photo topos for our areas from the trip reports Red Rock Beta links to [red-rock-wide](initiatives/red-rock-wide.md) (2026-12-08)
 - [wall-front-view](wall-front-view.md) Show a wall from where climbers see it: camera views in the build and the viewer [one-area-well](initiatives/one-area-well.md) (2026-12-08)
+- [viewer-layout-shift](viewer-layout-shift.md) Stop page elements shifting when sliders move and buttons are clicked (2026-12-08)
