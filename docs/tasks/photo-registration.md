@@ -188,3 +188,8 @@ drawn on a photo turned into a point on the rock. Solving the photo's camera doe
   Saved in `pipeline/photos/ginger-buttress-ug-005-lines.json`.
 - Mock with both traced lines: `docs/ideas/ginger-buttress-mock/slices-traced-gc-ug-mar20-0930.jpg`
   (`TRACED='{"route name": "file.json"}'` on `mock.py`).
+- Followed up the caution: the same seven pairs re-solved with the image-centre limit widened (shift 0.76, pitch
+  7.5°, 7.6 px / 1.55 m). The two cameras put the same photo pixel within 1.0 m on the rock at the median and 2.4 m
+  at the 90th percentile over a grid of the frame (larger only at silhouette edges, where a ray slips to the rock
+  behind). So the limit did not matter here and more pairs are not needed. Limit widened to 1.2 in `pick.py`; the
+  saved camera was left as the user solved it.

@@ -153,7 +153,7 @@ def solve():
     P = np.array([[q["X"], q["Y"], q["Z"]] for q in S["pairs"]]); px = np.array([[q["px"], q["py"]] for q in S["pairs"]]); n = len(P)
     # the fewer the pairs, the less is solved: 2 = aim and zoom, 3 = + roll, 4 = + position, 6 = + image centre, 8 = + eye height
     free = [2, 3, 5] + ([4] if n >= 3 else []) + ([0, 1] if n >= 4 else []) + ([6, 7] if n >= 6 else []) + ([8] if n >= 8 else []); free.sort()
-    lo = np.array([-1e9, -1e9, -720, -30, -12, 4, -0.6, -0.6, 0.5]); hi = np.array([1e9, 1e9, 720, 89, 12, 110, 0.6, 0.6, 80])
+    lo = np.array([-1e9, -1e9, -720, -30, -12, 4, -1.2, -1.2, 0.5]); hi = np.array([1e9, 1e9, 720, 89, 12, 110, 1.2, 1.2, 80])
     def res(q, base):
         p = np.array(base, float); p[free] = q
         if not (X0 + 20 < p[0] < X0 + z.shape[1] - 20 and Y0 - z.shape[0] + 20 < p[1] < Y0 - 20): return np.full(2 * n + (int(SKYOK.sum()) if USE_SKY else 0), 1e3)
