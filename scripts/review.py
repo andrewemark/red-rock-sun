@@ -95,7 +95,7 @@ def card(t):
             f'branch <code>{html.escape(b)}</code> at <code>{t.get("tip", "")}</code> · finished {ago(t.get("tip_date"))}</div>')
     how = render(t["how"], b) if t.get("how") else '<p class="warn">This task has no "How to check" section. Send it back.</p>'
     if state == "approved":
-        foot = f'<div class="done ok">Approved {ago(d.get("at"))}. Waiting for a session to merge it. <button class="link" data-a="clear">Undo</button></div>'
+        foot = f'<div class="done ok">Approved {ago(d.get("at"))}{(" with a note: " + html.escape(d["note"])) if d.get("note") else ""}. Waiting for a session to act on it. <button class="link" data-a="clear">Undo</button></div>'
     elif state == "sent":
         foot = f'<div class="done no">Sent back {ago(d.get("at"))}: {html.escape(d.get("note", ""))} <button class="link" data-a="clear">Undo</button></div>'
     else:

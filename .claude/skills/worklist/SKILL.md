@@ -86,7 +86,9 @@ the photo topos"), pick from `next -i <slug>` and follow the order in its Plan.
 ## Merge (on main, when the user says so)
 
 The user says so either in the conversation or by pressing Approve on the review page: the board then shows the
-task as `APPROVED by the user, ready to merge`. An approval holds only for the commit it was given on. Before
+task as `APPROVED by the user, ready to merge`. An approval holds only for the commit it was given on. If it carries a note, the note is a
+condition or a request: read it, do what it asks first, and if that changes the branch the task goes back to
+waiting for the user's check. Before
 merging, set `checked: YYYY-MM-DD` in the task file on the branch. `SENT BACK` is the opposite: do not merge;
 the note says what to fix.
 

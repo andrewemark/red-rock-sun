@@ -199,7 +199,7 @@ def line(t, sec, md=False):
         if t.get("branch_log"): s += f", last log {t['branch_log']}"
         if sec == "Awaiting review":
             d = t.get("decision") or {}
-            s += {"approved": "; APPROVED by the user, ready to merge",
+            s += {"approved": "; APPROVED by the user" + (f", with a note: {d['note']}" if d.get("note") else ", ready to merge"),
                   "sent-back": f"; SENT BACK by the user: {d.get('note', '')}"}.get(d.get("decision"), "; waiting for the user's check")
     elif sec == "Blocked": s += f" — needs {', '.join(t['depends'])}"
     elif sec.startswith("Parked"): s += f" — {t.get('waiting') or 'see file'}"
