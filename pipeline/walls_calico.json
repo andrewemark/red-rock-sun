@@ -21,7 +21,7 @@
    "id": "funk-rock",
    "name": "Funk Rock",
    "canyon": "Calico Basin",
-   "draft": true,
+   "rough": true,
    "from_routes": {
     "margin": 20,
     "near": 9

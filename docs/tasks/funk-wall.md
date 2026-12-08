@@ -24,7 +24,18 @@ of hand work; the project needs to know whether the short recipe is good enough 
 - [x] The owner has a plain answer for this afternoon, hour by hour, for the wall and for each route.
 - [x] The face is made from its routes with no photo registration, and one picture of the selected rock is in front
       of the owner to confirm.
-- [x] A draft page for the wall opens locally and is not in the wall list or on the map.
+- [x] ~~A draft page for the wall opens locally and is not in the wall list or on the map.~~ Replaced at 11:21 by
+      the owner's choice, relayed by the coordinator: the wall goes on the site as an obvious rough draft.
+- [x] A wall can carry a rough-draft state (`rough: true`) in its config and built data, separate from `draft`
+      (hidden).
+- [x] The wall's page has a banner under the title saying it is a rough draft and what that means, readable on a
+      phone.
+- [x] The wall menu and the wall list mark it "Rough draft"; a rough wall on the map gets a dashed label ending
+      "· draft".
+- [ ] Funk Rock is on a map. Not possible yet: the map is one terrain square around Pine Creek and Funk Rock is
+      6 km outside it. It is listed under "Not on this map". Needs `canyon-data-model`.
+- [x] The changed rule is recorded where the old one is written; `web/how-it-works.html` and the README say what
+      a rough draft is. No source is named on the site.
 - [x] The work log has the clock time of each step, the total, what the owner was asked, and what was slow.
 - [x] Checks from CLAUDE.md "Validating changes" pass (steps 1 and 2; no calculation changed, so
       web/how-it-works.html is untouched).
@@ -40,34 +51,42 @@ of hand work; the project needs to know whether the short recipe is good enough 
 - Where the positions come from is in `walls_calico.json` (`src`), not on the site.
 
 ## How to check
-About 2 minutes.
+About 3 minutes. Viewer: launch entry `viewer-funk`, or `python3 scripts/serve.py 8047` in this worktree.
 
-1. Look at the picture below. Is the orange rock the wall you mean, and do routes 1 to 9 sit roughly where you
-   expect (1 and 2 on the higher ledge at the left, 7 to 9 starting lower at the right)?
+1. Look at the picture. Is the orange rock the wall you mean, with routes 1 and 2 on the higher ledge at the left
+   and 7 to 9 starting lower at the right?
    ![Selected rock in plan and from in front](checks/funk-wall/selected-rock.png)
-2. Open [Funk Rock today at 2 pm](http://localhost:8047/funk-rock?date=2026-12-08&time=14:00) (launch entry
-   `viewer-funk`, or `python3 scripts/serve.py 8047` in this worktree). You should see "0% in sun", the face all in
-   shade colour, and nine routes each at 0%.
-3. Drag the time slider through the day. The share in sun should never pass 5% (most at 8:10 am).
-4. Open [the map](http://localhost:8047/). Funk Rock should not be in the wall list or on the map: it is a draft.
+2. Open [Funk Rock today at 2 pm](http://localhost:8047/funk-rock?date=2026-12-08&time=14:00). Under the title
+   there should be a dashed box, "ROUGH DRAFT: This wall's outline and its route positions were placed quickly
+   and have not been checked. Treat the numbers as a first estimate." Is that obvious enough, and the right words?
+   Below it: "0% in sun" and nine routes at 0%.
+3. Open [the wall list](http://localhost:8047/?date=2026-12-08&time=14:00) and scroll to the bottom of the table:
+   "Not on this map", then "Calico Basin: Funk Rock" with a dashed "ROUGH DRAFT" tag, NNE 19 degrees, 0%, 0.1 h.
+   The Wall menu shows "Funk Rock (rough draft)".
+4. Open [How it works](http://localhost:8047/how-it-works#checks) and find "Except walls marked Rough draft".
+5. Narrow the window to phone width on step 2: the banner wraps inside the screen.
 
 Evidence:
 - Today, share of the wall in direct sun: 8:00 to 11:00 1 to 3%; 11:30 to sunset (4:20 pm) 0%. Direct sun for the
   day 0.1 h. Every route: 0% from 11:30 on, never above 7% of its length.
 - The wall faces 19 degrees (north-north-east), about 59 degrees steep, 75 m wide, 57 m tall as selected. The
   afternoon sun is at 187 to 238 degrees: behind the wall the whole time.
+- At 375 px wide the page does not scroll sideways (wall page and list); no console errors on `/`, `/funk-rock`,
+  `/dark-shadows`, an old `#dark-shadows` link and `/how-it-works`. Dark Shadows shows no banner.
 - After the build change, Dark Shadows still prints 9.3 h / 0.1 h / 4.73 / 0.6; `tests/check_sun.py` passes.
 
 Not checked:
 - That the selected rock is the real Funk Rock: only the map point (which sits at the slab's foot) and the shape in
-  one area topo photo say so. The owner's eye, today on the ground, is the check.
-- Route starts are good to about 15 m along the wall; lines are fall lines, not the bolted lines (route 9 traverses
-  right at the start in reality; here it goes straight up).
-- Summer numbers (10.7 h of sun on Jun 21) are not to be trusted: the model is known to be unreliable for summer
-  sun on north faces.
-- The canyon map (`build_overview.py`) was not run for this wall and cannot be: it only knows the Pine Creek square.
+  one area topo photo say so.
+- The dashed map label for a rough wall: no rough wall is inside the map's square, so it has never been drawn with
+  real data.
+- Route starts are good to about 15 m along the wall; lines are fall lines, not the bolted lines.
+- Summer numbers (10.7 h of sun on Jun 21): the model is known to be unreliable for summer sun on north faces.
+- Which lidar survey covers this wall. The new square was filled from three surveys; "How it works" names one.
+- `build_overview.py` was not rerun: no wall on the map changed.
 
-Accepted by the owner along the way: nothing yet. Asked at 11:19: "Is the orange rock your wall?"
+Accepted by the owner along the way: the rough-draft state itself, relayed by the coordinator at 11:21: "we should
+put it in a 'rough draft' state very obviously on the site." Still open, asked at 11:19: is the orange rock the wall.
 
 ## Work log
 
@@ -116,9 +135,28 @@ What was slow or by hand:
 - The pipeline had no way to use a second terrain square; the stop-gap took a minute and is not the real fix.
 - No drawing tool in the repo for "show me the selected rock": a scratch script each time.
 
+- **11:21 change of step 4** (coordinator, with the owner's words): the wall goes on the site, marked very obviously
+  as a rough draft, instead of a hidden local draft.
+- **11:22 to 11:27 rough-draft state.** `rough: true` replaces `draft: true` in `walls_calico.json`;
+  `build_walls.py` writes it to the wall's file and its list entry, `build_overview.py` to a map entry.
+  Viewer (`web/index.html`, kept to one CSS block, one banner line, one new function `roughRows` and four small
+  in-line edits, because `viewer-layout-shift` is editing the same file): banner under the title; "(rough draft)"
+  in the Wall menu; a tag in the wall list; listed walls outside the map's square get rows under "Not on this
+  map", with sun numbers read from the wall's own file (one 0.14 MB fetch per such wall); dashed map label.
+  `web/how-it-works.html`: a bullet under the checks. README: data format. Decision recorded in
+  `verification-standard.md` and `initiatives/red-rock-wide.md` (the skill says a task touches only its own
+  file and initiatives are edited on main; done here because the coordinator asked for it).
+- The banner appears after the wall's data loads, so the page moves down by its height on rough walls only.
+  `viewer-layout-shift` should know.
+- `CLAUDE.md` still says the viewer and how-it-works "never say what is verified". The rough-draft label is at odds
+  with that sentence. Not edited here: that file is the owner's to change.
+- Checked in the browser at desktop and 375 px. Total with this part: about 13 minutes by the clock.
+
 **Review notes**
-- Changed: `pipeline/build_walls.py` (`WALLS_CONFIG`, list merge), new `pipeline/walls_calico.json`, README layout
-  line, generated data for one draft wall, this file and its picture. No viewer change, no calculation change.
+- Changed: `pipeline/build_walls.py` (`WALLS_CONFIG`, list merge, `rough`), `pipeline/build_overview.py` (`rough`),
+  new `pipeline/walls_calico.json`, `web/index.html` (rough-draft banner, tags, off-map rows),
+  `web/how-it-works.html`, README, two decision records, generated data for one wall, this file and its picture.
+  No calculation change.
 - Checked: CLAUDE.md validation steps 1 and 2; the draft page loaded with no console errors; the list order of the
   ten published walls is unchanged. Steps 3 and 4 (overview map, full site walk) not run: the overview is untouched.
 - Look at: the picture, and whether "margin 20 m" took too much rock behind the top of the slab at the east end

@@ -94,6 +94,10 @@ Out of scope: boulders and the short sport crags of Calico (1 m lidar is margina
   Routes that aren't verified are not shown, and the site never discloses verification state (no labels, no
   "provisional"). Some of the trial's faces don't capture the whole wall: a published wall has to cover what
   climbers call that wall, so outlines set and checked by a person come before Juniper is published.
+- 2026-12-08, later (user, relayed by the coordinator; task [funk-wall](../funk-wall.md)): this changes for walls made the
+  quick way. "We should put it in a 'rough draft' state very obviously on the site": an unchecked wall may be shown if it is
+  marked `rough` and the site labels it "Rough draft" on its page, in the list and on the map. Still no source named and no
+  evidence shown. "Only what is verified is published" in Done when no longer holds as written.
 - 2026-12-08: sorting and filtering run on one small index, not on each wall's full data. The canyon map loads about
   220 KB of sun data per wall today (2.5 MB for 8 walls); 200 walls would be about 45 MB.
 - 2026-12-08 (user): the site should have an API an AI assistant can call to find walls and routes that suit a day's
