@@ -112,8 +112,10 @@ If the task has an `initiative:`, update `docs/tasks/initiatives/<slug>.md` too 
 tasks are done and its boxes ticked, set it `status: done` with a `done:` date.
 
 Then a short entry in today's daily log (implementation-log skill) linking the task file, commit and deploy
-(`scripts/deploy.sh`, from main only; an approval covers it, see above; an explore task ships nothing). Remove the worktree and delete the branch afterwards
-(`git worktree remove …`, `git branch -d …`).
+(`scripts/deploy.sh`, from main only; an approval covers it, see above; an explore task ships nothing). Tidying up (archiving the session, removing the worktree, deleting the merged branch) is the coordinator's job,
+because a session cannot remove the worktree it runs in: say in your last line what you left behind (worktree,
+branch, any server still running, anything ignored by git that exists only in your worktree). If no coordinator
+is in use, remove what you can (`git worktree remove …`, `git branch -d …`) and tell the user the rest.
 
 ## Plan a large feature (initiative)
 

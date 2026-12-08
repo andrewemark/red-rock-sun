@@ -108,6 +108,18 @@ check-in look for a task that is decided and not acted on (`tasks.py review`, th
 `SENT BACK`): its session missed the decision. Pass the decision on if the charter lets you, or put it first
 under "Needs you".
 
+**Tidying up is yours.** A session cannot remove the worktree it runs in, so nobody else will. Every time a
+task is merged and deployed, before you call it absorbed, run this list and say in your report that you did:
+1. *Live:* fetch the live page and compare it with main's copy; open it and look. "Deployed" in a session's
+   note is a claim, not a check. Tell the user where the change is: on a branch, on main, or live.
+2. *Nothing lost:* the branch is an ancestor of main; the worktree has no uncommitted work worth keeping; nothing
+   that is ignored by git exists only there (fetched data, pictures). Move what matters to the main checkout.
+3. *Ask:* name the sessions to archive and get the user's yes. One question covers all of them.
+4. *Remove:* archive the session, remove its worktree, delete the merged branch, and check its local servers
+   have stopped.
+5. *Record:* a line in the journal, and the ledger row marked absorbed and tidied.
+When the schedule woke you, do steps 1 and 2 and put the rest first under "Needs you".
+
 **Closing loops.** Work is not finished for the project until what it found is in `PICTURE.md`. `STATUS.md` holds
 a ledger of every piece of work you proposed or are waiting on: task, question, position, state (proposed,
 started, finished, absorbed, withdrawn). At each check-in, for every task that finished or branch that landed:
