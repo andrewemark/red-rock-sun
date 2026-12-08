@@ -58,6 +58,12 @@ output is never published by accident ([red-rock-wide](initiatives/red-rock-wide
 - Verification is an internal gate, not something visitors see (user, 2026-12-08, after looking at a preview of the
   Juniper trial's faces): don't show routes that aren't verified, and don't disclose verification state on the site.
   An earlier draft of this task had the viewer label "provisional" items; that was wrong and is removed.
+- **Changed 2026-12-08, later the same day** (user, relayed by the coordinator while Funk Rock was being made the quick
+  way, [funk-wall](funk-wall.md)): "we should put it in a 'rough draft' state very obviously on the site." A wall can now be
+  published unchecked if it carries `rough: true`, and the site labels it "Rough draft" on its page, in the wall list and on
+  the map. So the site does disclose one thing: that a wall is a rough draft. It still shows no evidence and names no source.
+  The boxes above that say "writes only verified walls" and "the site shows nothing about verification" need rewording to
+  match when this task is picked up.
 - The user accepted this bar as a proposal on 2026-12-08. Tune the wording with them when the standard is written;
   it's theirs to set.
 

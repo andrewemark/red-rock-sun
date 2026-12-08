@@ -64,6 +64,8 @@ pipeline/walls.json        region + per-wall config (anchor lat/lon, selection p
                            a wall with `from_routes` {margin, near} is made from its `routes` instead of an anchor: each route
                            has `line` ("pipeline/photos/<file>#<name>", cast from a registered photo) or `lat`/`lon` (fall
                            line from the start), `pitches` (m), `fit`; `view` {bearing, dist, frame, aerial} frames the front view
+pipeline/walls_calico.json a second config with its own `region` (terrain square around Ash Spring canyon, Calico Basin) and one draft wall;
+                           build it with `WALLS_CONFIG=pipeline/walls_calico.json python pipeline/build_walls.py` (stop-gap until docs/tasks/canyon-data-model.md)
 pipeline/fetch_dem.py      finds USGS tiles via TNM API, reads only the needed window of each COG, -> UTM 11N grids
 pipeline/build_walls.py    wall selection, face layout, skyline per point (Numba), year maps, plan view -> web/walls/
 pipeline/build_overview.py canyon map data for the landing page -> web/walls/overview.json
@@ -123,7 +125,11 @@ Walls made from their routes (`from_routes` in `walls.json`) also carry `canyon`
 `bearing` `dist` `fov` `cam` (where the camera is). Their `routes` have `fit` (`traced` | `approx`), `len` m,
 `vl` (the line in view pixels as x, y, 1 = in sight / 0 = hidden, repeated), `vt` (pitch marks, view pixels) and
 `cells` (indices of the points the route's numbers average over) besides `n g u`. `index.json` entries with
-`draft: true` are left out of the wall list and the canyon map (none at present).
+`draft: true` are left out of the wall list and the canyon map (none at present). `rough: true` (on a wall in the config, its
+`<id>.json`, its `index.json` entry and its `overview.json` entry) is the opposite of hidden: the wall is shown, and labelled
+"Rough draft" on its page (banner under the title), in the wall menu and list, and on its map label: its outline and route
+positions were placed quickly and not checked. A listed wall that is outside the overview's terrain square gets a row under
+"Not on this map" in the list; the viewer reads its `year` maps from its own `<id>.json`.
 `<id>.plan.json`: `z` uint16 [size²] (m − zmin) ×10 at `res` m, north up, centred on the anchor; `hzc` uint8 [360] far skyline.
 
 ## Data sources
