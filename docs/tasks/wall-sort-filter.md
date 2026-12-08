@@ -40,7 +40,7 @@ what turns the site from "look up a wall" into "find a wall".
   cross-canyon index ([red-rock-index](red-rock-index.md)), which has a row per wall and per route with canyon as a
   field; filtering by canyon and listing routes were added to Done when for that reason (user, 2026-12-08: sort
   across all canyons or filter to one or a few, for walls and routes).
-- By default show verified walls and routes only, with a way to include provisional ones
-  ([verification-standard](verification-standard.md)).
+- The list shows what is published and nothing else. There is no verified/unverified switch: verification is an
+  internal gate and isn't shown to visitors ([verification-standard](verification-standard.md); user, 2026-12-08).
 
 ## Work log

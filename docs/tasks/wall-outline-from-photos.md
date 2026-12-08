@@ -39,4 +39,8 @@ cells, so the extent matters as much as the sun model.
 - Extents to check when outlining ([findings](../ideas/redrockbeta.md), "Coverage"): our Brass Wall selection takes in the upper tier that Red Rock
   Beta lists as Out of Control Area, and Flight Path and Stick Gully overlap at The Hog Wart.
 
+- [face-outline-control](face-outline-control.md) (from the Juniper trial) adds the `outline` field and several faces
+  per area; this task then supplies outlines traced on registered photos. The user found in a preview (2026-12-08)
+  that hand-set selections don't capture a wall's whole scope, so outlines matter for every published wall.
+
 ## Work log

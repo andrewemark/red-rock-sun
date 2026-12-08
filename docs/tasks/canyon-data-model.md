@@ -48,4 +48,10 @@ shape chosen now decides whether walls and routes can later be sorted and filter
 - Another session changed `web/index.html`, `web/vercel.json` and `scripts/serve.py` on 2026-12-08 (reload after a
   redeploy); start from main as it is then.
 
+- From the Juniper trial ([findings](../ideas/juniper-trial.md)): a face needs its own anchor that is not a route's start, and routes need a position in
+  the world, not only `u` on one face (Ginger Cracks runs up the edge between two faces). So routes belong to the
+  area, not to a face, and which face's rock a route crosses is worked out at build time. That keeps routes and
+  walls loosely coupled: a wall can be re-outlined without moving its routes (user, 2026-12-08).
+  [face-outline-control](face-outline-control.md) builds on this task.
+
 ## Work log

@@ -19,7 +19,9 @@ the first would make the site uneven ([red-rock-wide](initiatives/red-rock-wide.
 
 ## Done when
 - [ ] Each of the 8 walls and 7 routes is verified to the standard
-      ([verification-standard](verification-standard.md)), or stays provisional with what is missing written down.
+      ([verification-standard](verification-standard.md)), or is listed as a candidate with what is missing written down. Whether a
+      candidate that is live today (most of the 7 routes) comes off the site until it passes is the user's decision:
+      ask before removing anything.
 - [ ] Where a second source was found, it is in the evidence; where it moved a route or changed a wall's extent,
       before and after numbers are in the work log (sun hours Jun 21 / Dec 21, kWh), and Dark Shadows still matches
       the guidebook (shady all day in winter).

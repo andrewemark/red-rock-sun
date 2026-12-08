@@ -3,18 +3,17 @@
 Generated on main by `python3 scripts/tasks.py board --write` (2026-12-08). Don't edit by hand: edit the task files. How this works: [README.md](README.md).
 
 ## Initiatives
-- [photo-topos](initiatives/photo-topos.md) Walls and routes placed from photos — 1/11 done, 3 ready, 5 blocked, 2 waiting on the user; next: photo-registration
-- [red-rock-wide](initiatives/red-rock-wide.md) All of Red Rock: canyons, verified walls, and finding a wall or route by its sun — 0/13 done, 6 ready, 6 blocked, 1 waiting on the user; next: canyon-data-model
+- [photo-topos](initiatives/photo-topos.md) Walls and routes placed from photos — 1/12 done, 3 ready, 5 blocked, 3 waiting on the user; next: photo-registration
+- [red-rock-wide](initiatives/red-rock-wide.md) All of Red Rock: canyons, verified walls, and finding a wall or route by its sun — 2/17 done, 5 ready, 9 blocked, 1 waiting on the user; next: canyon-data-model
 
 ## Ready
 - P1 [canyon-data-model](canyon-data-model.md) Canyons, areas, faces and routes in the pipeline, the data and the addresses [red-rock-wide](initiatives/red-rock-wide.md)
 - P1 [inline-sun-check](inline-sun-check.md) Test the inline sun code in index.html, not just sun.js
-- P1 [juniper-trial](juniper-trial.md) (explore) Trial Juniper Canyon: one verified route start and a checked wall per area [red-rock-wide](initiatives/red-rock-wide.md)
 - P1 [photo-registration](photo-registration.md) Register a photo of a wall to the lidar, so anything drawn on it lands on the rock [photo-topos](initiatives/photo-topos.md)
-- P1 [topo-photos-from-trip-reports](topo-photos-from-trip-reports.md) Collect the photo topos for our areas from the trip reports Red Rock Beta links to [red-rock-wide](initiatives/red-rock-wide.md)
 - P1 [verification-standard](verification-standard.md) Write the evidence standard for walls and route starts, and carry it in the data [red-rock-wide](initiatives/red-rock-wide.md)
 - P1 [wall-sun-pattern-icons](wall-sun-pattern-icons.md) Sun-pattern icons in the canyon map's wall list (all day, morning, afternoon, none) [red-rock-wide](initiatives/red-rock-wide.md)
 - P1 [world-anchored-routes](world-anchored-routes.md) Store route positions on the ground, not as distance from the wall anchor [photo-topos](initiatives/photo-topos.md)
+- P2 [area-check-tool](area-check-tool.md) One command that draws an area's maps and measures its sources [red-rock-wide](initiatives/red-rock-wide.md)
 - P2 [energy-on-canyon-map](energy-on-canyon-map.md) Show sun strength and daily energy on the canyon map
 - P2 [lit-terrain-reflection](lit-terrain-reflection.md) Reflected light only from terrain in view that is lit
 - P2 [true-rock-steepness](true-rock-steepness.md) Get rock steepness right (lidar makes cliffs look too gentle)
@@ -30,12 +29,15 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-08). Don'
 ## Blocked
 - [red-rock-index](red-rock-index.md) One compact index of every wall and route, for sorting and filtering across canyons [red-rock-wide](initiatives/red-rock-wide.md) — needs canyon-data-model
 - [wall-sort-filter](wall-sort-filter.md) Sort and filter walls to find ones that fit the day (sun pattern, aspect, hours, approach) [red-rock-wide](initiatives/red-rock-wide.md) — needs wall-sun-pattern-icons, red-rock-index
-- [juniper-publish](juniper-publish.md) Publish Juniper Canyon's verified walls [red-rock-wide](initiatives/red-rock-wide.md) — needs juniper-trial, canyon-data-model, verification-standard
+- [face-outline-control](face-outline-control.md) Let an area hold several faces, each with a set facing direction and outline [red-rock-wide](initiatives/red-rock-wide.md) — needs canyon-data-model
+- [juniper-photo-verify](juniper-photo-verify.md) Settle the two Juniper starts that matching by eye could not [red-rock-wide](initiatives/red-rock-wide.md) — needs topo-photos-from-trip-reports, photo-registration
+- [juniper-publish](juniper-publish.md) Publish Juniper Canyon's verified walls [red-rock-wide](initiatives/red-rock-wide.md) — needs juniper-trial, canyon-data-model, verification-standard, face-outline-control
 - [photo-trace-tool](photo-trace-tool.md) Local tool to match a photo to the lidar and draw outlines and topo lines on it [photo-topos](initiatives/photo-topos.md) — needs photo-registration
 - [pine-creek-to-standard](pine-creek-to-standard.md) Bring Pine Creek's walls and routes up to the evidence standard [red-rock-wide](initiatives/red-rock-wide.md) — needs verification-standard, world-anchored-routes
 - [place-more-routes](place-more-routes.md) Place the popular routes as topo lines [photo-topos](initiatives/photo-topos.md) — needs route-topo-lines, photo-registration, redrockbeta-explore
 - [red-rock-landing](red-rock-landing.md) Landing page for all of Red Rock, with a page per canyon [red-rock-wide](initiatives/red-rock-wide.md) — needs red-rock-index
 - [route-topo-lines](route-topo-lines.md) Routes as topo lines on the wall, traced or broad-brush, with sun numbers for the whole route [photo-topos](initiatives/photo-topos.md) — needs world-anchored-routes
+- [sun-query-api](sun-query-api.md) An API that AI assistants (and scripts) can ask: which walls and routes suit this day's sun [red-rock-wide](initiatives/red-rock-wide.md) — needs red-rock-index
 - [wall-outline-from-photos](wall-outline-from-photos.md) Define each wall's extent with an outline traced from photos [photo-topos](initiatives/photo-topos.md) — needs photo-registration, world-anchored-routes
 - [more-canyons](more-canyons.md) Add a canyon that needs new terrain (Black Velvet or Oak Creek) [red-rock-wide](initiatives/red-rock-wide.md) — needs juniper-publish
 - [shortlist-walls](shortlist-walls.md) Add walls for shortlist routes outside our 8 walls [photo-topos](initiatives/photo-topos.md) — needs confirm-trad-shortlist
@@ -47,8 +49,11 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-08). Don'
 - [wall-photos-from-user](wall-photos-from-user.md) Guidebook and personal photos of the walls [photo-topos](initiatives/photo-topos.md) — User shares photos (guidebook pages or their own) of Brass Wall, Magic Mountain/Magic Triangle, Mescalito, Straight Shooter and Challenger, ideally with topo lines drawn; also which big multi-pitch trad routes matter most.
 - [custom-domain](custom-domain.md) Connect a custom domain — Choose and register a domain, then point it at Vercel.
 - [how-it-works-md](how-it-works-md.md) Decide what to do with docs/HOW_IT_WORKS.md — Keep, merge into web/how-it-works.html, or drop the engineer tour in docs/HOW_IT_WORKS.md (held uncommitted since 2026-12-07).
+- [topo-photo-permission](topo-photo-permission.md) Ask the trip-report site's author before showing anything traced from their topos [photo-topos](initiatives/photo-topos.md) — User decides whether to ask the author of the trip-report site Red Rock Beta links to, and asks: may route lines traced from their photo topos, or the photos themselves, be shown on the site?
 
 ## Done
 - [how-it-works-page](how-it-works-page.md) Public How it works page (2026-12-08)
+- [juniper-trial](juniper-trial.md) (explore) Trial Juniper Canyon: one verified route start and a checked wall per area [red-rock-wide](initiatives/red-rock-wide.md) (2026-12-08)
 - [redrockbeta-explore](redrockbeta-explore.md) (explore) Explore Red Rock Beta's open data as the source for routes, starts and wall photos [photo-topos](initiatives/photo-topos.md) (2026-12-08)
 - [sun-strength](sun-strength.md) Clear-sky sun strength on the rock (W/m²) (2026-12-08)
+- [topo-photos-from-trip-reports](topo-photos-from-trip-reports.md) Collect the photo topos for our areas from the trip reports Red Rock Beta links to [red-rock-wide](initiatives/red-rock-wide.md) (2026-12-08)

@@ -49,4 +49,9 @@ location ("up the left side of the buttress"), so the format has to say how well
   - Show an `approx` route's sun numbers as a range over its band (e.g. "3–5 h"). A wide range marks a route worth
     tracing from a photo.
 
+- Juniper trial ([findings](../ideas/juniper-trial.md)): scoring the first 30 m instead of the full line is off by up to 2.7 h there (Crimson Chrysalis,
+  Mar 20). Topos good enough to trace a line from exist for Ginger Cracks, Crimson Chrysalis and The Original Route
+  (index: `pipeline/photos/trip-reports.json`). Showing traced lines waits on
+  [topo-photo-permission](topo-photo-permission.md).
+
 ## Work log

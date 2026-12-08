@@ -38,4 +38,10 @@ drawn on a photo turned into a point on the rock. Solving the photo's camera doe
 - Photos themselves (guidebook scans, web photos) stay out of git and out of the deploy: `data/photos/`, gitignored.
   `pipeline/photos/<id>.json` keeps only the source (book/page or URL), licence note, control points and camera.
 
+- Photos to register first (Juniper trial, [findings](../ideas/juniper-trial.md); index `pipeline/photos/trip-reports.json`, images in
+  `data/photos/trip-reports/`, not in git): the whole right half of Brownstone Wall with skyline
+  (`juniper/armatron-nightcrawler/003`), and the whole east side of Ginger Buttress (`pine-creek/red-rocks-2018/007`,
+  `009`). Reading topos by eye left The Nightcrawler and Olive Oil at ±25–30 m:
+  [juniper-photo-verify](juniper-photo-verify.md) waits on this task.
+
 ## Work log

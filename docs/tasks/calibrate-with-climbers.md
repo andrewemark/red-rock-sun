@@ -18,6 +18,10 @@ Nothing is calibrated against measurements. Climbers' reports ("Brass Wall goes 
 - [ ] Checks section of `web/how-it-works.html` updated.
 
 ## Notes
--
+- Photos with a stated time are observations. The Juniper trial ([findings](../ideas/juniper-trial.md)) found two: Brownstone Wall in full sun at
+  12:30 pm on Sept 1 (model: 96 % of the face lit). The photo index (`pipeline/photos/trip-reports.json`) is the
+  place to look for more.
+- A June morning on Crimson Chrysalis would separate "as measured" (half lit until 13:25) from "vertical" (11:05),
+  which bears on [true-rock-steepness](true-rock-steepness.md).
 
 ## Work log

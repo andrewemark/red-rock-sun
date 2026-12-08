@@ -28,4 +28,8 @@ data; the user may want others.
   Buttress and Rose Tower until told otherwise.
 - Sun and shade observations also feed [calibrate-with-climbers](calibrate-with-climbers.md).
 
+- After the trial ([findings](../ideas/juniper-trial.md)), the most useful things: where The Nightcrawler (Brownstone Wall) and Olive Oil (Rose Tower)
+  start, a look at the Rainbow Wall answer (start at the ledge under the corner, against a hand-set coordinate 27 m
+  away), and which walls looked too small in the preview of 2026-12-08 and what they should take in.
+
 ## Work log

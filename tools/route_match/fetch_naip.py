@@ -1,6 +1,7 @@
 """Fetch USGS NAIP aerial imagery (public domain, ~0.6 m) around a wall's anchor, in UTM 11N.
 Writes data/naip/<wall_id>.jpg and data/naip/<wall_id>.json (bbox). Run from the repo root.
-usage: python tools/route_match/fetch_naip.py <wall_id> [half_m=500]"""
+usage: python tools/route_match/fetch_naip.py <wall_id> [half_m=500]
+This is one flight; if the wall is in shadow in it, fetch_naip_flights.py gets the other years."""
 import sys, json, os, urllib.request, urllib.parse
 from pyproj import Transformer
 wid = sys.argv[1]; half = int(sys.argv[2]) if len(sys.argv) > 2 else 500

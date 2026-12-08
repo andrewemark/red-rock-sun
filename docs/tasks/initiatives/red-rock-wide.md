@@ -18,15 +18,18 @@ The footing matters more than the count. Better six areas that are right than si
 
 ## Done when
 - [ ] A written evidence standard says what "verified" means for a wall and for a route start, and every wall and
-      route in the data carries its status and its evidence. Nothing unverified is shown without a label.
+      route in the configuration carries its status and its evidence. Only what is verified is published, and the
+      site shows nothing about verification.
 - [ ] The pipeline, the data and the addresses are organised as canyon → area → face → route, and a second canyon
       (Juniper) is live with its verified areas, each with at least one verified route start.
 - [ ] One index covers every wall and route in every canyon, small enough to load at once, and the wall list sorts
       and filters on it: by sun at a time, hours of sun, sun pattern, facing, and canyon (one, several or all).
 - [ ] Routes are rows in that index with their own sun numbers, so "routes in the shade after 1 pm" works across
       canyons.
-- [ ] Pine Creek's 8 walls and 7 routes meet the same standard or are labelled provisional.
-- [ ] `web/how-it-works.html` explains the standard, what the labels mean and how the index's numbers are made.
+- [ ] Pine Creek's 8 walls and 7 routes meet the same standard, or the user has decided what happens to the ones
+      that don't.
+- [ ] `web/how-it-works.html` explains in general terms how walls and routes are placed and checked, and how the
+      index's numbers are made.
 
 ## Plan
 1. **First, in parallel** (they touch different things):
@@ -46,7 +49,14 @@ The footing matters more than the count. Better six areas that are right than si
    8 walls. [wall-sun-pattern-icons](../wall-sun-pattern-icons.md) can land before it (its classification rule moves
    into the index); [wall-sort-filter](../wall-sort-filter.md) and [red-rock-landing](../red-rock-landing.md) come
    after it. These three all edit the wall list in `web/index.html`: one at a time.
-3. **Then** [juniper-publish](../juniper-publish.md): the areas that passed the trial go live under their canyon.
+   [sun-query-api](../sun-query-api.md) also comes after the index: the same questions asked over HTTP, by an AI
+   assistant or a script. It touches the pipeline and deployment, not the wall list, so it can run beside them.
+3. **Then** [face-outline-control](../face-outline-control.md) (several faces per area, each with an outline a person
+   sets and checks; needs the canyon structure) and [area-check-tool](../area-check-tool.md) (the maps and
+   measurements every area needed, as one command). After those, [juniper-publish](../juniper-publish.md): the areas
+   that passed the trial go live under their canyon, once the user has looked at each wall.
+   [juniper-photo-verify](../juniper-photo-verify.md) settles the two starts the trial couldn't, once photos can be
+   registered ([photo-registration](../photo-registration.md)).
    [pine-creek-to-standard](../pine-creek-to-standard.md) brings the first canyon up to the same bar.
 4. **Later:** [more-canyons](../more-canyons.md), the first canyon that needs new terrain (Black Velvet or Oak
    Creek), and [region-skyline-sweep](../region-skyline-sweep.md) once the number of walls makes builds slow.
@@ -77,10 +87,30 @@ Out of scope: boulders and the short sport crags of Calico (1 m lidar is margina
   on: weak evidence only. One climber's trip-report site has great whole-wall topos and is the place to get photos
   with route lines; it is very large, so fetch only the pages Red Rock Beta's data links to for our routes. Photos
   stay local; only derived positions are published.
+- 2026-12-08 (user, after a preview of the Juniper trial's faces in the viewer): verification is an internal gate.
+  Routes that aren't verified are not shown, and the site never discloses verification state (no labels, no
+  "provisional"). Some of the trial's faces don't capture the whole wall: a published wall has to cover what
+  climbers call that wall, so outlines set and checked by a person come before Juniper is published.
 - 2026-12-08: sorting and filtering run on one small index, not on each wall's full data. The canyon map loads about
   220 KB of sun data per wall today (2.5 MB for 8 walls); 200 walls would be about 45 MB.
+- 2026-12-08 (user): the site should have an API an AI assistant can call to find walls and routes that suit a day's
+  sun (shade windows in May and June, what's on and off for the day). It reads the same index and rules as the wall
+  list, so both give the same answers.
 
 ## Work log
 ### 2026-12-08
 - Planned from the user's request after the Red Rock Beta exploration. 9 tasks created; more-canyons,
   region-skyline-sweep, wall-sun-pattern-icons and wall-sort-filter joined.
+- Added [sun-query-api](../sun-query-api.md) (user's idea): an API for AI assistants over the index.
+- Merged [topo-photos-from-trip-reports](../topo-photos-from-trip-reports.md) (`f617994`): 15 pages and 639 images
+  fetched once into `data/photos/trip-reports/` (not in git); `pipeline/photos/trip-reports.json` indexes 48 topos
+  with which routes have a line and whether each start is in frame. New parked task
+  [topo-photo-permission](../topo-photo-permission.md).
+- Merged [juniper-trial](../juniper-trial.md) (`7591d5e`), findings in
+  [docs/ideas/juniper-trial.md](../../ideas/juniper-trial.md): starts verified in four of six areas; every face had
+  to be set by hand and Ginger Buttress is two faces; matching topos by eye leaves ±25–30 m where the start isn't at
+  a lidar feature. New tasks: area-check-tool, face-outline-control, juniper-photo-verify. Its notes were applied to
+  verification-standard, canyon-data-model, route-topo-lines, calibrate-with-climbers, juniper-local-knowledge,
+  juniper-publish (now also needs face-outline-control), photo-registration and wall-outline-from-photos.
+- The user looked at the trial's faces in a scratch preview: some don't capture the whole wall, and verification
+  state is not to be shown (Decisions). Plan step 3 revised: outlines before publishing.
