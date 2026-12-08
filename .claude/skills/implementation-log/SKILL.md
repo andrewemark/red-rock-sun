@@ -1,6 +1,6 @@
 ---
 name: implementation-log
-description: Keep a daily implementation log for this repo (Red Rock wall sun) in docs/implementation-log/YYYY-MM-DD.md. Use it whenever you change code, wall or route data, the viewer, the pipeline or the deployment here, finish a piece of work, commit or deploy, and whenever the user asks what was done, why something is the way it is, or how to do a task (rebuild walls, place a route, deploy), even if they never say "log". Append to today's file, creating it if missing, before you end a working session.
+description: Keep a daily implementation log for this repo (Red Rock wall sun) in docs/implementation-log/YYYY-MM-DD.md. Use it whenever you change code, wall or route data, the viewer, the pipeline or the deployment here, finish a piece of work, commit or deploy, and whenever the user asks what was done, why something is the way it is, or how to do a task (rebuild walls, place a route, deploy), even if they never say "log". Append to today's file, creating it if missing, before you end a working session. On a task branch (task/<slug>, see the worklist skill) write the log in that task's file instead; the daily log is written on main.
 ---
 
 # Daily implementation log
@@ -10,6 +10,10 @@ tricky procedures. Git history says *what* changed; the log says *why* and *how*
 (or the user, months from now) needs to pick the work back up without re-deriving it.
 
 ## Where and when
+
+- **On a task branch** (`task/<slug>`, see the worklist skill), write the log in that task's file under
+  `## Work log` instead, same style. Parallel branches appending to the same daily file would conflict.
+  The daily log is written on main: merges (one line per task, linking its file), deploys, and work done directly on main.
 
 - One file per day: `docs/implementation-log/YYYY-MM-DD.md`, dated in America/Los_Angeles (the project's time zone).
 - Append to today's file as work lands: after each finished task, before a commit, and after a deploy. Don't

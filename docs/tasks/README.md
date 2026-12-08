@@ -1,0 +1,96 @@
+# Tasks: the feature list
+
+One markdown file per feature or fix in this folder, with its own checklist and work log. Git branches show who is
+working on what. There is no server and no GitHub: just files and branches. The skill
+[`.claude/skills/worklist/SKILL.md`](../../.claude/skills/worklist/SKILL.md) is the step-by-step for agents.
+
+```bash
+python3 scripts/tasks.py            # the board: in progress, awaiting review, ready, blocked, parked, done
+python3 scripts/tasks.py next       # what to pick up next (-i <initiative> for one initiative's next)
+python3 scripts/tasks.py initiative # initiatives and their progress; add a slug for one initiative's tasks
+python3 scripts/tasks.py check      # validate the task and initiative files
+```
+
+[BOARD.md](BOARD.md) is a snapshot of the board, regenerated on `main` after merges. Never edit it by hand.
+
+## A task file
+
+`docs/tasks/<slug>.md`, where the slug is lowercase words joined by `-` (for example `lit-terrain-reflection`). Create
+one with `python3 scripts/tasks.py new <slug> "Title" -p 2 -d other-slug -a area`.
+
+```markdown
+---
+title: Reflected light only from terrain in view that is lit
+status: todo        # todo | parked | done
+priority: 2         # 1 = first; Ready tasks are ordered by this, then by created
+depends: [other-slug]
+area: sun-model     # sun-model, viewer, routes, pipeline, deploy, docs, tests, validation
+initiative: photo-topos   # optional: the initiative this task is part of
+created: 2026-12-08
+done:               # date it was finished
+waiting:            # parked only: what the user needs to decide or do
+---
+## Why          the problem for someone using the site
+## Done when    checkboxes; all ticked before status: done
+## Notes        design, links, open questions
+## Work log     ### YYYY-MM-DD headings, newest last: what changed, decisions and why, numbers, what's not verified
+```
+
+## Initiatives: a large feature made of several tasks
+
+When a request is too big for one branch (several tasks that only together give the user what they asked for), it
+becomes an initiative: `docs/tasks/initiatives/<slug>.md`, made with
+`python3 scripts/tasks.py initiative new <slug> "Title" -p 1`. Tasks join it with `initiative: <slug>` (or
+`tasks.py new … -i <slug>`); the initiative doesn't list its tasks by hand, `tasks.py initiative <slug>` does.
+
+```markdown
+---
+title: Walls and routes placed from photos
+status: active      # active | parked | done
+priority: 1
+created: 2026-12-08
+done:
+waiting:            # parked only
+---
+## Goal         what the user gets when all of it is finished
+## Done when    outcomes for the whole initiative, not a copy of the tasks' boxes
+## Plan         order the tasks land in and why (which can run in parallel, which touch the same files); out of scope
+## Decisions    choices that span several tasks, dated
+## Work log     ### YYYY-MM-DD: merges, re-plans, tasks added or dropped
+```
+
+An initiative is never claimed or branched: its tasks are. Its file is edited on main, like the board: when a task of
+it merges, tick the initiative's boxes that became true and add a line to its work log. It is `done` when its Done when
+boxes are ticked and every task in it is done (`tasks.py check` enforces the second). A task belongs to at most one
+initiative; small standalone tasks have none.
+
+## Lifecycle
+
+| State on the board | What makes it so |
+| --- | --- |
+| Ready | `status: todo` on main, all `depends` done, no task branch |
+| Blocked | `status: todo` with a dependency not done |
+| In progress | a branch named `task/<slug>` (or containing `task-<slug>`) exists and isn't merged |
+| Awaiting review | that branch's copy of the file says `status: done` |
+| Done | `status: done` on main, i.e. the branch was merged |
+| Parked | `status: parked`: waiting on the user (a decision, an account, a photo) |
+
+1. **Pick:** the top of Ready (`tasks.py next`), unless the user says otherwise.
+2. **Claim:** create the branch `task/<slug>` from `main`, in its own worktree so sessions don't share files. The
+   branch is the claim, so nobody else picks the same task.
+3. **Work:** commit on the branch. Keep the task's work log as you go and tick its Done when boxes.
+4. **Finish:** all boxes ticked, `status: done`, `done:` date, a last work log entry with what to look at in review.
+5. **Review:** the user reviews `git diff main...task/<slug>` and asks for changes or a merge.
+6. **Merge, on main:** `git merge --no-ff task/<slug>`, rebuild any generated data that conflicted, then
+   `python3 scripts/tasks.py board --write`, a line in the [daily log](../implementation-log/), and deploy if asked.
+   Delete the branch afterwards.
+
+## Rules that keep parallel branches mergeable
+
+- On a task branch, change only that task's file in `docs/tasks/` (adding new task files for follow-ups is fine).
+  Don't edit BOARD.md or the daily log there; they are written on main.
+- Don't edit an initiative file on a task branch: decisions that span tasks go in your task's work log, and are
+  copied into the initiative on main at merge time. New follow-up tasks may name the initiative.
+- Generated data (`web/walls/*.json`, `data/build_stats.json`, `web/walls/overview.json`) conflicts easily. If two
+  branches rebuilt it, resolve by rebuilding on main after the merge, not by hand.
+- Deploy only from main.

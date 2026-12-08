@@ -43,8 +43,14 @@ First time on a machine: `nix develop -c npx --yes vercel@68.7.0 login`, then
 
 `/` is the canyon map, `/how-it-works` the method page, and `/<wall-id>` a wall (`web/vercel.json` rewrites those paths to `index.html`; locally
 `scripts/serve.py` does the same). The query holds the moment and settings, and updates as you use the page:
-`date=YYYY-MM-DD`, `time=HH:MM` (Las Vegas time), `steep=80|90` (omitted = as measured), `view=hours` (wall
-colouring by hours of sun). Example: `/brass-wall?date=2026-12-21&time=10:30`. Old `#<wall-id>` links redirect.
+`date=YYYY-MM-DD`, `time=HH:MM` (Las Vegas time), `view=hours|energy` (wall
+colouring by hours of sun or by daily sun energy). Example: `/brass-wall?date=2026-12-21&time=10:30`. Old `#<wall-id>` links redirect.
+
+## Docs and work tracking
+
+[docs/README.md](docs/README.md) maps the docs. The feature list is [docs/tasks/](docs/tasks/README.md), one file
+per feature with its own work log; `python3 scripts/tasks.py` shows the board and `python3 scripts/tasks.py next`
+what to pick up. What landed on main, day by day: [docs/implementation-log/](docs/implementation-log/README.md).
 
 ## Layout
 
@@ -133,7 +139,8 @@ to 450 m and the strip-shaped search area was added (faces now run to the top of
 ## Known limits
 
 - **Top-down lidar softens vertical rock** (Dark Shadows measures a median 69°), so high summer sun reaches faces
-  too much. The steepness setting brackets this; real fix: photogrammetry meshes of the faces.
+  too much. The viewer shows rock as measured; its steepness control (at least 80° / vertical, which brackets this) is
+  hidden since 2026-12-08 but still built, and the year/svf maps for it are still made. Real fix: photogrammetry meshes.
 - No overhangs or roofs (one height per grid cell), no trees (bare-earth DEM).
 - Wall outlines are automatic. Flight Path overlaps Stick Gully and Brass Wall includes lower-angle rock above the
   crag: review each wall on `data/overview.png` and tune `radius`/`depth`/`height`/`aspect_tol` or move the anchor.

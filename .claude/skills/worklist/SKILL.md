@@ -1,0 +1,101 @@
+---
+name: worklist
+description: The feature list and workflow for this repo (Red Rock wall sun) in docs/tasks/, one file per feature with a checklist and its own work log, git branches task/<slug> as claims, and initiatives in docs/tasks/initiatives/ that group several tasks into one large feature. Use it whenever the user asks what to work on next, to pick up / continue / start / finish / review / merge a task or feature, to add something to the list or backlog, what's in progress or done, or to "keep developing", and when a session starts work on a feature here, even if they never say "task" or "worklist". Also when splitting work across parallel sessions, when a request is too big for one task (plan it as an initiative), or when the user asks how an initiative / epic / large feature is going.
+---
+
+# Worklist
+
+The feature list lives in `docs/tasks/`: one file per feature. Read [docs/tasks/README.md](../../../docs/tasks/README.md)
+for the file format and lifecycle; this skill is the step-by-step. One session works on one task, on its own branch,
+so several sessions can run in parallel and each branch can be reviewed on its own.
+
+## Where things stand
+
+```bash
+python3 scripts/tasks.py         # board: in progress, awaiting review, ready, blocked, parked, done
+python3 scripts/tasks.py next    # top of Ready
+python3 scripts/tasks.py initiative [slug]   # large features: progress, or one initiative's tasks by state
+python3 scripts/tasks.py next -i <slug>      # next ready task within one initiative
+```
+
+Tell the user the board in a few lines (active initiatives with progress, what's in progress, awaiting review, the
+top 3 ready) before starting anything, unless they already named the task. If they name an initiative ("keep going on
+the photo topos"), pick from `next -i <slug>` and follow the order in its Plan.
+
+## Pick up a task
+
+1. Choose: the task the user named, else `tasks.py next`. Skip anything In progress (someone has the branch) or
+   Parked (waiting on the user: ask them instead).
+2. Read the task file and anything its Notes link to. If Why or Done when is vague, sharpen it with the user first.
+3. Claim it by creating its branch from `main`, in its own worktree:
+   - In the Claude desktop app, start the work as its own session with `use_worktree: true` and
+     `branch_name: task-<slug>`, so the branch name contains `task-<slug>`.
+   - Otherwise: `git worktree add ../red_rock_sun-<slug> -b task/<slug> main`.
+   The branch is the claim: `tasks.py` shows it as In progress for every other session.
+4. Add a first work log entry: today's date heading and the plan in a few bullets.
+
+## While working (on the branch)
+
+- Commit on the branch as pieces land. Never commit to main from a task.
+- Keep the task's `## Work log` as you go, under `### YYYY-MM-DD` headings, newest last: what changed (files),
+  decisions and why, numbers before/after, commands worth repeating, and what is not verified. Same style as the
+  implementation-log skill. This is the record a reviewer and a later session read.
+- Tick `## Done when` boxes as they become true. If the scope changes, edit the boxes and say why in the log.
+- Follow CLAUDE.md: keep `web/sun.js` and the inline copy in sync, update `web/how-it-works.html` when a calculation
+  changes, run "Validating changes".
+- Touch only this task's file in `docs/tasks/`. Follow-ups you discover become new task files
+  (`tasks.py new <slug> "Title"`), which don't conflict. Don't edit `BOARD.md` or `docs/implementation-log/` on a branch.
+- If you rebuild generated data (`web/walls/*.json`, `data/build_stats.json`, overview), commit it, and say so in the
+  log so the merge can rebuild instead of hand-merging.
+- Don't deploy from a branch.
+
+## Finish
+
+1. All Done when boxes ticked (or removed with a reason in the log), checks pass, `python3 scripts/tasks.py check` OK.
+2. In the task file: `status: done`, `done: YYYY-MM-DD`, and a last log entry with **Review notes**: what changed,
+   how it was checked, what to look at, anything left as a new task.
+3. Commit. The board now shows the task as Awaiting review.
+4. Tell the user: the branch name, a two-line summary, and the review command `git diff main...<branch>`.
+   Don't merge unless the user asks.
+
+## Merge (on main, when the user says so)
+
+```bash
+git merge --no-ff <branch>                      # rebuild generated data instead of hand-merging conflicts in it
+python3 scripts/tasks.py check
+python3 scripts/tasks.py board --write          # refresh docs/tasks/BOARD.md
+```
+
+If the task has an `initiative:`, update `docs/tasks/initiatives/<slug>.md` too (boxes, work log, Plan); when all its
+tasks are done and its boxes ticked, set it `status: done` with a `done:` date.
+
+Then a short entry in today's daily log (implementation-log skill) linking the task file, commit, and deploy if the
+user asks for one (`scripts/deploy.sh`, from main only). Remove the worktree and delete the branch afterwards
+(`git worktree remove …`, `git branch -d …`).
+
+## Plan a large feature (initiative)
+
+When a request needs several tasks (more than one branch, or parts that land in a set order), group them:
+
+1. `python3 scripts/tasks.py initiative new <slug> "Title" -p <1-5>`, then fill in `docs/tasks/initiatives/<slug>.md`:
+   Goal (what the user gets), Done when (outcomes for the whole thing), Plan (order, what can run in parallel, which
+   tasks touch the same files, out of scope), Decisions.
+2. Create each task with `-i <slug>` (or add `initiative: <slug>` to an existing task), with `depends` for real
+   ordering constraints. Each task still has to be reviewable and mergeable on its own.
+3. Things only the user can provide (photos, a choice, an account) become a parked task in the initiative.
+4. `tasks.py check`, and `board --write` on main. Tell the user the initiative and its tasks in order.
+
+The initiative file is edited on main only. On merge of one of its tasks: tick the initiative's boxes that became
+true, add a work log line (task, commit), and revise the Plan if the work showed it was wrong.
+
+## Add a task
+
+`python3 scripts/tasks.py new <slug> "Title" -p <1-5> [-d dep-slug,…] [-a area] [-i initiative]`, then fill in Why (the problem for
+someone using the site) and Done when (checkable outcomes, not steps). Use `status: parked` with a `waiting:` line for
+things only the user can do. Adding task files is fine on any branch; on main, refresh the board.
+
+## Running several in parallel
+
+Pick tasks from Ready that touch different areas (the `area` field helps; two `viewer` tasks will both edit
+`web/index.html` and conflict). Start each as its own session with its own worktree and `task-<slug>` branch, and keep
+the merge order in mind: smaller and test-only tasks first.

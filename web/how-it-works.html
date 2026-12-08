@@ -195,9 +195,9 @@ figcaption{color:var(--mut);font-size:15px;margin-top:8px}
   <h2>What each view is built from</h2>
   <ul>
     <li><b>The face view</b> and the <b>day chart</b> are worked out live in your browser for the date you pick, every 10 minutes.</li>
+    <li><b>The time slider</b> is coloured by how much of the wall is in direct sun through the day: slate blue for shade, orange to yellow as more of the wall is lit, darkest at night. The ticks on it, and the sentence under it, mark when <b>at least a quarter of the wall</b> is in direct sun, ignoring gaps under 20 minutes, so you can tell at a glance whether a wall gets sun at all that day.</li>
     <li><b>The year calendar</b> is worked out ahead of time for a typical year (every 10 minutes of all 365 days), so it opens instantly.</li>
     <li><b>Route numbers</b> average a strip about 7 m (23 ft) wide over the first 30 m (100 ft) of the climb above each route’s start.</li>
-    <li><b>The steepness buttons</b> tilt every spot to at least 80° or to vertical while keeping its skyline, to bracket how much the lidar softens steep rock (see the first limit below).</li>
     <li><b>The view from above</b> traces shadows across a 1.6 km (1 mile) square of terrain at 4 m resolution, plus the distant skyline.</li>
   </ul>
 </section>
@@ -210,8 +210,8 @@ figcaption{color:var(--mut);font-size:15px;margin-top:8px}
     answer is still sound for that question.</p>
   <div class="limits">
     <div class="lim"><h3>Lidar sees cliffs from above</h3><dl>
-      <dt>Effect</dt><dd>The laser looks down, so vertical faces come out less steep than they are (Dark Shadows measures a median 69°). High summer sun then reaches steep faces too easily, and midday summer strength on them runs high.</dd>
-      <dt>Why it’s fine</dt><dd>When sun arrives and leaves depends mostly on the skyline and the wall’s compass direction, and the lidar measures both well: it sees ridge tops and the overall run of a cliff clearly. Steepness mostly changes how much the high midday sun counts, and the steepness buttons show the range.</dd></dl></div>
+      <dt>Effect</dt><dd>The laser looks down, so vertical faces come out less steep than they are (Dark Shadows measures a median 69°). High summer sun then reaches steep faces too easily. On north-facing walls in summer this matters: treating the rock as vertical roughly halves their hours of sun (Dark Shadows on June 21: 9.3 hours as measured, 5.0 if vertical). In winter, and on walls facing the sun, it changes little (under half an hour).</dd>
+      <dt>Why it’s fine</dt><dd>When sun arrives and leaves depends mostly on the skyline and the wall’s compass direction, and the lidar measures both well: it sees ridge tops and the overall run of a cliff clearly. Steepness mostly changes how much high midday sun counts, so on a north face in summer read the midday sun as an upper limit. The site shows the rock as measured rather than guessing a correction.</dd></dl></div>
     <div class="lim"><h3>No overhangs, roofs, trees or boulders</h3><dl>
       <dt>Effect</dt><dd>The terrain is one ground height per square metre, bare earth. Shade under a roof, behind a flake or from a tree at the base is missing.</dd>
       <dt>Why it’s fine</dt><dd>Whether a wall or a pitch is in sun is decided by terrain tens to thousands of metres across, which is all there. Small shade patches change how one belay feels, not when the wall goes into sun.</dd></dl></div>

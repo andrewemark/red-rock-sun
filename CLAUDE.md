@@ -1,7 +1,9 @@
 # Notes for agents working on this repo
 
-Read README.md first. These are the conventions and traps that are easy to get wrong.
-Keep a daily implementation log in docs/implementation-log/ (how: .claude/skills/implementation-log/SKILL.md).
+Read README.md first, then docs/README.md (map of the docs). These are the conventions and traps that are easy to get wrong.
+Work is tracked as one file per feature in docs/tasks/ with its own work log; branches task/<slug> are claims
+(`python3 scripts/tasks.py` shows the board; how: .claude/skills/worklist/SKILL.md). On a task branch, log in the
+task file; the daily log in docs/implementation-log/ is written on main (how: .claude/skills/implementation-log/SKILL.md).
 
 ## Conventions
 - Projected CRS: EPSG:26911 (NAD83 / UTM 11N), metres. x east, y north. DEM row 0 = north edge.

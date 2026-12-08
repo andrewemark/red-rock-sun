@@ -38,7 +38,15 @@ button,input,select{font:inherit;font-size:16px}
 .seg button[aria-pressed=true]{background:var(--pressed);color:var(--vink)}
 .play{background:var(--sun);color:var(--play-ink);border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:600;cursor:pointer}
 .slider{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.slider input{flex:1;accent-color:var(--sun);min-height:44px}
+.slider .trk{position:relative;flex:1;display:flex}@media(max-width:600px){.slider{flex-wrap:wrap;gap:2px 12px}.slider .trk{flex-basis:100%}}
+.slider input{flex:1;min-height:44px;margin:0;-webkit-appearance:none;appearance:none;background:transparent;--trk:var(--field)}
+.slider input::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:var(--trk);border:1px solid var(--edge)}
+.slider input::-moz-range-track{height:12px;border-radius:6px;background:var(--trk);border:1px solid var(--edge)}
+.slider input::-webkit-slider-thumb{-webkit-appearance:none;box-sizing:border-box;width:22px;height:22px;margin-top:-6px;border-radius:50%;background:var(--vink);border:3px solid var(--sun);box-shadow:0 1px 4px #000a}
+.slider input::-moz-range-thumb{box-sizing:border-box;width:22px;height:22px;border-radius:50%;background:var(--vink);border:3px solid var(--sun);box-shadow:0 1px 4px #000a}
+.slider .tk{position:absolute;top:50%;width:2px;height:24px;margin:-12px 0 0 -1px;background:var(--vink);border-radius:1px;pointer-events:none;box-shadow:0 0 0 1px #0008}
+.sunline{color:var(--vmut);font-size:15px;margin:-4px 0 12px}.sunline b{color:var(--vink);font-weight:500}
+.sunline button{background:none;border:0;padding:0;color:var(--hot);font:inherit;cursor:pointer;border-bottom:1px dotted currentColor}
 .time{font-family:var(--font-head);font-size:30px;white-space:nowrap;min-width:5.6em}
 .read{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:baseline;margin:4px 0 12px}
 .big{font-family:var(--font-head);font-size:clamp(40px,6vw,60px);font-weight:600;color:var(--hot);line-height:1}
@@ -75,10 +83,11 @@ body.map .wallonly,body:not(.map) .maponly{display:none!important}
     <div class="seg wallonly" role="group" aria-label="Colour the wall by">
       <button id="mNow" aria-pressed="true">At this time</button><button id="mDay" aria-pressed="false">Hours of sun</button><button id="mEnergy" aria-pressed="false">Sun energy</button>
     </div>
-    <div class="seg" role="group" aria-label="Face steepness"><button data-th="0" aria-pressed="true">As measured</button><button data-th="80" aria-pressed="false">≥80°</button><button data-th="90" aria-pressed="false">Vertical</button></div>
+    <div class="seg" role="group" aria-label="Face steepness" id="steep" style="display:none"><button data-th="0" aria-pressed="true">As measured</button><button data-th="80" aria-pressed="false">≥80°</button><button data-th="90" aria-pressed="false">Vertical</button></div>
     <button class="play" id="play" aria-pressed="false">Play day</button>
   </div>
-  <div class="slider"><span class="time" id="tlabel">–</span><input type="range" id="time" min="240" max="1230" step="5" value="720" aria-label="Time of day"></div>
+  <div class="slider"><span class="time" id="tlabel">–</span><div class="trk"><input type="range" id="time" min="240" max="1230" step="5" value="720" aria-label="Time of day" aria-describedby="sunline"><div id="ticks"></div></div></div>
+  <p class="sunline wallonly" id="sunline"></p>
   <div class="read"><div class="big" id="pct">–</div><span id="r0"></span><span id="r1"></span><span id="r2"></span><span id="r3"></span></div>
   <div class="mapgrid maponly"><div id="mapFig"><canvas id="map" aria-label="Map of Pine Creek with walls outlined"></canvas><div id="labels"></div></div>
     <div><table class="wt"><thead><tr><th>Wall</th><th>Faces</th><th class="n">Sun now</th><th class="n">That day</th></tr></thead><tbody id="wbody"></tbody></table>
@@ -185,6 +194,21 @@ function computeDay(){const key=st.y+'-'+st.m+'-'+st.d+'-'+st.th;if(key===dayKey
     day.dir[s]=ds/n;day.sky[s]=c.dhi*sm+W.albedo*c.ghi*(1-sm)}
   const avg=(r,A)=>{let t=0;for(const i of r.cells)t+=A[i];return r.cells.length?t/r.cells.length:0};rHours=ROUTES.map(r=>avg(r,hours));rEnergy=ROUTES.map(r=>avg(r,energy))}
 const dc=$('day');
+// --- time slider: track coloured by the day's share of the wall in sun; ticks and a sentence at SUN_TH
+const SUN_TH=.25,THUMB=22;
+function sunWindows(){const sh=day.share,iv=[];let a=-1;for(let s=24;s<=126;s++){const on=s<126&&sh[s]>=SUN_TH;if(on&&a<0)a=s;if(!on&&a>=0){iv.push([a,s-1]);a=-1}}
+  const m=[];for(const w of iv){if(m.length&&w[0]-m[m.length-1][1]<=3)m[m.length-1][1]=w[1];else m.push(w.slice())}// merge gaps up to 20 min
+  const x=(i,j)=>i*10+10*(SUN_TH-sh[i])/(sh[j]-sh[i]);// minute where the share crosses SUN_TH between slots i and i+1
+  return m.filter(w=>w[1]>w[0]).map(([a,e])=>[sh[a-1]<SUN_TH?x(a-1,a):a*10,sh[e+1]<SUN_TH?e*10+10*(sh[e]-SUN_TH)/(sh[e]-sh[e+1]):e*10])}
+function drawSlider(){const inp=$('time'),tk=$('ticks');if(view==='map'||!day){inp.style.removeProperty('--trk');tk.innerHTML='';return}
+  const w=inp.clientWidth,px=m=>THUMB/2+(m-240)/990*(w-THUMB),stops=[];
+  for(let s=24;s<=123;s++){const v=day.share[s],c=day.sky[s]<=0?PAL.shadeLo:v<.5?mix(PAL.shade,PAL.graze,v*2):mix(PAL.graze,PAL.direct,v*2-1);stops.push(`${hx(c)} ${px(s*10).toFixed(1)}px`)}
+  inp.style.setProperty('--trk',`linear-gradient(90deg,${stops.join(',')})`);
+  const win=sunWindows();tk.innerHTML=win.flat().map(m=>`<i class="tk" style="left:${px(m).toFixed(1)}px"></i>`).join('');
+  const t=m=>{m=Math.round(m/5)*5;return `<button data-m="${m}">${fmtT(m)}</button>`};let mx=0,im=0;for(let s=24;s<126;s++)if(day.share[s]>mx){mx=day.share[s];im=s}
+  $('sunline').innerHTML=win.length?`<b>Sun on at least a quarter of the wall:</b> ${win.map(([a,e])=>t(a)+' – '+t(e)).join(', ')}`
+    :mx<.05?'<b>No direct sun on this wall today.</b>':`<b>Never more than ${Math.round(mx*100)}% of the wall in direct sun</b> (most at ${t(im*10)}).`}
+$('sunline').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTime(+b.dataset.m)});
 const DL=44,DR=40;
 function drawDay(){if(!W||!day)return;const dpr=devicePixelRatio||1,Wd=dc.clientWidth,Hd=dc.clientHeight;dc.width=Wd*dpr;dc.height=Hd*dpr;const g=dc.getContext('2d');g.scale(dpr,dpr);
   const ink=col('ink'),mut=col('mut'),line=col('line');let pk=0;for(let s=24;s<126;s++)pk=Math.max(pk,day.dir[s]+day.sky[s]);
@@ -274,7 +298,7 @@ function drawMap(){if(!O)return;const a=sunPos(toUtc(st.y,st.m,st.d,st.min),O.la
 mc.addEventListener('click',e=>{if(!O)return;const R=mc.getBoundingClientRect(),n=O.size,j=Math.floor((e.clientX-R.left)/R.width*n),i=Math.floor((e.clientY-R.top)/R.height*n);let best=0,bd=1e9;
   for(let di=-10;di<=10;di++)for(let dj=-10;dj<=10;dj++){const ii=i+di,jj=j+dj;if(ii<0||jj<0||ii>=n||jj>=n)continue;const k=O.wid[ii*n+jj];if(k&&di*di+dj*dj<bd){bd=di*di+dj*dj;best=k}}
   if(best)go(O.walls[best-1].id)});
-let raf=0;function update(){syncUrl();cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{if(view==='map'){drawMap();return}if(!W)return;const u=toUtc(st.y,st.m,st.d,st.min),a=sunPos(u,W.lat,W.lon);
+let raf=0;function update(){syncUrl();cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{if(view==='map'){drawMap();drawSlider();return}if(!W)return;const u=toUtc(st.y,st.m,st.d,st.min),a=sunPos(u,W.lat,W.lon);
   const cs=clearSky(u,a.alt,W.base,W.tl),S=svfA(),f=litCells(a,lit);let es=0;for(let i=0;i<W.n;i++){irr[i]=eRock(cs,lit[i],S[i]);es+=irr[i]}computeDay();$('r0').innerHTML='';$('tlabel').textContent=fmtT(st.min)+(offH(st.y,st.m,st.d,st.min)===-7?' PDT':' PST');
   if(st.mode==='energy'){let s=0;for(let i=0;i<W.n;i++)s+=energy[i];$('pct').textContent=(s/W.n/1000).toFixed(1)+' kWh/m²';$('r1').innerHTML='<b>average sun energy</b> on the rock that day, clear sky';$('r2').textContent='';$('r3').textContent=''}
   else if(st.mode==='day'){let s=0;for(let i=0;i<W.n;i++)s+=hours[i];$('pct').textContent=(s/W.n).toFixed(1)+' h';$('r1').innerHTML='<b>average hours of direct sun</b> across the wall that day';$('r2').textContent='';$('r3').textContent=''}
@@ -287,7 +311,7 @@ let raf=0;function update(){syncUrl();cancelAnimationFrame(raf);raf=requestAnima
     :`<span>${grad(PAL.shadeLo,PAL.shade)}shade, 0–250 W/m² (sky and reflected light)</span><span>${grad(PAL.graze,PAL.direct)}direct sun, 150–900+ W/m²</span><span>Wall seen from the creek; left and right as you face it.</span>`;
   const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
   $('rtab').style.display=$('unp').style.display=ROUTES.length?'':'none';$('unplaced').textContent=W.unplaced?' Not placed yet: '+W.unplaced:'';$('rbody').innerHTML=ROUTES.map((r,j)=>`<tr class="${r.n==='Peyote Power'?'me':''}"><td><span class="dot">${j+1}</span>${esc(r.n)} <span class="sm">${esc(r.g)}</span><span class="tip star" tabindex="0" role="button" aria-label="Where this start comes from">*<span class="tipbox" role="tooltip">${esc(r.src)}</span></span></td><td class="n">${a.alt>0?Math.round(routeLit(a,r)*100)+'%<br><span class="sm">'+Math.round(routeAvg(r,irr))+' W/m²</span>':'night'}</td><td class="n">${rHours[j].toFixed(1)} h<br><span class="sm">${(rEnergy[j]/1000).toFixed(1)} kWh/m²</span></td></tr>`).join('');
-  drawFace();drawDay();drawPlan(a);drawYear()})}
+  drawFace();drawDay();drawSlider();drawPlan(a);drawYear()})}
 function setTime(m){st.min=Math.max(240,Math.min(1230,m));$('time').value=st.min;update()}
 $('time').addEventListener('input',e=>setTime(+e.target.value));
 // tooltips: hover or focus on desktop; tap toggles on touch screens, tapping elsewhere closes
@@ -323,13 +347,16 @@ function nowPacific(){const u=Date.now();let p=new Date(u-8*36e5);if(offH(p.getU
   return{y:p.getUTCFullYear(),m:p.getUTCMonth(),d:p.getUTCDate(),min:p.getUTCHours()*60+p.getUTCMinutes()}}
 const setDateInput=()=>{$('date').value=`${st.y}-${pad(st.m+1)}-${pad(st.d)}`};
 function initDate(){if(st.y)return;const t=nowPacific();st.y=t.y;st.m=t.m;st.d=t.d;st.min=t.min>=420&&t.min<=1140?Math.round(t.min/5)*5:600;setDateInput();$('time').value=st.min}
-// --- addresses: / is the canyon map, /<wall-id> a wall; ?date=YYYY-MM-DD&time=HH:MM (Las Vegas time) [&steep=80|90] [&view=hours]
+// --- addresses: / is the canyon map, /<wall-id> a wall; ?date=YYYY-MM-DD&time=HH:MM (Las Vegas time) [&view=hours|energy]
+// The steepness control (#steep, st.th, &steep=80|90) is hidden and steep= is ignored: results are as measured (user, 2026-12-08).
+// To bring it back: show #steep and set STEEP_UI=true.
 let WALLS=[],cur='';
 const wallFromPath=()=>{const id=decodeURIComponent(location.pathname.replace(/^\/+|\/+$/g,''));return WALLS.includes(id)?id:''};
+const STEEP_UI=false;
 function readQuery(){const q=new URLSearchParams(location.search),dt=/^(\d{4})-(\d{2})-(\d{2})$/.exec(q.get('date')||''),tm=/^(\d{1,2}):(\d{2})$/.exec(q.get('time')||'');
   if(dt&&!isNaN(Date.UTC(+dt[1],+dt[2]-1,+dt[3]))){st.y=+dt[1];st.m=+dt[2]-1;st.d=+dt[3];setDateInput()}
   if(tm){st.min=Math.max(240,Math.min(1230,(+tm[1])*60+(+tm[2])));$('time').value=st.min}
-  const th=+q.get('steep');st.th=th===80||th===90?th:0;document.querySelectorAll('[data-th]').forEach(o=>o.setAttribute('aria-pressed',+o.dataset.th===st.th));
+  const th=STEEP_UI?+q.get('steep'):0;st.th=th===80||th===90?th:0;document.querySelectorAll('[data-th]').forEach(o=>o.setAttribute('aria-pressed',+o.dataset.th===st.th));
   st.mode={hours:'day',energy:'energy'}[q.get('view')]||'now';pressMode()}
 // query values are plain (dates, times, numbers), so they are written unencoded to keep 10:30 readable
 function addr(id){const q=new URLSearchParams();if(st.y){q.set('date',`${st.y}-${pad(st.m+1)}-${pad(st.d)}`);q.set('time',`${pad(Math.floor(st.min/60))}:${pad(st.min%60)}`)}
