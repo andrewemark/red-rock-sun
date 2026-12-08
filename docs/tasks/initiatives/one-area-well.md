@@ -1,0 +1,77 @@
+---
+title: One area done well: Ginger Buttress as a topo with live sun
+status: active      # active | parked | done
+priority: 1         # 1 = first
+created: 2026-12-08
+done:
+waiting:            # for parked initiatives: what the user needs to decide or do
+---
+# One area done well: Ginger Buttress as a topo with live sun
+
+## Goal
+A climber opens Ginger Buttress (Juniper Canyon) and sees the wall the way a photo topo shows it, from in front,
+with route lines, pitch marks and starts, and the sun and shade moving across it for any date and time. Each route's
+sun numbers cover its whole line. Starts are verified to within tens of metres. It is published on its own, before
+any other area, and the tools built on the way make the next area mostly a matter of running them.
+
+Today the wall picture is a flat silhouette of steep cells near a pin, and a route is a pin on its baseline with sun
+numbers for the first 100 ft. Photo topos are the opposite: instantly recognisable, with the line and belays, but one
+moment of light, no position on the ground, and not ours to publish. This takes the best of both.
+
+## Done when
+- [ ] The user has reacted to a static mock of the page and the look is agreed
+      ([ginger-buttress-mock](../ginger-buttress-mock.md)).
+- [ ] Ginger Buttress's faces are set and checked by a person, and cover what climbers call the wall.
+- [ ] Its routes with verified starts are stored as positions on the ground with their evidence, and have lines with
+      pitch marks; sun numbers are over the whole line.
+- [ ] The wall page shows the wall from the front with the sun painted on it, and Ginger Buttress is live on the site.
+- [ ] Each step left a kept tool or pipeline feature, and a short "how to do an area" procedure is written down.
+- [ ] `web/how-it-works.html` explains the front view, route lines and how starts are checked.
+
+## Plan
+1. [ginger-buttress-mock](../ginger-buttress-mock.md): a static picture first, so the look is settled before
+   tools are built around it. First version made 2026-12-08, waiting for the user's reaction.
+2. Faces and checks: [area-check-tool](../area-check-tool.md) and [face-outline-control](../face-outline-control.md)
+   (do only the part of [canyon-data-model](../canyon-data-model.md) this one area needs).
+3. Routes on the ground: [world-anchored-routes](../world-anchored-routes.md), with the evidence fields from
+   [verification-standard](../verification-standard.md).
+4. Lines: [photo-registration](../photo-registration.md), then [route-topo-lines](../route-topo-lines.md). Lines
+   traced from the trip-report topos wait on [topo-photo-permission](../topo-photo-permission.md) (the user's to ask).
+5. [wall-front-view](../wall-front-view.md): the camera view in the build and the viewer.
+6. [ginger-buttress-publish](../ginger-buttress-publish.md).
+
+Tasks in steps 2 to 4 belong to the other two initiatives and stay there; this plan sets their order.
+Out of scope until this is live: the index, sorting and filtering, the landing page, the API, other areas.
+
+## Decisions
+- 2026-12-08 (user): one area looking really good, published on its own, before other work. This replaces
+  "breadth before depth" in [red-rock-wide](red-rock-wide.md). The deliverable is the area live on the site; tools
+  for the pipeline come out of doing it, so later areas are more automated.
+- 2026-12-08 (proposed by Claude, accepted by the user): the area is Ginger Buttress. Strongest evidence for starts
+  (sources 5 m and 12 m apart for two routes, three more hand-set points that checked out), the best photo topos,
+  two faces whose December sun differs sixfold, and the hard cases other areas will have.
+- 2026-12-08: the wall is shown from a camera in front of it. The face picture already maps each pixel to a point
+  on the rock; a camera view is the same thing from another place, so the sun code is unchanged, and a registered
+  photo we may show can be a second view of the same wall.
+- 2026-12-08 (user, after two mocks): each face is its own area on the site with its own viewpoint. A view may show
+  parts of a neighbouring face for context; that face's route lines need not be drawn there. So Ginger Buttress is
+  two pages (east face, north-east face), not one picture with two slices.
+
+## Work log
+### 2026-12-08
+- Planned after comparing the live site with the photo topos. Three tasks created.
+- First mock made: [docs/ideas/ginger-buttress-mock/](../../ideas/ginger-buttress-mock/). Not yet seen by the user.
+- Mock, second and third versions ([task](../ginger-buttress-mock.md)): the user finds it "really cool"; wants each
+  face shown from its own viewpoint (Decisions); said Ginger Cracks' line and route 2 looked wrong.
+- [photo-registration](../photo-registration.md) started on main, uncommitted. A picking page
+  (`tools/route_match/pick.py`) was built after picking control points by eye failed. The user clicked ten pairs on
+  the whole-formation photo: pairs fit to 3.0 m on the rock, skyline to 8 px of 1796, and two hand-set starts not
+  used in the fit are 2.0 m (Blade Runner) and 8.2 m (Ginger Cracks) from the cast line. Ginger Cracks and Blade
+  Runner are traced onto the lidar (`pipeline/photos/ginger-buttress-007-lines.json`). The user accepted this
+  registration for now.
+- **Next, in order:** (1) register the Unimpeachable Groping photo the same way (the user clicks the pairs);
+  (2) fold line tracing and held-out check points into the page; (3) set the two faces' outlines by hand
+  ([face-outline-control](../face-outline-control.md)); (4) [wall-front-view](../wall-front-view.md). Showing lines
+  traced from the photo topos still waits on [topo-photo-permission](../topo-photo-permission.md), which is the
+  user's to ask. Nothing from this initiative is on the site yet.
+

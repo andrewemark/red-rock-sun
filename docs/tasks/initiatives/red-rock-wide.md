@@ -97,6 +97,10 @@ Out of scope: boulders and the short sport crags of Calico (1 m lidar is margina
   sun (shade windows in May and June, what's on and off for the day). It reads the same index and rules as the wall
   list, so both give the same answers.
 
+- 2026-12-08 (user, later the same day): depth first after all. One area, Ginger Buttress, is built out well and
+  published on its own before the rest of this plan continues: [one-area-well](one-area-well.md). The index, sorting,
+  the landing page and the API wait for it.
+
 ## Work log
 ### 2026-12-08
 - Planned from the user's request after the Red Rock Beta exploration. 9 tasks created; more-canyons,

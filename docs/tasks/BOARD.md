@@ -3,11 +3,13 @@
 Generated on main by `python3 scripts/tasks.py board --write` (2026-12-08). Don't edit by hand: edit the task files. How this works: [README.md](README.md).
 
 ## Initiatives
+- [one-area-well](initiatives/one-area-well.md) One area done well: Ginger Buttress as a topo with live sun — 0/3 done, 1 ready, 2 blocked; next: ginger-buttress-mock
 - [photo-topos](initiatives/photo-topos.md) Walls and routes placed from photos — 1/12 done, 3 ready, 5 blocked, 3 waiting on the user; next: photo-registration
 - [red-rock-wide](initiatives/red-rock-wide.md) All of Red Rock: canyons, verified walls, and finding a wall or route by its sun — 2/17 done, 5 ready, 9 blocked, 1 waiting on the user; next: canyon-data-model
 
 ## Ready
 - P1 [canyon-data-model](canyon-data-model.md) Canyons, areas, faces and routes in the pipeline, the data and the addresses [red-rock-wide](initiatives/red-rock-wide.md)
+- P1 [ginger-buttress-mock](ginger-buttress-mock.md) (explore) Static mock of the Ginger Buttress page: the wall from the front with sun and route lines [one-area-well](initiatives/one-area-well.md)
 - P1 [inline-sun-check](inline-sun-check.md) Test the inline sun code in index.html, not just sun.js
 - P1 [photo-registration](photo-registration.md) Register a photo of a wall to the lidar, so anything drawn on it lands on the rock [photo-topos](initiatives/photo-topos.md)
 - P1 [verification-standard](verification-standard.md) Write the evidence standard for walls and route starts, and carry it in the data [red-rock-wide](initiatives/red-rock-wide.md)
@@ -27,7 +29,9 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-08). Don'
 - P5 [trees-surface-model](trees-surface-model.md) Include trees in shade
 
 ## Blocked
+- [ginger-buttress-publish](ginger-buttress-publish.md) Publish Ginger Buttress on its own, with its faces, routes and front view [one-area-well](initiatives/one-area-well.md) — needs wall-front-view, world-anchored-routes, route-topo-lines
 - [red-rock-index](red-rock-index.md) One compact index of every wall and route, for sorting and filtering across canyons [red-rock-wide](initiatives/red-rock-wide.md) — needs canyon-data-model
+- [wall-front-view](wall-front-view.md) Show a wall from where climbers see it: camera views in the build and the viewer [one-area-well](initiatives/one-area-well.md) — needs ginger-buttress-mock
 - [wall-sort-filter](wall-sort-filter.md) Sort and filter walls to find ones that fit the day (sun pattern, aspect, hours, approach) [red-rock-wide](initiatives/red-rock-wide.md) — needs wall-sun-pattern-icons, red-rock-index
 - [face-outline-control](face-outline-control.md) Let an area hold several faces, each with a set facing direction and outline [red-rock-wide](initiatives/red-rock-wide.md) — needs canyon-data-model
 - [juniper-photo-verify](juniper-photo-verify.md) Settle the two Juniper starts that matching by eye could not [red-rock-wide](initiatives/red-rock-wide.md) — needs topo-photos-from-trip-reports, photo-registration
