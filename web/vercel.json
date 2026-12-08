@@ -1,4 +1,7 @@
 {
+  "headers": [
+    { "source": "/version.json", "headers": [{ "key": "Cache-Control", "value": "no-store" }] }
+  ],
   "rewrites": [
     { "source": "/how-it-works", "destination": "/how-it-works.html" },
     { "source": "/:wall([a-z0-9-]+)", "destination": "/index.html" }

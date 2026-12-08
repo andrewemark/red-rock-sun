@@ -371,6 +371,12 @@ const route=()=>{const id=wallFromPath();cur=id;
   if(id){view='wall';document.body.classList.remove('map');initDate();if(!W||W.id!==id)loadWall(id);else{$('wall').value=id;$('h1').textContent=`${W.name}: sun and shade`;wallStatus();update()}scrollTo(0,0)}else showMap()};
 $('wall').addEventListener('change',e=>go(e.target.value==='map'?'':e.target.value));
 addEventListener('popstate',()=>{readQuery();if(W){applySteep();prepYear()}dayKey='';route()});
+// A tab left open (or restored by the browser) keeps the old page; when it comes back into view, ask the server which
+// deploy is live (version.json, written by scripts/deploy.sh) and reload if it changed. The address holds the state.
+let ver=null,verT=0;const getVer=()=>fetch('/version.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>j&&j.v).catch(()=>null);
+const checkVer=async()=>{if(!ver||Date.now()-verT<60e3)return;verT=Date.now();const v=await getVer();if(v&&v!==ver)location.reload()};
+getVer().then(v=>{ver=v;verT=Date.now()});
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkVer()});addEventListener('pageshow',e=>{if(e.persisted){verT=0;checkVer()}});
 fetch('/walls/index.json').then(r=>r.json()).then(list=>{WALLS=list.map(w=>w.id);$('wall').innerHTML='<option value="map">All walls (map)</option>'+list.map(w=>{const o=document.createElement('option');o.value=w.id;o.textContent=w.name;return o.outerHTML}).join('');
   const h=location.hash.slice(1);if(h==='map'||WALLS.includes(h))history.replaceState(null,'','/'+(h==='map'?'':h)+location.search);   // old #wall links
   readQuery();route()})

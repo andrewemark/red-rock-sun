@@ -35,6 +35,10 @@ scripts/deploy.sh             # production
 scripts/deploy.sh --preview   # separate preview URL
 ```
 
+Each deploy writes `web/version.json` (a hash of the uploaded files, gitignored). The viewer re-reads it when a tab
+comes back into view and reloads if it changed, so tabs left open pick up a redeploy; nothing else is cached
+(Vercel's default `max-age=0, must-revalidate`).
+
 First time on a machine: `nix develop -c npx --yes vercel@68.7.0 login`, then
 `nix develop -c npx --yes vercel@68.7.0 link --yes --project red-rock-sun --cwd web`. `link` writes a token to
 `web/.env.local`: delete it (the script refuses to deploy while it exists; `web/.vercelignore` also excludes `.env*`).

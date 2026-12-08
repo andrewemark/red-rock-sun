@@ -10,4 +10,7 @@ cd "$(dirname "$0")/.."
 prod=--prod
 [[ "${1:-}" == "--preview" ]] && prod=
 [[ -e web/.env.local ]] && { echo "web/.env.local exists (Vercel token); delete it before deploying" >&2; exit 1; }
+# Stamp the deploy with a hash of what is uploaded; open tabs compare it and reload when it changes (see index.html).
+v=$(cd web && find . -type f ! -name version.json ! -name '.env*' ! -name .DS_Store ! -path './.vercel/*' | LC_ALL=C sort | xargs shasum | shasum | cut -c1-12)
+echo "{\"v\":\"$v\"}" > web/version.json
 exec nix develop -c npx --yes "vercel@${VERCEL_VERSION}" deploy --cwd web --yes $prod

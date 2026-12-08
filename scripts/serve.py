@@ -10,6 +10,14 @@ SLUG = re.compile(r"^/[a-z0-9-]+/?$")              # same rule as the rewrite in
 class Handler(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
         path = self.path.split("?", 1)[0]
+        if path == "/version.json" and not os.path.exists(os.path.join(WEB, "version.json")):
+            body = b'{"v":"local"}'                   # scripts/deploy.sh writes the real one; this avoids a 404 locally
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
         if SLUG.match(path) and os.path.exists(os.path.join(WEB, path.strip("/") + ".html")):
             self.path = path.rstrip("/") + ".html"
         elif SLUG.match(path) and not os.path.exists(os.path.join(WEB, path.strip("/"))):
