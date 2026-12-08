@@ -4,7 +4,8 @@ Predicts when each part of a climbing wall is in direct sun, for any date and ti
 Shadows from surrounding cliffs and ridges up to ~21 km away are included. A static web viewer shows the
 wall's outline lit and shaded, a day curve, a plan-view shadow map and a year-round sun calendar.
 
-Current state: proof of concept for 8 walls in Pine Creek Canyon, Red Rock, NV.
+Current state: 8 walls in Pine Creek Canyon and the two faces of Ginger Buttress in Juniper Canyon, Red Rock, NV. The
+Ginger Buttress faces are made from their routes and drawn from in front, with route lines placed from registered photos.
 
 ## Quick start
 
@@ -122,7 +123,7 @@ Walls made from their routes (`from_routes` in `walls.json`) also carry `canyon`
 `bearing` `dist` `fov` `cam` (where the camera is). Their `routes` have `fit` (`traced` | `approx`), `len` m,
 `vl` (the line in view pixels as x, y, 1 = in sight / 0 = hidden, repeated), `vt` (pitch marks, view pixels) and
 `cells` (indices of the points the route's numbers average over) besides `n g u src`. `index.json` entries with
-`draft: true` are left out of the wall list and the canyon map; `web/.vercelignore` keeps their files out of a deploy.
+`draft: true` are left out of the wall list and the canyon map (none at present).
 `<id>.plan.json`: `z` uint16 [size²] (m − zmin) ×10 at `res` m, north up, centred on the anchor; `hzc` uint8 [360] far skyline.
 
 ## Data sources

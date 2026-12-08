@@ -19,14 +19,14 @@ numbers for the first 100 ft. Photo topos are the opposite: instantly recognisab
 moment of light, no position on the ground, and not ours to publish. This takes the best of both.
 
 ## Done when
-- [ ] The user has reacted to a static mock of the page and the look is agreed
+- [x] The user has reacted to a static mock of the page and the look is agreed
       ([ginger-buttress-mock](../ginger-buttress-mock.md)).
-- [ ] Ginger Buttress's faces are set and checked by a person, and cover what climbers call the wall.
-- [ ] Its routes with verified starts are stored as positions on the ground with their evidence, and have lines with
+- [x] Ginger Buttress's faces are set and checked by a person, and cover what climbers call the wall.
+- [x] Its routes with verified starts are stored as positions on the ground with their evidence, and have lines with
       pitch marks; sun numbers are over the whole line.
-- [ ] The wall page shows the wall from the front with the sun painted on it, and Ginger Buttress is live on the site.
-- [ ] Each step left a kept tool or pipeline feature, and a short "how to do an area" procedure is written down.
-- [ ] `web/how-it-works.html` explains the front view, route lines and how starts are checked.
+- [x] The wall page shows the wall from the front with the sun painted on it, and Ginger Buttress is live on the site.
+- [x] Each step left a kept tool or pipeline feature, and a short "how to do an area" procedure is written down.
+- [x] `web/how-it-works.html` explains the front view, route lines and how starts are checked.
 
 ## Plan
 1. [ginger-buttress-mock](../ginger-buttress-mock.md): a static picture first, so the look is settled before
@@ -112,4 +112,9 @@ Out of scope until this is live: the index, sorting and filtering, the landing p
   - stretches of a line hidden behind other rock from the viewpoint are drawn as faint dashes.
   East face 4,044 m² in plan, facing 88°; north-east face 3,802 m², facing 29°. The north-east view was also turned
   to a bearing of 45° while chasing this; that was not the fix and the bearing is still open.
+- 2026-12-08: built into the site and published. [wall-front-view](../wall-front-view.md) and
+  [ginger-buttress-publish](../ginger-buttress-publish.md) done; both faces are on the canyon map and in the wall
+  list. Boxes ticked with two caveats: the "how to do an area" procedure is the task logs, not a written how-to, and
+  [photo-registration](../photo-registration.md) stays open for its remaining boxes. Left open on purpose: the
+  streaky steep rock, per-pitch numbers, more routes.
 

@@ -1,13 +1,13 @@
 ---
 title: Static mock of the Ginger Buttress page: the wall from the front with sun and route lines
-status: todo        # todo | parked | done
+status: done
 priority: 1         # 1 = first; the board orders Ready tasks by this, then by created
 depends: []   # task slugs that must be done first
 area: viewer
 kind: explore         # build | explore (questions answered and findings written; ships no site changes)
 initiative: one-area-well       # optional: the docs/tasks/initiatives/<slug>.md this task belongs to
 created: 2026-12-08
-done:
+done: 2026-12-08
 waiting:            # for parked tasks: what the user needs to decide or do
 ---
 # Static mock of the Ginger Buttress page: the wall from the front with sun and route lines
@@ -20,9 +20,9 @@ react to is the cheapest way to find out, before any tool or viewer change is bu
 - [x] A static picture of Ginger Buttress from in front, with sun and shade for a chosen moment and route lines
       on it, made only from data we may publish.
 - [x] The same view at several times of one day.
-- [ ] The user has looked at it and said what works and what doesn't; their reaction is written here and in the
+- [x] The user has looked at it and said what works and what doesn't; their reaction is written here and in the
       initiative.
-- [ ] Open questions answered: which viewpoint, our own render or a real photo for the main picture, how lines and
+- [x] Open questions answered: which viewpoint, our own render or a real photo for the main picture, how lines and
       pitch marks should look.
 
 ## Notes
@@ -63,3 +63,7 @@ react to is the cheapest way to find out, before any tool or viewer change is bu
   the mock from the photo's camera with a lifted, re-aimed camera and is not a fair comparison with the photo.
 - User's reactions so far: the look works; each face should get its own viewpoint (initiative Decisions); the
   untraced lines look wrong. Open: which viewpoint per face, and whether the main picture is our render or a photo.
+- **Review notes (finished 2026-12-08).** The mock did its job: the user settled the look through it (front view,
+  faces from routes, one view per face, tight framing) and it was then built into the site
+  ([wall-front-view](wall-front-view.md)). The two unticked questions were answered in use: viewpoint = in front of
+  each face; main picture = our own render (a registered photo as the picture was not tried).

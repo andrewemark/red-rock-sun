@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pine Creek Wall Sun</title>
+<title>Red Rock Wall Sun</title>
 <meta name="claude:search" content="Interactive canyon map of climbing walls showing live sun and shade; tap a wall to drill into its sun detail, built from public lidar elevation data, with nearby route starts marked and their sun hours listed. Pick a date and time to see which parts of the wall face are in direct sun, with terrain shadows from surrounding cliffs and distant ridges. Includes a day curve, a plan-view shadow map and a year-round sun calendar, like a solar almanac for a crag.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -75,7 +75,7 @@ body.map .wallonly,body:not(.map) .maponly{display:none!important}
 .unp{color:var(--vmut);font-size:13px;margin:10px 0 0;max-width:80ch}
 </style>
 <section class="band" id="top"><div class="wrap">
-  <a class="back wallonly" href="/" data-wall="">← All Pine Creek walls</a>
+  <a class="back wallonly" href="/" data-wall="">← All walls</a>
   <h1 id="h1">Wall sun and shade</h1>
   <p class="sub"><span id="status">Loading terrain…</span> <a href="/how-it-works">How it works</a></p>
   <div class="ctl">
@@ -90,7 +90,7 @@ body.map .wallonly,body:not(.map) .maponly{display:none!important}
   <div class="slider"><span class="time" id="tlabel">–</span><div class="trk"><input type="range" id="time" min="240" max="1230" step="5" value="720" aria-label="Time of day" aria-describedby="sunline"><div id="ticks"></div></div></div>
   <p class="sunline wallonly" id="sunline"></p>
   <div class="read"><div class="big" id="pct">–</div><span id="r0"></span><span id="r1"></span><span id="r2"></span><span id="r3"></span></div>
-  <div class="mapgrid maponly"><div id="mapFig"><canvas id="map" aria-label="Map of Pine Creek with walls outlined"></canvas><div id="labels"></div></div>
+  <div class="mapgrid maponly"><div id="mapFig"><canvas id="map" aria-label="Map of Pine Creek and Juniper Canyon with walls outlined"></canvas><div id="labels"></div></div>
     <div><table class="wt"><thead><tr><th>Wall</th><th>Faces</th><th class="n">Sun now</th><th class="n">That day</th></tr></thead><tbody id="wbody"></tbody></table>
     <p class="unp" style="margin-top:12px">Sun now = share of the wall in direct sun. Tap a wall on the map or in the list for its face view, day curve and year calendar.</p></div></div>
   <div class="fig wallonly" id="faceFig"><canvas id="face"></canvas></div>
@@ -285,7 +285,7 @@ yc.addEventListener('click',e=>{const R=yc.getBoundingClientRect(),l=yL(),x=(e.c
 // --- canyon map view
 let O=null,view='map';const mc=$('map');
 const wyr=w=>st.th===80?w.year80:st.th===90?w.year90:w.year;
-const COLS=['#ff6b6b','#4cc9f0','#ffd166','#90e39a','#f28bf2','#ff9f43','#2ee6c5','#b48cff'];
+const COLS=['#ff6b6b','#4cc9f0','#ffd166','#90e39a','#f28bf2','#ff9f43','#2ee6c5','#b48cff','#e8e8a0','#7fb2ff'];
 function prepGrid(G){const n=G.size;G.zf=new Float32Array(n*n);G.zmax=-1e9;for(let i=0;i<n*n;i++){G.zf[i]=G.z[i]/10+G.zmin;if(G.zf[i]>G.zmax)G.zmax=G.zf[i]}
   G.nrm=new Float32Array(n*n*3);for(let i=1;i<n-1;i++)for(let j=1;j<n-1;j++){const dx=(G.zf[i*n+j+1]-G.zf[i*n+j-1])/(2*G.res),dy=(G.zf[(i-1)*n+j]-G.zf[(i+1)*n+j])/(2*G.res);const L=Math.hypot(dx,dy,1),k=(i*n+j)*3;G.nrm[k]=-dx/L;G.nrm[k+1]=-dy/L;G.nrm[k+2]=1/L}}
 async function loadOverview(){if(O)return;const o=await fetch('/walls/overview.json').then(r=>r.json());o.z=b64(o.z,Uint16Array);o.hzc=b64(o.hzc,Uint8Array);
@@ -390,7 +390,7 @@ function addr(id){const q=new URLSearchParams();if(st.y){q.set('date',`${st.y}-$
 let urlT=0;function syncUrl(){if(!WALLS.length)return;clearTimeout(urlT);urlT=setTimeout(()=>{const u=addr(cur);if(u!==location.pathname+location.search)history.replaceState(null,'',u)},300)}
 function go(id){history.pushState(null,'',addr(id));route()}
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-wall]');if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();go(a.dataset.wall)});
-async function showMap(){view='map';document.body.classList.add('map');$('wall').value='map';$('h1').textContent='Pine Creek: sun and shade, wall by wall';$('status').textContent='Loading the canyon…';
+async function showMap(){view='map';document.body.classList.add('map');$('wall').value='map';$('h1').textContent='Pine Creek and Juniper Canyon: sun and shade, wall by wall';$('status').textContent='Loading the canyon…';
   try{await loadOverview();initDate();$('status').textContent='Tap a wall to drill in.';update()}catch(err){$('status').textContent='Could not load the canyon map.';console.error(err)}}
 const route=()=>{const id=wallFromPath();cur=id;
   if(id){view='wall';document.body.classList.remove('map');initDate();if(!W||W.id!==id)loadWall(id);else{$('wall').value=id;$('h1').textContent=`${W.name}: sun and shade`;wallStatus();update()}scrollTo(0,0)}else showMap()};
@@ -402,7 +402,7 @@ let ver=null,verT=0;const getVer=()=>fetch('/version.json',{cache:'no-store'}).t
 const checkVer=async()=>{if(!ver||Date.now()-verT<60e3)return;verT=Date.now();const v=await getVer();if(v&&v!==ver)location.reload()};
 getVer().then(v=>{ver=v;verT=Date.now()});
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkVer()});addEventListener('pageshow',e=>{if(e.persisted){verT=0;checkVer()}});
-fetch('/walls/index.json').then(r=>r.json()).then(list=>{WALLS=list.map(w=>w.id);$('wall').innerHTML='<option value="map">All walls (map)</option>'+list.filter(w=>!w.draft||location.pathname.replace(/\//g,'')===w.id).map(w=>{const o=document.createElement('option');o.value=w.id;o.textContent=w.name;return o.outerHTML}).join('');
+fetch('/walls/index.json').then(r=>r.json()).then(list=>{WALLS=list.map(w=>w.id);$('wall').innerHTML='<option value="map">All walls (map)</option>'+(L=>{const by={};for(const w of L)(by[w.canyon||'Pine Creek Canyon']||=[]).push(w);return Object.entries(by).map(([c,ws])=>{const g=document.createElement('optgroup');g.label=c;for(const w of ws){const o=document.createElement('option');o.value=w.id;o.textContent=w.name;g.appendChild(o)}return g.outerHTML}).join('')})(list.filter(w=>!w.draft||location.pathname.replace(/\//g,'')===w.id));
   const h=location.hash.slice(1);if(h==='map'||WALLS.includes(h))history.replaceState(null,'','/'+(h==='map'?'':h)+location.search);   // old #wall links
   readQuery();route()})
  .catch(err=>{$('status').textContent='Could not load the wall list.';console.error(err)});

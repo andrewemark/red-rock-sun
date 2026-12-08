@@ -203,3 +203,5 @@ drawn on a photo turned into a point on the rock. Solving the photo's camera doe
   `build_walls.py` does not read these files yet.
 - While testing, a broken edit (the lock's definition swallowed into a comment) made the page fail to load; fixed.
   The user's own later clicks on the second photo ("messed it up") were discarded by restoring the committed file.
+- Merged to main with [wall-front-view](wall-front-view.md) on 2026-12-08 while still open: the tool works and two
+  photos are registered, but this task's own boxes are not all met (see "Where this stands"). Left as todo.

@@ -3,5 +3,3 @@
 .vercel
 .gitignore
 .DS_Store
-# Ginger Buttress faces: drafts, left out of a deploy until they are published (task ginger-buttress-publish)
-walls/ginger-buttress-*

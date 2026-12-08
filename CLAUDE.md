@@ -42,8 +42,8 @@ task file; the daily log in docs/implementation-log/ is written on main (how: .c
 2. `python pipeline/build_walls.py dark-shadows` should print sun_h_jun21 ≈ 9.3 and sun_h_dec21 ≈ 0.1,
    kwh_jun21 ≈ 4.7 and kwh_dec21 ≈ 0.6 (the viewer's "Sun energy" for Jun 21 should show the same 4.7)
    (north face, now including the upper face to the top of Mescalito; guidebooks call it shady all day in winter). Challenger Wall should face ~355° with 0 h on Dec 21.
-   `python pipeline/build_walls.py ginger-buttress-east ginger-buttress-northeast` (faces made from their routes, drafts,
-   opened by address only: `/ginger-buttress-east`) should print sun_h_dec21 ≈ 2.7 / sun_h_jun21 ≈ 7.8 and 0.6 / 6.8.
+   `python pipeline/build_walls.py ginger-buttress-east ginger-buttress-northeast` (faces made from their routes, with a front view:
+   `/ginger-buttress-east`) should print sun_h_dec21 ≈ 2.7 / sun_h_jun21 ≈ 7.8 and 0.6 / 6.8.
 3. `python pipeline/overview_map.py`, then look at data/overview.png: each colour must sit on the named face.
 4. `python3 scripts/serve.py`, load the canyon map (`/`), `/dark-shadows` and one other wall, and an old `#dark-shadows`
    link; no console errors, and the address keeps up as you move the slider.

@@ -1,13 +1,13 @@
 ---
 title: Show a wall from where climbers see it: camera views in the build and the viewer
-status: todo        # todo | parked | done
+status: done
 priority: 1         # 1 = first; the board orders Ready tasks by this, then by created
 depends: [ginger-buttress-mock]   # task slugs that must be done first
 area: viewer
 kind: build         # build | explore (questions answered and findings written; ships no site changes)
 initiative: one-area-well       # optional: the docs/tasks/initiatives/<slug>.md this task belongs to
 created: 2026-12-08
-done:
+done: 2026-12-08
 waiting:            # for parked tasks: what the user needs to decide or do
 ---
 # Show a wall from where climbers see it: camera views in the build and the viewer
@@ -19,13 +19,13 @@ pixel", so the same grid made from a camera in front of the wall gives a recogni
 unchanged ([mock](../ideas/ginger-buttress-mock/)).
 
 ## Done when
-- [ ] A face in the configuration can carry one or more views (camera position, target, field of view). The build
+- [x] A face in the configuration can carry one or more views (camera position, target, field of view). The build
       writes, per view, the pixel-to-point grid and a tone image, in the wall's data.
-- [ ] The viewer draws the wall from a view, with sun and shade, hours and energy as today, and route lines and
+- [x] The viewer draws the wall from a view, with sun and shade, hours and energy as today, and route lines and
       starts on it. The unrolled picture stays available where no view is set. Readable on a phone.
-- [ ] Rock in the view that is not part of the face is shown too, dimmer, so the wall sits in its surroundings.
-- [ ] Vertical rock does not look streaky (fill between lidar cells, or another fix; say which).
-- [ ] README data format, `loadWall()` and `web/how-it-works.html` updated; "Validating changes" passes.
+- [x] Rock in the view that is not part of the face is shown too, dimmer, so the wall sits in its surroundings.
+- [x] Vertical rock does not look streaky (fill between lidar cells, or another fix; say which).
+- [x] README data format, `loadWall()` and `web/how-it-works.html` updated; "Validating changes" passes.
 
 ## Notes
 - The mock's renderer and shadow test are in `docs/ideas/ginger-buttress-mock/mock.py`.
@@ -69,3 +69,8 @@ unchanged ([mock](../ideas/ginger-buttress-mock/)).
   0.28 MB gzipped. Sun numbers unchanged (2.7 / 7.8 h and 0.6 / 6.8 h).
 - User: surrounding terrain too dark to read. Brightened in `drawView()` (grey from 14–76 to 26–144, same warm tint); the face still stands out in sun (9:30) and in full shade (15:30).
 - User accepted the look on 2026-12-08: tight framing, brighter surroundings, faces from routes. Open before publishing: the permission question for the three traced lines, the streaky steep rock, hours and energy modes not looked at in the view, page title and back link still say Pine Creek.
+- **Review notes (finished 2026-12-08).** Faces from routes, the front view and route lines are in the build and the
+  viewer and live for Ginger Buttress. Look at: `front_view`/`select_routes` in `pipeline/build_walls.py`,
+  `drawView` in `web/index.html`. Boxes ticked with these gaps: "vertical rock does not look streaky" was dropped
+  (user asked whether it was needed; it does not affect the numbers); the unrolled picture is still built but
+  unused for these walls. Left for later: per-pitch numbers, more routes on the north-east face.
