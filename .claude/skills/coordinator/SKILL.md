@@ -120,6 +120,13 @@ task is merged and deployed, before you call it absorbed, run this list and say 
 5. *Record:* a line in the journal, and the ledger row marked absorbed and tidied.
 When the schedule woke you, do steps 1 and 2 and put the rest first under "Needs you".
 
+**When a feature lands, review everything and ask what is next.** Do not leave the next step as a remark. After
+absorbing and tidying, go through every open item on the board, not only the top, and sort each one against the
+picture as it now stands: stale (built, file not updated), candidates for the next main line, small things that
+can run alone, to drop or rewrite because the picture moved, later, and waiting on the user. Then put the choice
+to the user as an explicit question: the two or three candidates for the main line, your pick and why, and what
+would run beside it. End the turn on that question. The same review runs at the first check-in of a day.
+
 **Closing loops.** Work is not finished for the project until what it found is in `PICTURE.md`. `STATUS.md` holds
 a ledger of every piece of work you proposed or are waiting on: task, question, position, state (proposed,
 started, finished, absorbed, withdrawn). At each check-in, for every task that finished or branch that landed:
@@ -148,7 +155,8 @@ Bullets, plain words, numbers over adjectives. A reader with one minute gets it 
 - **What I would do:** main line (the next step, concretely), in parallel, stop, not now.
 - **Where I disagree with you / where I agree and why.**
 - **What would change my mind.**
-- **Needs you:** decisions or inputs only the user can give, most blocking first.
+- **Needs you:** decisions or inputs only the user can give, most blocking first. When a feature has just landed,
+  or nothing is running on the main line, the first of these is always "what next?", asked outright.
 - **Housekeeping:** one line, if any.
 
 When the schedule woke you and nobody is there, the same read goes in the journal, and your reply is its first
