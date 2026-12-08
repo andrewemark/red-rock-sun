@@ -1,13 +1,13 @@
 ---
 title: Stop page elements shifting when sliders move and buttons are clicked
-status: todo        # todo | parked | done
+status: done        # todo | parked | done
 priority: 3         # 1 = first; the board orders Ready tasks by this, then by created
 depends: []   # task slugs that must be done first
 area: viewer
 kind: build         # build | explore (questions answered and findings written; ships no site changes)
 initiative:        # optional: the docs/tasks/initiatives/<slug>.md this task belongs to
 created: 2026-12-08
-done:
+done: 2026-12-08
 waiting:            # for parked tasks: what the user needs to decide or do
 user: check
 ---
@@ -20,18 +20,18 @@ number) shifts under the finger or the eye, which makes the page feel unfinished
 moment with the next. Reported by the user on 2026-12-08; which elements move has not been listed yet.
 
 ## Done when
-- [ ] The elements that move are listed in the work log, per page (canyon map, a wall page, a front-view page), at
+- [x] The elements that move are listed in the work log, per page (canyon map, a wall page, a front-view page), at
       phone width (375 px) and desktop, for: dragging each slider, each button and toggle, opening each
       "more info" note, and a wall's data finishing loading.
-- [ ] Dragging either slider across its whole range moves nothing on the page except what is meant to change
+- [x] Dragging either slider across its whole range moves nothing on the page except what is meant to change
       (the picture, the numbers' digits, the chart's marker). Numbers that change length do not push their
       neighbours (fixed-width digits or reserved width).
-- [ ] Clicking a button or toggle changes its own state without moving the controls beside it or the content
+- [x] Clicking a button or toggle changes its own state without moving the controls beside it or the content
       below, unless it opens something, and then only what is below the opened block moves.
-- [ ] Space for the wall picture, chart and calendar is reserved before the data arrives, so loading does not
+- [x] Space for the wall picture, chart and calendar is reserved before the data arrives, so loading does not
       push the page down.
-- [ ] Checked on a phone-sized screen and desktop on the canyon map, `/dark-shadows` and one other wall; no
-      console errors. Checks from CLAUDE.md "Validating changes" pass.
+- [x] Checked on a phone-sized screen and desktop on the canyon map, `/dark-shadows` and one other wall; no
+      console errors. Checks from CLAUDE.md "Validating changes" pass (one step not run, see the log).
 
 ## Notes
 - CLAUDE.md trap: `aspect-ratio` plus `min-height` on the face figure forces it wider than a phone. Do not bring
@@ -43,6 +43,51 @@ moment with the next. Reported by the user on 2026-12-08; which elements move ha
   view's size in the wall's data.
 - Worth doing before an area is published on its own ([one-area-well](initiatives/one-area-well.md)), but not
   part of that initiative.
+
+## How to check
+About 3 minutes. The links open this branch's copy of the site on port 8001 (launch entry `viewer-branch`, or
+`python3 scripts/serve.py 8001` from this worktree); port 8000 is still the site as it is on main, for comparison.
+Narrow the browser window to phone width for steps 1 to 3 if you can: that is where it used to jump most.
+
+1. [Dark Shadows, Jun 21, 11:00 am](http://localhost:8001/dark-shadows?date=2026-06-21&time=11:00): drag the time
+   slider from one end to the other. The wall picture and everything under it should stay exactly where they are;
+   only digits, colours and the picture's shading change.
+2. Same page: press "Hours of sun", "Sun energy", "At this time", then "Play day" and "Pause". The buttons change
+   and the numbers and colour key change, but nothing beside or below them moves.
+3. [Ginger Buttress East](http://localhost:8001/ginger-buttress-east?date=2026-06-21&time=11:00): reload it a few
+   times. The page should appear already in its final shape (heading, tall picture box, route rows) and then fill in.
+4. [Canyon map](http://localhost:8001/?date=2026-06-21&time=11:00): drag the time slider into the night and back.
+   The map, the wall labels on it and the wall list stay put.
+5. For contrast, the same Dark Shadows page [as it is today](http://localhost:8000/dark-shadows?date=2026-06-21&time=11:00).
+
+Evidence:
+- ![Time slider on a phone, before and after](checks/viewer-layout-shift/slider-phone.png)
+- ![Hours of sun button on a phone, before and after](checks/viewer-layout-shift/buttons-phone.png)
+- ![Canyon map on a phone, before and after](checks/viewer-layout-shift/map-phone.png)
+- ![A wall page while loading and loaded, before and after](checks/viewer-layout-shift/loading-phone.png)
+- ![Desktop wall page after the change](checks/viewer-layout-shift/after-desktop-dark-shadows.png)
+- Elements that changed position, measured on the canyon map, Dark Shadows, Brass Wall and Ginger Buttress East at
+  375 px and 1280 px: time slider, before up to 59 px (wall pages) and 29 px plus map labels up to 202 px (map);
+  after 0. Colour buttons: before up to 125 px; after 0. Date steps: before up to 25 px; after 0. Loading:
+  layout-shift score before 0.17 to 0.26; after 0. Notes: 0 before and after.
+- Sun check passes (largest difference 1.53 W/m²). Rebuilding Dark Shadows and both Ginger faces printed the
+  expected numbers (9.3 h / 0.1 h, 4.73 / 0.6 kWh; 7.8 / 2.7; 6.8 / 0.6) and left the wall files byte-identical.
+
+Things you will see that are new, and are deliberate:
+- A small gap after a number that is shorter than its longest value ("0%    in sun", "89 W/m²  on the rock"). The
+  room is kept so the words after it do not slide when the number grows.
+- Some sentences are split or reworded so each has its own fixed line: "Wall faces 16°, sun behind it" (was
+  "behind the wall (faces 16°)"), "At most 12% of the wall in direct sun (at 10:30 am)" (was "Never more than ...
+  (most at ...)"), and the line about how the wall is drawn moved from the colour key to its own line under it.
+- "How it works" now comes before the loading message, the wall list's explanation sits above the list, and at
+  night the map labels show a dash where the percentage goes.
+
+Not checked:
+- A real phone or Safari or Firefox: everything was measured in Chromium (the app's browser pane and headless Chrome).
+- A slow network. Loading was measured locally and with the wall data held back by a test server; the page is
+  blank above the fold until the small wall list arrives, by design.
+- `pipeline/overview_map.py` (step 3 of "Validating changes"): no wall changed, so it was not run.
+- Widths between the ones measured (320, 375, 768, 1024, 1280 on Dark Shadows; 375 and 1280 on the rest).
 
 ## Work log
 
@@ -77,3 +122,53 @@ This checkout was served on port 8001 (new launch entry `viewer-branch`), becaus
 So the guesses in Notes hold: readouts whose length changes, blocks shown or hidden by state, and the picture's
 shape set only after its data loads. Two more that were not guessed: the page starts as the canyon map on every
 address, and the map's wall labels are re-placed on every frame from widths that change.
+
+**What changed** (`web/index.html` unless said).
+- The page decides from the address whether it is a wall page before the first frame (it used to start as the
+  canyon map everywhere), and the top block stays unseen until the wall list (`index.json`, about 1 kB) arrives,
+  so the heading, wall chooser and controls are drawn once, in their final place.
+- `index.json` entries now carry `routes` (how many) and `view` (`[w, h]` of a front view). `frame()` uses them to
+  set the picture's shape, the fixed sentences and that many empty route rows before the wall's file arrives;
+  `blank()` empties the last wall's numbers and pictures when another wall is chosen. `pipeline/build_walls.py`
+  writes the two fields, README "web/walls" describes them. `web/walls/index.json` was filled in from the wall
+  files, then a rebuild of three walls produced the same file: nothing to rebuild at merge.
+- Readout: a grid. The big number has a fixed-width cell; the four small lines each have their own cell (two
+  under each other beside the number on a wide screen; stacked below it under 1000 px, always three rows).
+- Numbers whose digit count changes are followed by unseen zeros up to their longest value (`nb()`), and all
+  digits are fixed-width (`tabular-nums`), so the words after a number never slide.
+- The "Sun on at least a quarter of the wall" line keeps one row (two on a phone, label then times). The colour
+  key keeps one row (two on a phone). Both tables have fixed column widths. "Play day" keeps its width as
+  "Pause". The wall chooser has a fixed width. The canyon map's wall list is drawn from the wall index at once.
+- Map labels keep the width of their percentage, so their placement no longer changes from frame to frame.
+- Tried and dropped: number boxes sized in `ch` (3 px short in the heading font), and padding in front of the
+  number (it indented the big number away from the left edge).
+- No calculation changed, so `web/how-it-works.html` is untouched.
+
+**After: what moves.** Same harness, same pages and widths: nothing changes position on the time slider, date
+steps, the three colour buttons, Play, the four notes, or loading (layout-shift score 0 on all eight runs; map
+labels moved 0 of 10). What the harness still reports is an element's own text changing size inside its reserved
+box: the big number's text, the colour key's entries when the colouring changes, a time button and a W/m² figure
+in a right-aligned table cell (7 to 8 px, digit count). Dark Shadows was also run at 320, 768 and 1024 px: clean,
+after the low-sun sentence was shortened to fit two rows at 320.
+
+**Checks.** `tests/check_sun.py`: max difference 1.53 W/m². `build_walls.py dark-shadows ginger-buttress-east
+ginger-buttress-northeast` (DEMs linked in from the main checkout for the run): 9.3 / 0.1 h and 4.73 / 0.6 kWh;
+7.8 / 2.7 h; 6.8 / 0.6 h; wall files unchanged byte for byte, only timings in `data/build_stats.json` differed
+and were not kept. Viewer: map, `/dark-shadows`, `/brass-wall`, both Ginger faces, an old `#dark-shadows` link
+(redirects), choosing another wall from the list, the address following the slider, "Sun energy" on Jun 21
+showing 4.7; no console errors. Not run: `overview_map.py` (no wall changed).
+
+**Review notes.** What changed and how it was checked are above. Look at: the gaps after short numbers and the
+reworded lines listed under "How to check"; they are the visible price of nothing moving, and each is a one-line
+change to undo. The test pictures were made with headless Chrome and two throwaway servers that are not in the
+repo; `measure.js` is. New launch entry `viewer-branch` (port 8001) serves a worktree beside the main checkout.
+On the check flow itself: a check's links need a server for the branch, and nothing in the flow starts one; the
+review page shows the links but they only work while port 8001 is being served from this worktree.
+Nothing left as a new task.
+
+**What this changes**
+- Answered: which elements move and whether that can be stopped without redesign. Yes: movement went from up to
+  125 px per action (202 px for map labels) to 0 on every measured page and width.
+- Makes unnecessary: nothing on the board. Later viewer tasks should put new readouts in reserved cells and run
+  `measure.js`.
+- Worth doing next: a look on a real phone, and letting the review flow start a server for the branch it shows.

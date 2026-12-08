@@ -5,7 +5,7 @@ window.H=(()=>{
 const key=e=>{if(e.id)return '#'+e.id;if(e===document.body)return 'body';const p=e.parentElement,sib=[...p.children].filter(c=>c.tagName===e.tagName);
   return key(p)+'>'+e.tagName.toLowerCase()+(typeof e.className==='string'&&e.className.trim()?'.'+e.className.trim().split(/\s+/).filter(c=>c!=='open').join('.'):'')+(sib.length>1?'['+sib.indexOf(e)+']':'')};
 const snap=()=>{const o={};for(const e of document.body.querySelectorAll('*')){if(/^(SCRIPT|STYLE|OPTION|OPTGROUP|BR|B|I)$/.test(e.tagName)||e.closest('.tipbox')||e.closest('#labels')||e.closest('#ticks'))continue;
-  const r=e.getBoundingClientRect();if(!r.width&&!r.height)continue;o[key(e)]=[r.left+scrollX,r.top+scrollY,r.width,r.height]}
+  if(e.classList.contains('z'))continue;const r=e.getBoundingClientRect();if(!r.width||!r.height)continue;o[key(e)]=[r.left+scrollX,r.top+scrollY,r.width,r.height]}
   o['(page height)']=[0,0,0,document.documentElement.scrollHeight];return o};
 const raf=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(r,0))));
 // elements whose box differs anywhere in a list of snapshots, grouped by the size of the change (px)

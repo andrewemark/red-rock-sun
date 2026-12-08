@@ -122,7 +122,9 @@ Walls made from their routes (`from_routes` in `walls.json`) also carry `canyon`
 `idx` int16 [h × w] point index per pixel (−1 = other rock or sky), `tone` uint8 [h × w] grey per pixel (0 = sky),
 `bearing` `dist` `fov` `cam` (where the camera is). Their `routes` have `fit` (`traced` | `approx`), `len` m,
 `vl` (the line in view pixels as x, y, 1 = in sight / 0 = hidden, repeated), `vt` (pitch marks, view pixels) and
-`cells` (indices of the points the route's numbers average over) besides `n g u`. `index.json` entries with
+`cells` (indices of the points the route's numbers average over) besides `n g u`. `index.json` has one entry per wall:
+`id name aspect n`, `routes` (how many routes the wall's file has), `view` (`[w, h]` of the front view, when there is one) and
+`canyon`; the viewer lays a wall page out from it (picture shape, route rows) before the wall's own file arrives. Entries with
 `draft: true` are left out of the wall list and the canyon map (none at present).
 `<id>.plan.json`: `z` uint16 [size²] (m − zmin) ×10 at `res` m, north up, centred on the anchor; `hzc` uint8 [360] far skyline.
 

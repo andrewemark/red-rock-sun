@@ -16,7 +16,7 @@
 :root{color-scheme:light dark;--field:#2a201a;--edge:#4a3a30;--pressed:#3a2c22;--play-ink:#24160c;--fig-bg:#120d0a;--label-bg:rgba(29,21,17,.9);--label-ink:#f3e8dc;--label-edge:#5a4636;--radius:8px;--c-shade:#3c4864;--c-shade-lo:#1a2030;--c-chart-sky:rgba(127,143,176,.45);--c-graze:#d6783e;--c-direct:#ffd68c;--c-day-lo:#2c344a;--c-day-mid:#be5c3e;--c-day-hi:#ffd082;--c-terrain-lit:#e8aa76;--c-terrain-shade:#7d8dbd;--c-year-night:#0e0a08;--c-year-none:#30384e;--c-year-lo:#6e505a;--c-year-hi:#ffdc96;--c-wall-lit:#fffaeb;--c-wall-shade:#afc8ff;--c-mark:#ffd08a;--c-mark-ink:#1d1511;--c-mark-edge:rgba(20,14,10,.6);--c-panel:rgba(20,14,10,.7);--c-panel-ink:#fff;--c-chart-fill:rgba(240,160,80,.35);--c-chart-line:#e08a3c;--c-sun-line:#7f8fb0;--c-axis:#b7a395;--font-ui:Barlow,system-ui,sans-serif;--font-head:"Barlow Condensed",Barlow,sans-serif;--bg:light-dark(#f6efe6,#16100c);--ink:light-dark(#2a1d15,#efe4d8);--mut:light-dark(#7a6455,#a8968a);--line:light-dark(#e2d4c4,#34271f);--card:light-dark(#fffaf4,#1f1712);--var:#1d1511;--vink:#f3e8dc;--vmut:#b7a395;--sun:#f0a050;--hot:#ffd08a;--shade:#4a5a7a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font-ui);overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font-ui);font-variant-numeric:tabular-nums;overflow-x:clip}
 h1,h2{font-family:var(--font-head);font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
 h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
@@ -26,17 +26,23 @@ button,input,select{font:inherit;font-size:16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body class="map">
+<body class="map boot">
 <style>
 #top{background:var(--var);color:var(--vink)}
 #top .sub{color:var(--vmut);margin:8px 0 18px;max-width:68ch}#top .sub a{color:var(--hot);white-space:nowrap}
 .ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:14px}
 .ctl label{color:var(--vmut);font-size:14px;display:flex;gap:8px;align-items:center}
 .ctl select,.ctl input[type=date]{background:var(--field);color:var(--vink);border:1px solid var(--edge);border-radius:8px;padding:8px 10px;min-height:44px}
+/* LAYOUT STABILITY (docs/tasks/viewer-layout-shift.md): nothing may move when the time, date or colouring changes, or when data arrives.
+   Every readout has a reserved box: fixed widths for controls, fixed grid cells for the readout lines, fixed table columns,
+   .nb boxes for numbers whose digit count changes, min-heights for lines that come and go. Check with docs/tasks/checks/viewer-layout-shift/measure.js. */
+.ctl select{width:17.5em;max-width:calc(100vw - 2*max(5vw,16px) - 3.4em)}.ctl input[type=date]{width:10.5em}
+.nb{white-space:nowrap}.z{visibility:hidden;user-select:none}
+body.boot #top .wrap{visibility:hidden}
 .seg{display:inline-flex;border:1px solid var(--edge);border-radius:10px;overflow:hidden}
 .seg button{background:transparent;color:var(--vmut);border:0;padding:0 14px;min-height:44px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--pressed);color:var(--vink)}
-.play{background:var(--sun);color:var(--play-ink);border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:600;cursor:pointer}
+.play{background:var(--sun);color:var(--play-ink);border:0;border-radius:10px;min-height:44px;min-width:6.4em;padding:0 16px;font-weight:600;cursor:pointer}
 .slider{display:flex;align-items:center;gap:12px;margin-bottom:10px}
 .slider .trk{position:relative;flex:1;display:flex}@media(max-width:600px){.slider{flex-wrap:wrap;gap:2px 12px}.slider .trk{flex-basis:100%}}
 .slider input{flex:1;min-height:44px;margin:0;-webkit-appearance:none;appearance:none;background:transparent;--trk:var(--field)}
@@ -45,15 +51,24 @@ button,input,select{font:inherit;font-size:16px}
 .slider input::-webkit-slider-thumb{-webkit-appearance:none;box-sizing:border-box;width:22px;height:22px;margin-top:-6px;border-radius:50%;background:var(--vink);border:3px solid var(--sun);box-shadow:0 1px 4px #000a}
 .slider input::-moz-range-thumb{box-sizing:border-box;width:22px;height:22px;border-radius:50%;background:var(--vink);border:3px solid var(--sun);box-shadow:0 1px 4px #000a}
 .slider .tk{position:absolute;top:50%;width:2px;height:24px;margin:-12px 0 0 -1px;background:var(--vink);border-radius:1px;pointer-events:none;box-shadow:0 0 0 1px #0008}
-.sunline{color:var(--vmut);font-size:15px;margin:-4px 0 12px}.sunline b{color:var(--vink);font-weight:500}
-.sunline button{background:none;border:0;padding:0;color:var(--hot);font:inherit;cursor:pointer;border-bottom:1px dotted currentColor}
+.sunline{color:var(--vmut);font-size:15px;margin:-4px 0 12px;min-height:1.55em}.sunline b{color:var(--vink);font-weight:500}
+.sunline button{background:none;border:0;padding:0;color:var(--hot);font:inherit;line-height:1;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+@media(max-width:600px){.sunline{min-height:3.1em}.sunline b{display:block}}
 .time{font-family:var(--font-head);font-size:30px;white-space:nowrap;min-width:5.6em}
-.read{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:baseline;margin:4px 0 12px}
-.big{font-family:var(--font-head);font-size:clamp(40px,6vw,60px);font-weight:600;color:var(--hot);line-height:1}
-.read span{color:var(--vmut);font-size:15px;white-space:nowrap}.read b{color:var(--vink);font-weight:500}
+/* readout: the big number in a fixed-width cell, four small lines each in its own cell (r0 r1 under each other, then r2 r3) */
+.read{display:grid;grid-template-columns:auto minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(1.55em,auto));gap:0 26px;align-items:center;margin:4px 0 12px}
+.big{grid-area:1/1/3/2;min-width:var(--bigw,5.4em);font-family:var(--font-head);font-size:clamp(40px,6vw,60px);font-weight:600;color:var(--hot);line-height:1;white-space:nowrap}
+body.map .big{--bigw:8.4em}
+.read>span{color:var(--vmut);font-size:15px;min-height:1.55em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.read b{color:var(--vink);font-weight:500}
+#r0{grid-area:1/2}#r1{grid-area:2/2}#r2{grid-area:1/3}#r3{grid-area:2/3}
+@media(max-width:999px){.read{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto repeat(3,1.55em);gap:0 14px}.big{grid-area:1/1;min-width:0;margin-bottom:6px}
+  #r3{grid-area:1/2;align-self:end;justify-self:end;margin-bottom:8px}#r0{grid-area:2/1/3/3}#r1{grid-area:3/1/4/3}#r2{grid-area:4/1/5/3}
+  body.map .read{grid-template-rows:auto 1.55em}body.map .big{--bigw:0}}
+body.map :is(#r1,#r2,#r3){display:none}
 #faceFig{width:100%;aspect-ratio:340/185;border-radius:8px;overflow:hidden;background:var(--fig-bg)}
 #faceFig.view{aspect-ratio:var(--va,5/4);max-height:86vh}
-.key{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--vmut);font-size:13px;margin-top:10px}
+.key{display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px 18px;color:var(--vmut);font-size:13px;margin-top:10px;min-height:1.55em}@media(max-width:600px){.key{min-height:calc(3.1em + 6px)}}
+.vnote{color:var(--vmut);font-size:13px;margin:6px 0 0;max-width:80ch}
 .key i{display:inline-block;width:22px;height:10px;border-radius:2px;vertical-align:middle;margin-right:6px}
 #status{color:var(--hot)}
 body.map .wallonly,body:not(.map) .maponly{display:none!important}
@@ -63,13 +78,13 @@ body.map .wallonly,body:not(.map) .maponly{display:none!important}
 #mapFig{position:relative;width:100%;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--fig-bg)}
 #mapFig canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
 .wl{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;background:var(--label-bg);color:var(--label-ink);border:1px solid var(--label-edge);border-radius:999px;padding:3px 10px 3px 8px;font:500 13px/1.2 Barlow,system-ui,sans-serif;white-space:nowrap;cursor:pointer;min-height:30px}
-.wl:hover,.wl:focus-visible{border-color:var(--hot)}.wl i{width:9px;height:9px;border-radius:50%;flex:none}.wl b{color:var(--hot);font-weight:600}
-.wt{width:100%;border-collapse:collapse;font-size:15px}.wt td,.wt th{padding:9px 6px;border-bottom:1px solid var(--pressed);text-align:left}.wt th{color:var(--vmut);font-weight:500;font-size:13px}
+.wl:hover,.wl:focus-visible{border-color:var(--hot)}.wl i{width:9px;height:9px;border-radius:50%;flex:none}.wl b{color:var(--hot);font-weight:600;min-width:2.5em;text-align:right}
+.wt{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed}.wt th:nth-child(2){width:86px}.wt th:nth-child(3){width:70px}.wt th:nth-child(4){width:72px}.wt td,.wt th{padding:9px 6px;border-bottom:1px solid var(--pressed);text-align:left}.wt th{color:var(--vmut);font-weight:500;font-size:13px}
 .wt .num{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;color:var(--c-mark-ink);font-size:12px;font-weight:600;margin-right:8px}
 .wt td.n{text-align:right;white-space:nowrap}.wt a{color:var(--vink);text-decoration:none;font-weight:500}.wt a:hover{color:var(--hot)}.wt .sm{color:var(--vmut);font-size:13px}
-.rt{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}.rt td,.rt th{padding:7px 8px;border-bottom:1px solid var(--pressed);text-align:left}
+.rt{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px;table-layout:fixed}.rt th:nth-child(2){width:112px}.rt th:nth-child(3){width:100px}.rt td,.rt th{padding:7px 8px;border-bottom:1px solid var(--pressed);text-align:left}
 .rt th{color:var(--vmut);font-weight:500;font-size:13px}.rt td.n{text-align:right;white-space:nowrap}.rt .dot{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--hot);color:var(--c-mark-ink);font-weight:600;font-size:13px;margin-right:8px}
-.rt tr.me td{background:var(--field)}.rt .sm{color:var(--vmut);font-size:13px}@media(max-width:600px){.rt{font-size:14px}}
+.rt tr.me td{background:var(--field)}.rt .sm{color:var(--vmut);font-size:13px}@media(max-width:600px){.rt{font-size:14px}.rt th:nth-child(2){width:84px}.rt th:nth-child(3){width:90px}}
 .tip{position:relative;display:inline-block;cursor:help;color:var(--hot)}.tip.star{font-weight:600;padding:0 6px;margin-left:2px}.tip.note{border-bottom:1px dotted currentColor;color:var(--vmut)}.tipbox{display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:5;width:max-content;max-width:min(320px,80vw);background:var(--field);color:var(--vink);border:1px solid var(--edge);border-radius:8px;padding:8px 10px;font-size:13px;font-weight:400;line-height:1.45;text-align:left;white-space:normal;box-shadow:0 4px 14px #0008}.tip:hover .tipbox,.tip:focus .tipbox,.tip.open .tipbox{display:block}
 .notes{display:flex;flex-wrap:wrap;gap:6px 18px}.tip.note.lt{color:var(--mut)}.more{font-size:13px;margin:10px 0 0}
 .unp{color:var(--vmut);font-size:13px;margin:10px 0 0;max-width:80ch}
@@ -77,7 +92,8 @@ body.map .wallonly,body:not(.map) .maponly{display:none!important}
 <section class="band" id="top"><div class="wrap">
   <a class="back wallonly" href="/" data-wall="">← All walls</a>
   <h1 id="h1">Wall sun and shade</h1>
-  <p class="sub"><span id="status">Loading terrain…</span> <a href="/how-it-works">How it works</a></p>
+  <script>/* a wall address is a wall page from the first frame, so nothing appears late and pushes the page down */if(location.pathname.replace(/\//g,'')||/^#(?!map$)./.test(location.hash))document.body.classList.remove('map')</script>
+  <p class="sub"><a href="/how-it-works">How it works</a> <span id="status">Loading terrain…</span></p>
   <div class="ctl">
     <label>Wall <select id="wall"></select></label>
     <label>Date <input type="date" id="date"></label>
@@ -88,13 +104,14 @@ body.map .wallonly,body:not(.map) .maponly{display:none!important}
     <button class="play" id="play" aria-pressed="false">Play day</button>
   </div>
   <div class="slider"><span class="time" id="tlabel">–</span><div class="trk"><input type="range" id="time" min="240" max="1230" step="5" value="720" aria-label="Time of day" aria-describedby="sunline"><div id="ticks"></div></div></div>
-  <p class="sunline wallonly" id="sunline"></p>
+  <p class="sunline wallonly" id="sunline">&nbsp;</p>
   <div class="read"><div class="big" id="pct">–</div><span id="r0"></span><span id="r1"></span><span id="r2"></span><span id="r3"></span></div>
   <div class="mapgrid maponly"><div id="mapFig"><canvas id="map" aria-label="Map of Pine Creek and Juniper Canyon with walls outlined"></canvas><div id="labels"></div></div>
-    <div><table class="wt"><thead><tr><th>Wall</th><th>Faces</th><th class="n">Sun now</th><th class="n">That day</th></tr></thead><tbody id="wbody"></tbody></table>
-    <p class="unp" style="margin-top:12px">Sun now = share of the wall in direct sun. Tap a wall on the map or in the list for its face view, day curve and year calendar.</p></div></div>
+    <div><p class="unp" style="margin:0 0 12px">Sun now = share of the wall in direct sun. Tap a wall on the map or in the list for its face view, day curve and year calendar.</p>
+    <table class="wt"><thead><tr><th>Wall</th><th>Faces</th><th class="n">Sun now</th><th class="n">That day</th></tr></thead><tbody id="wbody"></tbody></table></div></div>
   <div class="fig wallonly" id="faceFig"><canvas id="face"></canvas></div>
   <div class="key wallonly" id="key"></div>
+  <p class="vnote wallonly" id="vnote">&nbsp;</p>
   <table class="rt wallonly" id="rtab"><thead><tr><th>Route start<span class="tip star" tabindex="0" role="button" aria-label="About route positions">*<span class="tipbox" role="tooltip">Route positions are approximate: expect them to be off by 30&nbsp;ft or so.</span></span></th><th class="n" id="thNow">Sun now, first ~100 ft</th><th class="n">Sun that day</th></tr></thead><tbody id="rbody"></tbody></table>
   <p class="unp notes wallonly" id="unp"><span class="tip note" tabindex="0" role="button">* Route positions are approximate<span class="tipbox" role="tooltip">Route positions are approximate: expect them to be off by 30&nbsp;ft or so.<span id="unplaced"></span></span></span><span class="tip note" tabindex="0" role="button">* What W/m² and kWh/m² mean<span class="tipbox" role="tooltip">W/m² is how strongly the sun is hitting the rock at the chosen time; kWh/m² is the total over the day. Both count direct sun, light from the sky and light reflected off the canyon, for a clear sky. For scale, rock facing a midday summer sun gets about 1,000&nbsp;W/m²; a full day of that would be about 8&nbsp;kWh/m².</span></span></p>
 </div></section>
@@ -106,7 +123,7 @@ body.map .wallonly,body:not(.map) .maponly{display:none!important}
 #dayFig{height:300px}.dkey{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mut);font-size:13px;margin-top:10px}.dkey i{display:inline-block;width:22px;height:10px;border-radius:2px;vertical-align:middle;margin-right:6px}.dkey i.dash{height:0;border-radius:0;border-top:2px dashed var(--ink)}#planFig{aspect-ratio:1;max-width:520px;border-radius:8px;overflow:hidden}
 </style>
 <section class="band wallonly"><div class="wrap two">
-  <div><h2>Through the day</h2><p class="note" id="dayNote">Sun on the rock, wall average, for a clear sky. Tap the chart to jump to a time.</p><div class="fig" id="dayFig"><canvas id="day"></canvas></div>
+  <div><h2>Through the day</h2><p class="note">Sun on the rock, wall average, for a clear sky. Tap the chart to jump to a time.<span id="dayNote" style="display:block">&nbsp;</span></p><div class="fig" id="dayFig"><canvas id="day"></canvas></div>
     <div class="dkey"><span><i style="background:var(--c-chart-fill);border-top:2px solid var(--c-chart-line)"></i>direct sun</span><span><i style="background:var(--c-chart-sky)"></i>sky and reflected light</span><span><i class="dash"></i>share of the wall in direct sun (right scale)</span></div>
     <p class="more"><span class="tip note lt" tabindex="0" role="button">* What the lines show, and why they differ<span class="tipbox" role="tooltip"><b>Orange:</b> direct sun on the rock, in W/m². <b>Blue-grey:</b> light from the open sky and reflected off the canyon, which reaches shaded rock too. <b>Dashed:</b> share of the wall in direct sun (right-hand scale).<br><br>They look different because the dashed line only asks whether the sun reaches the rock, so it jumps the moment the sun clears a ridge. Strength also depends on how high the sun is and how squarely it hits: low sun shines through far more air and strikes the rock at a slant, so strength ramps up gradually and can fall while most of the wall is still lit. All for a clear sky.</span></span></p></div>
   <div><h2>From above</h2><p class="note">1-mile square around the wall, north up. Cast shadows at the chosen moment; the wall is outlined.</p><div class="fig" id="planFig"><canvas id="plan"></canvas></div></div>
@@ -139,6 +156,8 @@ const PAL={shade:rgb('c-shade'),shadeLo:rgb('c-shade-lo'),chartSky:cv('c-chart-s
 
 const col=n=>{const e=document.createElement('i');e.style.color=`var(--${n})`;document.body.appendChild(e);const c=getComputedStyle(e).color;e.remove();return c};
 const b64=(s,T)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new T(u.buffer)};
+// a number (and its unit) followed by unseen zeros up to the length of its longest value (n characters), so the words after it stay put
+const zs=k=>k>0?`<span class="z" aria-hidden="true">${'0'.repeat(k)}</span>`:'',nb=(t,n,u='')=>{t=String(t);return `<span class="nb">${t}${u}${zs(n-t.length)}</span>`};
 const fmtT=m=>{const h=Math.floor(m/60),mm=String(m%60).padStart(2,'0');return `${(h+11)%12+1}:${mm} ${h<12?'am':'pm'}`};
 const doy=(y,m,d)=>Math.min(364,Math.round((Date.UTC(y,m,d)-Date.UTC(y,0,1))/864e5));
 let ROUTES=[];
@@ -229,10 +248,11 @@ function drawSlider(){const inp=$('time'),tk=$('ticks');if(view==='map'||!day){i
   for(let s=24;s<=123;s++){const v=day.share[s],c=day.sky[s]<=0?PAL.shadeLo:v<.5?mix(PAL.shade,PAL.graze,v*2):mix(PAL.graze,PAL.direct,v*2-1);stops.push(`${hx(c)} ${px(s*10).toFixed(1)}px`)}
   inp.style.setProperty('--trk',`linear-gradient(90deg,${stops.join(',')})`);
   const win=sunWindows();tk.innerHTML=win.flat().map(m=>`<i class="tk" style="left:${px(m).toFixed(1)}px"></i>`).join('');
-  const t=m=>{m=Math.round(m/5)*5;return `<button data-m="${m}">${fmtT(m)}</button>`};let mx=0,im=0;for(let s=24;s<126;s++)if(day.share[s]>mx){mx=day.share[s];im=s}
+  const t=m=>{m=Math.round(m/5)*5;return `<button data-m="${m}">${fmtT(m)}</button>`+zs((Math.floor(m/60)+11)%12<9?1:0)};/* unseen zero: 9:55 takes the room of 10:55 */let mx=0,im=0;for(let s=24;s<126;s++)if(day.share[s]>mx){mx=day.share[s];im=s}
   $('sunline').innerHTML=win.length?`<b>Sun on at least a quarter of the wall:</b> ${win.map(([a,e])=>t(a)+' – '+t(e)).join(', ')}`
-    :mx<.05?'<b>No direct sun on this wall today.</b>':`<b>Never more than ${Math.round(mx*100)}% of the wall in direct sun</b> (most at ${t(im*10)}).`}
+    :mx<.05?'<b>No direct sun on this wall today.</b>':`<b>At most ${nb(Math.round(mx*100),2,'%')} of the wall in direct sun</b> (at ${t(im*10)}).`}
 $('sunline').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTime(+b.dataset.m)});
+const tLabel=()=>fmtT(st.min)+(offH(st.y,st.m,st.d,st.min)===-7?' PDT':' PST');
 const DL=44,DR=40;
 function drawDay(){if(!W||!day)return;const dpr=devicePixelRatio||1,Wd=dc.clientWidth,Hd=dc.clientHeight;dc.width=Wd*dpr;dc.height=Hd*dpr;const g=dc.getContext('2d');g.scale(dpr,dpr);
   const ink=col('ink'),mut=col('mut'),line=col('line');let pk=0;for(let s=24;s<126;s++)pk=Math.max(pk,day.dir[s]+day.sky[s]);
@@ -247,7 +267,7 @@ function drawDay(){if(!W||!day)return;const dpr=devicePixelRatio||1,Wd=dc.client
   g.strokeStyle=ink;g.lineWidth=1.5;g.setLineDash([5,4]);g.beginPath();for(let s=24;s<126;s++)g.lineTo(X(s*10),Yp(day.share[s]));g.stroke();g.setLineDash([]);
   g.lineWidth=1.5;g.beginPath();g.moveTo(X(st.min),t);g.lineTo(X(st.min),Hd-b);g.stroke();
   let hrs=0,wh=0;for(let s=24;s<126;s++){hrs+=day.share[s]/6;wh+=(day.dir[s]+day.sky[s])/6}
-  $('dayNote').textContent=`Sun on the rock, wall average, for a clear sky. This date: ${(wh/1000).toFixed(1)} kWh/m² in all, ${hrs.toFixed(1)} h of direct sun. Tap the chart to jump to a time.`}
+  $('dayNote').innerHTML=`This date: ${nb((wh/1000).toFixed(1),4,' kWh/m²')} in all, ${nb(hrs.toFixed(1),4,' h')} of direct sun.`}
 dc.addEventListener('click',e=>{const R=dc.getBoundingClientRect(),l=DL,r=DR;setTime(Math.round((240+(e.clientX-R.left-l)/(R.width-l-r)*990)/5)*5)});
 // --- plan view
 const pc=$('plan');let hill=null,zf=null,wallPx=null;
@@ -295,7 +315,7 @@ async function loadOverview(){if(O)return;const o=await fetch('/walls/overview.j
   $('labels').querySelectorAll('.wl').forEach(b=>{b.querySelector('span').textContent=o.walls[+b.dataset.k].name;b.addEventListener('click',()=>go(b.dataset.id))})}
 const compass=a=>['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'][Math.round(a/22.5)%16];
 function drawMap(){if(!O)return;const a=sunPos(toUtc(st.y,st.m,st.d,st.min),O.lat,O.lon),n=O.size,G=O;
-  $('tlabel').textContent=fmtT(st.min)+(offH(st.y,st.m,st.d,st.min)===-7?' PDT':' PST');
+  $('tlabel').textContent=tLabel();
   const off2=document.createElement('canvas');off2.width=n;off2.height=n;const ox=off2.getContext('2d'),im=ox.createImageData(n,n),d=im.data;
   const s=sunVec(a),far=a.alt<=G.hzc[Math.round(a.az)%360]/2.5,ta=Math.tan(Math.max(a.alt,.1)*D2R),si=-Math.cos(a.az*D2R),sj=Math.sin(a.az*D2R);
   for(let i=0;i<n;i++)for(let j=0;j<n;j++){const p=i*n+j,k=p*3;const sky=.35+.25*G.nrm[k+2];let lam=Math.max(0,G.nrm[k]*s[0]+G.nrm[k+1]*s[1]+G.nrm[k+2]*s[2]);
@@ -307,35 +327,38 @@ function drawMap(){if(!O)return;const a=sunPos(toUtc(st.y,st.m,st.d,st.min),O.la
   const bar=S*304.8/(n*G.res);g.fillRect(S-12-bar,S-16,bar,3);g.font='12px '+PAL.font;g.textAlign='right';g.fillText('1,000 ft',S-12,S-22);g.textAlign='start';
   if(a.alt>0){const cx=S/2+Math.sin(a.az*D2R)*S*.44,cy=S/2-Math.cos(a.az*D2R)*S*.44;g.fillStyle=PAL.mark;g.beginPath();g.arc(cx,cy,10,0,7);g.fill();g.strokeStyle=PAL.markEdge;g.lineWidth=2;g.stroke()}
   const di=doy(st.y,st.m,st.d),sl=Math.min(143,Math.round(st.min/10));let nl=0;
-  const rows=O.walls.map(w=>{const Y=wyr(w),now=a.alt>0?Y[di*144+sl]/250:0;let h=0;for(let q=0;q<144;q++)h+=Y[di*144+q]/250;if(now>.2)nl++;return{w,now,h:h/6}});
+  const rows=O.walls.map(w=>{const Y=wyr(w),now=a.alt>0?Y[di*144+sl]/250:0;let h=0;for(let q=0;q<144;q++)h+=Y[di*144+q]/250;if(now>.2)nl++;return{w,now,h:h/6,sun:a.alt>0}});
   const btns=[...$('labels').querySelectorAll('.wl')],placed=[];
-  const narrow=S<560;btns.forEach((b,k)=>{const w=O.walls[k];b.querySelector('span').textContent=narrow?String(k+1):w.name;b.querySelector('b').textContent=a.alt>0?Math.round(rows[k].now*100)+'%':'';b.style.transform='none';
+  const narrow=S<560;btns.forEach((b,k)=>{const w=O.walls[k];b.querySelector('span').textContent=narrow?String(k+1):w.name;b.querySelector('b').textContent=a.alt>0?Math.round(rows[k].now*100)+'%':'–';b.style.transform='none';
     const bw=b.offsetWidth,bh=b.offsetHeight;let x=narrow?w.lx*S-bw/2:w.lx*S+8;if(x+bw>S-4)x=w.lx*S-8-bw;x=Math.max(4,Math.min(x,S-bw-4));
     const y0=Math.min(Math.max(4,w.ly*S-bh/2),S-bh-4),hit=yy=>placed.some(r=>x<r.x+r.w+3&&x+bw+3>r.x&&yy<r.y+r.h+3&&yy+bh+3>r.y);let y=y0;
     for(let t=1;t<16&&hit(y);t++){const c=y0+(t%2?1:-1)*Math.ceil(t/2)*(bh+3);if(c>=4&&c<=S-bh-4)y=c}
     placed.push({x,y,w:bw,h:bh});b.style.transform=`translate(${x}px,${y}px)`;
     g.strokeStyle=w.col;g.lineWidth=1.5;g.beginPath();g.moveTo(w.lx*S,w.ly*S);g.lineTo(x<w.lx*S?x+bw:x,y+bh/2);g.stroke()});
-  $('pct').textContent=a.alt>0?`${nl} of ${O.walls.length} walls in sun`:'Sun is down';
-  $('r1').innerHTML=a.alt>0?`Sun <b>${a.az.toFixed(0)}°</b> azimuth, <b>${a.alt.toFixed(0)}°</b> up`:'';$('r2').textContent='';$('r3').textContent='';$('r0').textContent='';
-  $('wbody').innerHTML=rows.map(({w,now,h})=>`<tr><td><span class="num" style="background:${w.col}">${O.walls.indexOf(w)+1}</span><a href="${addr(w.id)}" data-wall="${w.id}"></a></td><td class="sm">${compass(w.aspect)} ${Math.round(w.aspect)}°</td><td class="n">${a.alt>0?Math.round(now*100)+'%':'–'}</td><td class="n">${h.toFixed(1)} h</td></tr>`).join('');
-  [...$('wbody').querySelectorAll('a')].forEach((el,k)=>el.textContent=O.walls[k].name)}
+  $('pct').innerHTML=a.alt>0?`${nb(nl,String(O.walls.length).length)} of ${O.walls.length} walls in sun`:'Sun is down';
+  $('r0').innerHTML=a.alt>0?sunTxt(a):'';$('r1').textContent='';$('r2').textContent='';$('r3').textContent='';
+  wallRows(O.walls,rows)}
+const sunTxt=a=>`Sun <b>${nb(a.az.toFixed(0),3,'°')}</b> azimuth, <b>${nb(a.alt.toFixed(0),2,'°')}</b> up`;
+// the canyon map's wall list; before the map data arrives it is drawn from the wall index with dashes for the numbers, so it keeps its size
+function wallRows(walls,rows){$('wbody').innerHTML=walls.map((w,k)=>{const r=rows&&rows[k];return `<tr><td><span class="num" style="background:${COLS[k%COLS.length]}">${k+1}</span><a href="${addr(w.id)}" data-wall="${w.id}"></a></td><td class="sm">${compass(w.aspect)} ${Math.round(w.aspect)}°</td><td class="n">${r&&r.sun?Math.round(r.now*100)+'%':'–'}</td><td class="n">${r?r.h.toFixed(1)+' h':'–'}</td></tr>`}).join('');
+  [...$('wbody').querySelectorAll('a')].forEach((el,k)=>el.textContent=walls[k].name)}
 mc.addEventListener('click',e=>{if(!O)return;const R=mc.getBoundingClientRect(),n=O.size,j=Math.floor((e.clientX-R.left)/R.width*n),i=Math.floor((e.clientY-R.top)/R.height*n);let best=0,bd=1e9;
   for(let di=-10;di<=10;di++)for(let dj=-10;dj<=10;dj++){const ii=i+di,jj=j+dj;if(ii<0||jj<0||ii>=n||jj>=n)continue;const k=O.wid[ii*n+jj];if(k&&di*di+dj*dj<bd){bd=di*di+dj*dj;best=k}}
   if(best)go(O.walls[best-1].id)});
 let raf=0;function update(){syncUrl();cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{if(view==='map'){drawMap();drawSlider();return}if(!W)return;const u=toUtc(st.y,st.m,st.d,st.min),a=sunPos(u,W.lat,W.lon);
-  const cs=clearSky(u,a.alt,W.base,W.tl),S=svfA(),f=litCells(a,lit);let es=0;for(let i=0;i<W.n;i++){irr[i]=eRock(cs,lit[i],S[i]);es+=irr[i]}computeDay();$('r0').innerHTML='';$('tlabel').textContent=fmtT(st.min)+(offH(st.y,st.m,st.d,st.min)===-7?' PDT':' PST');
-  if(st.mode==='energy'){let s=0;for(let i=0;i<W.n;i++)s+=energy[i];$('pct').textContent=(s/W.n/1000).toFixed(1)+' kWh/m²';$('r1').innerHTML='<b>average sun energy</b> on the rock that day, clear sky';$('r2').textContent='';$('r3').textContent=''}
-  else if(st.mode==='day'){let s=0;for(let i=0;i<W.n;i++)s+=hours[i];$('pct').textContent=(s/W.n).toFixed(1)+' h';$('r1').innerHTML='<b>average hours of direct sun</b> across the wall that day';$('r2').textContent='';$('r3').textContent=''}
-  else{$('pct').textContent=Math.round(f*100)+'% in sun';$('r0').innerHTML=a.alt>0?`<b>${Math.round(es/W.n)} W/m²</b> on the rock (wall average, clear sky)`:'';$('r1').innerHTML=a.alt>0?`Sun <b>${a.az.toFixed(0)}°</b> azimuth, <b>${a.alt.toFixed(0)}°</b> up`:'<b>Sun below the horizon</b>';
-    const facing=((a.az-W.aspect+540)%360)-180;$('r2').innerHTML=a.alt>0?`<b>${Math.abs(facing)<90?'in front of':'behind'}</b> the wall (faces ${W.aspect.toFixed(0)}°)`:'';
+  const cs=clearSky(u,a.alt,W.base,W.tl),S=svfA(),f=litCells(a,lit);let es=0;for(let i=0;i<W.n;i++){irr[i]=eRock(cs,lit[i],S[i]);es+=irr[i]}computeDay();$('tlabel').textContent=tLabel();
+  // each line has its own cell (see .read), and what varies in a line comes last or sits in a number box, so nothing slides
+  if(st.mode==='energy'){let s=0;for(let i=0;i<W.n;i++)s+=energy[i];$('pct').textContent=(s/W.n/1000).toFixed(1)+' kWh/m²';$('r0').innerHTML='<b>average sun energy</b> on the rock';$('r1').textContent='that day, for a clear sky';$('r2').textContent='';$('r3').textContent=''}
+  else if(st.mode==='day'){let s=0;for(let i=0;i<W.n;i++)s+=hours[i];$('pct').textContent=(s/W.n).toFixed(1)+' h';$('r0').innerHTML='<b>average hours of direct sun</b>';$('r1').textContent='across the wall that day';$('r2').textContent='';$('r3').textContent=''}
+  else{$('pct').innerHTML=nb(Math.round(f*100),3,'%')+' in sun';$('r0').innerHTML=a.alt>0?`<b>${nb(Math.round(es/W.n),3,' W/m²')}</b> on the rock (wall average, clear sky)`:'<b>Sun below the horizon</b>';$('r1').innerHTML=a.alt>0?sunTxt(a):'';
+    const facing=((a.az-W.aspect+540)%360)-180;$('r2').innerHTML=a.alt>0?`Wall faces ${W.aspect.toFixed(0)}°, sun <b>${Math.abs(facing)<90?'in front of it':'behind it'}</b>`:'';
     $('r3').innerHTML=a.alt>0&&f===0&&Math.abs(facing)<90?'<b>blocked by terrain</b>':''}
   const grad=(...c)=>`<i style="background:linear-gradient(90deg,${c.map(hx).join(',')})"></i>`;
   $('key').innerHTML=st.mode==='day'?'<span><i style="background:'+hx(PAL.dlo)+'"></i>no direct sun</span><span><i style="background:'+hx(PAL.dmid)+'"></i>some</span><span><i style="background:'+hx(PAL.dhi)+'"></i>most (scale tops out at the day\'s max)</span>'
     :st.mode==='energy'?`<span>${grad(PAL.dlo,PAL.dmid,PAL.dhi)}0 to ${EMAX/1000}+ kWh/m² that day (direct, sky and reflected light, clear sky)</span>`
-    :`<span>${grad(PAL.shadeLo,PAL.shade)}shade, 0–250 W/m² (sky and reflected light)</span><span>${grad(PAL.graze,PAL.direct)}direct sun, 150–900+ W/m²</span><span>${W.view?'Seen from in front. The coloured rock is the part the numbers cover; a solid line is placed closely, a soft band is a rough line, faint dots are out of sight.':'Wall seen from the creek; left and right as you face it.'}</span>`;
-  $('thNow').firstChild.nodeValue=W.view?'Sun now, whole line':'Sun now, first ~100 ft';
+    :`<span>${grad(PAL.shadeLo,PAL.shade)}shade, 0–250 W/m² (sky and reflected light)</span><span>${grad(PAL.graze,PAL.direct)}direct sun, 150–900+ W/m²</span>`;
   const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-  $('rtab').style.display=$('unp').style.display=ROUTES.length?'':'none';$('unplaced').textContent=W.unplaced?' Not placed yet: '+W.unplaced:'';$('rbody').innerHTML=ROUTES.map((r,j)=>`<tr class="${r.n==='Peyote Power'?'me':''}"><td><span class="dot">${j+1}</span>${esc(r.n)} <span class="sm">${esc(r.g)}</span></td><td class="n">${a.alt>0?Math.round(routeLit(a,r)*100)+'%<br><span class="sm">'+Math.round(routeAvg(r,irr))+' W/m²</span>':'night'}</td><td class="n">${rHours[j].toFixed(1)} h<br><span class="sm">${(rEnergy[j]/1000).toFixed(1)} kWh/m²</span></td></tr>`).join('');
+  $('unplaced').textContent=W.unplaced?' Not placed yet: '+W.unplaced:'';$('rbody').innerHTML=ROUTES.map((r,j)=>`<tr class="${r.n==='Peyote Power'?'me':''}"><td><span class="dot">${j+1}</span>${esc(r.n)} <span class="sm">${esc(r.g)}</span></td><td class="n">${a.alt>0?Math.round(routeLit(a,r)*100)+'%<br><span class="sm">'+Math.round(routeAvg(r,irr))+' W/m²</span>':'night'}</td><td class="n">${rHours[j].toFixed(1)} h<br><span class="sm">${(rEnergy[j]/1000).toFixed(1)} kWh/m²</span></td></tr>`).join('');
   drawFace();drawDay();drawSlider();drawPlan(a);drawYear()})}
 function setTime(m){st.min=Math.max(240,Math.min(1230,m));$('time').value=st.min;update()}
 $('time').addEventListener('input',e=>setTime(+e.target.value));
@@ -355,16 +378,24 @@ let timer=0;$('play').addEventListener('click',e=>{if(timer){clearInterval(timer
 const ro=new ResizeObserver(()=>update());[fc,dc,pc,yc,mc].forEach(c=>ro.observe(c));
 // --- load
 const wallStatus=()=>{$('status').textContent=''};
+// The frame of a wall page, set from the wall index before the wall's own data arrives: heading, the picture's shape,
+// the fixed sentences and as many (empty) route rows as the wall has routes. Loading then fills boxes that are already there.
+let INDEX=[];
+function frame(id){const e=INDEX.find(w=>w.id===id)||{},v=e.view,n=e.routes||0;$('h1').textContent=`${e.name||''}: sun and shade`;$('wall').value=id;
+  $('faceFig').classList.toggle('view',!!v);if(v)$('faceFig').style.setProperty('--va',v[0]+'/'+v[1]);
+  $('vnote').textContent=v?'Seen from in front. The coloured rock is the part the numbers cover; a solid line is placed closely, a soft band is a rough line, faint dots are out of sight.':'Wall seen from the creek; left and right as you face it.';
+  $('thNow').firstChild.nodeValue=v?'Sun now, whole line':'Sun now, first ~100 ft';$('rtab').style.display=$('unp').style.display=n?'':'none'}
+// a different wall is on its way: empty the numbers and pictures of the last one, keeping every box its size
+function blank(n){W=null;P=null;ROUTES=[];day=null;yImg=null;$('pct').textContent='–';for(const k of['r0','r1','r2','r3','key'])$(k).textContent='';$('sunline').innerHTML=$('dayNote').innerHTML='&nbsp;';
+  $('rbody').innerHTML='<tr><td>&nbsp;</td><td class="n">&nbsp;<br><span class="sm">&nbsp;</span></td><td class="n">&nbsp;<br><span class="sm">&nbsp;</span></td></tr>'.repeat(n);
+  $('time').style.removeProperty('--trk');$('ticks').innerHTML='';for(const c of[fc,dc,pc,yc])c.getContext('2d').clearRect(0,0,c.width,c.height)}
 async function loadWall(id){$('status').textContent='Loading terrain…';
   try{const[w,p]=await Promise.all([fetch(`/walls/${id}.json`).then(r=>r.json()),fetch(`/walls/${id}.plan.json`).then(r=>r.json())]);
   w.nx=b64(w.nx,Int8Array);w.ny=b64(w.ny,Int8Array);w.nz=b64(w.nz,Int8Array);w.px=b64(w.px,Float32Array);w.py=b64(w.py,Float32Array);
-  w.hz=b64(w.hz,Uint8Array);w.nh=360/w.hzStep;w.face=b64(w.face,Int16Array);w.year=b64(w.year,Uint8Array);w.year80=b64(w.year80,Uint8Array);w.year90=b64(w.year90,Uint8Array);for(const k of['svf','svf80','svf90'])w[k]=Float32Array.from(b64(w[k],Uint8Array),v=>v/250);w.n0=[w.nx,w.ny,w.nz];if(w.view){w.view.idx=b64(w.view.idx,Int16Array);w.view.tone=b64(w.view.tone,Uint8Array)}$('faceFig').classList.toggle('view',!!w.view);if(w.view)$('faceFig').style.setProperty('--va',w.view.w+'/'+w.view.h);W=w;applySteep();
+  w.hz=b64(w.hz,Uint8Array);w.nh=360/w.hzStep;w.face=b64(w.face,Int16Array);w.year=b64(w.year,Uint8Array);w.year80=b64(w.year80,Uint8Array);w.year90=b64(w.year90,Uint8Array);for(const k of['svf','svf80','svf90'])w[k]=Float32Array.from(b64(w[k],Uint8Array),v=>v/250);w.n0=[w.nx,w.ny,w.nz];if(w.view){w.view.idx=b64(w.view.idx,Int16Array);w.view.tone=b64(w.view.tone,Uint8Array)}if(cur!==id)return;W=w;applySteep();
   p.z=b64(p.z,Uint16Array);p.hzc=b64(p.hzc,Uint8Array);P=p;ROUTES=W.routes||[];dayKey='';
   lit=new Float32Array(W.n);irr=new Float32Array(W.n);relief=new Float32Array(W.n);for(let i=0;i<W.n;i++){const k=(W.nx[i]*-.5+W.ny[i]*.35+W.nz[i]*.55)/127;relief[i]=.62+.38*Math.max(0,k+.35)}
-  prepRoutes();prepPlan();prepYear();$('h1').textContent=`${W.name}: sun and shade`;$('wall').value=id;
-  if(!st.y){const t=new Date();st.y=t.getFullYear();st.m=t.getMonth();st.d=t.getDate();$('date').value=`${st.y}-${String(st.m+1).padStart(2,'0')}-${String(st.d).padStart(2,'0')}`;
-    const row=dayRow();let best=72;for(let s=24;s<124;s++)if(row[s]>row[best])best=s;st.min=row[best]>0?best*10:720;$('time').value=st.min}
-  wallStatus();update()}
+  prepRoutes();prepPlan();prepYear();wallStatus();update()}
  catch(err){$('status').textContent='Could not load the terrain data.';console.error(err)}}
 const pad=n=>String(n).padStart(2,'0');
 // "now" in Las Vegas time, whatever the visitor's own time zone
@@ -391,9 +422,11 @@ let urlT=0;function syncUrl(){if(!WALLS.length)return;clearTimeout(urlT);urlT=se
 function go(id){history.pushState(null,'',addr(id));route()}
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-wall]');if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();go(a.dataset.wall)});
 async function showMap(){view='map';document.body.classList.add('map');$('wall').value='map';$('h1').textContent='Pine Creek and Juniper Canyon: sun and shade, wall by wall';$('status').textContent='Loading the canyon…';
-  try{await loadOverview();initDate();$('status').textContent='Tap a wall to drill in.';update()}catch(err){$('status').textContent='Could not load the canyon map.';console.error(err)}}
+  initDate();$('tlabel').textContent=tLabel();if(!O){$('pct').textContent='–';$('r0').innerHTML='&nbsp;';wallRows(INDEX.filter(w=>!w.draft))}
+  try{await loadOverview();$('status').textContent='Tap a wall to drill in.';update()}catch(err){$('status').textContent='Could not load the canyon map.';console.error(err)}}
 const route=()=>{const id=wallFromPath();cur=id;
-  if(id){view='wall';document.body.classList.remove('map');initDate();if(!W||W.id!==id)loadWall(id);else{$('wall').value=id;$('h1').textContent=`${W.name}: sun and shade`;wallStatus();update()}scrollTo(0,0)}else showMap()};
+  if(id){view='wall';document.body.classList.remove('map');initDate();$('tlabel').textContent=tLabel();frame(id);if(!W||W.id!==id){blank((INDEX.find(w=>w.id===id)||{}).routes||0);loadWall(id)}else{wallStatus();update()}scrollTo(0,0)}else showMap();
+  document.body.classList.remove('boot')};
 $('wall').addEventListener('change',e=>go(e.target.value==='map'?'':e.target.value));
 addEventListener('popstate',()=>{readQuery();if(W){applySteep();prepYear()}dayKey='';route()});
 // A tab left open (or restored by the browser) keeps the old page; when it comes back into view, ask the server which
@@ -402,10 +435,10 @@ let ver=null,verT=0;const getVer=()=>fetch('/version.json',{cache:'no-store'}).t
 const checkVer=async()=>{if(!ver||Date.now()-verT<60e3)return;verT=Date.now();const v=await getVer();if(v&&v!==ver)location.reload()};
 getVer().then(v=>{ver=v;verT=Date.now()});
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkVer()});addEventListener('pageshow',e=>{if(e.persisted){verT=0;checkVer()}});
-fetch('/walls/index.json').then(r=>r.json()).then(list=>{WALLS=list.map(w=>w.id);$('wall').innerHTML='<option value="map">All walls (map)</option>'+(L=>{const by={};for(const w of L)(by[w.canyon||'Pine Creek Canyon']||=[]).push(w);return Object.entries(by).map(([c,ws])=>{const g=document.createElement('optgroup');g.label=c;for(const w of ws){const o=document.createElement('option');o.value=w.id;o.textContent=w.name;g.appendChild(o)}return g.outerHTML}).join('')})(list.filter(w=>!w.draft||location.pathname.replace(/\//g,'')===w.id));
+fetch('/walls/index.json').then(r=>r.json()).then(list=>{INDEX=list;WALLS=list.map(w=>w.id);$('wall').innerHTML='<option value="map">All walls (map)</option>'+(L=>{const by={};for(const w of L)(by[w.canyon||'Pine Creek Canyon']||=[]).push(w);return Object.entries(by).map(([c,ws])=>{const g=document.createElement('optgroup');g.label=c;for(const w of ws){const o=document.createElement('option');o.value=w.id;o.textContent=w.name;g.appendChild(o)}return g.outerHTML}).join('')})(list.filter(w=>!w.draft||location.pathname.replace(/\//g,'')===w.id));
   const h=location.hash.slice(1);if(h==='map'||WALLS.includes(h))history.replaceState(null,'','/'+(h==='map'?'':h)+location.search);   // old #wall links
   readQuery();route()})
- .catch(err=>{$('status').textContent='Could not load the wall list.';console.error(err)});
+ .catch(err=>{document.body.classList.remove('boot');$('status').textContent='Could not load the wall list.';console.error(err)});
 }
 </script>
 </body>
