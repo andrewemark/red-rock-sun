@@ -185,6 +185,15 @@ Done, in the order it happened. Findings: [docs/ideas/juniper-trial.md](../ideas
 - **Follow-ups created:** [area-check-tool](area-check-tool.md), [face-outline-control](face-outline-control.md),
   [juniper-photo-verify](juniper-photo-verify.md) (rewritten after the photo pass: two starts, not four).
 
+- **After finishing (same day): lines as well as starts.** The session that started this one passed on the user's
+  wish to know whether the topos show each route's line well enough to trace later. Added a column to the results
+  table from the eight overlays already looked at and the photo task's finished index
+  (`git show amark/task-topo-photos-from-trip-reports-d029fb:pipeline/photos/trip-reports.json`, which lists per
+  topo the routes drawn and whether each start is in frame; it agrees with what was seen here). Six of seven anchor
+  routes have a traceable line; Smooth Operator has no topo; Unimpeachable Groping's is cropped at the top and
+  marked approximate on the image. The photo folders are `data/photos/trip-reports/juniper/` and, for the four
+  yearly pages, `pine-creek/` with links from `juniper/`.
+
 Scope notes on the Done when boxes (all ticked; none removed):
 - *Route start:* done for all six areas. Verified on four (Ginger Buttress on both faces, Jackrabbit Buttress,
   Cloud Tower, Rainbow Wall), not verified on two (Brownstone Wall, Rose Tower), with what is missing. Photo topos
