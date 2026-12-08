@@ -8,7 +8,7 @@ kind: build         # build | explore (questions answered and findings written; 
 initiative: photo-topos       # optional: the docs/tasks/initiatives/<slug>.md this task belongs to
 created: 2026-12-08
 done:
-waiting: User decides whether to ask the author of the trip-report site Red Rock Beta links to, and asks: may route lines traced from their photo topos, or the photos themselves, be shown on the site?
+waiting: User to say whether the permission also covers showing the photos themselves, and how the author wants to be credited (lines traced from the topos are cleared, 2026-12-08).
 ---
 # Ask the trip-report site's author before showing anything traced from their topos
 
@@ -38,3 +38,9 @@ anything like that, the author should have said yes.
   from the site's author would not cover those photos.
 
 ## Work log
+### 2026-12-08
+- User: "we do have permission for those traced lines" (Ginger Cracks, Blade Runner, Unimpeachable Groping, cast from
+  the photo topos). So question (a), publishing positions and route lines derived from the topos, is answered yes.
+  Still open: (b) showing the photos themselves, (c) how to credit. Photos stay in `data/photos/` and out of the
+  deploy until (b) is answered. The "not for display" notes were removed from `pipeline/photos/*-lines.json`.
+

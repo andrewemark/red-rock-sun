@@ -66,6 +66,11 @@ Out of scope until this is live: the index, sorting and filtering, the landing p
   its routes, where the numbers are computed) and the view's framing (wider, the surroundings dimmed).
   Framing tried in the mock: camera 650 m out along the face's facing direction, level with the lower-middle of the
   face, field of view 1.75 times the face's height; that leaves two to four face-widths of rock on each side.
+- 2026-12-08 (user): permission to show lines traced from the trip-report photo topos is in hand. The photos
+  themselves and how to credit are still to be settled ([topo-photo-permission](../topo-photo-permission.md)).
+- 2026-12-08 (user asked whether the streaky steep rock needs fixing; Claude's answer): not for publishing. It is
+  how the picture looks, not what the numbers say; [true-rock-steepness](../true-rock-steepness.md) is the separate
+  question of the lidar making cliffs too gentle, which does affect summer sun hours.
 
 ## Work log
 ### 2026-12-08

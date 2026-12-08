@@ -48,7 +48,7 @@ unchanged ([mock](../ideas/ginger-buttress-mock/)).
 - `web/index.html`: `drawView()` draws the front view (other rock dim, face coloured as before, traced lines solid,
   rough lines as a soft band, hidden stretches faint, pitch marks, numbered start); routes that come with points use
   them (`Sun now, whole line`); draft walls are left out of the wall list. `pipeline/build_overview.py` skips drafts.
-  `web/.vercelignore` keeps `walls/ginger-buttress-*` out of a deploy until
+  `web/.vercelignore` keeps `walls/ginger-buttress-*` out of a deploy (at first because of
   [topo-photo-permission](topo-photo-permission.md) is answered (three lines come from the photo topos).
 - Numbers: east face 991 points, faces 87°, sun Dec 21 / Jun 21 2.7 / 7.8 h (trial's hand-tuned face 2.3 / 7.7);
   north-east face 940 points, faces 29°, 0.6 / 6.8 h (trial 0.4 / 7.6). Data 0.40 and 0.44 MB gzipped.
