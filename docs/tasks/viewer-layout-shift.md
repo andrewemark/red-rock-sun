@@ -10,6 +10,7 @@ created: 2026-12-08
 done: 2026-12-08
 waiting:            # for parked tasks: what the user needs to decide or do
 user: check
+checked: 2026-12-08
 ---
 # Stop page elements shifting when sliders move and buttons are clicked
 
@@ -227,3 +228,5 @@ arrived and pushed the page down. New Done when box.
 - Not checked: `build_walls.py` was not run after the merge (the brief said rebuild nothing; the merged file
   parses, and the `offmap` line has not been exercised by a real Calico build). At merge, a build with
   `WALLS_CONFIG=pipeline/walls_calico.json` should leave `index.json` as it is.
+
+**Checked by the owner, 2026-12-08.** Approved on the review page at 11:34 for `ccc9c5f` ("approve, pending funk wallsfix") and at 11:39 for `c9cf7bd`, no note. Merged and deployed from main on that approval.
