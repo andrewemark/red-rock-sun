@@ -52,7 +52,7 @@ button,input,select{font:inherit;font-size:16px}
 .big{font-family:var(--font-head);font-size:clamp(40px,6vw,60px);font-weight:600;color:var(--hot);line-height:1}
 .read span{color:var(--vmut);font-size:15px;white-space:nowrap}.read b{color:var(--vink);font-weight:500}
 #faceFig{width:100%;aspect-ratio:340/185;border-radius:8px;overflow:hidden;background:var(--fig-bg)}
-#faceFig.view{aspect-ratio:5/4}@media(max-width:560px){#faceFig.view{aspect-ratio:3/4}}
+#faceFig.view{aspect-ratio:var(--va,5/4);max-height:86vh}
 .key{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--vmut);font-size:13px;margin-top:10px}
 .key i{display:inline-block;width:22px;height:10px;border-radius:2px;vertical-align:middle;margin-right:6px}
 #status{color:var(--hot)}
@@ -358,7 +358,7 @@ const wallStatus=()=>{$('status').textContent=''};
 async function loadWall(id){$('status').textContent='Loading terrain…';
   try{const[w,p]=await Promise.all([fetch(`/walls/${id}.json`).then(r=>r.json()),fetch(`/walls/${id}.plan.json`).then(r=>r.json())]);
   w.nx=b64(w.nx,Int8Array);w.ny=b64(w.ny,Int8Array);w.nz=b64(w.nz,Int8Array);w.px=b64(w.px,Float32Array);w.py=b64(w.py,Float32Array);
-  w.hz=b64(w.hz,Uint8Array);w.nh=360/w.hzStep;w.face=b64(w.face,Int16Array);w.year=b64(w.year,Uint8Array);w.year80=b64(w.year80,Uint8Array);w.year90=b64(w.year90,Uint8Array);for(const k of['svf','svf80','svf90'])w[k]=Float32Array.from(b64(w[k],Uint8Array),v=>v/250);w.n0=[w.nx,w.ny,w.nz];if(w.view){w.view.idx=b64(w.view.idx,Int16Array);w.view.tone=b64(w.view.tone,Uint8Array)}$('faceFig').classList.toggle('view',!!w.view);W=w;applySteep();
+  w.hz=b64(w.hz,Uint8Array);w.nh=360/w.hzStep;w.face=b64(w.face,Int16Array);w.year=b64(w.year,Uint8Array);w.year80=b64(w.year80,Uint8Array);w.year90=b64(w.year90,Uint8Array);for(const k of['svf','svf80','svf90'])w[k]=Float32Array.from(b64(w[k],Uint8Array),v=>v/250);w.n0=[w.nx,w.ny,w.nz];if(w.view){w.view.idx=b64(w.view.idx,Int16Array);w.view.tone=b64(w.view.tone,Uint8Array)}$('faceFig').classList.toggle('view',!!w.view);if(w.view)$('faceFig').style.setProperty('--va',w.view.w+'/'+w.view.h);W=w;applySteep();
   p.z=b64(p.z,Uint16Array);p.hzc=b64(p.hzc,Uint8Array);P=p;ROUTES=W.routes||[];dayKey='';
   lit=new Float32Array(W.n);irr=new Float32Array(W.n);relief=new Float32Array(W.n);for(let i=0;i<W.n;i++){const k=(W.nx[i]*-.5+W.ny[i]*.35+W.nz[i]*.55)/127;relief[i]=.62+.38*Math.max(0,k+.35)}
   prepRoutes();prepPlan();prepYear();$('h1').textContent=`${W.name}: sun and shade`;$('wall').value=id;

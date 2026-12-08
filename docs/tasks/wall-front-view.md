@@ -60,3 +60,10 @@ unchanged ([mock](../ideas/ginger-buttress-mock/)).
 - Not done: phone layout not looked at; steep rock still streaky; the unrolled `face` raster is still built for these
   walls but unused; hours and energy modes not looked at in the view; route numbers by pitch; the page title and back
   link still say Pine Creek; `index.json` and `data/build_stats.json` now list the two drafts.
+- User: the page looks right but the surroundings are too big; frame it tighter, like the photo topos. Now the view
+  is framed on the face itself: the face's height fills 1/1.3 of the picture (`view.frame`), the picture is 600 px
+  high and its width follows the face (2.4 face-widths, `view.sides`, kept between 0.62 and 1.25 of the height), and
+  the image centre is shifted so the face sits in the middle. East face 478 × 600, north-east 372 × 600. The figure
+  on the page takes the view's shape (CSS `--va`) with a maximum height of 86 % of the window.
+- Checked on a 375 px phone screen: no sideways scrolling, figure 338 × 544, lines and marks readable. Data 0.36 and
+  0.28 MB gzipped. Sun numbers unchanged (2.7 / 7.8 h and 0.6 / 6.8 h).

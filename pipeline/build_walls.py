@@ -155,7 +155,7 @@ def select(w):
 
 # ---------- faces made from their routes, and the view from in front (walls with "from_routes")
 TO_LL = Transformer.from_crs("EPSG:26911", "EPSG:4326", always_xy=True)
-VW, VH = 640, 512                                           # size of the front view
+VH = 600                                                    # height of the front view in pixels; its width follows the face's shape
 _zs4 = None
 
 def route_line(r):
@@ -202,12 +202,12 @@ def select_routes(w):
     return dict(mask=m, rr=rr, cc=cc, dist=np.hypot(rr - row0, cc - col0), Z=Z, ax=ax, ay=ay, row0=row0, col0=col0, asp0=asp0, base=float(Z[m].min()), lines=lines)
 
 @njit(parallel=True, cache=True)
-def view_hits(z, x0, y0, C, f, rt, up, fl, asp, W, H, near):
+def view_hits(z, x0, y0, C, f, rt, up, fl, asp, cx, cy, W, H, near):
     """Per pixel of a camera view: x, y and distance of the first terrain a ray meets (nan = sky)."""
     out = np.full((H, W, 3), np.nan)
     for j in prange(H):
         for i in range(W):
-            d = f * fl + rt * ((i + 0.5) / H - 0.5 * asp) + up * (0.5 - (j + 0.5) / H); d = d / np.sqrt((d ** 2).sum())
+            d = f * fl + rt * ((i + 0.5) / H - 0.5 * asp - cx) + up * (0.5 + cy - (j + 0.5) / H); d = d / np.sqrt((d ** 2).sum())
             t = near; tp = t
             while t < 6000.0:
                 x = C[0] + d[0] * t; y = C[1] + d[1] * t; cc = int(x - x0); rr = int(y0 - y)
@@ -231,14 +231,18 @@ def front_view(w, sel, R, C, X, Y, Zc):
     b = np.radians(v.get("bearing", sel["asp0"])); D = v.get("dist", 650.0)
     Cx, Cy = cx + np.sin(b) * D, cy + np.cos(b) * D; Cam = np.array([Cx, Cy, max(zmid - 40, z[int(ly0 - Cy), int(Cx - lx0)] + 2)])
     f = np.array([cx, cy, zmid + 15]) - Cam; f /= np.linalg.norm(f); rt = np.cross(f, [0, 0, 1.0]); rt /= np.linalg.norm(rt); up = np.cross(rt, f)
-    fov = 2 * np.arctan((zhi - zlo) * v.get("frame", 2.1) / 2 / D); fl = 0.5 / np.tan(fov / 2); asp = VW / VH
-    hit = view_hits(z, lx0, ly0, Cam, f, rt, up, fl, asp, VW, VH, 25.0); ok = np.isfinite(hit[..., 0])
+    # frame it like a photo topo: the face fills most of the picture, and the picture's shape follows the face
+    q = np.stack([mx, my, mz], 1) - Cam; qz = q @ f; fu, fv = (q @ rt) / qz, (q @ up) / qz
+    fl = 1.0 / ((fv.max() - fv.min()) * v.get("frame", 1.3)); asp = float(np.clip((fu.max() - fu.min()) * v.get("sides", 2.4) * fl, 0.62, 1.25))
+    pcx, pcy = -fl * (fu.max() + fu.min()) / 2, fl * (fv.max() + fv.min()) / 2      # image-centre shift that puts the face in the middle
+    VW = int(round(VH * asp)); fov = 2 * np.arctan(0.5 / fl)
+    hit = view_hits(z, lx0, ly0, Cam, f, rt, up, fl, asp, pcx, pcy, VW, VH, 25.0); ok = np.isfinite(hit[..., 0])
     hr = np.clip((ly0 - np.where(ok, hit[..., 1], ly0 - 5)).astype(int), 0, z.shape[0] - 1); hc = np.clip((np.where(ok, hit[..., 0], lx0 + 5) - lx0).astype(int), 0, z.shape[1] - 1)
     pm = np.full(m.shape, -1, np.int32); pm[R - r0, C - c0] = np.arange(len(R)); _, ind = ndimage.distance_transform_edt(pm < 0, return_indices=True); pm = pm[ind[0], ind[1]]
     wr, wc = hr - r0, hc - c0; inw = ok & (wr >= 0) & (wc >= 0) & (wr < m.shape[0]) & (wc < m.shape[1])
     idx = np.full((VH, VW), -1, np.int32); sel_ = np.zeros((VH, VW), bool); sel_[inw] = m[wr[inw], wc[inw]]; idx[sel_] = pm[wr[sel_], wc[sel_]]
     def proj(P):
-        q = np.asarray(P, float) - Cam; zc = q @ f; return np.stack([(fl * (q @ rt) / zc + 0.5 * asp) * VH, (0.5 - fl * (q @ up) / zc) * VH], -1), np.linalg.norm(q, axis=1)
+        q = np.asarray(P, float) - Cam; zc = q @ f; return np.stack([(fl * (q @ rt) / zc + pcx + 0.5 * asp) * VH, (0.5 + pcy - fl * (q @ up) / zc) * VH], -1), np.linalg.norm(q, axis=1)
     # in the picture too: one solid piece. Keep the patches a route runs through, fill pinholes.
     mk = ndimage.binary_closing(idx >= 0, iterations=3); lab, n = ndimage.label(mk); seed = np.zeros((VH, VW), bool)
     for L in sel["lines"]:
