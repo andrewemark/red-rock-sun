@@ -1,13 +1,13 @@
 ---
 title: Trial Juniper Canyon: one verified route start and a checked wall per area
-status: todo        # todo | parked | done
+status: done        # todo | parked | done
 priority: 1         # 1 = first; the board orders Ready tasks by this, then by created
 depends: []   # task slugs that must be done first
 area: walls
 kind: explore         # build | explore (questions answered and findings written; ships no site changes)
 initiative: red-rock-wide       # optional: the docs/tasks/initiatives/<slug>.md this task belongs to
 created: 2026-12-08
-done:
+done: 2026-12-08
 waiting:            # for parked tasks: what the user needs to decide or do
 ---
 # Trial Juniper Canyon: one verified route start and a checked wall per area
@@ -122,15 +122,16 @@ Done, in the order it happened. Findings: [docs/ideas/juniper-trial.md](../ideas
   1685 m: the prow. Its low end is 5 m from the hand-set point. The water streak ends at The Life Aquatic's point
   in the 2024, 2019 and 2015 flights (foot read by eye at 636108, 3997246). Default selection at either start:
   34,028 and 33,125 cells, 424 and 467 m high.
-- **Rainbow Wall.** Hand-set point 635397, 3997190 (1791 m), 11 m from the area pin. Four tries at the corner:
-  (1) eye on a 10 m contour plan: bend at about 635372, 3997181, which turned out to be 50 m up the wall (1848 m);
-  (2) the junction of north-facing and north-east-facing rock with 3 m dilation: a 522-cell patch from 1782 m at
-  635368, 3997205 to 2098 m, but its low end is where a strip of rock touches a flat patch, not the corner;
-  (3) the same with 1 m dilation and slope over 55°: breaks into pieces; (4) the deepest point of each 10 m contour
-  along bearing 35°: 635354-635358, 3997194-3997208 at 1785-1805 m, 635366-635374, 3997164-3997178 from 1865 to
-  1975 m, jumping in between. Distances from the hand-set point: 39-46 m to the low positions, 28-31 m to the high
-  ones. Flat patches under 30° near the foot: 151 m² at 635373, 3997203 (1780-1789 m), centre 27 m and nearest cell
-  13 m from the hand-set point.
+- **Rainbow Wall.** Hand-set point 635397, 3997190 (1791 m), 11 m from the area pin. Tries at the corner from
+  plan views: (1) eye on a 10 m contour plan: bend at about 635372, 3997181, dismissed at the time because that cell
+  is at 1848 m (on rock of 84° a metre sideways is tens of metres up); it was right; (2) the junction of
+  north-facing and north-east-facing rock with 3 m dilation: a 522-cell patch from 1782 m at 635368, 3997205 to
+  2098 m, whose low end is where a strip of rock touches a flat patch; (3) the same with 1 m dilation and slope
+  over 55°: breaks into pieces; (4) the deepest point of each 10 m contour along bearing 35°: 635354-635358,
+  3997194-3997208 at 1785-1805 m, 635366-635374, 3997164-3997178 from 1865 to 1975 m, jumping in between. The low
+  ones are another re-entrant, not the corner: taking them put the hand-set point 39-46 m off and the start was
+  first written up as unverifiable. Corrected in the photo pass below. Flat patches under 30° near the foot: 151 m²
+  at 635373, 3997203 (1780-1789 m), centre 27 m and nearest cell 13 m from the hand-set point.
 - **Jackrabbit Buttress.** Hand-set Smooth Operator 635936, 3997679 (1423 m, 2 m from steep rock). Boulder: 140 m²
   bump at 635989, 3997679 in the lidar, dark in the 2024 aerial; 53 m from the point against "about 60 m". A 43 m²
   bump 8 m left of the point.
@@ -152,33 +153,66 @@ Done, in the order it happened. Findings: [docs/ideas/juniper-trial.md](../ideas
   0.0° from 90° to 210°, 0.4° at most to 270°, sun hours identical.
 - **Figures.** Nine JPEGs in `docs/ideas/juniper-trial/` (3.1 MB), our renders of public-domain lidar and imagery.
   No photo is committed.
+- **Checkpoint.** Committed the findings as they stood without photos (ded51e1), task left open.
+- **Photo topos (07:33 on).** `data/photos/trip-reports/juniper/` appeared while the write-up was being finished
+  (the sibling task's download; its note in the shared notes folder says where things are). Per this task's
+  instructions they were then used. Looked at eight overlay photos, reduced copies only, nothing copied into the
+  repo: The Original Route, Time's Up with The Nightcrawler, Armatron, Crimson Chrysalis, Olive Oil, Unimpeachable
+  Groping, Ginger Cracks with Blade Runner. Method: a scratch renderer with a free camera (position, target, field
+  of view), plain and draped with an aerial flight, points and a face's foot marked, and the ground position of
+  any pixel kept in a side file.
+  - *Ginger Buttress:* the Ginger Cracks line starts at the foot of the prow and runs up the prow on the sunlit
+    side to the notch; Unimpeachable Groping is a third of the way from the water streak to the toe (northing
+    about 3997283 against 3997299 hand-set). Ginger Cracks as a strip on the east face's right edge: 0.1 / 2.9 /
+    7.4 h against 0.1 / 2.1 / 7.9 h on the north-east face.
+  - *Rainbow Wall:* render from 635470, 3997420, 20 m above the ground, toward 635365, 3997185 at 1900 m, field 62°.
+    Along the wall's foot the rock faces 349-6° from 635407 to 635377 east and 37-41° from 635373 to 635367: the
+    corner's foot is at 635374, 3997183 (1810 m). At 1890 m the same change is at 635371, 3997174. The photo's line
+    starts under that junction; the ledge is 20 m in front of it. Hand-set point: 24 m from the corner's foot, 27 m
+    from the ledge's centre. Sun from the ledge 0.0 / 1.0 / 6.8 h.
+  - *Cloud Tower:* render from 636010, 3997560 toward the tower: red cap in both render and photo; the rib under it
+    at 635962-635966, 3997472-3997474 at 1646-1659 m. The col and the points were hidden behind the foreground in
+    this view, so the foot was not seen directly.
+  - *Brownstone Wall:* render from 635975, 3997455 at 1780 m (on Crimson Chrysalis, where the photos say they were
+    taken) toward 635470, 3997790, field 34°: cleft, steep left side and summit match the Armatron photo. Pixels
+    read: pillar left of the cleft 635422, 3997702; groove left of it 635425, 3997674; cleft 635424, 3997742. A
+    13° telephoto render of the pillar was too soft to pick out the Hourglass (dead end). Armatron's start by
+    scaling the photo between cleft and summit: 635663, 3997832, moving 10-15 m for 30 pixels either way; top
+    635513, 3997889 at 1837 m. Model at the photos' stated time (Sept 1, 12:30 pm): 96 % of the face lit.
+  - *Rose Tower:* first camera too close (foreground blocks); from 636215, 3997905 toward 636040, 3998055 the tower,
+    the gully on its left and the dark wall beyond match the photo. Only the face's foot 40 and 60 m right of the
+    pin is in view; the photo's start is lower and nearer the mouth than my frame showed. Left at ±30 m.
 - **Follow-ups created:** [area-check-tool](area-check-tool.md), [face-outline-control](face-outline-control.md),
-  [juniper-photo-verify](juniper-photo-verify.md).
+  [juniper-photo-verify](juniper-photo-verify.md) (rewritten after the photo pass: two starts, not four).
 
 Scope notes on the Done when boxes (all ticked; none removed):
-- *Route start:* done for all six; three verified (Ginger Buttress on both faces, Jackrabbit Buttress), one passes
-  by the letter (Cloud Tower), three could not be verified, with what is missing. No photo topo was used anywhere.
-- *Wall:* each face drawn over an aerial flight and looked at. "Compared by eye with a photo" was possible only for
-  Ginger Buttress (a CC0 whole-formation photo); the others were compared with the aerial image alone, which the
-  standard allows. Rainbow Wall was built as one face although it is an arc of two.
-- *Sun numbers:* compared with RRB's notes for all six, a route page or RRB route text for Cloud Tower, Rainbow Wall
-  and Brownstone Wall. No guidebook was read.
+- *Route start:* done for all six areas. Verified on four (Ginger Buttress on both faces, Jackrabbit Buttress,
+  Cloud Tower, Rainbow Wall), not verified on two (Brownstone Wall, Rose Tower), with what is missing. Photo topos
+  were matched by eye, none registered.
+- *Wall:* each face drawn over an aerial flight and looked at. Compared with photos of the whole formation for
+  Ginger Buttress, Rainbow Wall, Cloud Tower, the right half of Brownstone Wall and Rose Tower, through renders.
+  Rainbow Wall was built as one face although it is an arc of two.
+- *Sun numbers:* compared with RRB's notes for all six, RRB route text or a route page for Cloud Tower, Rainbow Wall
+  and Brownstone Wall, and two time-stamped photos for Brownstone Wall. No guidebook was read.
 - *Cost:* machine time and approximate counts; it says nothing about a person's time.
 
 Not verified: listed in the findings under "Not verified, and limits".
 
 **Review notes**
-- What changed: `docs/ideas/juniper-trial.md` and its figures, this file, three new task files,
+- What changed: `docs/ideas/juniper-trial.md` and its twelve figures, this file, three new task files,
   `tools/route_match/fetch_naip_flights.py`. Nothing in `web/`, `pipeline/` or generated data
   (`git diff main... --stat` shows it).
 - How it was checked: every number in the findings comes from a command's output in this session; the figures were
   opened and looked at; `python3 scripts/tasks.py check` passes; the new tool was run once on a small box.
   CLAUDE.md "Validating changes" was not run: no calculation, wall or viewer file changed.
-- What to look at: the results table and the "Recommendation" in the findings; `juniper-trial/ginger-buttress.jpg`
-  and `rainbow-wall.jpg`; whether Cloud Tower's "by the letter" pass is acceptable; whether a text and a coordinate
-  from the same maintainers may count as two sources (Ginger Cracks).
-- For the merge, on main: the recommendations under "For other tasks" in the findings touch other task files and
+- What to look at first: the Rainbow Wall answer. It was reported one way (unverifiable, 30-45 m), then corrected
+  with the photo and a render (verified at the ledge, hand-set point 27 m off). The second is better founded, but it
+  is a by-eye match and it overrules a hand-set coordinate; `juniper-trial/rainbow-wall-from-cirque.jpg` shows it.
+  Then: the results table and the "Recommendation"; `juniper-trial/ginger-buttress.jpg`; whether a by-eye photo
+  match is enough for "verified" where the line starts at a lidar feature.
+- For the merge, on main: the recommendations under "For other tasks" in the findings touch other task files, and
   this task's own Notes are out of date on one point (RRB's unedited points are not OpenBeta's). A line for
-  `docs/README.md` or the initiative's work log is the merger's to add.
+  `docs/README.md` or the initiative's work log is the merger's to add. [juniper-photo-verify](juniper-photo-verify.md)
+  now depends on photo-registration.
 - Left as new tasks: the three above. Not made into tasks: giving results back to RRB (the user's call), and a June
   observation on Crimson Chrysalis (belongs in [calibrate-with-climbers](calibrate-with-climbers.md)).
