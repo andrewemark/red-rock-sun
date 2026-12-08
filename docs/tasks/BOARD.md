@@ -9,7 +9,7 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-08). Don'
 
 ## In progress
 - [photo-registration](photo-registration.md) Register a photo of a wall to the lidar, so anything drawn on it lands on the rock [photo-topos](initiatives/photo-topos.md) — branch task/photo-registration, 11 commits ahead of main, 0/5 done-when ticked, last log 2026-12-08
-- [wall-front-view](wall-front-view.md) Show a wall from where climbers see it: camera views in the build and the viewer [one-area-well](initiatives/one-area-well.md) — branch task/wall-front-view, 13 commits ahead of main, 0/5 done-when ticked, last log 2026-12-08
+- [wall-front-view](wall-front-view.md) Show a wall from where climbers see it: camera views in the build and the viewer [one-area-well](initiatives/one-area-well.md) — branch task/wall-front-view, 15 commits ahead of main, 0/5 done-when ticked, last log 2026-12-08
 
 ## Ready
 - P1 [ginger-buttress-mock](ginger-buttress-mock.md) (explore) Static mock of the Ginger Buttress page: the wall from the front with sun and route lines [one-area-well](initiatives/one-area-well.md)
@@ -26,6 +26,7 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-08). Don'
 - P3 [rrb-route-import](rrb-route-import.md) Import Red Rock Beta route lists for our walls [photo-topos](initiatives/photo-topos.md)
 - P3 [rrb-sun-check](rrb-sun-check.md) Check our sun model against Red Rock Beta's exposure notes
 - P3 [verification-standard](verification-standard.md) Write the evidence standard for walls and route starts, and carry it in the data [red-rock-wide](initiatives/red-rock-wide.md)
+- P3 [viewer-layout-shift](viewer-layout-shift.md) Stop page elements shifting when sliders move and buttons are clicked
 - P3 [wall-sun-pattern-icons](wall-sun-pattern-icons.md) Sun-pattern icons in the canyon map's wall list (all day, morning, afternoon, none) [red-rock-wide](initiatives/red-rock-wide.md)
 - P4 [calibrate-with-climbers](calibrate-with-climbers.md) Check the model against what climbers report
 - P5 [region-skyline-sweep](region-skyline-sweep.md) Compute skylines for the whole region in one pass [red-rock-wide](initiatives/red-rock-wide.md)
