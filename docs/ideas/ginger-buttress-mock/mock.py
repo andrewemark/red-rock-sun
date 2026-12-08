@@ -147,6 +147,10 @@ if os.environ.get("HULL"):
         fid[m & (fid == 0)] = k + 1; FACES.append((fname, [(120, 220, 235), (235, 130, 220)][k % 2], {}))
         np.save(OUT + f"_face{k}.npy", np.argwhere(m))
     pf = np.zeros((Hpx, Wpx), np.uint8); pf[ok] = fid[rr, cc]; inface = fid[rr, cc] > 0
+    ONLY = os.environ.get("ONLY")                                         # one face's own view: only it is highlighted and only its routes are drawn
+    if ONLY:
+        ko = list(groups).index(ONLY) + 1; inface = fid[rr, cc] == ko; pf = np.where(pf == ko, pf, 0)
+        routes = [r_ for r_ in routes if r_[0] in groups[ONLY]] + [(n_, lines_by[n_], [], "", 0) for n_ in groups[ONLY] if n_ in extra]
 
 def frame(when, lines=True, label=True):
     t = pd.Timestamp(when, tz="America/Los_Angeles"); sp = pvlib.solarposition.get_solarposition(pd.DatetimeIndex([t]), 36.1110, -115.4878, altitude=1600)

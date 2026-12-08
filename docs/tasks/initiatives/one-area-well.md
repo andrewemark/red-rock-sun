@@ -61,6 +61,11 @@ Out of scope until this is live: the index, sorting and filtering, the landing p
   margin (12 m tried), and keep the rock inside it that is steeper than 50° and faces within 60° of the direction
   the routes' rock faces. The wall's numbers are then about the rock people climb, the face grows as routes are
   added, and nothing is drawn. The view shows the surrounding formation dimmed, as before.
+- 2026-12-08 (user): faces from routes is "pretty good" for the extent to highlight. The view must show extra
+  extent on each side of it so the formation can be understood. So two things per face: the highlighted rock (from
+  its routes, where the numbers are computed) and the view's framing (wider, the surroundings dimmed).
+  Framing tried in the mock: camera 650 m out along the face's facing direction, level with the lower-middle of the
+  face, field of view 1.75 times the face's height; that leaves two to four face-widths of rock on each side.
 
 ## Work log
 ### 2026-12-08
@@ -85,4 +90,6 @@ Out of scope until this is live: the index, sorting and filtering, the landing p
   plan, 1561–1792 m, facing 87°, from Unimpeachable Groping, Power Failure and The Life Aquatic; north-east face
   2,425 m², 1528–1801 m, facing 23°, from Ginger Cracks and Blade Runner. The trial's hand-tuned faces faced 67°
   and 54° (mean of their rock 72° and 43°). Sun hours for these faces not computed yet.
+- Per-face views in the mock (`face-views-east-and-northeast.jpg`, `ONLY="<face>"` on `mock.py`): each face from in
+  front, only it highlighted and only its routes drawn; the neighbouring face is dim context.
 
