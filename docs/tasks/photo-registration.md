@@ -174,3 +174,17 @@ drawn on a photo turned into a point on the rock. Solving the photo's camera doe
   on a bearing of 40° (6 px), not 60–75°. Camera set there (636668, 3997989, yaw 222.8°, pitch 21.4°, field of
   view 17.3°); the blended view now looks like the photo. Waiting for the user's remaining pairs. Not committed:
   `pipeline/photos/ginger-buttress-ug-005.json` (in progress).
+- The user picked seven pairs on `ginger-buttress-ug-005` and solved (free: position, aim, roll, zoom, image centre):
+  camera 636683, 3998076 (964 m from the buttress, bearing 38°), yaw 220.4°, pitch 10.1°, roll -1.8°, field of view
+  16.8°, image centre +0.04, +0.60. Pairs 8.4 px (1.7 m) root mean square.
+  **Leave-one-out** (solve without each pair, see where it lands): 0.7–5.1 m, 3.2 m root mean square. That is the
+  first held-out error for any photo here.
+- Caution: the vertical image-centre shift is at its limit (0.6 of the image height) with a pitch of 10°. Pitch and
+  that shift trade off for a long lens, so the picture fits, but the number says the solve wants more freedom or
+  more pairs; widen the limit or add pairs before relying on this camera far from the pairs.
+- Check not used in the solve: Unimpeachable Groping's hand-set start is 4.1 m from the cast line (8.1 m from its
+  foot, which lands at 636114, 3997307, 1582 m). Cast line 129 points, 192 m, to 1757 m, against 223 m of rope: the
+  top of the photo's line is short of the route's top, and the photo itself calls its line approximate.
+  Saved in `pipeline/photos/ginger-buttress-ug-005-lines.json`.
+- Mock with both traced lines: `docs/ideas/ginger-buttress-mock/slices-traced-gc-ug-mar20-0930.jpg`
+  (`TRACED='{"route name": "file.json"}'` on `mock.py`).

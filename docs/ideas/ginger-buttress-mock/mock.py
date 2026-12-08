@@ -124,6 +124,8 @@ for name, mode in [("Ginger Cracks", "prow"), ("Unimpeachable Groping", "fall"),
         ln = np.vstack([ln[:k], [[bx, by, zat(bx, by)]], follow(bx, by, 1e9, "fall")[1:]])
     else: ln = follow(sx, sy, 1e9, mode)
     if mode == 'prow' and os.environ.get('GCLINE'): ln = np.array(json.load(open(os.environ['GCLINE'])))
+    tr = json.loads(os.environ.get('TRACED', '{}'))                      # route name -> json file of x, y, elevation points cast from a registered photo
+    if name in tr: ln = np.array(json.load(open(tr[name])))
     ln = cut(smooth(ln), sum(pl)); routes.append((name, ln, ticks(ln, pl), climbs[name]["grade"].get("yds"), len(pl)))
     print(name, "start", round(sx), round(sy), "pitches", pl, "elev", round(ln[0, 2]), "to", round(ln[-1, 2]), "top at", ln[-1, :2].round(0))
 json.dump({n: l.tolist() for n, l, *_ in routes}, open(OUT + "_lines.json", "w"))
