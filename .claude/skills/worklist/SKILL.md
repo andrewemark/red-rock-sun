@@ -94,7 +94,7 @@ the photo topos"), pick from `next -i <slug>` and follow the order in its Plan.
 The user says so either in the conversation or by pressing Approve on the review page, which means "merge it and
 deploy it": the board then shows the task as `APPROVED by the user`. Close the task out in one go, without asking
 again: merge, checks, board, daily log, deploy if the task changed anything the site serves (run `scripts/deploy.sh` in the main checkout, never in a
-worktree: only the main checkout is linked to the site's Vercel project; look at the live page afterwards), then remove the worktree and branch. End your turn with one line
+worktree: only the main checkout is linked to the site's Vercel project; look at the live page afterwards). End your turn with one line
 that states it plainly: merged at which commit, deployed or not and when, anything left open. The coordinator
 reads that line. An approval holds only for the commit it was given on. If it carries a note, the note is a
 condition or a request: read it, do what it asks first, and if that changes the branch the task goes back to
