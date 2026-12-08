@@ -42,12 +42,11 @@ body.boot #top .wrap{visibility:hidden}
 .seg{display:inline-flex;border:1px solid var(--edge);border-radius:10px;overflow:hidden}
 .seg button{background:transparent;color:var(--vmut);border:0;padding:0 14px;min-height:44px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--pressed);color:var(--vink)}
-/* front page (body.home): every wall under its canyon, a filter box, and sun bars (share of that day's daylight in direct sun) */
+/* front page (body.home): every wall under its canyon, a filter box, and a sun dial per wall (share of the day's daylight in direct sun) */
 body.home :is(.wallonly,.nothome),body:not(.home) .homeonly{display:none!important}
 .find{display:block;width:min(100%,26em);background:var(--field);color:var(--vink);border:1px solid var(--edge);border-radius:8px;padding:8px 12px;min-height:44px;margin:4px 0 6px}.find::placeholder{color:var(--vmut)}
-.wt.ht{max-width:640px}.wt.ht th:nth-child(2){width:86px}.wt.ht th:nth-child(3){width:112px}.ht td:nth-child(3){white-space:nowrap}.wt.ht .grp td{padding:26px 6px 8px;font-family:var(--font-head);font-size:24px;line-height:1.1;border-bottom-color:var(--edge)}.wt.ht .grp a{font-family:var(--font-ui);font-size:15px;margin-left:12px}
-.bars{display:inline-flex;align-items:flex-end;gap:2px;height:16px;vertical-align:-2px;margin-right:8px}.bars i{width:5px;border-radius:1px;background:var(--edge)}.bars i.on{background:var(--hot)}
-.bars i:nth-child(1){height:4px}.bars i:nth-child(2){height:8px}.bars i:nth-child(3){height:12px}.bars i:nth-child(4){height:16px}
+.wt.ht{max-width:640px}.wt.ht th:nth-child(2){width:86px}.wt.ht th:nth-child(3){width:124px}.ht td:nth-child(3){white-space:nowrap}.wt.ht .grp td{padding:26px 6px 8px;font-family:var(--font-head);font-size:24px;line-height:1.1;border-bottom-color:var(--edge)}.wt.ht .grp a{font-family:var(--font-ui);font-size:15px;margin-left:12px}
+.dial{width:22px;height:22px;vertical-align:-6px;margin-right:8px}.dial .r{stroke:var(--edge);stroke-width:2;stroke-linecap:round}.dial .c{fill:var(--edge)}.dial .on{stroke:var(--hot)}.dial .c.on{fill:var(--hot);stroke:none}
 .play{background:var(--sun);color:var(--play-ink);border:0;border-radius:10px;min-height:44px;min-width:6.4em;padding:0 16px;font-weight:600;cursor:pointer}
 .slider{display:flex;align-items:center;gap:12px;margin-bottom:10px}
 .slider .trk{position:relative;flex:1;display:flex}@media(max-width:600px){.slider{flex-wrap:wrap;gap:2px 12px}.slider .trk{flex-basis:100%}}
@@ -90,12 +89,12 @@ body.map .wallonly,body:not(.map) .maponly{display:none!important}
 #mapFig canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
 .wl{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;background:var(--label-bg);color:var(--label-ink);border:1px solid var(--label-edge);border-radius:999px;padding:3px 10px 3px 8px;font:500 13px/1.2 Barlow,system-ui,sans-serif;white-space:nowrap;cursor:pointer;min-height:30px}
 .wl:hover,.wl:focus-visible{border-color:var(--hot)}.wl i{width:9px;height:9px;border-radius:50%;flex:none}.wl b{color:var(--hot);font-weight:600;min-width:2.5em;text-align:right}
-.wt{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed}.wt th:nth-child(2){width:86px}.wt th:nth-child(3){width:70px}.wt th:nth-child(4){width:72px}.wt td,.wt th{padding:9px 6px;border-bottom:1px solid var(--pressed);text-align:left}.wt th{color:var(--vmut);font-weight:500;font-size:13px}
+.wt{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed}.wt th:nth-child(2){width:86px}.wt th:nth-child(3){width:78px}.wt th:nth-child(4){width:72px}.wt td,.wt th{padding:9px 6px;border-bottom:1px solid var(--pressed);text-align:left}.wt th{color:var(--vmut);font-weight:500;font-size:13px}
 .wt .num{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;color:var(--c-mark-ink);font-size:12px;font-weight:600;margin-right:8px}
 .wt td.n{text-align:right;white-space:nowrap}.wt a{color:var(--vink);text-decoration:none;font-weight:500}.wt a:hover{color:var(--hot)}.wt .sm{color:var(--vmut);font-size:13px}
-.rt{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px;table-layout:fixed}.rt th:nth-child(2){width:112px}.rt th:nth-child(3){width:100px}.rt td,.rt th{padding:7px 8px;border-bottom:1px solid var(--pressed);text-align:left}
+.rt{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px;table-layout:fixed}.rt th:nth-child(2){width:126px}.rt th:nth-child(3){width:100px}.rt td,.rt th{padding:7px 8px;border-bottom:1px solid var(--pressed);text-align:left}
 .rt th{color:var(--vmut);font-weight:500;font-size:13px}.rt td.n{text-align:right;white-space:nowrap}.rt .dot{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--hot);color:var(--c-mark-ink);font-weight:600;font-size:13px;margin-right:8px}
-.rt tr.me td{background:var(--field)}.rt .sm{color:var(--vmut);font-size:13px}@media(max-width:600px){.rt{font-size:14px}.rt th:nth-child(2){width:84px}.rt th:nth-child(3){width:90px}}
+.rt tr.me td{background:var(--field)}.rt .sm{color:var(--vmut);font-size:13px}@media(max-width:600px){.rt{font-size:14px}.rt th:nth-child(2){width:108px}.rt th:nth-child(3){width:90px}}
 .tip{position:relative;display:inline-block;cursor:help;color:var(--hot)}.tip.star{font-weight:600;padding:0 6px;margin-left:2px}.tip.note{border-bottom:1px dotted currentColor;color:var(--vmut)}.tipbox{display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:5;width:max-content;max-width:min(320px,80vw);background:var(--field);color:var(--vink);border:1px solid var(--edge);border-radius:8px;padding:8px 10px;font-size:13px;font-weight:400;line-height:1.45;text-align:left;white-space:normal;box-shadow:0 4px 14px #0008}.tip:hover .tipbox,.tip:focus .tipbox,.tip.open .tipbox{display:block}
 .notes{display:flex;flex-wrap:wrap;gap:6px 18px}.tip.note.lt{color:var(--mut)}.more{font-size:13px;margin:10px 0 0}
 .unp{color:var(--vmut);font-size:13px;margin:10px 0 0;max-width:80ch}
@@ -119,15 +118,15 @@ body.map .wallonly,body:not(.map) .maponly{display:none!important}
   <p class="sunline wallonly" id="sunline">&nbsp;</p>
   <div class="read nothome"><div class="big" id="pct">–</div><span id="r0"></span><span id="r1"></span><span id="r2"></span><span id="r3"></span></div>
   <div class="homeonly"><input class="find" id="find" type="search" placeholder="Brass Wall, Juniper…" aria-label="Filter walls by name or canyon" autocomplete="off">
-    <p class="unp" style="margin:0 0 4px">Bars show how much of that day's daylight the wall spends in direct sun, for a clear sky. Tap a wall for its sun through the day, or a canyon for its map.</p>
-    <table class="wt ht"><thead><tr><th>Wall</th><th>Faces</th><th>Sun that day</th></tr></thead><tbody id="hbody"></tbody></table></div>
+    <p class="unp" style="margin:0 0 4px">The sun shows how much of the daylight on <span class="dL"></span> the wall spends in direct sun, for a clear sky: the more rays lit, the more of the day. Tap a wall for its sun through the day, or a canyon for its map.</p>
+    <table class="wt ht"><thead><tr><th>Wall</th><th>Faces</th><th>Sun on <span class="dS"></span></th></tr></thead><tbody id="hbody"></tbody></table></div>
   <div class="mapgrid maponly"><div id="mapFig"><canvas id="map" aria-label="Map with walls outlined"></canvas><div id="labels"></div></div>
-    <div><p class="unp" style="margin:0 0 12px">Sun now = share of the wall in direct sun. Tap a wall on the map or in the list for its face view, day curve and year calendar.</p>
-    <table class="wt"><thead><tr><th>Wall</th><th>Faces</th><th class="n">Sun now</th><th class="n">That day</th></tr></thead><tbody id="wbody"></tbody></table></div></div>
+    <div><p class="unp" style="margin:0 0 12px">Sun at <span class="tS nb"></span> = share of the wall in direct sun then. Tap a wall on the map or in the list for its face view, day curve and year calendar.</p>
+    <table class="wt"><thead><tr><th>Wall</th><th>Faces</th><th class="n">Sun at<br><span class="tS nb"></span></th><th class="n">All of<br><span class="dS nb"></span></th></tr></thead><tbody id="wbody"></tbody></table></div></div>
   <div class="fig wallonly" id="faceFig"><canvas id="face"></canvas></div>
   <div class="key wallonly" id="key"></div>
   <p class="vnote wallonly" id="vnote">&nbsp;</p>
-  <table class="rt wallonly" id="rtab"><thead><tr><th>Route start<span class="tip star" tabindex="0" role="button" aria-label="About route positions">*<span class="tipbox" role="tooltip">Route positions are approximate: expect them to be off by 30&nbsp;ft or so.</span></span></th><th class="n" id="thNow">Sun now, first ~100 ft</th><th class="n">Sun that day</th></tr></thead><tbody id="rbody"></tbody></table>
+  <table class="rt wallonly" id="rtab"><thead><tr><th>Route start<span class="tip star" tabindex="0" role="button" aria-label="About route positions">*<span class="tipbox" role="tooltip">Route positions are approximate: expect them to be off by 30&nbsp;ft or so.</span></span></th><th class="n"><span class="nb">Sun at <span class="tS"></span></span><br><span class="nb" id="thWhat">first ~100 ft</span></th><th class="n">Sun on <span class="dS"></span></th></tr></thead><tbody id="rbody"></tbody></table>
   <p class="unp notes wallonly" id="unp"><span class="tip note" tabindex="0" role="button">* Route positions are approximate<span class="tipbox" role="tooltip">Route positions are approximate: expect them to be off by 30&nbsp;ft or so.<span id="unplaced"></span></span></span><span class="tip note" tabindex="0" role="button">* What W/m² and kWh/m² mean<span class="tipbox" role="tooltip">W/m² is how strongly the sun is hitting the rock at the chosen time; kWh/m² is the total over the day. Both count direct sun, light from the sky and light reflected off the canyon, for a clear sky. For scale, rock facing a midday summer sun gets about 1,000&nbsp;W/m²; a full day of that would be about 8&nbsp;kWh/m².</span></span></p>
 </div></section>
 
@@ -282,7 +281,7 @@ function drawDay(){if(!W||!day)return;const dpr=devicePixelRatio||1,Wd=dc.client
   g.strokeStyle=ink;g.lineWidth=1.5;g.setLineDash([5,4]);g.beginPath();for(let s=24;s<126;s++)g.lineTo(X(s*10),Yp(day.share[s]));g.stroke();g.setLineDash([]);
   g.lineWidth=1.5;g.beginPath();g.moveTo(X(st.min),t);g.lineTo(X(st.min),Hd-b);g.stroke();
   let hrs=0,wh=0;for(let s=24;s<126;s++){hrs+=day.share[s]/6;wh+=(day.dir[s]+day.sky[s])/6}
-  $('dayNote').innerHTML=`This date: ${nb((wh/1000).toFixed(1),4,' kWh/m²')} in all, ${nb(hrs.toFixed(1),4,' h')} of direct sun.`}
+  $('dayNote').innerHTML=`${dLong()}: ${nb((wh/1000).toFixed(1),4,' kWh/m²')} in all, ${nb(hrs.toFixed(1),4,' h')} of direct sun.`}
 dc.addEventListener('click',e=>{const R=dc.getBoundingClientRect(),l=DL,r=DR;setTime(Math.round((240+(e.clientX-R.left-l)/(R.width-l-r)*990)/5)*5)});
 // --- plan view
 const pc=$('plan');let hill=null,zf=null,wallPx=null;
@@ -368,28 +367,33 @@ const TAG='<span class="tag">Rough draft</span>',esc=t=>String(t).replace(/[&<>"
 function listRows(rows){const ws=O?O.walls:INDEX.filter(w=>w.canyon===curC&&!w.draft);
   $('wbody').innerHTML=ws.map((w,k)=>{const r=rows&&rows[k];return `<tr><td><span class="num" style="background:${COLS[k%COLS.length]}">${k+1}</span><a href="${addr(w.key)}" data-wall="${w.key}">${esc(w.name)}</a>${w.rough?TAG:''}</td><td class="sm">${compass(w.aspect)} ${Math.round(w.aspect)}°</td><td class="n">${r&&r.sun?Math.round(r.now*100)+'%':'–'}</td><td class="n">${r?r.h.toFixed(1)+' h':'–'}</td></tr>`}).join('')}
 // The front page: every wall under its canyon, filtered by the box above it. Sun that day = the wall's hours of direct sun (wall average, from
-// the wall index's `sun`: hours x10 per day of the year) as a share of that day's daylight, drawn as 0 to 4 bars, with the hours beside them.
-const BARS=[.05,.25,.5,.75],BARTXT=['almost no sun','sun for a small part of the day','sun for under half the day','sun for over half the day','sun for most of the day'];
+// the wall index's `sun`: hours x10 per day of the year) as a share of that day's daylight, drawn as a sun with 0 to 8 rays lit (sunDial), with the hours beside them.
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],dShort=()=>MON[st.m]+' '+st.d,dLong=()=>dShort()+', '+st.y;
+// the chosen date and time in words wherever the page says which moment its numbers are for (.dS "Dec 8", .dL "Dec 8, 2026", .tS "1:00 pm")
+function dateWords(){document.querySelectorAll('.dS').forEach(e=>e.textContent=dShort());document.querySelectorAll('.dL').forEach(e=>e.textContent=dLong());document.querySelectorAll('.tS').forEach(e=>e.textContent=fmtT(st.min))}
+// a small sun as a dial: 8 rays, lit clockwise from the top, one per eighth of the day's daylight the wall is in direct sun (none under 5 %)
+function sunDial(share){const n=share<.05?0:Math.max(1,Math.min(8,Math.round(share*8)));let r='';for(let k=0;k<8;k++){const a=k*Math.PI/4,x=Math.sin(a),y=-Math.cos(a);r+=`<line class="r${k<n?' on':''}" x1="${(x*6.4).toFixed(2)}" y1="${(y*6.4).toFixed(2)}" x2="${(x*9.6).toFixed(2)}" y2="${(y*9.6).toFixed(2)}"/>`}
+  return `<svg class="dial" viewBox="-11 -11 22 22" role="img" aria-label="in direct sun for about ${Math.round(share*100)}% of the daylight"><circle class="c${n?' on':''}" r="3.8"/>${r}</svg>`}
 function drawHome(){const di=doy(st.y,st.m,st.d),q=$('find').value.trim().toLowerCase();let light=0;for(let s=0;s<144;s++)if(sunPos(toUtc(st.y,st.m,st.d,s*10),HERE.lat,HERE.lon).alt>0)light+=1/6;
   let html='';for(const c of CANYONS){const all=INDEX.filter(w=>w.canyon===c.id&&!w.draft),ws=c.name.toLowerCase().includes(q)?all:all.filter(w=>w.name.toLowerCase().includes(q));if(!ws.length)continue;
-    html+=`<tr class="grp"><td colspan="3"><b>${esc(c.name)}</b><a href="${addr(c.id)}" data-wall="${c.id}">Map →</a></td></tr>`+ws.map(w=>{const h=w.sun?w.sun[di]/10:null,n=h===null?0:BARS.filter(t=>h/light>=t).length;
-      return `<tr><td><a href="${addr(w.key)}" data-wall="${w.key}">${esc(w.name)}</a>${w.rough?TAG:''}</td><td class="sm">${compass(w.aspect)} ${Math.round(w.aspect)}°</td><td>${h===null?'–':`<span class="bars" role="img" aria-label="${BARTXT[n]}">${[1,2,3,4].map(k=>`<i${k<=n?' class="on"':''}></i>`).join('')}</span><span class="sm">${h.toFixed(1)} h</span>`}</td></tr>`}).join('')}
+    html+=`<tr class="grp"><td colspan="3"><b>${esc(c.name)}</b><a href="${addr(c.id)}" data-wall="${c.id}">Map →</a></td></tr>`+ws.map(w=>{const h=w.sun?w.sun[di]/10:null;
+      return `<tr><td><a href="${addr(w.key)}" data-wall="${w.key}">${esc(w.name)}</a>${w.rough?TAG:''}</td><td class="sm">${compass(w.aspect)} ${Math.round(w.aspect)}°</td><td>${h===null?'–':`${sunDial(light?h/light:0)}<span class="sm">${h.toFixed(1)} h</span>`}</td></tr>`}).join('')}
   $('hbody').innerHTML=html||'<tr><td colspan="3" class="sm">No wall or canyon with that name.</td></tr>'}
 $('find').addEventListener('input',()=>drawHome());
 mc.addEventListener('click',e=>{if(!O)return;const R=mc.getBoundingClientRect(),n=O.size,j=Math.floor((e.clientX-R.left)/R.width*n),i=Math.floor((e.clientY-R.top)/R.height*n);let best=0,bd=1e9;
   for(let di=-10;di<=10;di++)for(let dj=-10;dj<=10;dj++){const ii=i+di,jj=j+dj;if(ii<0||jj<0||ii>=n||jj>=n)continue;const k=O.wid[ii*n+jj];if(k&&di*di+dj*dj<bd){bd=di*di+dj*dj;best=k}}
   if(best)go(O.walls[best-1].key)});
-let raf=0;function update(){syncUrl();cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{if(view==='home'){drawHome();return}if(view==='map'){drawMap();drawSlider();return}if(!W)return;const u=toUtc(st.y,st.m,st.d,st.min),a=sunPos(u,W.lat,W.lon);
+let raf=0;function update(){syncUrl();dateWords();cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{if(view==='home'){drawHome();return}if(view==='map'){drawMap();drawSlider();return}if(!W)return;const u=toUtc(st.y,st.m,st.d,st.min),a=sunPos(u,W.lat,W.lon);
   const cs=clearSky(u,a.alt,W.base,W.tl),S=svfA(),f=litCells(a,lit);let es=0;for(let i=0;i<W.n;i++){irr[i]=eRock(cs,lit[i],S[i]);es+=irr[i]}computeDay();$('tlabel').textContent=tLabel();
   // each line has its own cell (see .read), and what varies in a line comes last or sits in a number box, so nothing slides
-  if(st.mode==='energy'){let s=0;for(let i=0;i<W.n;i++)s+=energy[i];$('pct').textContent=(s/W.n/1000).toFixed(1)+' kWh/m²';$('r0').innerHTML='<b>average sun energy</b> on the rock';$('r1').textContent='that day, for a clear sky';$('r2').textContent='';$('r3').textContent=''}
-  else if(st.mode==='day'){let s=0;for(let i=0;i<W.n;i++)s+=hours[i];$('pct').textContent=(s/W.n).toFixed(1)+' h';$('r0').innerHTML='<b>average hours of direct sun</b>';$('r1').textContent='across the wall that day';$('r2').textContent='';$('r3').textContent=''}
+  if(st.mode==='energy'){let s=0;for(let i=0;i<W.n;i++)s+=energy[i];$('pct').textContent=(s/W.n/1000).toFixed(1)+' kWh/m²';$('r0').innerHTML='<b>average sun energy</b> on the rock';$('r1').textContent='on '+dLong()+', for a clear sky';$('r2').textContent='';$('r3').textContent=''}
+  else if(st.mode==='day'){let s=0;for(let i=0;i<W.n;i++)s+=hours[i];$('pct').textContent=(s/W.n).toFixed(1)+' h';$('r0').innerHTML='<b>average hours of direct sun</b>';$('r1').textContent='across the wall on '+dLong();$('r2').textContent='';$('r3').textContent=''}
   else{$('pct').innerHTML=nb(Math.round(f*100),3,'%')+' in sun';$('r0').innerHTML=a.alt>0?`<b>${nb(Math.round(es/W.n),3,' W/m²')}</b> on the rock (wall average, clear sky)`:'<b>Sun below the horizon</b>';$('r1').innerHTML=a.alt>0?sunTxt(a):'';
     const facing=((a.az-W.aspect+540)%360)-180;$('r2').innerHTML=a.alt>0?`Wall faces ${W.aspect.toFixed(0)}°, sun <b>${Math.abs(facing)<90?'in front of it':'behind it'}</b>`:'';
     $('r3').innerHTML=a.alt>0&&f===0&&Math.abs(facing)<90?'<b>blocked by terrain</b>':''}
   const grad=(...c)=>`<i style="background:linear-gradient(90deg,${c.map(hx).join(',')})"></i>`;
   $('key').innerHTML=st.mode==='day'?'<span><i style="background:'+hx(PAL.dlo)+'"></i>no direct sun</span><span><i style="background:'+hx(PAL.dmid)+'"></i>some</span><span><i style="background:'+hx(PAL.dhi)+'"></i>most (scale tops out at the day\'s max)</span>'
-    :st.mode==='energy'?`<span>${grad(PAL.dlo,PAL.dmid,PAL.dhi)}0 to ${EMAX/1000}+ kWh/m² that day (direct, sky and reflected light, clear sky)</span>`
+    :st.mode==='energy'?`<span>${grad(PAL.dlo,PAL.dmid,PAL.dhi)}0 to ${EMAX/1000}+ kWh/m² on ${dLong()} (direct, sky and reflected light, clear sky)</span>`
     :`<span>${grad(PAL.shadeLo,PAL.shade)}shade, 0–250 W/m² (sky and reflected light)</span><span>${grad(PAL.graze,PAL.direct)}direct sun, 150–900+ W/m²</span>`;
   $('unplaced').textContent=W.unplaced?' Not placed yet: '+W.unplaced:'';$('rbody').innerHTML=ROUTES.map((r,j)=>`<tr class="${r.n==='Peyote Power'?'me':''}"><td><span class="dot">${j+1}</span>${esc(r.n)} <span class="sm">${esc(r.g)}</span></td><td class="n">${a.alt>0?Math.round(routeLit(a,r)*100)+'%<br><span class="sm">'+Math.round(routeAvg(r,irr))+' W/m²</span>':'night'}</td><td class="n">${rHours[j].toFixed(1)} h<br><span class="sm">${(rEnergy[j]/1000).toFixed(1)} kWh/m²</span></td></tr>`).join('');
   drawFace();drawDay();drawSlider();drawPlan(a);drawYear()})}
@@ -417,7 +421,7 @@ let INDEX=[];
 function frame(id){const e=INDEX.find(w=>w.key===id)||{},v=e.view,n=e.routes||0,c=id.split('/')[0];$('h1').textContent=`${e.name||''}: sun and shade`;$('wall').value=id;BACK(c,(CANYONS.find(x=>x.id===c)||{}).name||'All walls');
   $('rough').hidden=!e.rough;$('faceFig').classList.toggle('view',!!v);if(v)$('faceFig').style.setProperty('--va',v[0]+'/'+v[1]);
   $('vnote').textContent=v?'Seen from in front. The coloured rock is the part the numbers cover; a solid line is placed closely, a soft band is a rough line, faint dots are out of sight.':'Wall seen from the creek; left and right as you face it.';
-  $('thNow').firstChild.nodeValue=v?'Sun now, whole line':'Sun now, first ~100 ft';$('rtab').style.display=$('unp').style.display=n?'':'none'}
+  $('thWhat').textContent=v?'whole line':'first ~100 ft';$('rtab').style.display=$('unp').style.display=n?'':'none'}
 // a different wall is on its way: empty the numbers and pictures of the last one, keeping every box its size
 function blank(n){W=null;P=null;ROUTES=[];day=null;yImg=null;$('pct').textContent='–';for(const k of['r0','r1','r2','r3','key'])$(k).textContent='';$('sunline').innerHTML=$('dayNote').innerHTML='&nbsp;';
   $('rbody').innerHTML='<tr><td>&nbsp;</td><td class="n">&nbsp;<br><span class="sm">&nbsp;</span></td><td class="n">&nbsp;<br><span class="sm">&nbsp;</span></td></tr>'.repeat(n);
