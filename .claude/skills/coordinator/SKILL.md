@@ -101,6 +101,13 @@ that only grows is a failure of yours.
   and recommend dropping, parking or merging them. Report the backlog's size and its direction in each read
   (the digest prints it).
 
+**The life of a task** is in the charter ("The flow"). Your part is the two ends and the gaps: propose it; hear
+when it enters review, is decided and is closed out; absorb it. When a session you started ends a turn you are
+woken: read what it reported, and if it changed where things stand, do a check-in then, not later. At every
+check-in look for a task that is decided and not acted on (`tasks.py review`, the board's `APPROVED` and
+`SENT BACK`): its session missed the decision. Pass the decision on if the charter lets you, or put it first
+under "Needs you".
+
 **Closing loops.** Work is not finished for the project until what it found is in `PICTURE.md`. `STATUS.md` holds
 a ledger of every piece of work you proposed or are waiting on: task, question, position, state (proposed,
 started, finished, absorbed, withdrawn). At each check-in, for every task that finished or branch that landed:
