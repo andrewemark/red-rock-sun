@@ -151,7 +151,8 @@ def rproj(P):
 
 def solve():
     P = np.array([[q["X"], q["Y"], q["Z"]] for q in S["pairs"]]); px = np.array([[q["px"], q["py"]] for q in S["pairs"]]); n = len(P)
-    free = [0, 1, 2, 3, 4, 5] + ([6, 7] if n >= 6 else []) + ([8] if n >= 8 else [])   # few pairs: keep the image centre and eye height fixed
+    # the fewer the pairs, the less is solved: 2 = aim and zoom, 3 = + roll, 4 = + position, 6 = + image centre, 8 = + eye height
+    free = [2, 3, 5] + ([4] if n >= 3 else []) + ([0, 1] if n >= 4 else []) + ([6, 7] if n >= 6 else []) + ([8] if n >= 8 else []); free.sort()
     lo = np.array([-1e9, -1e9, -720, -30, -12, 4, -0.6, -0.6, 0.5]); hi = np.array([1e9, 1e9, 720, 89, 12, 110, 0.6, 0.6, 80])
     def res(q, base):
         p = np.array(base, float); p[free] = q
@@ -161,7 +162,8 @@ def solve():
     best = None; rng = np.random.default_rng(0); c0 = np.array(S["cam"], float)
     for k in range(14 if USE_SKY else 40):                                                    # several starts: the fit has more than one valley
         b = c0.copy()
-        if k: b[0] += rng.normal(0, 120); b[1] += rng.normal(0, 120); b[5] = float(np.clip(b[5] * np.exp(rng.normal(0, 0.3)), 6, 100))
+        if k and 0 in free: b[0] += rng.normal(0, 120); b[1] += rng.normal(0, 120)
+        if k: b[5] = float(np.clip(b[5] * np.exp(rng.normal(0, 0.3)), 6, 100))
         if k:                                                              # aim the start at the middle of the points
             v = P.mean(0) - np.array([b[0], b[1], ground(b[0], b[1]) + b[8]]); b[2] = np.degrees(np.arctan2(v[0], v[1])) % 360; b[3] = np.degrees(np.arctan2(v[2], np.hypot(v[0], v[1])))
         try: r = optimize.least_squares(res, b[free], args=(b,), bounds=(lo[free], hi[free]), loss="soft_l1", f_scale=15.0, x_scale=np.array([20, 20, 2, 2, 1, 3, 0.03, 0.03, 2])[free], max_nfev=120 if USE_SKY else 400)
@@ -204,13 +206,13 @@ button.q{background:#3a302a;color:#f1e6d6}#nav button{padding:4px 8px;margin-lef
 <span id=nav title="Move the lidar camera by hand">Lidar camera:
 <button class=q data-n='{"yaw":-1}'>◀</button><button class=q data-n='{"yaw":1}'>▶</button><button class=q data-n='{"pitch":1}'>▲</button><button class=q data-n='{"pitch":-1}'>▼</button>
 <button class=q data-n='{"zoom":0.85}'>zoom in</button><button class=q data-n='{"zoom":1.18}'>zoom out</button>
-<button class=q data-n='{"step":100}'>closer</button><button class=q data-n='{"step":-100}'>farther</button><button class=q data-n='{"side":-100}'>left</button><button class=q data-n='{"side":100}'>right</button></span>
+<button class=q data-n='{"step":100}'>closer</button><button class=q data-n='{"step":-100}'>farther</button><button class=q data-n='{"orbit":-8}' title="Swing the camera round the wall to the left (clockwise seen from above)">⟲ round left</button><button class=q data-n='{"orbit":8}' title="Swing the camera round the wall to the right">round right ⟳</button></span>
 <button class=q id=undo>Undo last</button><button id=solve disabled>Solve camera</button></div>
 <div id=main><div class=pane><canvas id=cp></canvas><div class=tag>Photo</div></div>
 <div class=pane><canvas id=cr></canvas><div class=tag>Lidar, from the current camera</div></div>
 <div id=side><p>Click a feature on one side, then the same feature on the other. Scroll to zoom, drag to move.
-Six or more pairs, spread across the frame and at different depths: summit notches, pillar tops, the foot of a
-corner, big boulders. Then <b>Solve camera</b>.</p><div id=res></div><table id=list></table></div></div>
+Start with two or three sure ones and <b>Solve camera</b>: the lidar view tightens onto the photo and the next
+ones get easier. Aim for ten, spread across the frame and at different depths.</p><div id=res></div><table id=list></table></div></div>
 <script>
 const $=id=>document.getElementById(id);let st=null,pend={},imgP=new Image(),imgR=new Image(),imgE=new Image(),imgM=new Image();
 const V={p:{c:$('cp'),s:1,x:0,y:0,img:imgP},r:{c:$('cr'),s:1,x:0,y:0,img:imgR}};
@@ -226,8 +228,8 @@ function draw(){for(const k of['p','r']){const v=V[k],c=v.c,d=devicePixelRatio||
   for(const[x,y,n]of pts){const X=v.x+x*v.s,Y=v.y+y*v.s;g.lineWidth=3;g.strokeStyle='#000';g.beginPath();g.arc(X,Y,7,0,7);g.stroke();g.lineWidth=1.5;g.strokeStyle=n=='?'?'#ff0':'#6f6';g.beginPath();g.arc(X,Y,7,0,7);g.moveTo(X-11,Y);g.lineTo(X+11,Y);g.moveTo(X,Y-11);g.lineTo(X,Y+11);g.stroke();
     g.font='bold 13px system-ui';g.lineWidth=3;g.strokeStyle='#000';g.strokeText(n,X+10,Y-9);g.fillStyle=n=='?'?'#ff0':'#6f6';g.fillText(n,X+10,Y-9)}}
   list()}
-function list(){if(!st)return;$('solve').disabled=st.pairs.length<4;const e=st.err;
-  $('res').innerHTML=e&&e.px.length==st.pairs.length?`<p>Fit: <b>${e.rms_px.toFixed(1)} px</b>, about <b>${e.rms_m.toFixed(1)} m</b> on the rock (root mean square over the pairs).${e.sky_px!=null?` Skyline: <b>${e.sky_px.toFixed(0)} px</b> mean over ${e.sky_cols} columns.`:''}</p>`:(st.pairs.length<6?`<p>${st.pairs.length} pair(s). Six or more for a full solve.</p>`:'<p>Pairs changed: solve again.</p>');
+function list(){if(!st)return;$('solve').disabled=st.pairs.length<2;const e=st.err;
+  $('res').innerHTML=e&&e.px.length==st.pairs.length?`<p>Fit: <b>${e.rms_px.toFixed(1)} px</b>, about <b>${e.rms_m.toFixed(1)} m</b> on the rock (root mean square over the pairs).${e.sky_px!=null?` Skyline: <b>${e.sky_px.toFixed(0)} px</b> mean over ${e.sky_cols} columns.`:''}</p>`:(st.pairs.length<6?`<p>${st.pairs.length} pair(s). Solve works from two: aim and zoom first, the position from four, everything from eight.</p>`:'<p>Pairs changed: solve again.</p>');
   $('list').innerHTML=st.pairs.map((q,i)=>`<tr><td>${i+1}</td><td>${Math.round(q.Z)} m</td><td class="${e&&e.px[i]>25?'bad':''}">${e&&e.px.length==st.pairs.length?e.px[i].toFixed(0)+' px / '+e.m[i].toFixed(1)+' m':''}</td><td><button class=q onclick="del(${i})">×</button></td></tr>`).join('')}
 async function api(path,body){const r=await fetch(path,{method:body?'POST':'GET',body:body?JSON.stringify(body):undefined});return r.json()}
 async function load(first){st=await api('/state');$('ttl').textContent=st.id;imgR.src='/render.jpg?plain='+($('plain').checked?1:0)+'&v='+st.ver;imgE.src='/edges.png?v='+st.ver;imgM.src='/match.jpg?v='+st.ver;if(first)imgP.src='/photo';draw()}
@@ -278,9 +280,14 @@ class H(BaseHTTPRequestHandler):
                 c = S["cam"]; a = np.radians(c[2]); step = float(body.get("step", 0)) ; side = float(body.get("side", 0))
                 c[0] += np.sin(a) * step + np.cos(a) * side; c[1] += np.cos(a) * step - np.sin(a) * side
                 c[2] = (c[2] + float(body.get("yaw", 0))) % 360; c[3] = float(np.clip(c[3] + float(body.get("pitch", 0)), -30, 89)); c[5] = float(np.clip(c[5] * float(body.get("zoom", 1)), 4, 110))
+                if body.get("orbit"):                                      # swing the camera round the wall, keeping it in view
+                    piv = np.mean([[q["X"], q["Y"]] for q in S["pairs"]], 0) if S["pairs"] else np.array([c[0] + np.sin(a) * 1000, c[1] + np.cos(a) * 1000])
+                    o = np.radians(float(body["orbit"])); dx, dy = c[0] - piv[0], c[1] - piv[1]
+                    nx, ny = piv[0] + dx * np.cos(o) + dy * np.sin(o), piv[1] - dx * np.sin(o) + dy * np.cos(o)
+                    if X0 + 30 < nx < X0 + z.shape[1] - 30 and Y0 - z.shape[0] + 30 < ny < Y0 - 30: c[0], c[1] = float(nx), float(ny); c[2] = (c[2] + float(body["orbit"])) % 360
                 S["err"] = None; redraw(); save(); self.send(dict(ok=True))
             elif self.path == "/solve":
-                if len(S["pairs"]) < 4: self.send(dict(error="Four pairs at least; six or more for a full solve."))
+                if len(S["pairs"]) < 2: self.send(dict(error="Two pairs at least."))
                 else: solve(); self.send(dict(ok=True))
             else: self.send_response(404); self.end_headers()
 

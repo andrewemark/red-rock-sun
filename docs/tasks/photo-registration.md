@@ -165,3 +165,12 @@ drawn on a photo turned into a point on the rock. Solving the photo's camera doe
 - Lessons: a skyline alone fits a wrong camera; cropped photos need the image-centre terms; read a control point's
   height from the ray's hit point, not the grid cell; ignore the first 25 m in front of the camera; six pairs is too
   few (ten plus the skyline worked); check the solver by moving the position on a grid.
+- Second photo, `juniper/red-rocks-2024/005` (Unimpeachable Groping; id `ginger-buttress-ug-005`, launch entry
+  `pick-ug`, port 8012). No sky in it, so no skyline fit. My first guesses (1.4–1.5 km east to north-east) left the
+  lidar view too unlike the photo for the user to match features: three pairs after several tries. Added to the page:
+  buttons to turn, tilt, zoom, move and swing the lidar camera round the wall; solving from two pairs up (2 = aim and
+  zoom, 3 = + roll, 4 = + position, 6 = + image centre, 8 = + eye height); plain shading outside the aerial image.
+- With the user's three pairs, a grid of positions (aim, roll and zoom fitted at each) put the camera about 900 m out
+  on a bearing of 40° (6 px), not 60–75°. Camera set there (636668, 3997989, yaw 222.8°, pitch 21.4°, field of
+  view 17.3°); the blended view now looks like the photo. Waiting for the user's remaining pairs. Not committed:
+  `pipeline/photos/ginger-buttress-ug-005.json` (in progress).
