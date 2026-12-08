@@ -101,12 +101,11 @@ and then their images; look at every image and write the index; say per area whi
 
 **Looking at every image, and the index**
 - Every image was looked at: contact sheets of each page (24 or 40 thumbnails a sheet, made in scratch space with
-  Pillow), then every overlay and every whole-wall photo of the two canyons at 1000 px or more. Images of other
-  canyons on the yearly pages (Black Velvet, Oak Creek, Mt. Wilson, Icebox, Calico) were judged from thumbnails
-  only, and the index says so.
-- `pipeline/photos/trip-reports.json` (182 KB): per page its address, folder, the folders that link to it and the
+  Pillow), then every overlay and every whole-wall photo of the two canyons at 1000 px or more, and the overlays of
+  other canyons on the yearly pages (Black Velvet, Oak Creek, Mt. Wilson, Icebox, Calico) at 640 px.
+- `pipeline/photos/trip-reports.json` (187 KB): per page its address, folder, the folders that link to it and the
   Red Rock Beta routes that link to the page; per image the file name, a kind, canyon, area, routes, `whole_wall`,
-  `skyline`, `lines`, and one line on what it shows. Kinds: 48 `topo` (route line drawn; 44 distinct files, 30 of
+  `skyline`, `lines`, and one line on what it shows; per topo also `start_in_frame` (see "Starts and lines" below). Kinds: 48 `topo` (route line drawn; 44 distinct files, 30 of
   them of Pine Creek or Juniper), 23 `wall` (no lines), 24 `base`, 5 `map` (GPS track or descent on a map), 64
   `approach`, 340 `pitch`, 94 `other`, 41 `site` (the site's own advert and icons that sit inside the page body).
   An `areas` section at the top carries the per-area verdict below, with `best` and `also` pointing at images.
@@ -171,7 +170,32 @@ Brains, Sour Mash and Epinephrine (Black Velvet), Levitation 29 and two Solar Sl
   that a camera solve has been tried. Steep upward views may solve badly.
 - Which face of a formation a photo shows was read from the image's own labels and the page, not checked against
   the lidar. The three unnamed Pine Creek walls were not looked for in `community-pillar/029`.
-- Whether the round-up pages' other-canyon overlays show the whole wall was judged from thumbnails.
+**Starts and lines, per route** (added after a note relayed from the user the same day)
+- The user pointed at the 2018 round-up page as the model of what is wanted, and said what the topos are for:
+  identifying route starts, and route lines up the wall. That page was already fetched and indexed (17 images, 12
+  of them topos, for four canyons).
+- So each topo in the index now says exactly which routes have a line drawn (`routes`) and, per route, whether the
+  start of the line can be seen (`start_in_frame`): `yes` (lower end in frame and in the clear, on the ground or on
+  the ledge the route starts from), `hidden` (behind trees), `no` (cut off by the frame), `upper` (the line begins
+  where another route on the photo ends), `far` (in frame but too distant to place within about 20 m).
+- Counts over the 44 distinct topo files, a route counted once per photo it is drawn on: 40 yes, 7 far, 5 upper,
+  3 hidden, 3 no.
+- Juniper: every route with a line has its start in the clear on at least one photo (Armatron, Sweet Thin, Time's
+  Up, The Nightcrawler, Myster Z, Geronimo, Cloud Tower, Crimson Chrysalis, Ginger Cracks on three photos,
+  Unimpeachable Groping, Olive Oil, Bird Hunter Buttress on two, The Original Route), except Blade Runner, which
+  starts from the top of Ginger Cracks.
+- Pine Creek: in the clear for Birdland, Mushroom People, Rogue Fungus, Enterprise, Challenger, Adventure Punks
+  (only on the very foreshortened photo; behind trees on the wider one), Honeycomb Chimney, Community Pillar, Y2K
+  and Drifting. Not for any route on Dark Shadows Wall (Dark Shadows: distant or behind trees; Peyote Power: off
+  the bottom edge; Risky Business: behind leaves), nor for Cat in the Hat (distant). No Laughing Matter,
+  Alternative Facts and Shifting Narratives start from the route below them.
+- Topos of other canyons on the shared pages are indexed the same way, with their area: after looking at them
+  larger, eight entries were corrected (Epinephrine's first pitch is out of view; Refried Brains' photo does not
+  reach the top of the wall; two Mt. Wilson photos carry two routes, not one; Sour Mash, La Cierta Edad and the
+  close Adventure Punks photo do reach the skyline).
+- For lines up the wall: every topo marks the belays, and most print pitch lengths beside them, so a traced line
+  comes with its pitch breaks. Lines the images themselves call approximate: Dark Shadows (full), Unimpeachable
+  Groping, Risky Business, and the Mt. Wilson routes.
 
 **Review notes**
 - Changed: `tools/fetch_topo_photos.py` (new), `pipeline/photos/trip-reports.json` (new), this file, and a new
