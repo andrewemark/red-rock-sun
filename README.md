@@ -49,7 +49,7 @@ First time on a machine: `nix develop -c npx --yes vercel@68.7.0 login`, then
 
 ## Addresses
 
-`/` is the front page (every wall under its canyon, a name filter, and sun bars for the chosen date), `/<canyon>` a canyon's map with
+`/` is the front page (every wall under its canyon, a name filter, and a sun dial per wall for the chosen date), `/<canyon>` a canyon's map with
 its own walls (`/pine-creek`, `/juniper`, `/calico-basin`), `/<canyon>/<wall-id>` a wall,
 and `/how-it-works` the method page (`web/vercel.json` rewrites one- and two-word paths to `index.html`; locally `scripts/serve.py` does the same). The query holds the moment and settings, and updates as you use the page:
 `date=YYYY-MM-DD`, `time=HH:MM` (Las Vegas time), `view=hours|energy` (wall
@@ -140,7 +140,7 @@ Walls made from their routes (`from_routes` in the canyon's file) also carry `ca
 `web/walls/index.json` is `{region, lat, lon, canyons, walls}` (`lat`/`lon`: where the front page works out the day's length): `canyons` is `[{id, name}]` in the order the site lists them, and `walls` has one
 row per face in configuration order: `canyon` (id), `area` (id), `id`, `name aspect n`, `routes` (how many routes the face's file has),
 `view` (`[w, h]` of the front view, when there is one), `sun` (uint8 [365]: hours of direct sun ×10, wall average, per day of the
-typical year: the row sums of `year`; the front page's sun bars are this over the day's daylight hours, cut at 5, 25, 50 and 75 %), plus `rough` where it applies. `<canyon>/<id>` is the face's address and the
+typical year: the row sums of `year`; the front page's sun dial lights one of its 8 rays per eighth of the day's daylight hours this covers, none under 5 %), plus `rough` where it applies. `<canyon>/<id>` is the face's address and the
 path of its files. The viewer lays a wall page out from its row (picture shape, route rows, rough-draft banner), draws the front page from the
 rows alone, and draws a map page's wall list before the larger files arrive. Rows with
 `draft: true` are left out of the wall list and the maps (none at present). `rough: true` (on a wall in the config, its

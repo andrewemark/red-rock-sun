@@ -31,8 +31,8 @@ skip it if the file is missing). What it is: `/Users/andrewmark/local-projects/r
 - `web/sun.js` is the readable sun code (`sunPos`, `clearSky`); `web/index.html` inlines a minified copy. Change both,
   then run `python tests/check_sun.py` (position < 0.05°, clear-sky < 10 W/m²; it tests sun.js only, so also diff
   the inline copy's output, see docs/implementation-log/2026-12-08.md).
-- The front page's sun bars (`drawHome` in index.html: `sun` hours from `index.json` over the day's daylight, cut at 5/25/50/75 %) are
-  described in `web/how-it-works.html` ("The bars on the front page") and README (`index.json`); change the three together.
+- The front page's sun dial (`sunDial`/`drawHome` in index.html: `sun` hours from `index.json` over the day's daylight, one ray per
+  eighth, none under 5 %) is described in `web/how-it-works.html` ("The small sun beside each wall") and README (`index.json`); change the three together.
 - The W/m² formula (direct + DHI × svf + albedo × GHI × (1 − svf)) exists in `day_energy()` in build_walls.py and
   `eRock` in index.html; keep them the same.
 - Data format in README "web/walls/<canyon>/<id>.json" must match `build_walls.py` output and `loadWall()` in index.html;
@@ -78,7 +78,7 @@ skip it if the file is missing). What it is: `/Users/andrewmark/local-projects/r
    A restructuring that should not change numbers: every `web/walls/<canyon>/<id>.json` and `.plan.json` must come out byte-identical (`git status` clean after a rebuild).
 3. `python pipeline/overview_map.py` (Pine Creek's terrain square; `overview_map.py calico-basin 400` for another canyon's), then look at
    data/overview.png: each colour must sit on the named face.
-4. `python3 scripts/serve.py`, load the front page (`/`: every wall by canyon, with sun bars; Dark Shadows should show 9.3 h on Jun 21
+4. `python3 scripts/serve.py`, load the front page (`/`: every wall by canyon, with a sun dial each; Dark Shadows should show 9.3 h on Jun 21
    and 0.1 h on Dec 21), a canyon's map (`/calico-basin`),
    `/pine-creek/dark-shadows` and one other wall, and the old addresses `/dark-shadows` and `#dark-shadows` (both must end up at
    `/pine-creek/dark-shadows` with the query kept); no console errors, and the address keeps up as you move the slider.

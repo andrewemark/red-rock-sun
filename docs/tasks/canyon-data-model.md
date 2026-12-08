@@ -353,4 +353,15 @@ Accepted along the way (owner, 2026-12-08, in the conversation, before building)
   area text is very small compared to the rows below it." The headings were 13 px (a rule meant for them lost to
   the map list's). Now 24 px in the heading face, above 15 px rows, with more room above each group. The phone
   picture in the evidence is from before this change.
+- After the merge and deploy, owner in the conversation: "Can we do some kind of dial indicator that looks more
+  sun-like instead of the service bars? Also, wherever it says "that day" can we put at least the month and day?"
+  - The bars became a small sun used as a dial (`sunDial` in `web/index.html`): 8 rays, lit clockwise from the top,
+    one per eighth of the day's daylight the wall is in direct sun, none under 5 %. Same number behind it (`sun`
+    in `index.json` over daylight hours); the hours stay beside it. Dec 8: Brass Wall 6.6 h lights 5 rays,
+    Mescalito East 1.3 h lights 1, Dark Shadows 0.1 h none.
+  - "That day" is replaced by the chosen date everywhere: column headings read "Sun on Dec 8" (front page and
+    route table) and "Dec 8" (map list); sentences carry the year ("on Sep 30, 2026, for a clear sky", the colour
+    key, and the line under the day chart, which said "This date:").
+  - `web/how-it-works.html`, README and CLAUDE.md reworded from bars to the dial. Checked on port 8001 at desktop
+    width, no console errors; phone width not looked at for this change.
 
