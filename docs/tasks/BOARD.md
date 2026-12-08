@@ -4,14 +4,14 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-08). Don'
 
 ## Initiatives
 - [one-area-well](initiatives/one-area-well.md) One area done well: Ginger Buttress as a topo with live sun — 3/3 done
-- [photo-topos](initiatives/photo-topos.md) Walls and routes placed from photos — 1/12 done, 1 in progress, 2 ready, 5 blocked, 3 waiting on the user; next: world-anchored-routes
+- [photo-topos](initiatives/photo-topos.md) Walls and routes placed from photos — 1/12 done, 3 ready, 5 blocked, 3 waiting on the user; next: photo-registration
 - [red-rock-wide](initiatives/red-rock-wide.md) All of Red Rock: canyons, verified walls, and finding a wall or route by its sun — 2/17 done, 5 ready, 9 blocked, 1 waiting on the user; next: area-check-tool
 
 ## In progress
-- [photo-registration](photo-registration.md) Register a photo of a wall to the lidar, so anything drawn on it lands on the rock [photo-topos](initiatives/photo-topos.md) — branch task/photo-registration, 0 commits ahead of main, 0/5 done-when ticked, last log 2026-12-08
 - [true-rock-steepness](true-rock-steepness.md) Get rock steepness right (lidar makes cliffs look too gentle) — branch task/true-rock-steepness, 0 commits ahead of main, 0/5 done-when ticked
 
 ## Ready
+- P1 [photo-registration](photo-registration.md) Register a photo of a wall to the lidar, so anything drawn on it lands on the rock [photo-topos](initiatives/photo-topos.md)
 - P1 [world-anchored-routes](world-anchored-routes.md) Store route positions on the ground, not as distance from the wall anchor [photo-topos](initiatives/photo-topos.md)
 - P2 [area-check-tool](area-check-tool.md) One command that draws an area's maps and measures its sources [red-rock-wide](initiatives/red-rock-wide.md)
 - P2 [energy-on-canyon-map](energy-on-canyon-map.md) Show sun strength and daily energy on the canyon map

@@ -41,3 +41,4 @@ good, before anything else is added.
   page by page during the session; routes shown are the five with a hand-set start checked in the Juniper trial.
   The "procedure for the next area" is the photo-registration task's "Where this stands" plus this log, not yet a
   written how-to.
+- Deployed 2026-12-08, version `3f073ac5f865`; live pages checked (see the day log). Source wording removed from the site at the user's request before the deploy (CLAUDE.md, "Never on the site").
