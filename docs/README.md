@@ -9,7 +9,7 @@ Coming back to the project? Read this page, then run `python3 scripts/tasks.py` 
 | [tasks/](tasks/README.md) | **The feature list.** One file per feature: why, done-when checklist, notes, its own work log. [BOARD.md](tasks/BOARD.md) is the snapshot | on every task branch |
 | [tasks/initiatives/](tasks/README.md#initiatives-a-large-feature-made-of-several-tasks) | **Large features** that group several tasks: goal, outcomes, order, cross-task decisions | on main, at each merge |
 | [implementation-log/](implementation-log/README.md) | **What landed on main, day by day:** merges, deploys, decisions, procedures worth repeating | on main |
-| [ideas/](ideas/) | Longer design notes that tasks link to | when thinking ahead |
+| [ideas/](ideas/) | Longer design notes that tasks link to; [prior-art.md](ideas/prior-art.md) lists similar tools | when thinking ahead |
 | [../web/how-it-works.html](../web/how-it-works.html) | The public method page (`/how-it-works`): method, limits, checks, data | whenever a calculation changes |
 | [HOW_IT_WORKS.md](HOW_IT_WORKS.md) | Engineer tour, held uncommitted (see task `how-it-works-md`) | |
 

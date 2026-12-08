@@ -2,7 +2,7 @@
 
   python3 scripts/tasks.py              board: in progress, awaiting review, ready (in order), blocked, parked, done
   python3 scripts/tasks.py next [-i initiative]   the top ready task (unclaimed, dependencies done)
-  python3 scripts/tasks.py new <slug> "Title" [-p 2] [-d slug,slug] [-a area] [-i initiative]
+  python3 scripts/tasks.py new <slug> "Title" [-p 2] [-d slug,slug] [-a area] [-i initiative] [-k explore]
   python3 scripts/tasks.py initiative            initiatives with progress
   python3 scripts/tasks.py initiative <slug>     one initiative's tasks by state
   python3 scripts/tasks.py initiative new <slug> "Title" [-p 2]
@@ -25,6 +25,7 @@ TASKS = "docs/tasks"
 INITS = TASKS + "/initiatives"
 STATUSES = ("todo", "parked", "done")
 INIT_STATUSES = ("active", "parked", "done")
+KINDS = ("build", "explore")          # explore: answer questions and write findings; ships no site changes
 SLUG = r"[a-z0-9]+(-[a-z0-9]+)*"
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -148,6 +149,7 @@ def init_line(p, md=False):
 def line(t, sec, md=False):
     name = f"[{t['slug']}]({t['slug']}.md)" if md else t["slug"]
     s = f"{name} {t.get('title', '')}"
+    if t.get("kind") == "explore": s = s.replace(name + " ", name + " (explore) ", 1)
     if t.get("initiative") and not md: s += f" [{t['initiative']}]"
     elif t.get("initiative"): s += f" [{t['initiative']}](initiatives/{t['initiative']}.md)"
     if sec == "Ready": s = f"P{t['priority']} " + s
@@ -187,6 +189,7 @@ status: todo        # todo | parked | done
 priority: {p}         # 1 = first; the board orders Ready tasks by this, then by created
 depends: [{deps}]   # task slugs that must be done first
 area: {area}
+kind: {kind}         # build | explore (questions answered and findings written; ships no site changes)
 initiative: {init}       # optional: the docs/tasks/initiatives/<slug>.md this task belongs to
 created: {today}
 done:
@@ -252,6 +255,7 @@ def check(tasks, inits=None):
     for s, t in tasks.items():
         if t.get("initiative") and t["initiative"] not in inits: bad.append(f"{s}: unknown initiative {t['initiative']}")
         if not re.fullmatch(SLUG, s): bad.append(f"{s}: slug must be lowercase words joined by -")
+        if (t.get("kind") or "build") not in KINDS: bad.append(f"{s}: kind must be one of {KINDS}")
         if t.get("status") not in STATUSES: bad.append(f"{s}: status must be one of {STATUSES}")
         if not t.get("title"): bad.append(f"{s}: missing title")
         for d in t["depends"]:
@@ -267,7 +271,7 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     cmd = a[0] if a else "board"
     if cmd == "new":
-        if len(a) < 3: sys.exit('usage: tasks.py new <slug> "Title" [-p N] [-d a,b] [-a area] [-i initiative]')
+        if len(a) < 3: sys.exit('usage: tasks.py new <slug> "Title" [-p N] [-d a,b] [-a area] [-i initiative] [-k explore]')
         slug, title = a[1], a[2]; opt = dict(zip(a[3::2], a[4::2]))
         path = os.path.join(HERE, TASKS, slug + ".md")
         if os.path.exists(path): sys.exit(f"{path} exists")
@@ -275,7 +279,8 @@ if __name__ == "__main__":
         if opt.get("-i") and not os.path.exists(os.path.join(HERE, INITS, opt["-i"] + ".md")):
             sys.exit(f"no initiative {opt['-i']}: create it with tasks.py initiative new")
         open(path, "w").write(TEMPLATE.format(title=title, p=opt.get("-p", 3), deps=", ".join(opt.get("-d", "").split(",")).strip(", "),
-                                              area=opt.get("-a", ""), init=opt.get("-i", ""), today=datetime.date.today()))
+                                              area=opt.get("-a", ""), init=opt.get("-i", ""), kind=opt.get("-k", "build"),
+                                              today=datetime.date.today()))
         print(f"wrote {os.path.relpath(path, HERE)}: fill in Why and Done when")
     elif cmd == "check":
         tasks = {s: {"slug": s, **parse(t)} for s, t in local_files(TASKS).items()}

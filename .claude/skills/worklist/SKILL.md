@@ -88,9 +88,19 @@ When a request needs several tasks (more than one branch, or parts that land in 
 The initiative file is edited on main only. On merge of one of its tasks: tick the initiative's boxes that became
 true, add a work log line (task, commit), and revise the Plan if the work showed it was wrong.
 
+## Exploratory tasks
+
+A task with `kind: explore` (board shows `(explore)`) answers questions instead of shipping a change. Read
+"Exploratory tasks" in docs/tasks/README.md. In short: work through the Done when questions in order, write the answers
+with evidence (numbers, example records, images) in the findings file the task names under `docs/ideas/`, keep the
+trail in the work log, leave `web/`, `pipeline/`, `walls.json` and generated data alone, and finish with a
+recommendation plus new follow-up task files. Show the user anything surprising early rather than at the end:
+explorations change plans. Being thorough matters more than being fast here; check claims against the data rather
+than one page.
+
 ## Add a task
 
-`python3 scripts/tasks.py new <slug> "Title" -p <1-5> [-d dep-slug,…] [-a area] [-i initiative]`, then fill in Why (the problem for
+`python3 scripts/tasks.py new <slug> "Title" -p <1-5> [-d dep-slug,…] [-a area] [-i initiative] [-k explore]`, then fill in Why (the problem for
 someone using the site) and Done when (checkable outcomes, not steps). Use `status: parked` with a `waiting:` line for
 things only the user can do. Adding task files is fine on any branch; on main, refresh the board.
 

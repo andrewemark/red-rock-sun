@@ -25,6 +25,7 @@ status: todo        # todo | parked | done
 priority: 2         # 1 = first; Ready tasks are ordered by this, then by created
 depends: [other-slug]
 area: sun-model     # sun-model, viewer, routes, pipeline, deploy, docs, tests, validation
+kind: build         # build (default) | explore: answers questions, writes findings, ships no site changes
 initiative: photo-topos   # optional: the initiative this task is part of
 created: 2026-12-08
 done:               # date it was finished
@@ -63,6 +64,22 @@ An initiative is never claimed or branched: its tasks are. Its file is edited on
 it merges, tick the initiative's boxes that became true and add a line to its work log. It is `done` when its Done when
 boxes are ticked and every task in it is done (`tasks.py check` enforces the second). A task belongs to at most one
 initiative; small standalone tasks have none.
+
+## Exploratory tasks (`kind: explore`)
+
+For "go and find out" work: a new data source, a method to try, a question to answer before planning the build.
+The board marks them `(explore)`. Same branch, claim and review flow as any task, but:
+
+- **Why** says what decision the findings feed. **Done when** is a list of questions, each answered (or "can't tell,
+  because…") in the findings, plus a recommendation and the follow-up tasks it implies.
+- **Findings** go in `docs/ideas/<topic>.md` (so build tasks can link them); the work log keeps the trail: what was
+  tried, commands, numbers, dead ends.
+- **No site changes:** don't touch `web/`, `pipeline/`, `walls.json` or generated data. Throwaway code goes in the
+  session's scratch space; a tool worth keeping goes in `tools/` with a usage line.
+- Downloaded data stays in a gitignored folder under `data/`; note its source and licence in the findings.
+- Finish by creating the follow-up build tasks (`tasks.py new … -i <initiative>`). Changes the findings imply for
+  other existing tasks go in the findings as recommendations; they are applied on main at merge (a branch only edits
+  its own task file).
 
 ## Lifecycle
 
