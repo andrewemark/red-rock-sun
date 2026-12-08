@@ -4,8 +4,37 @@
     {
       "name": "viewer",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["scripts/serve.py", "8000"],
+      "runtimeArgs": [
+        "scripts/serve.py",
+        "8000"
+      ],
       "port": 8000
+    },
+    {
+      "name": "pick",
+      "runtimeExecutable": ".venv/bin/python",
+      "runtimeArgs": [
+        "tools/route_match/pick.py",
+        "data/photos/trip-reports/pine-creek/red-rocks-2018/007_route-overlay-blade-runner.jpg",
+        "ginger-buttress-007",
+        "8011",
+        "--cam",
+        "636280.2,3997758.5,203.15,32.03,1.28,24.33,0.041,0.059"
+      ],
+      "port": 8011
+    },
+    {
+      "name": "pick-ug",
+      "runtimeExecutable": ".venv/bin/python",
+      "runtimeArgs": [
+        "tools/route_match/pick.py",
+        "data/photos/trip-reports/juniper/red-rocks-2024/005_overlay-unimpeachable-groping.jpg",
+        "ginger-buttress-ug-005",
+        "8012",
+        "--cam",
+        "637534,3997708,255,16.5,0,18"
+      ],
+      "port": 8012
     }
   ]
 }

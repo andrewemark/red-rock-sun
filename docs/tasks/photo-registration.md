@@ -45,3 +45,163 @@ drawn on a photo turned into a point on the rock. Solving the photo's camera doe
   [juniper-photo-verify](juniper-photo-verify.md) waits on this task.
 
 ## Work log
+### 2026-12-08
+- Started on main, uncommitted, from the one-area-well session. `tools/route_match/register.py` written: `solve` fits
+  a ground-level camera (position, yaw, pitch, roll, field of view) to the photo's skyline, optionally with control
+  points; `check` draws the photo beside the lidar render with both skylines; `line` picks the red route line off
+  the photo and casts it onto the lidar.
+- Result so far: not registered. Tried on Ginger Buttress photos `pine-creek/red-rocks-2018/009` and `007`.
+  - Skyline alone is not enough. It fits to 0.9–1.9 % of image height and still gives a wrong camera: on 009 the
+    route line landed 130–200 m from Ginger Cracks' and Blade Runner's hand-set points.
+  - 007 with two control points (line's foot = Ginger Cracks' hand-set start, belay 5 = Blade Runner's hand-set
+    start): both fit to 1 px, but The Life Aquatic's point, left out as a check, projects about 170 px from the
+    foot of the water streak. With the streak's foot as a third control point the three cannot be fitted together
+    (8, 62 and 241 px off on a 1796 px photo). Either the streak pixel was picked wrongly or the camera model (on the
+    ground, eye height) is wrong for this photo.
+  - All solves put the photographer north-north-east of the buttress (bearing about 25–30°), 300–400 m out.
+- Next: control points picked properly (6+, on a draped render beside the photo, spread over the frame), which is
+  what this task's Done when asks for; keep the skyline as a check, not as the fit.
+- Later the same day: `007` (Ginger Buttress, whole formation) now has a camera that holds up by eye.
+  - Method that worked: on a grid of ground positions, fit direction, roll and field of view to control points at
+    each position, then rank positions by control error plus skyline error. `check` now drapes an aerial flight
+    (`check <photo> <cam> <out> juniper_2024`) and saves the hit map, which is what made features recognisable.
+  - Camera: 636270, 3997650 (ground 1365 m), 380 m from the buttress on a bearing of 29°, looking 206° and 35° up,
+    27° vertical field of view. Four control points fit to 20 px on a 1796 px photo (about 4 m on the rock);
+    skyline 3.3 % of image height. A search out to bearing 110° found nothing better.
+  - Control points: Ginger Cracks' hand-set start at the line's foot, Blade Runner's hand-set start at belay 5, and
+    the top and bottom of the water streak (positions read off a draped render). The earlier failure was my
+    mistake: The Life Aquatic starts below the ledge system, not at the streak's foot on the slab.
+  - Ginger Cracks' line cast from the photo: from 1572 m upward it lands on the buttress, tops out at 636058,
+    3997283, 1798 m, and is a median 7.5 m (max 11.5 m) from the mock's edge-following line. Below 1572 m the photo's
+    line falls on foreground rock in the lidar, so pitch 1 is not placed from this photo.
+  - Not done: check points left out of the solve (none yet, so no measured error in metres); the grid search is a
+    scratch script, not yet a mode of `register.py`; a lens-distortion term; photo `009`; Unimpeachable Groping.
+  - Weak spots: two control points are the hand-set starts this was meant to verify, and the streak points were
+    picked on a render from a nearby viewpoint. Treat the line as traced to roughly ±10 m, not verified.
+- User looked at a shadow-free comparison of that camera: not aligned (upper wall and skyline clearly off). Correct.
+- Refit letting the image centre move (the photo looks cropped from a page layout, so the lens axis is not the
+  middle of the image) and scoring control points and skyline together over a fan of positions (scratch `fit2.py`).
+  Best: camera 636280, 3997759 (bearing 24°, 480 m), yaw 203.2°, pitch 32.0°, roll 1.3°, vertical field of view
+  24.3°, image centre shifted +0.041 (x) and +0.059 (y) of the image height. Skyline error 0.75 % of image height
+  (was 3.3 %). Edge overlay: skyline, the pillar tops and the boulder pile at the base follow the photo.
+  Control points: belay 5 and the streak's foot land on their marks; the streak's top is about 35 px off; Ginger
+  Cracks' hand-set start projects about 80 px (roughly 15 m) left of the foot of the photo's line.
+  The control-heavy alternative (bearing 32°) fits the four points to 13 px but misses the skyline by 4.5 %, so my
+  hand-picked points and the skyline disagree and the skyline is the more trustworthy of the two.
+- `register.py` does not have the image-centre terms yet (`check` and `line` assume a centred lens); the overlay was
+  drawn by scratch `overlay.py`. Both need folding into the tool before this is repeatable.
+- User: skyline close, other formations still pretty off. Picking control points by eye from small renders was the
+  weak link (three wrong or loose picks in one day), so the picking page was built: `tools/route_match/pick.py`
+  (`python tools/route_match/pick.py <photo> <id> [port] --cam …`, or the `pick` entry in `.claude/launch.json`).
+  Photo and lidar side by side, click matching features, Solve: fits position, direction, roll, field of view,
+  image centre (6+ pairs) and eye height (8+ pairs) from 40 starts, shows the error per pair in pixels and metres,
+  redraws the lidar from the new camera and can draw the lidar's edges on the photo. Saves pairs and camera to
+  `pipeline/photos/<id>.json`.
+- Tested: 8 synthetic pairs made from a known camera solve back to it at 0.01 px. A first version read each
+  point's height from the grid cell and was 11.6 px off on the same test: on steep rock the cell's height is
+  metres from the point the ray hit, so the page now stores the hit point itself.
+- Not done: real pairs for `007` (the user's to click), check points held out of the solve, lens distortion,
+  tracing lines on the page, and moving `register.py`'s `check`/`line` onto this camera model.
+- The user picked 6 pairs on the page for `007` and solved: camera 636284, 3997751 (475 m from the buttress, bearing
+  25°), yaw 203.2°, pitch 31.7°, roll 1.3°, field of view 24.8°, image centre +0.04, +0.07. Pairs fit to 15 px
+  (2.7 m on the rock) root mean square, worst 24 px (4.0 m). Saved in `pipeline/photos/ginger-buttress-007.json`.
+  It is within 8 m and 0.5° of the skyline-based guess, so that guess was right and the edge overlay was misleading.
+- Checks not used in the solve: Blade Runner's hand-set start is 3.1 m from the cast line (at belay 5); Ginger
+  Cracks' hand-set start is 8.1 m from it, and the foot of the photo's line lands at 636099, 3997370, 1529 m.
+  The cast line from its foot to belay 5 is 212 m along the rock, against 203 m of rope for pitches 1–5.
+- Lines cast and saved in `pipeline/photos/ginger-buttress-007-lines.json`: Ginger Cracks (157 points, 261 m, to
+  1751 m by the left-hand finish) and Blade Runner (38 points, 74 m, 1715–1786 m). Not for display until
+  [topo-photo-permission](topo-photo-permission.md) is answered.
+- Fixed in `pick.py`: rays now ignore the first 25 m (the ground at the photographer's feet was caught by the
+  lower half of the view, which blanked the bottom of the lidar picture and drew long straight false edges).
+- Still scratch: the line casting (`cast.py`), and splitting the line's branches by hand at belay 5.
+- User: overlay close, but the skyline is now worse than with the skyline-based camera. Measured on 57 skyline
+  columns of the 1796 px photo: the user's pairs-only solve has pairs 15.0 px / skyline 24.4 px; the skyline-based
+  guess has pairs 37.2 px / skyline 9.2 px. `pick.py` now fits both together when the photo has blue sky
+  (`--no-skyline` turns it off) and shows the skyline error. Joint solve on the same six pairs: pairs 14.2 px
+  (2.5 m), skyline 22.1 px, so the six pairs and the skyline still disagree by about 4–5 m at the skyline's distance.
+- Reading: six pairs give 12 equations for 8 unknowns, which is thin, and there is no lens-distortion term. More
+  pairs (10–12, some on skyline notches and in the bottom corners) is the next thing to try before adding distortion.
+  The user's saved solve was left as it is; the joint result is not saved.
+- The user added four pairs (ten in all) and solved on the page: pairs 17.9 px (3.5 m), skyline 16.4 px. A grid of
+  positions around that camera (direction, zoom and centre re-fitted at each) showed the position is well fixed
+  (60 m either way triples the cost) but the page's solver had stopped short: at the same spot 14.0 px / 8.6 px was
+  reachable. `pick.py`'s solver now polishes its best start twice (direction, zoom and centre first, then all).
+- Re-solved the same ten pairs with it and saved over the user's solve: camera 636291, 3997751, eye 0.5 m above the
+  ground, yaw 206.0°, pitch 32.9°, roll 0.4°, field of view 24.7°, image centre +0.10, +0.02.
+  **Pairs 16.0 px (3.0 m) root mean square, worst 23.7 px (4.5 m); skyline 8.0 px mean over 57 columns.**
+- Checks not used in the solve: Blade Runner's hand-set start 2.0 m from the cast line; Ginger Cracks' hand-set
+  start 8.2 m; cast line foot to belay 5 is 199 m along the rock against 203 m of rope for pitches 1–5.
+- Lines re-cast and saved (`ginger-buttress-007-lines.json`): Ginger Cracks 149 points, 259 m, foot at 636098,
+  3997363, 1541 m, top at 1761 m; Blade Runner 38 points, 75 m, 1716–1787 m.
+- User (after seeing photo, lidar, blend and checkerboard from the solved camera): "really pretty good", go with
+  this registration for now; the comparison tools can use improvement. Added to the page: "Photo shows" (photo only,
+  blended with the lidar, checkerboard of the two, lidar only), drawn from the lidar at the photo's own framing.
+- Known flaw of this solve: the eye is 0.5 m above the ground and the lidar's foreground slope hides the boulder
+  pile at the lower left, which the photo shows. The foot of pitch 1 is the least certain part of the line.
+
+### Where this stands, for whoever picks it up
+- Everything is on main and uncommitted (the user has not asked for a commit). No branch `task/photo-registration`
+  exists; make one before more work, or ask the user.
+- Done against this task's boxes: a tool takes a photo and 6+ control points and solves the camera (`pick.py`, not
+  the `register.py` the first box names); it reports pixel error per point and metres on the rock; a polyline on the
+  photo becomes points on the rock (scratch `tools/route_match/scratch/cast.py`); a check picture exists (edges,
+  blend, checkerboard). Not done: check points held out of the solve; a lens-distortion term; a second wall;
+  Birdland and Community Pillar; face `u`/`v` output.
+- Files: `tools/route_match/pick.py` (the page and the solver; camera model in its docstring),
+  `tools/route_match/register.py` (the earlier skyline-only solver: superseded, its `check` and `line` modes assume
+  a centred lens and should not be trusted), `tools/route_match/scratch/` (casting and position grid),
+  `pipeline/photos/ginger-buttress-007.json` (camera, error, the user's ten pairs),
+  `pipeline/photos/ginger-buttress-007-lines.json` (Ginger Cracks and Blade Runner on the rock),
+  `.claude/launch.json` entry `pick` (starts the page for this photo on port 8011).
+- To reopen the page: start `pick` from the launch config, or
+  `.venv/bin/python tools/route_match/pick.py data/photos/trip-reports/pine-creek/red-rocks-2018/007_route-overlay-blade-runner.jpg ginger-buttress-007`.
+  A saved `<id>.json` supplies the camera; a new photo needs `--cam x,y,yaw,pitch,roll,vfov`. For a first guess,
+  `register.py solve` (skyline) got within 8 m and 0.5° on this photo once the image centre was allowed to move, but
+  it gave wrong cameras for the close-up photo `009`: treat its answer as a guess to start the page from.
+- Next photos for Ginger Buttress: `juniper/red-rocks-2024/005` (Unimpeachable Groping; almost no sky, so pairs
+  only) and `pine-creek/red-rocks-2018/009` (Ginger Cracks close-up). The user clicks the pairs; picking them by eye
+  from renders failed three times.
+- Lessons: a skyline alone fits a wrong camera; cropped photos need the image-centre terms; read a control point's
+  height from the ray's hit point, not the grid cell; ignore the first 25 m in front of the camera; six pairs is too
+  few (ten plus the skyline worked); check the solver by moving the position on a grid.
+- Second photo, `juniper/red-rocks-2024/005` (Unimpeachable Groping; id `ginger-buttress-ug-005`, launch entry
+  `pick-ug`, port 8012). No sky in it, so no skyline fit. My first guesses (1.4–1.5 km east to north-east) left the
+  lidar view too unlike the photo for the user to match features: three pairs after several tries. Added to the page:
+  buttons to turn, tilt, zoom, move and swing the lidar camera round the wall; solving from two pairs up (2 = aim and
+  zoom, 3 = + roll, 4 = + position, 6 = + image centre, 8 = + eye height); plain shading outside the aerial image.
+- With the user's three pairs, a grid of positions (aim, roll and zoom fitted at each) put the camera about 900 m out
+  on a bearing of 40° (6 px), not 60–75°. Camera set there (636668, 3997989, yaw 222.8°, pitch 21.4°, field of
+  view 17.3°); the blended view now looks like the photo. Waiting for the user's remaining pairs. Not committed:
+  `pipeline/photos/ginger-buttress-ug-005.json` (in progress).
+- The user picked seven pairs on `ginger-buttress-ug-005` and solved (free: position, aim, roll, zoom, image centre):
+  camera 636683, 3998076 (964 m from the buttress, bearing 38°), yaw 220.4°, pitch 10.1°, roll -1.8°, field of view
+  16.8°, image centre +0.04, +0.60. Pairs 8.4 px (1.7 m) root mean square.
+  **Leave-one-out** (solve without each pair, see where it lands): 0.7–5.1 m, 3.2 m root mean square. That is the
+  first held-out error for any photo here.
+- Caution: the vertical image-centre shift is at its limit (0.6 of the image height) with a pitch of 10°. Pitch and
+  that shift trade off for a long lens, so the picture fits, but the number says the solve wants more freedom or
+  more pairs; widen the limit or add pairs before relying on this camera far from the pairs.
+- Check not used in the solve: Unimpeachable Groping's hand-set start is 4.1 m from the cast line (8.1 m from its
+  foot, which lands at 636114, 3997307, 1582 m). Cast line 129 points, 192 m, to 1757 m, against 223 m of rope: the
+  top of the photo's line is short of the route's top, and the photo itself calls its line approximate.
+  Saved in `pipeline/photos/ginger-buttress-ug-005-lines.json`.
+- Mock with both traced lines: `docs/ideas/ginger-buttress-mock/slices-traced-gc-ug-mar20-0930.jpg`
+  (`TRACED='{"route name": "file.json"}'` on `mock.py`).
+- Followed up the caution: the same seven pairs re-solved with the image-centre limit widened (shift 0.76, pitch
+  7.5°, 7.6 px / 1.55 m). The two cameras put the same photo pixel within 1.0 m on the rock at the median and 2.4 m
+  at the 90th percentile over a grid of the frame (larger only at silhouette edges, where a ray slips to the rock
+  behind). So the limit did not matter here and more pairs are not needed. Limit widened to 1.2 in `pick.py`; the
+  saved camera was left as the user solved it.
+- Face outlines (user: move on to them). The page has a second mode, "draw a face outline": click round a face on a
+  registered photo, name it, Close outline. The lidar cells seen inside the polygon (closed up in plan) are tinted in
+  the lidar views, listed with area in plan, elevation range, facing direction and share steeper than 50°, and saved
+  as UTM cell centres to `pipeline/photos/<id>-faces.json`; the polygon in photo pixels goes in `<id>.json`
+  (`outlines`). Tested with a rough polygon on the pale slab of `ginger-buttress-ug-005`: 1,773 m² in plan,
+  1563–1801 m, facing 77°, 96 % steeper than 50°; then removed. This is the photo half of
+  [wall-outline-from-photos](wall-outline-from-photos.md) / [face-outline-control](face-outline-control.md);
+  `build_walls.py` does not read these files yet.
+- While testing, a broken edit (the lock's definition swallowed into a comment) made the page fail to load; fixed.
+  The user's own later clicks on the second photo ("messed it up") were discarded by restoring the committed file.
+- Merged to main with [wall-front-view](wall-front-view.md) on 2026-12-08 while still open: the tool works and two
+  photos are registered, but this task's own boxes are not all met (see "Where this stands"). Left as todo.

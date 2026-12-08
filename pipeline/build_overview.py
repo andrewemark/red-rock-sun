@@ -18,9 +18,10 @@ b64 = lambda a: base64.b64encode(np.ascontiguousarray(a).tobytes()).decode()
 
 walls = []
 for w in CFG["walls"]:
+    if w.get("draft"): continue                                  # not on the canyon map until published
     try: d = json.load(open(f"web/walls/{w['id']}.json"))
     except FileNotFoundError: continue
-    ax, ay = tr.transform(w["lon"], w["lat"])
+    ax, ay = tr.transform(w.get("lon", d["lon"]), w.get("lat", d["lat"]))   # walls made from routes get their anchor in the build
     walls.append((w, d, ax + b64d(d["px"], np.float32), ay + b64d(d["py"], np.float32)))
 X = np.concatenate([x for *_, x, _ in walls]); Y = np.concatenate([y for *_, y in walls])
 cx, cy = (X.min() + X.max()) / 2, (Y.min() + Y.max()) / 2
@@ -42,7 +43,7 @@ out_walls = []
 for w, dj, x, y in walls:
     pc = np.clip(((x - ox) / RES).astype(int), 0, size - 1); pr = np.clip(((oy - y) / RES).astype(int), 0, size - 1)
     pix = np.unique(pr * size + pc).astype(np.uint32)
-    out_walls.append(dict(id=w["id"], name=w["name"], aspect=dj["aspect"], n=dj["n"],
+    out_walls.append(dict(id=w["id"], name=w["name"], canyon=w.get("canyon", REG["name"]), aspect=dj["aspect"], n=dj["n"],
                           lx=round(float(pc.mean()) / size, 4), ly=round(float(pr.mean()) / size, 4),
                           pix=b64(pix), year=dj["year"], year80=dj["year80"], year90=dj["year90"]))
 json.dump(dict(region=REG["name"], lat=REG["lat"], lon=REG["lon"], res=RES, size=size, zmin=zmin,

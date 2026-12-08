@@ -124,9 +124,50 @@ for name, mode in [("Ginger Cracks", "prow"), ("Unimpeachable Groping", "fall"),
         ln = np.vstack([ln[:k], [[bx, by, zat(bx, by)]], follow(bx, by, 1e9, "fall")[1:]])
     else: ln = follow(sx, sy, 1e9, mode)
     if mode == 'prow' and os.environ.get('GCLINE'): ln = np.array(json.load(open(os.environ['GCLINE'])))
+    tr = json.loads(os.environ.get('TRACED', '{}'))                      # route name -> json file of x, y, elevation points cast from a registered photo
+    if name in tr: ln = np.array(json.load(open(tr[name])))
     ln = cut(smooth(ln), sum(pl)); routes.append((name, ln, ticks(ln, pl), climbs[name]["grade"].get("yds"), len(pl)))
     print(name, "start", round(sx), round(sy), "pitches", pl, "elev", round(ln[0, 2]), "to", round(ln[-1, 2]), "top at", ln[-1, :2].round(0))
 json.dump({n: l.tolist() for n, l, *_ in routes}, open(OUT + "_lines.json", "w"))
+if os.environ.get("HULL"):
+    # faces made from their routes, no drawing: steep rock facing the same way inside the outline of the routes' lines (in plan), padded
+    from scipy.spatial import ConvexHull
+    from PIL import ImageDraw as _ID
+    PAD = float(os.environ.get("PAD", 12)); groups = json.loads(os.environ["HULL"]); extra = json.loads(os.environ.get("EXTRA", "{}")); lines_by = {n: l for n, l, *_ in routes}
+    for n_, f_ in extra.items(): lines_by[n_] = np.array(json.load(open(f_)))
+    fid[:] = 0; FACES = []; fmasks = []
+    for k, (fname, names) in enumerate(groups.items()):
+        pts = np.vstack([lines_by[n_][:, :2] for n_ in names]); cols = pts[:, 0] - x0; rows = y0 - pts[:, 1]
+        hull = pts[ConvexHull(pts).vertices] if len(pts) > 3 else pts; im_ = Image.new("L", (z.shape[1], z.shape[0]), 0)
+        _ID.Draw(im_).polygon([(float(a - x0), float(y0 - b)) for a, b in hull], fill=1); _ID.Draw(im_).line([(float(c), float(r_)) for c, r_ in zip(cols, rows)], fill=1, width=3)
+        m = ndimage.binary_dilation(np.asarray(im_).astype(bool), iterations=int(PAD))
+        ln_ = Image.new("L", (z.shape[1], z.shape[0]), 0); _ID.Draw(ln_).line([(float(c), float(r_)) for c, r_ in zip(cols, rows)], fill=1, width=1)
+        for n_ in names:                                               # each route's own line, not one line through all their points
+            q_ = lines_by[n_]; _ID.Draw(ln_).line([(float(a - x0), float(y0 - b)) for a, b in q_[:, :2]], fill=2, width=1)
+        near_ = ndimage.binary_dilation(np.asarray(ln_) == 2, iterations=int(os.environ.get("NEARPAD", 9))) & (B.slope > 35)   # rock right beside a route always counts, whichever way it faces (an arete has two sides)
+        asp = np.radians(B.aspect[rows.astype(int), cols.astype(int)]); a0 = np.degrees(np.arctan2(np.sin(asp).mean(), np.cos(asp).mean())) % 360
+        dang = np.abs((B.aspect - a0 + 180) % 360 - 180); m &= (B.slope > 50) & (dang < 60); m |= near_; m = ndimage.binary_closing(m, iterations=2)
+        # one solid piece: only rock joined to the routes' lines, holes filled
+        lab_, _n = ndimage.label(m); seed = np.zeros_like(m); seed[rows.astype(int), cols.astype(int)] = True; keep_ = np.unique(lab_[ndimage.binary_dilation(seed, iterations=4) & m]); m = ndimage.binary_fill_holes(np.isin(lab_, keep_[keep_ > 0]))
+        ac_ = np.radians(B.aspect[near_ & (B.slope > 50)]); print(f"  rock beside the routes of {fname} faces {np.degrees(np.arctan2(np.sin(ac_).mean(), np.cos(ac_).mean())) % 360:.0f} deg; centre {np.argwhere(m).mean(0).round(0)} rows,cols")
+        zz = z[m]; aa = np.radians(B.aspect[m]); print(f"face from routes: {fname}: {int(m.sum())} m2 in plan, {zz.min():.0f}-{zz.max():.0f} m, faces {np.degrees(np.arctan2(np.sin(aa).mean(), np.cos(aa).mean())) % 360:.0f} deg, routes {names}")
+        fmasks.append(m); fid[m & (fid == 0)] = k + 1; FACES.append((fname, [(120, 220, 235), (235, 130, 220)][k % 2], {}))
+        np.save(OUT + f"_face{k}.npy", np.argwhere(m))
+    pf = np.zeros((Hpx, Wpx), np.uint8); pf[ok] = fid[rr, cc]; inface = fid[rr, cc] > 0
+    ONLY = os.environ.get("ONLY")                                         # one face's own view: only it is highlighted and only its routes are drawn
+    if ONLY:
+        ko = list(groups).index(ONLY) + 1; fid[:] = 0; fid[fmasks[ko - 1]] = ko   # faces may overlap: in its own view a face shows all of its rock, also what a neighbour shares
+        pf = np.zeros((Hpx, Wpx), np.uint8); pf[ok] = fid[rr, cc]; inface = fid[rr, cc] == ko
+        routes = [r_ for r_ in routes if r_[0] in groups[ONLY]] + [(n_, lines_by[n_], [], "", 0) for n_ in groups[ONLY] if n_ in extra]
+    for k_ in range(1, len(FACES) + 1):                                   # in the picture too: no islands (rock cut off by a rib in front), no pinholes
+        mk = ndimage.binary_closing(pf == k_, iterations=5); lab_, n_ = ndimage.label(mk)
+        if n_ > 1:                                                          # keep the pieces a route runs through; drop the rest
+            sd = np.zeros((Hpx, Wpx), bool)
+            for n2 in list(groups.values())[k_ - 1]:
+                q_ = proj(lines_by[n2]); qi = np.round(q_).astype(int); g_ = (qi[:, 0] >= 0) & (qi[:, 0] < Wpx) & (qi[:, 1] >= 0) & (qi[:, 1] < Hpx); sd[qi[g_, 1], qi[g_, 0]] = True
+            kp = np.unique(lab_[ndimage.binary_dilation(sd, iterations=5) & mk]); mk = np.isin(lab_, kp[kp > 0])
+        mk = ndimage.binary_fill_holes(mk) & ok; pf[(pf == k_) & ~mk] = 0; pf[mk & (pf == 0)] = k_
+    inface = pf[ok] > 0
 
 def frame(when, lines=True, label=True):
     t = pd.Timestamp(when, tz="America/Los_Angeles"); sp = pvlib.solarposition.get_solarposition(pd.DatetimeIndex([t]), 36.1110, -115.4878, altitude=1600)
@@ -157,7 +198,14 @@ def frame(when, lines=True, label=True):
         stats[name] = float(np.mean(li))
         if not lines: continue
         P = proj(ln + np.array([0, 0, 0.0])); pts = [tuple(p) for p in P]
-        d.line(pts, fill=(20, 14, 12, 200), width=max(5, Wpx // 150), joint="curve"); d.line(pts, fill=(255, 255, 255, 235), width=max(2, Wpx // 330), joint="curve")
+        dist_ = np.linalg.norm(ln - C, axis=1); qi_ = np.round(P).astype(int); vis_ = np.ones(len(ln), bool)
+        for j_, (u_, v_) in enumerate(qi_):
+            if 0 <= u_ < Wpx and 0 <= v_ < Hpx and np.isfinite(hit[v_, u_, 2]): vis_[j_] = dist_[j_] <= hit[v_, u_, 2] + 8.0   # behind other rock from here?
+        for j_ in range(len(pts) - 1):
+            if vis_[j_] and vis_[j_ + 1]: d.line([pts[j_], pts[j_ + 1]], fill=(20, 14, 12, 200), width=max(5, Wpx // 150))
+        for j_ in range(len(pts) - 1):
+            if vis_[j_] and vis_[j_ + 1]: d.line([pts[j_], pts[j_ + 1]], fill=(255, 255, 255, 235), width=max(2, Wpx // 330))
+            elif j_ % 3 == 0: d.line([pts[j_], pts[j_ + 1]], fill=(255, 255, 255, 120), width=max(1, Wpx // 450))            # out of sight: faint dashes
         rad = max(4, Wpx // 160)
         for q in proj(np.array(tk)) if len(tk) else []: d.ellipse([q[0] - rad, q[1] - rad, q[0] + rad, q[1] + rad], fill=(255, 255, 255, 255), outline=(20, 14, 12, 255), width=2)
         bx, by = pts[0]; R = rad * 2.2

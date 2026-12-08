@@ -4,7 +4,8 @@ Predicts when each part of a climbing wall is in direct sun, for any date and ti
 Shadows from surrounding cliffs and ridges up to ~21 km away are included. A static web viewer shows the
 wall's outline lit and shaded, a day curve, a plan-view shadow map and a year-round sun calendar.
 
-Current state: proof of concept for 8 walls in Pine Creek Canyon, Red Rock, NV.
+Current state: 8 walls in Pine Creek Canyon and the two faces of Ginger Buttress in Juniper Canyon, Red Rock, NV. The
+Ginger Buttress faces are made from their routes and drawn from in front, with route lines placed from registered photos.
 
 ## Quick start
 
@@ -60,12 +61,18 @@ what to pick up. What landed on main, day by day: [docs/implementation-log/](doc
 
 ```
 pipeline/walls.json        region + per-wall config (anchor lat/lon, selection params, optional routes)
+                           a wall with `from_routes` {margin, near} is made from its `routes` instead of an anchor: each route
+                           has `line` ("pipeline/photos/<file>#<name>", cast from a registered photo) or `lat`/`lon` (fall
+                           line from the start), `pitches` (m), `fit`; `view` {bearing, dist, frame, aerial} frames the front view
 pipeline/fetch_dem.py      finds USGS tiles via TNM API, reads only the needed window of each COG, -> UTM 11N grids
 pipeline/build_walls.py    wall selection, face layout, skyline per point (Numba), year maps, plan view -> web/walls/
 pipeline/build_overview.py canyon map data for the landing page -> web/walls/overview.json
 pipeline/openbeta_areas.py list walls under an OpenBeta area as walls.json stubs
 pipeline/overview_map.py   review image: all walls on a hillshade (data/overview.png)
 tests/check_sun.py         web/sun.js vs pvlib
+tools/route_match/pick.py  picking page: match a photo to the lidar by clicking pairs, solve its camera -> pipeline/photos/<id>.json
+tools/route_match/         also persp.py/drape.py (lidar renders), fetch_naip*.py (aerial flights), register.py (skyline-only solver, superseded)
+pipeline/photos/           solved cameras, control points and lines cast from photos (no photo data; photos stay in data/photos/)
 web/index.html             viewer (single file; canyon map at /, wall pages at /<id>, see "Addresses"; reads walls/index.json,
                            walls/overview.json, walls/<id>.json, walls/<id>.plan.json)
 web/sun.js                 readable copy of the sun code that index.html inlines
@@ -111,6 +118,12 @@ Arrays are base64 of little-endian typed arrays.
 uint8 [365 × 144] lit share ×250; `svf svf80 svf90` uint8 [n] tilted sky-view factor ×250 for each steepness
 setting. Also `tl` (12 monthly Linke turbidities, Jan–Dec), `albedo`, `aspect` (deg, clockwise from north), `base`, `umin`, `vmin`, `cell`,
 `hzStep`, `routes` (`n` name, `g` grade, `u` metres along the face, `up` metres above the base, `range`, `src`), `unplaced` (text: routes on the wall not placed yet, and why).
+Walls made from their routes (`from_routes` in `walls.json`) also carry `canyon` and `view`: `w h` size of the front view,
+`idx` int16 [h × w] point index per pixel (−1 = other rock or sky), `tone` uint8 [h × w] grey per pixel (0 = sky),
+`bearing` `dist` `fov` `cam` (where the camera is). Their `routes` have `fit` (`traced` | `approx`), `len` m,
+`vl` (the line in view pixels as x, y, 1 = in sight / 0 = hidden, repeated), `vt` (pitch marks, view pixels) and
+`cells` (indices of the points the route's numbers average over) besides `n g u src`. `index.json` entries with
+`draft: true` are left out of the wall list and the canyon map (none at present).
 `<id>.plan.json`: `z` uint16 [size²] (m − zmin) ×10 at `res` m, north up, centred on the anchor; `hzc` uint8 [360] far skyline.
 
 ## Data sources
