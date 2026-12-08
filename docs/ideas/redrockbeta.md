@@ -5,7 +5,7 @@ Findings of [redrockbeta-explore](../tasks/redrockbeta-explore.md) (2026-12-08),
 https://claude.ai/artifact/FvTRfoaeXhhAXfpfX2fB3m (private to the user; share from claude.ai if wanted).
 
 ## In short
-- **Route lists are the prize.** Every one of our 8 walls maps to a Red Rock Beta (RRB) area. They list 210 routes on
+- **Route lists are the useful part.** Every one of our 8 walls maps to a Red Rock Beta (RRB) area. They list 210 routes on
   those walls (Stick Gully's two areas included), each with left-to-right order, grade, Mountain Project stars,
   pitches and length, and a written start for most. That replaces piecing lists together from theCrag.
 - **Precise starts are few.** 12 of 286 Pine Creek routes with coordinates aren't `approx`. The 5 on Dark Shadows Wall
@@ -19,6 +19,14 @@ https://claude.ai/artifact/FvTRfoaeXhhAXfpfX2fB3m (private to the user; share fr
   hand-written note per month range, and a lidar shade map with a time slider. On all 8 walls their notes match our
   hours. Today's timelines end within 0–40 min of ours, except Mescalito East (see below). Their method is coarser,
   so this is a free independent check of our model, not a competitor that does the same thing.
+
+- **It doesn't locate routes** (follow-up analysis, same day; section "How much route position matters"). A route's
+  sun hours are only better than the wall average once its position is known to about ±20 m, and the route's full
+  height matters as much as its sideways position. RRB's coordinates and left-to-right order can't give ±20 m. Its
+  lengths fix the height part, and its text gives zones of about ±30–40 m. So the importer is small and not urgent.
+- **Usability: theirs is better for the common task.** Any route in Red Rock is found by name, with a plain-words
+  answer beside the rest of the beta. Ours covers 8 walls with 7 routes placed. What ours adds only shows inside a
+  wall, so it depends on route positions.
 
 ## Access (Done when 1)
 - `curl -A "Mozilla/5.0 (compatible; route-research)" https://redrockbeta.com/data/bundle.json`, fetched once into
@@ -212,6 +220,84 @@ to RRB contributors. Every one was looked at on contact sheets:
   ours doesn't:** all of Red Rock and the Spring Mountains, a map you can scrub through the day, written notes checked
   by locals.
 
+## How much route position matters, and whether RRB can supply it (follow-up, 2026-12-08)
+The user asked two things after reading the findings: is our model and usability better, and can RRB's data place
+routes with broad brushstrokes. The sun calculator is only useful per route if the route's area on the wall is
+roughly right, so the first step was to measure what "roughly" has to mean.
+
+**Method.** From `web/walls/<id>.json` (skylines, normals, face raster), direct sun per cell at 5-minute steps on six
+clear-sky dates in the season (Dec 21, Feb 15, Mar 20, Apr 15, Oct 15, Nov 15), same test as `litCells()` in the
+viewer, sun from pvlib. A "route" is a strip 20 m wide from the wall's foot to 150 m, slid along the wall every 2 m.
+Its answer is the mean direct-sun hours of its cells. Errors are RMS over all positions and dates. "±s" is a uniform
+error within s metres along the wall. Scratch scripts, not kept.
+
+| Wall | Use the wall average | ±80 m | ±40 m | ±20 m | ±10 m | ±5 m | Right spot, first 30 m only (today's box) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| dark-shadows | 0.79 h | 0.85 | 0.62 | 0.40 | 0.24 | 0.11 | 0.83 |
+| brass-wall | 0.66 | 0.64 | 0.53 | 0.33 | 0.19 | 0.10 | 0.80 |
+| flight-path | 0.95 | 1.10 | 0.72 | 0.50 | 0.28 | 0.16 | 0.43 |
+| stick-gully | 1.16 | 1.03 | 0.81 | 0.52 | 0.30 | 0.15 | 0.91 |
+| mescalito-east | 1.30 | 1.10 | 0.74 | 0.46 | 0.26 | 0.13 | 0.94 |
+| magic-mountain-north | 0.56 | 0.52 | 0.45 | 0.30 | 0.17 | 0.09 | 0.84 |
+| straight-shooter | 0.69 | 0.73 | 0.48 | 0.32 | 0.18 | 0.09 | 0.73 |
+| challenger | 0.82 | 0.96 | 0.78 | 0.45 | 0.23 | 0.12 | 1.01 |
+
+- **±80 m is worth nothing**: no better than quoting the wall average. **±40 m** takes off a quarter to a third.
+  **±20 m halves the error. ±10 m** leaves 0.2–0.3 h, which is below what a climber acts on.
+- **Height matters as much as sideways position.** A route in exactly the right place, but scored on its first 30 m
+  (the box `prepRoutes()` uses today), is off by 0.4–1.0 h against the whole 150 m strip. That is as large as not
+  placing the route at all.
+- **Two kinds of variation.** On Brass Wall and Magic Mountain North, a 20 m shift changes the answer about as much as
+  an 80 m shift (median 0.4 h either way on Brass): the variation is local roughness (corners, ribs), so only a
+  placement of ±20 m or better beats the wall average. On Flight Path, Straight Shooter, Mescalito East and
+  Challenger there is a gradient along the wall (Flight Path Dec 21: 0.7 h for 20 m, 3.0 h for 80 m), so a zone is
+  already worth having.
+- **Where it matters most: shady walls in the shoulder months.** Mid-winter, the north walls are in shade everywhere
+  and position is irrelevant (Challenger, Magic Mountain North, Dark Shadows Nov–Feb: 0 h in every strip). In
+  mid-April, Challenger's strips range from 0.2 to 6.0 h. By zone (foot to 50 m): left (u −75…−25) 6.4 h, the central
+  corner (u −25…35) 0.8 h, right (u 35…110) 3.0 h. Mescalito East on Mar 20: 6.3, 4.6 and 3.2 h left to right.
+- Limits of these numbers: strips run straight up from the foot and real routes wander; wall extents are today's
+  automatic selection, which takes in rock climbers wouldn't call the wall and so may widen the spread; direct-sun
+  hours only, clear sky.
+
+**What RRB gives toward ±20 m**
+- **Coordinates: nothing new.** `approx` coordinates are the wall pin (12 of the 13 `approx` routes on Dark Shadows
+  Wall carry 36.12399, −115.49506; Lost Shadows has its own point). The useful precise starts are the five on Dark Shadows Wall, where we already have
+  placements.
+- **Order alone: no.** Routes cluster. With Dark Shadows (order 8, u 0) and Peyote Power (order 13, u 91) as anchors,
+  interpolating Slot Machine (order 12) gives u 73; it shares Dark Shadows' start (their point: u −3), 76 m away.
+  Order between anchors 35 m apart (their Parental Guidance and Dark Shadows points) puts Risky Business and
+  Excellent Adventure within 1–7 m of their points and 18 m of ours, but then the anchors have already done the work. Our own Risky Business, Excellent Adventure, Sandstone Sandwich and Peyote Power
+  placements come from the same written distances, so they aren't an independent test.
+- **Lengths: yes, and usable now.** `totalM` on 205 of 210 routes. This fixes the "first 30 m only" error for the 7
+  routes already placed, without placing anything new.
+- **Text: zones.** Area descriptions run left to right by big features (Brass Wall: pillar and chasm, the 250 m
+  Birdland buttress, corner and gully with Brass Balls, a run of left-facing corners, "the cliff turns a little east
+  and flattens out"; Challenger: "an amphitheater", "Adventure Punks, the big left-curving corner at the right end…
+  the next big corner left of it is X-15"; Mescalito East: Cookie Monster's big corner, The Walker Spur's prow, the
+  huge leaning block). Route starts add "the deep corner at the back of the amphitheater" (Steep Space), "the huge
+  chockstone at the base of the central chimney" (Community Pillar). Features of that size show in the lidar: a map
+  of each cell's facing direction relative to the wall shows Challenger's central corner at u ≈ 0–35 and Brass Wall's
+  buttress and gully. Matching text to those features should give about ±30–40 m. **Not verified:** no match was
+  checked against a photo, so which lidar corner is X-15's is a guess until one is.
+- **Photo topos with lines: not CC0.** The topos shown on RRB's area and route pages (Brass Wall, Birdland) are one
+  climber's, "used with permission", and left out of the bundle. 8 of the 72 routes of 3+ pitches carry that
+  author's beta, including 6 of the 14 shortlist routes on our walls (Dark Shadows, Risky Business, Birdland,
+  Community Pillar, Challenger, Adventure Punks). These are the precise source. Using them beyond reading them as a
+  reference (as was done for Birdland) needs the author's permission: the user's call.
+
+**Is our model better?** Finer, not shown to be more accurate. Wall-level answers agree (table above, "Their shade
+feature"), and neither model is checked against observations
+([calibrate-with-climbers](../tasks/calibrate-with-climbers.md)). Everything ours adds is inside a wall: a strip
+differs from the wall average by 0.6–1.3 h. Their route pages don't go inside the wall: Birdland's page repeats Brass
+Wall's note ("Morning sun… Shade arrives early afternoon") and links to the wall's shade map.
+
+**Is our usability better?** Not for the common task. On RRB a climber finds any route in Red Rock by name and reads
+a plain answer ("Sun until 2:05 PM, then shade") beside the description, rack and descent. On ours they must know
+which of 8 walls the route is on and where; 7 routes are placed. Ours shows more (the face itself, hours and energy
+views, the year calendar, a moment's lit share and W/m² per placed route). The gap is route findability and
+coverage, not the sun model.
+
 ## What it means for each photo-topos task
 - [world-anchored-routes](../tasks/world-anchored-routes.md): RRB stores starts as lat/lon, which supports the plan.
   Keep a `src` per point. Their Dark Shadows Wall starts can be stored as a second source where we have none
@@ -219,8 +305,11 @@ to RRB contributors. Every one was looked at on contact sheets:
 - [photo-registration](../tasks/photo-registration.md): RRB adds no usable photos for our walls (Stickler Tower aside)
   and no usable control points. No change; the user's guidebook photos stay the input.
 - [route-topo-lines](../tasks/route-topo-lines.md): RRB supplies `totalM` and pitch lengths for the `approx` bands and
-  pitch ticks. Add "interpolate starts by `leftRightIndex` between photo-placed anchors" as the default for `approx`
-  lines, and mark the failure cases above.
+  pitch ticks. Revised after the follow-up analysis: don't interpolate starts by `leftRightIndex` (76 m off in the
+  one test). Do first the part that needs no new placement: score placed routes over their full `totalM`, not the
+  first 30 m. For `approx` lines, place by zone from the text and the lidar's big features, and show the route's sun
+  numbers as a range over its uncertainty band (e.g. "3–5 h"). A narrow range means placement doesn't matter there;
+  a wide one marks the routes worth tracing from a photo.
 - [wall-outline-from-photos](../tasks/wall-outline-from-photos.md): RRB area membership is a cheap check on extents.
   Our Brass Wall takes in Out of Control Area's upper tier, and Flight Path and Stick Gully overlap at The Hog Wart.
   Check both when outlining.
@@ -231,7 +320,10 @@ to RRB contributors. Every one was looked at on contact sheets:
 - [photo-trace-tool](../tasks/photo-trace-tool.md): no change.
 
 ## Recommendation
-1. **Import, don't scrape:** a kept `tools/rrb_import.py` that reads the cached bundle (re-fetching only when asked,
+Revised 2026-12-08 after the follow-up analysis above: items 1 and 5 changed, 7–9 added.
+
+1. **Import, but small and not first:** RRB's data doesn't locate routes, so the importer is a convenience for
+   names, lengths and start text, starting with the shortlist. Priority 3, not 1. A kept `tools/rrb_import.py` that reads the cached bundle (re-fetching only when asked,
    with a User-Agent) and writes a generated per-wall route list (RRB id and URL, name, grade, stars, order, pitches,
    per-pitch lengths, written start, non-approx coordinates with their provenance) for `walls.json`'s `unplaced`
    text and for route lines. Credit "Red Rock Beta (CC0)" in `src` and on `how-it-works`. Task
@@ -244,8 +336,15 @@ to RRB contributors. Every one was looked at on contact sheets:
 4. **Walls for shortlist routes off our walls** (Cat in the Hat on Mescalito's Southeast Buttress; Jet Stream Wall if
    the user wants its 4-star routes, which also has the best whole-wall photo in the set). Task
    [shortlist-walls](../tasks/shortlist-walls.md), after the shortlist is confirmed.
-5. **Initiative plan:** no reordering needed; RRB doesn't replace photo registration. Drop the hope (in
+5. **Initiative plan:** photo registration stays the route to ±20 m or better; RRB doesn't replace it. Drop the hope (in
    wall-photos-from-user) that RRB photos cover our walls, and slot rrb-route-import before place-more-routes and
    alongside route-topo-lines.
 6. **Public claims:** their site already has a lidar shade map. When we describe ours, say what's different (the face
    itself, far skylines, energy, per route) rather than "first".
+7. **Use route lengths on the 7 placed routes first** (part of route-topo-lines): score each over its full length.
+   It removes an error as large as not placing the route, and needs nothing new from RRB beyond `totalM`.
+8. **Place shortlist routes by zone and show a range**, not one number, until a photo places them better. Trace from
+   photos only the routes whose range is wide.
+9. **The site's gap against RRB is finding a route, not the sun model.** A route-name search and more walls would do
+   more for a visitor than more physics. The permission-only photo topos are the precise source for the shortlist;
+   whether to ask their author is the user's call.

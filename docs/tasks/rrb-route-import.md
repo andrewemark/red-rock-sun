@@ -1,7 +1,7 @@
 ---
 title: Import Red Rock Beta route lists for our walls
 status: todo        # todo | parked | done
-priority: 1         # 1 = first; the board orders Ready tasks by this, then by created
+priority: 3         # 1 = first; the board orders Ready tasks by this, then by created
 depends: []   # task slugs that must be done first
 area: routes
 kind: build         # build | explore (questions answered and findings written; ships no site changes)
@@ -32,6 +32,10 @@ for every one of our walls (210 routes; [findings](../ideas/redrockbeta.md)). Ro
 - [ ] Walls and overview rebuilt; "Validating changes" passes.
 
 ## Notes
+- Priority lowered from 1 to 3 on 2026-12-08: the follow-up analysis in the findings ("How much route position
+  matters") showed RRB's data doesn't locate routes (coordinates are wall pins, order is 76 m off in the one test). The
+  import supplies names, lengths and start text. Do the shortlist's walls first; route lengths for the routes already
+  placed can be typed into `walls.json` by hand if route-topo-lines needs them sooner.
 - Findings and field completeness: [docs/ideas/redrockbeta.md](../ideas/redrockbeta.md). Pitch lengths are
   complete for only 32 of the 72 routes of 3+ pitches on our walls; keep missing ones as null, don't guess.
 - Precise starts: only the five maintainer-set ones on Dark Shadows Wall are worth keeping as a second source; the

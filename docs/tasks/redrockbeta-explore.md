@@ -152,3 +152,21 @@ This is exploratory (`kind: explore`): answer the questions below, write finding
 - Recommendations for existing tasks (apply on main at merge): see "What it means for each photo-topos task" in the
   findings. In short, slot rrb-route-import before place-more-routes, and drop the RRB-photos hope from
   wall-photos-from-user. Not verified: Mountain Project popularity (tick counts) behind the stars.
+
+**Follow-up analysis (2026-12-08, after the review notes; asked by the user)**
+- Questions: is our model and usability better than RRB's, and can RRB's data place routes with broad brushstrokes?
+  Answer in the findings, new section "How much route position matters, and whether RRB can supply it".
+- Measured from `web/walls/*.json` (scratch scripts, not kept; method in the findings): RMS error of a route strip's
+  direct-sun hours, Oct–Apr. Wall average 0.6–1.3 h; ±80 m no better; ±40 m 0.45–0.8 h; ±20 m 0.3–0.5 h; ±10 m
+  0.2–0.3 h; right place but first 30 m only (today's box) 0.4–1.0 h.
+- RRB toward that: `approx` coordinates are all the wall pin; order interpolation put Slot Machine 76 m off; lengths
+  (205 of 210) fix the height error; area and start text name features the lidar shows (zones, about ±30–40 m, not
+  checked against a photo). The page topos are permission-only, not CC0 (6 of 14 shortlist routes on our walls).
+- Looked at both sites for one question ("when is Birdland in the sun?"): RRB's route page repeats the wall's note and
+  links to the wall's shade map; ours gives per-route numbers but only for 7 placed routes on 8 walls.
+- Changed: findings ("In short", new section, the route-topo-lines bullet, Recommendation items 1 and 5, new 7–9);
+  `rrb-route-import` priority 1 → 3 with a note. No `web/`, `pipeline/` or data touched.
+- Decision: don't interpolate route starts by `leftRightIndex`. Recommend showing approximate routes' sun numbers as a
+  range over their uncertainty band.
+- Not verified: any text-to-lidar feature match (needs a photo); the error table uses straight strips and today's
+  automatic wall extents.
