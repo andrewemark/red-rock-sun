@@ -10,7 +10,7 @@ created: 2026-12-08
 done: 2026-12-08
 waiting:            # for parked tasks: what the user needs to decide or do
 user: hands-on      # check (runs alone, ends with a staged check) | hands-on (needs the user throughout)
-checked:            # date the user approved the finished work
+checked: 2026-12-08 # date the user approved the finished work
 ---
 # Funk Wall, the quick way: sun or shade this afternoon, timed
 
@@ -86,7 +86,8 @@ Not checked:
 - `build_overview.py` was not rerun: no wall on the map changed.
 
 Accepted by the owner along the way: the rough-draft state itself, relayed by the coordinator at 11:21: "we should
-put it in a 'rough draft' state very obviously on the site." Still open, asked at 11:19: is the orange rock the wall.
+put it in a 'rough draft' state very obviously on the site." At 11:25, asked "Is the orange rock your wall, and may Funk Rock go live as a rough draft?", the owner answered:
+"Yes, publish it".
 
 ## Work log
 
@@ -172,3 +173,4 @@ What was slow or by hand:
 - Worth doing next: `canyon-data-model` so a new terrain square is one config entry; a "show the selected rock"
   command that writes the confirmation picture; a second quick area that is harder (several similar faces, or a
   wall that turns a corner) to find where the recipe breaks.
+- **11:25 approved.** The owner: "Yes, publish it" (the rock is the wall; publish as a rough draft). Merge and deploy follow on main.
