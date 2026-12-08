@@ -8,7 +8,8 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-08). Don'
 - [red-rock-wide](initiatives/red-rock-wide.md) All of Red Rock: canyons, verified walls, and finding a wall or route by its sun — 2/17 done, 5 ready, 9 blocked, 1 waiting on the user; next: area-check-tool
 
 ## In progress
-- [true-rock-steepness](true-rock-steepness.md) Get rock steepness right (lidar makes cliffs look too gentle) — branch task/true-rock-steepness, 0 commits ahead of main, 0/5 done-when ticked
+- [true-rock-steepness](true-rock-steepness.md) Get rock steepness right (lidar makes cliffs look too gentle) — branch task/true-rock-steepness, 2 commits ahead of main, 0/5 done-when ticked, last log 2026-12-08
+- [viewer-layout-shift](viewer-layout-shift.md) Stop page elements shifting when sliders move and buttons are clicked — branch amark/task-viewer-layout-shift, 1 commits ahead of main, 0/5 done-when ticked, last log 2026-12-08
 
 ## Ready
 - P1 [photo-registration](photo-registration.md) Register a photo of a wall to the lidar, so anything drawn on it lands on the rock [photo-topos](initiatives/photo-topos.md)
@@ -24,7 +25,6 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-08). Don'
 - P3 [rrb-route-import](rrb-route-import.md) Import Red Rock Beta route lists for our walls [photo-topos](initiatives/photo-topos.md)
 - P3 [rrb-sun-check](rrb-sun-check.md) Check our sun model against Red Rock Beta's exposure notes
 - P3 [verification-standard](verification-standard.md) Write the evidence standard for walls and route starts, and carry it in the data [red-rock-wide](initiatives/red-rock-wide.md)
-- P3 [viewer-layout-shift](viewer-layout-shift.md) Stop page elements shifting when sliders move and buttons are clicked
 - P3 [wall-sun-pattern-icons](wall-sun-pattern-icons.md) Sun-pattern icons in the canyon map's wall list (all day, morning, afternoon, none) [red-rock-wide](initiatives/red-rock-wide.md)
 - P4 [calibrate-with-climbers](calibrate-with-climbers.md) Check the model against what climbers report
 - P5 [region-skyline-sweep](region-skyline-sweep.md) Compute skylines for the whole region in one pass [red-rock-wide](initiatives/red-rock-wide.md)
@@ -56,6 +56,7 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-08). Don'
 - [topo-photo-permission](topo-photo-permission.md) Ask the trip-report site's author before showing anything traced from their topos [photo-topos](initiatives/photo-topos.md) — User to say whether the permission also covers showing the photos themselves, and how the author wants to be credited (lines traced from the topos are cleared, 2026-12-08).
 
 ## Done
+- [funk-wall](funk-wall.md) (hands-on) Funk Wall, the quick way: sun or shade this afternoon, timed (2026-12-08)
 - [ginger-buttress-mock](ginger-buttress-mock.md) (explore) Static mock of the Ginger Buttress page: the wall from the front with sun and route lines [one-area-well](initiatives/one-area-well.md) (2026-12-08)
 - [ginger-buttress-publish](ginger-buttress-publish.md) Publish Ginger Buttress on its own, with its faces, routes and front view [one-area-well](initiatives/one-area-well.md) (2026-12-08)
 - [how-it-works-page](how-it-works-page.md) Public How it works page (2026-12-08)
