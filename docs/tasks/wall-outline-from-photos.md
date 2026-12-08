@@ -34,6 +34,9 @@ cells, so the extent matters as much as the sun model.
 - The face layout (`u` axis from the dominant aspect) should come from the outlined cells, not just the rock within
   40 m of the anchor.
 - Sources: guidebook photos from the user (see [wall-photos-from-user](wall-photos-from-user.md)), theCrag area photos,
-  Mountain Project photos. Credit in the wall's `src`; don't name individual topo authors.
+  climbers' published photos. Credit in the wall's `src`; don't name individual topo authors.
+
+- Extents to check when outlining ([findings](../ideas/redrockbeta.md), "Coverage"): our Brass Wall selection takes in the upper tier that Red Rock
+  Beta lists as Out of Control Area, and Flight Path and Stick Gully overlap at The Hog Wart.
 
 ## Work log

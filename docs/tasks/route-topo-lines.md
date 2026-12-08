@@ -38,4 +38,15 @@ location ("up the left side of the buttress"), so the format has to say how well
 - Lines come from registered photos ([photo-registration](photo-registration.md)); until then they can be typed in
   face `u`/`v` from a `persp.py` render.
 
+- From the Red Rock Beta exploration ([findings](../ideas/redrockbeta.md), "How much route position matters", 2026-12-08), recommendations to
+  weigh when this task starts:
+  - Scoring a route on its first 30 m instead of its whole length is off by 0.4–1.0 h of direct sun, as much as not
+    placing it at all. Do the full-length scoring for the 7 placed routes first; Red Rock Beta has `totalM` for them.
+  - Placement pays off from about ±20 m (0.3–0.5 h error against 0.6–1.3 h for the wall average); ±40 m gains a
+    quarter to a third; ±80 m gains nothing. That argues for `approx` widths of 20–40 m, not wider.
+  - Don't set `approx` starts by interpolating Red Rock Beta's left-to-right order (76 m off in the one test). Place
+    by zone from its written descriptions and the lidar's big features.
+  - Show an `approx` route's sun numbers as a range over its band (e.g. "3–5 h"). A wide range marks a route worth
+    tracing from a photo.
+
 ## Work log

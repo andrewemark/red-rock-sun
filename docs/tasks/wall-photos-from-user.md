@@ -18,11 +18,12 @@ wall with routes drawn, which is exactly what [photo-registration](photo-registr
 
 ## Done when
 - [ ] Photos are in `data/photos/` (gitignored, never deployed) with a note of where each came from.
-- [ ] A short list of the routes to place first, from the user or from theCrag/Mountain Project popularity.
+- [ ] A short list of the routes to place first, from the user or from popularity on published route pages (proposed list: [confirm-trad-shortlist](confirm-trad-shortlist.md)).
 
 ## Notes
-- Red Rock Beta has CC0 wall photos for some walls; [redrockbeta-explore](redrockbeta-explore.md) looks at them, so
-  the user's photos are most useful for walls it doesn't cover well and for guidebook topos with lines drawn.
+- Red Rock Beta's CC0 photos don't fill the gap ([findings](../ideas/redrockbeta.md), "Photos"): of 80 in Pine Creek, only Stickler Tower's shows
+  one of our formations whole. The user's photos are the source. Most wanted: Brass Wall, Magic Mountain North
+  (Community Pillar, Saucerful of Secrets) and Challenger.
 - Best photos: taken from far out (the wash or the opposite slope), whole wall in frame, summit skyline visible.
   Several overlapping photos of a long wall are fine.
 

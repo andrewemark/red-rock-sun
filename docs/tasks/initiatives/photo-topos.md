@@ -30,7 +30,14 @@ roughly the first pitch. Both get fixed by one mechanism: register a photo to th
 2. Then [route-topo-lines](../route-topo-lines.md) and [wall-outline-from-photos](../wall-outline-from-photos.md);
    both touch `build_walls.py`, so merge one before starting the other's build changes.
 3. [photo-trace-tool](../photo-trace-tool.md) once registration works by hand and the slowness is real.
-4. [place-more-routes](../place-more-routes.md) last, fed by [wall-photos-from-user](../wall-photos-from-user.md).
+4. [place-more-routes](../place-more-routes.md) last, fed by [wall-photos-from-user](../wall-photos-from-user.md)
+   and the shortlist ([confirm-trad-shortlist](../confirm-trad-shortlist.md), waiting on the user).
+
+Revised 2026-12-08 after [redrockbeta-explore](../redrockbeta-explore.md): Red Rock Beta's data gives route lists,
+lengths and written starts, not positions or usable wall photos, so photo registration stays the core and nothing is
+reordered. Added: [rrb-route-import](../rrb-route-import.md) (small, P3, before place-more-routes) and
+[shortlist-walls](../shortlist-walls.md) (after the shortlist is confirmed). Within route-topo-lines, scoring placed
+routes over their full length comes first: it needs no new placement.
 
 Out of scope: per-pitch sun numbers (a follow-up once lines have pitch breaks), other canyons.
 
@@ -47,3 +54,10 @@ Out of scope: per-pitch sun numbers (a follow-up once lines have pitch breaks), 
 ### 2026-12-08
 - Added redrockbeta-explore after finding Red Rock Beta's CC0 open data (see docs/ideas/prior-art.md).
 - Planned from the user's request (flexible route anchoring, topo lines, wall extents from photos); 7 tasks created.
+- Merged [redrockbeta-explore](../redrockbeta-explore.md) (`d0239a2`). Findings:
+  [docs/ideas/redrockbeta.md](../../ideas/redrockbeta.md). A route's sun hours beat the wall average only once its
+  position is known to about ±20 m, and its full height matters as much as its sideways position. Red Rock Beta
+  supplies lengths and text clues (zones, about ±30–40 m), not positions. Its notes were applied to route-topo-lines,
+  place-more-routes, world-anchored-routes, wall-outline-from-photos and wall-photos-from-user. New tasks:
+  rrb-route-import, confirm-trad-shortlist (waiting on the user), shortlist-walls, and rrb-sun-check (outside the
+  initiative).

@@ -31,4 +31,7 @@ whatever the wall's settings are.
 - Keep a `u` in the JSON the viewer reads so `prepRoutes()` keeps working until route-topo-lines replaces it.
 - `tools/route_match/facade.py` already projects lat/lon points onto `u`; reuse that maths.
 
+- Keep a `src` per point. Red Rock Beta's five hand-set starts on Dark Shadows Wall can be stored as a second source
+  at ±15 m where we have none (Parental Guidance, Slot Machine); its other coordinates are wall pins ([findings](../ideas/redrockbeta.md)).
+
 ## Work log
