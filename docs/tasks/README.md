@@ -90,7 +90,7 @@ The board marks them `(explore)`. Same branch, claim and review flow as any task
   because…") in the findings, plus a recommendation and the follow-up tasks it implies.
 - **Findings** go in `docs/ideas/<topic>.md` (so build tasks can link them); the work log keeps the trail: what was
   tried, commands, numbers, dead ends.
-- **No site changes:** don't touch `web/`, `pipeline/`, `walls.json` or generated data. Throwaway code goes in the
+- **No site changes:** don't touch `web/`, `pipeline/` (code and the configuration in `region.json` and `canyons/`) or generated data. Throwaway code goes in the
   session's scratch space; a tool worth keeping goes in `tools/` with a usage line.
 - Downloaded data stays in a gitignored folder under `data/`; note its source and licence in the findings.
 - Finish by creating the follow-up build tasks (`tasks.py new … -i <initiative>`). Changes the findings imply for

@@ -16,6 +16,12 @@ skip it if the file is missing). What it is: `/Users/andrewmark/local-projects/r
 - Skyline index k covers azimuth k·hzStep degrees; the browser interpolates between bins.
 - Times: America/Los_Angeles with DST. The browser implements US DST rules itself (no Intl), see `offH` in index.html.
 - Year maps use a fixed typical year (2027) and are indexed by day-of-year 0..364; Dec 31 of leap years maps to 364.
+- The data is region (Red Rock) → canyon → area → face → route (`pipeline/model.py` explains the files). A canyon is a group of
+  areas with a map of its own (Calico Basin is one, though not a canyon) and names its terrain square in `pipeline/region.json`;
+  canyons can share a square (Juniper uses Pine Creek's). An area is what climbers call the place; a face is one stretch of rock,
+  the thing that is built and has a page ("wall" on the site). Routes belong to the area. A face's id is its area's id, plus
+  `-<face>` when the area has several (`ginger-buttress-east`), unique within its canyon; `<canyon>/<face id>` is its address
+  and the path of its data under `web/walls/`.
 
 ## Keep in sync
 - `web/how-it-works.html` (public page at `/how-it-works`) explains the method, its limits and why they are fine for
@@ -27,11 +33,12 @@ skip it if the file is missing). What it is: `/Users/andrewmark/local-projects/r
   the inline copy's output, see docs/implementation-log/2026-12-08.md).
 - The W/m² formula (direct + DHI × svf + albedo × GHI × (1 − svf)) exists in `day_energy()` in build_walls.py and
   `eRock` in index.html; keep them the same.
-- Data format in README "web/walls/<id>.json" must match `build_walls.py` output and `loadWall()` in index.html.
+- Data format in README "web/walls/<canyon>/<id>.json" must match `build_walls.py` output and `loadWall()` in index.html;
+  `index.json` and `<canyon>/overview.json` there must match `build_walls.py`, `build_overview.py` and the viewer's start-up and `getOv()`.
 
 ## Never on the site
 - Where a wall, route start or line comes from (which database, whose photo or topo, a named climber or guidebook) is
-  our own record: it lives in `walls.json` (`src`), `pipeline/photos/` and the task logs. The viewer and
+  our own record: it lives in `pipeline/canyons/*.json` (`src`), `pipeline/photos/` and the task logs. The viewer and
   `web/how-it-works.html` never name a source for route or wall positions, and never say what is verified.
   `build_walls.py` drops `src` from what it writes. (User, 2026-12-08.)
 
@@ -42,18 +49,26 @@ skip it if the file is missing). What it is: `/Users/andrewmark/local-projects/r
 - Python urllib to api.openbeta.io needs a User-Agent header (403 without it).
 - Behind a proxy: GDAL /vsicurl/ needs CURL_CA_BUNDLE; Python urllib needs SSL_CERT_FILE.
 - USGS `publicationDate` does not track survey year; `fetch_dem.py` sorts by the survey-year suffix (D23 > A16).
-- Addresses are paths (`/<wall-id>`) with the moment in the query, so the site needs a server that rewrites
-  wall paths to index.html: `web/vercel.json` on Vercel, `scripts/serve.py` locally (plain `http.server` 404s on
-  `/dark-shadows`). Data is fetched from absolute `/walls/...` paths; the site must be served at a domain root.
+- Addresses are paths (`/<canyon>` for a map, `/<canyon>/<wall-id>` for a wall) with the moment in the query, so the site needs
+  a server that rewrites one- and two-word paths to index.html: `web/vercel.json` on Vercel, `scripts/serve.py` locally (plain
+  `http.server` 404s on `/pine-creek/dark-shadows`). Old addresses (`/dark-shadows`, `#dark-shadows`) are turned into new ones by
+  the viewer (`placeFromPath`), which looks a single word up as a canyon first, then as a wall id in every canyon: don't give a
+  canyon the id of an existing wall.
+- The year maps' sun positions are computed at the terrain square's centre (`use_terrain` in build_walls.py), not the canyon's or
+  the wall's. Moving a canyon to another square, or changing a square's centre, changes every number in it slightly. Data is fetched from absolute `/walls/...` paths; the site must be served at a domain root.
 
 ## Validating changes
 1. `python tests/check_sun.py`
-2. `python pipeline/build_walls.py dark-shadows` should print sun_h_jun21 ≈ 9.3 and sun_h_dec21 ≈ 0.1,
+2. `python pipeline/build_walls.py dark-shadows` (a bare face id, `pine-creek/dark-shadows`, or `pine-creek` for the whole canyon) should print sun_h_jun21 ≈ 9.3 and sun_h_dec21 ≈ 0.1,
    kwh_jun21 ≈ 4.7 and kwh_dec21 ≈ 0.6 (the viewer's "Sun energy" for Jun 21 should show the same 4.7)
    (north face, now including the upper face to the top of Mescalito; guidebooks call it shady all day in winter). Challenger Wall should face ~355° with 0 h on Dec 21.
-   `python pipeline/build_walls.py ginger-buttress-east ginger-buttress-northeast` (faces made from their routes, with a front view:
-   `/ginger-buttress-east`) should print sun_h_dec21 ≈ 2.7 / sun_h_jun21 ≈ 7.8 and 0.6 / 6.8.
-3. `python pipeline/overview_map.py`, then look at data/overview.png: each colour must sit on the named face.
-4. `python3 scripts/serve.py`, load the canyon map (`/`), `/dark-shadows` and one other wall, and an old `#dark-shadows`
-   link; no console errors, and the address keeps up as you move the slider.
-   After changing any wall, rerun `python pipeline/build_overview.py` so the map's outlines and sun numbers match.
+   `python pipeline/build_walls.py juniper` (Ginger Buttress's two faces, made from their routes, with a front view:
+   `/juniper/ginger-buttress-east`) should print sun_h_dec21 ≈ 2.7 / sun_h_jun21 ≈ 7.8 and 0.6 / 6.8.
+   `python pipeline/build_walls.py calico-basin` (Funk Rock, a rough draft on its own terrain square) should print sun_h_jun21 ≈ 10.7 and sun_h_dec21 ≈ 0.1.
+   A restructuring that should not change numbers: every `web/walls/<canyon>/<id>.json` and `.plan.json` must come out byte-identical (`git status` clean after a rebuild).
+3. `python pipeline/overview_map.py` (Pine Creek's terrain square; `overview_map.py calico-basin 400` for another canyon's), then look at
+   data/overview.png: each colour must sit on the named face.
+4. `python3 scripts/serve.py`, load the front page (`/`, Pine Creek's map), another canyon's map (`/calico-basin`),
+   `/pine-creek/dark-shadows` and one other wall, and the old addresses `/dark-shadows` and `#dark-shadows` (both must end up at
+   `/pine-creek/dark-shadows` with the query kept); no console errors, and the address keeps up as you move the slider.
+   After changing any wall, rerun `python pipeline/build_overview.py <canyon>` so that canyon's map outlines and sun numbers match.

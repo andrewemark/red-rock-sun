@@ -320,7 +320,7 @@ def build(w):
     extra = {}
     if w.get("from_routes"):
         view, vroutes = front_view(w, sel, R, C, X, Y, Zc); extra = dict(view=view, canyon=w["canyon"])
-    pub = lambda r: {k: v for k, v in r.items() if k != "src"}                      # where a position comes from stays in walls.json, never on the site
+    pub = lambda r: {k: v for k, v in r.items() if k != "src"}                      # where a position comes from stays in the canyon file, never on the site
     out = dict(id=w["id"], name=w["name"], lat=w["lat"], lon=w["lon"], routes=(vroutes if extra else [pub(r) for r in w.get("routes", [])]), unplaced=w.get("unplaced", ""), **extra, **({"rough": True} if w.get("rough") else {}),
                aspect=round(float(asp0), 1), base=round(float(base), 1), cell=cs, n=len(R), faceW=W_, faceH=H_,
                umin=float(umin), vmin=float(vmin), hzStep=2,

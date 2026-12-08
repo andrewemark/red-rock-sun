@@ -1,13 +1,13 @@
 ---
 title: Canyons, areas, faces and routes in the pipeline, the data and the addresses
-status: todo        # todo | parked | done
+status: done        # todo | parked | done
 priority: 1         # 1 = first; the board orders Ready tasks by this, then by created
 depends: []   # task slugs that must be done first
 area: pipeline
 kind: build         # build | explore (questions answered and findings written; ships no site changes)
 initiative: red-rock-wide       # optional: the docs/tasks/initiatives/<slug>.md this task belongs to
 created: 2026-12-08
-done:
+done: 2026-12-08
 waiting:            # for parked tasks: what the user needs to decide or do
 user: hands-on      # check (runs alone, ends with a staged check) | hands-on (needs the user throughout)
 checked:            # date the user approved the finished work
@@ -24,26 +24,26 @@ decides whether walls and routes can later be sorted and filtered across canyons
 ([red-rock-wide](initiatives/red-rock-wide.md)).
 
 ## Done when
-- [ ] The pipeline's configuration is organised as region (Red Rock) → canyon → area → face → route. A canyon has a
+- [x] The pipeline's configuration is organised as region (Red Rock) → canyon → area → face → route. A canyon has a
       name and names its terrain square; an area is what climbers call the place (and can carry its Red Rock Beta
       path, so approach times, grades and route lists can be joined later); a face is one stretch of rock facing one
       way, which is what a "wall" is today. An area can have more than one face. Routes belong to the area.
-- [ ] Terrain squares are named once and shared: Pine Creek and Juniper use the same one, Calico Basin its own.
-- [ ] Pine Creek (8 walls), Juniper Canyon (Ginger Buttress, two faces) and Calico Basin (Funk Rock, rough draft)
+- [x] Terrain squares are named once and shared: Pine Creek and Juniper use the same one, Calico Basin its own.
+- [x] Pine Creek (8 walls), Juniper Canyon (Ginger Buttress, two faces) and Calico Basin (Funk Rock, rough draft)
       are canyons in their own right, each with its own map. Funk Rock is drawn on Calico Basin's map.
-- [ ] The stop-gap is gone: no `WALLS_CONFIG`, no `pipeline/walls_calico.json` as a separate mechanism, no `offmap`
+- [x] The stop-gap is gone: no `WALLS_CONFIG`, no `pipeline/walls_calico.json` as a separate mechanism, no `offmap`
       flag, no "Not on this map" group.
-- [ ] Output and addresses carry the canyon: `/pine-creek/dark-shadows`, and `/pine-creek` for the canyon's map.
+- [x] Output and addresses carry the canyon: `/pine-creek/dark-shadows`, and `/pine-creek` for the canyon's map.
       Old addresses (`/dark-shadows`, `/ginger-buttress-east`, `/funk-rock`, `#dark-shadows`) still open the right
       wall. `web/vercel.json` and `scripts/serve.py` rewrite the new paths; ids are unique within a canyon.
-- [ ] Building one canyon doesn't rebuild the others; `build_overview.py` writes one map per canyon.
-- [ ] The numbers are unchanged: "Validating changes" in CLAUDE.md passes with the same figures for Pine Creek and
+- [x] Building one canyon doesn't rebuild the others; `build_overview.py` writes one map per canyon.
+- [x] The numbers are unchanged: "Validating changes" in CLAUDE.md passes with the same figures for Pine Creek and
       both Ginger Buttress faces, Funk Rock's are the same as before, and every face file is the same apart from
       where it lives.
-- [ ] The rough-draft state still works where it shows today (wall page, list, menu, map label).
-- [ ] Nothing here closes off [red-rock-index](red-rock-index.md): every face and route can be given its canyon,
+- [x] The rough-draft state still works where it shows today (wall page, list, menu, map label).
+- [x] Nothing here closes off [red-rock-index](red-rock-index.md): every face and route can be given its canyon,
       area, face and route ids.
-- [ ] README (layout, addresses, data format), CLAUDE.md (conventions, traps, validating) and
+- [x] README (layout, addresses, data format), CLAUDE.md (conventions, traps, validating) and
       `web/how-it-works.html` (where it names the canyon and the terrain) updated.
 
 ## Notes
@@ -138,6 +138,67 @@ the canyon is new): name, `rough: true`, its routes (start, length), one face wi
    Rock alone is 136 lines, sessions adding areas in different canyons don't collide, and "build one canyon" is
    "read one file".
 
+## How to check
+About 4 minutes. The links open this branch's copy of the site on port 8001 (launch entry `viewer-branch`, or
+`python3 scripts/serve.py 8001` from this worktree). The live site is the "before".
+
+1. [Front page](http://localhost:8001/?date=2026-12-08&time=13:00): Pine Creek's map as before, with 8 walls on it
+   (Ginger Buttress is no longer on this picture). The list on the right has every wall under three headings: Pine
+   Creek Canyon, Juniper Canyon, Calico Basin. "Not on this map" is gone.
+2. [Calico Basin's map](http://localhost:8001/calico-basin?date=2026-12-08&time=13:00): Funk Rock is outlined on a
+   map of its own, with a dashed "draft" label and the "Rough draft" tag in the list. Tap it: its page opens at
+   `/calico-basin/funk-rock` with the rough-draft banner, and the link above the title goes back to this map.
+3. [Juniper's map](http://localhost:8001/juniper?date=2026-12-08&time=10:00): the two Ginger Buttress faces side
+   by side. Under "Pine Creek Canyon" in the list, "Open its map →" switches maps.
+4. Old addresses. Each should end on the new address shown, with the date and time kept:
+   [/dark-shadows](http://localhost:8001/dark-shadows?date=2026-06-21&time=12:00&view=energy) →
+   `/pine-creek/dark-shadows` (it should read 4.7 kWh/m²);
+   [/ginger-buttress-east](http://localhost:8001/ginger-buttress-east?date=2026-06-21&time=09:00&view=hours) →
+   `/juniper/ginger-buttress-east`; [/funk-rock](http://localhost:8001/funk-rock?date=2026-12-08&time=14:00) →
+   `/calico-basin/funk-rock`; [#dark-shadows](http://localhost:8001/#dark-shadows) → `/pine-creek/dark-shadows`.
+5. For contrast, [the live front page](https://red-rock-sun.vercel.app/): one map with Ginger Buttress on it and
+   Funk Rock under "Not on this map".
+
+Evidence:
+- ![Front page: Pine Creek's map, all canyons in the list](checks/canyon-data-model/pine-creek-map.jpg)
+- ![Calico Basin's map with Funk Rock on it](checks/canyon-data-model/calico-basin-map.jpg)
+- ![Juniper's map with both Ginger Buttress faces](checks/canyon-data-model/juniper-map.jpg)
+- ![Funk Rock's page at its new address, banner in place](checks/canyon-data-model/funk-rock-page.jpg)
+- Every face file and plan file (22 files, 11 faces) is byte-identical before and after; only the folder changed.
+  A full rebuild from the new configuration leaves `git status` clean for `web/walls/`.
+- Numbers, before = after (hours of sun Jun 21 / Dec 21, kWh/m² Jun 21 / Dec 21):
+
+  | Face | Faces | Jun 21 h | Dec 21 h | Jun kWh | Dec kWh |
+  | --- | --- | --- | --- | --- | --- |
+  | pine-creek/dark-shadows | 16° | 9.3 | 0.1 | 4.73 | 0.60 |
+  | pine-creek/brass-wall | 132° | 8.4 | 6.5 | 5.58 | 4.56 |
+  | pine-creek/flight-path | 110° | 8.7 | 5.5 | 6.05 | 3.47 |
+  | pine-creek/stick-gully | 193° | 5.7 | 4.9 | 4.68 | 3.70 |
+  | pine-creek/mescalito-east | 64° | 8.5 | 1.3 | 5.39 | 1.12 |
+  | pine-creek/magic-mountain-north | 329° | 7.0 | 0.1 | 4.43 | 0.58 |
+  | pine-creek/straight-shooter | 152° | 8.4 | 6.8 | 5.80 | 4.53 |
+  | pine-creek/challenger | 355° | 8.2 | 0.0 | 4.43 | 0.55 |
+  | juniper/ginger-buttress-east | 87° | 7.8 | 2.7 | 5.76 | 1.77 |
+  | juniper/ginger-buttress-northeast | 29° | 6.8 | 0.6 | 4.17 | 0.75 |
+  | calico-basin/funk-rock | 19° | 10.7 | 0.1 | 5.22 | 0.48 |
+- Building part of it (`build_walls.py calico-basin juniper/ginger-buttress-northeast flight-path`) left the
+  index and every other file unchanged. `tests/check_sun.py`: clear-sky max difference 1.53 W/m².
+- Also opened without console errors: `/pine-creek`, `#map`, `/juniper/ginger-buttress` (opens the East Face),
+  `/no-such-wall` (goes to `/`), the wall menu, and back / forward. Phone width: no sideways scroll on a map page.
+
+Not checked:
+- The Vercel rewrite for two-word paths (`web/vercel.json`) has not run on Vercel; only `scripts/serve.py`'s copy
+  of the rule was exercised. Look at `/pine-creek/dark-shadows` on the live site right after the deploy.
+- Wall pages at phone width were not looked at again (their layout was not changed; only the back link's words).
+- The maps' pictures changed size (Pine Creek 3008 m → 2144 m square; Juniper and Calico Basin are new, at 2 m
+  cells). I looked at each once at one time of day; label placement at other times and widths was not swept.
+
+Accepted along the way (owner, 2026-12-08, in the conversation, before building):
+- Wall addresses in two parts: "I think I like this approach. I think it will work for sport climbing crags too,
+  even if they're not in the canyons. We would just have to make a decision on how to group those."
+- Front page: "Pine Creek map, all listed".
+- Configuration: "One per canyon".
+
 ## Work log
 ### 2026-12-08
 - Claimed (branch `task-canyon-data-model`), `user: hands-on`. Plan: bring this file up to date, a one-page design
@@ -203,4 +264,43 @@ the canyon is new): name, `rough: true`, its routes (start, length), one face wi
     kept. Dark Shadows, Jun 21, Sun energy: 4.7 kWh/m². Phone width (375): no sideways scroll on a map page.
   - Not done on purpose: a single word that is both a canyon id and an old wall id resolves to the canyon (none
     clash today).
+- Step 3, docs. README (current state, quick start, addresses, layout, the data format incl. `index.json` and
+  `<canyon>/overview.json`, next steps), CLAUDE.md (the data model under Conventions, keep-in-sync, the address
+  trap, a new trap on where the year's sun positions are taken, "Validating changes" with the new commands, Funk
+  Rock's figures and the byte-identical rule), `web/how-it-works.html` section 1 (two terrain squares, canyons can
+  share one, sun positions per square: under 0.05° across a square, from 2.3 km being 0.026° of longitude and
+  0.021° of latitude). The worklist skill and `docs/tasks/README.md` each named `walls.json` once: reworded.
+- Final run of "Validating changes": `check_sun.py` 1.53 W/m² max; full rebuild, `web/walls/` unchanged; maps
+  rebuilt; `data/overview.png` identical; browser steps above. `data/build_stats.json` differs only in timings, so
+  the committed one keeps the earlier timings.
+- Generated data is committed (`web/walls/<canyon>/`, `index.json`, three `overview.json`). If main has changed
+  walls since, rebuild after merging rather than hand-merging: `build_walls.py && build_overview.py`.
+
+**Review notes**
+- What changed: the configuration is `pipeline/region.json` + `pipeline/canyons/*.json` read by
+  `pipeline/model.py`; `build_walls.py` builds any mix of canyons in one run, one terrain square at a time;
+  `build_overview.py` writes a map per canyon; built data lives in `web/walls/<canyon>/`; addresses are
+  `/<canyon>` and `/<canyon>/<wall>` with old ones redirected in the browser; the map pages list every wall by
+  canyon. The stop-gap (`WALLS_CONFIG`, `walls_calico.json`, `offmap`, "Not on this map") is removed.
+- How it was checked: byte comparison of every face and plan file against main's; the figures in CLAUDE.md; the
+  browser on port 8001 for each canyon's map, a wall in each canyon and each kind of old address.
+- What to look at: the three map pages (steps 1 to 3), since their framing is new, and `pipeline/canyons/juniper.json`
+  as the example of an area with two faces whose routes live on the area.
+- Left alone on purpose: which face a route belongs to is written down (faces list route names), not worked out
+  from the rock it crosses; no area page (`/juniper/ginger-buttress` opens the first face); `/` is still a canyon's
+  map, not a landing page. Face files still carry `canyon` (a name) only when they have a front view, as before,
+  so that they stay byte-identical; the index is where the viewer reads canyon and area from.
+- Not new tasks, but notes for existing ones: [red-rock-index](red-rock-index.md) can take canyon, area and face
+  ids from `model.load()` and `index.json`, and should replace the map pages' habit of fetching every canyon's
+  `overview.json` for the list (about 4 MB for 11 walls today). [red-rock-landing](red-rock-landing.md) replaces `/`.
+  Sport crags outside the canyons need a grouping decision (owner's remark), nothing more.
+
+**What this changes**
+- Question answered: can the site hold several canyons and terrain squares, with Funk Rock on a map? Yes: 3
+  canyons on 2 terrain squares from one build (50 s for all 11 faces), with 22 of 22 face files byte-identical.
+- Makes unnecessary: the stop-gap second config; "a batch of quick areas using the stop-gap" as a separate idea
+  (a quick area is now an entry in a canyon file); the data-model half of `more-canyons` and `juniper-publish`.
+- Makes worth doing next: `red-rock-index` (unblocked, and the list now loads every canyon's map data), then
+  `wall-sort-filter` / `red-rock-landing`; a batch of quick rough-draft areas can run beside it, one canyon file
+  per session.
 

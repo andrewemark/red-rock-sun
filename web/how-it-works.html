@@ -102,14 +102,15 @@ figcaption{color:var(--mut);font-size:15px;margin-top:8px}
   <h2>A laser survey of the ground</h2>
   <ul>
     <li>The shape of the canyon comes from <b>airborne lidar</b>: a plane fires laser pulses at the ground and times the echoes.
-      The USGS survey used here (2023) gives one ground height for every square metre (about 3 ft) of a 4.6 km (2.9 mile) square around Pine Creek, which also takes in Juniper Canyon to its south.</li>
-    <li>Shadows can come from far away, so a coarser USGS elevation model covers a 46 km (29 mile) square around the canyon,
+      The USGS survey used here (2023) gives one ground height for every square metre (about 3 ft) of a square of ground around each group of walls: a 4.6 km (2.9 mile) square around Pine Creek, which also takes in Juniper Canyon to its south, and a 2.6 km (1.6 mile) square in Calico Basin.</li>
+    <li>Shadows can come from far away, so a coarser USGS elevation model covers a 46 km (29 mile) square around each of them,
       enough to see every ridge within 21 km (13 miles).</li>
     <li>Both are free public data. Only the parts needed are downloaded.</li>
   </ul>
   <details><summary>* The details</summary><ul class="eng">
     <li>Lidar: USGS 3DEP 1 m bare-earth DEM, project <span class="m">NV_Southern_D23</span>. Distant terrain: 3DEP 1/3 arc-second (~10 m) DEM, resampled to 30 m.</li>
-    <li>Tiles are found through the USGS TNM API and read as cloud-optimised GeoTIFFs over HTTP, so only the needed window is fetched (~70 MB for the canyon).</li>
+    <li>Tiles are found through the USGS TNM API and read as cloud-optimised GeoTIFFs over HTTP, so only the needed window is fetched (~70 MB for the Pine Creek square).</li>
+    <li>Each canyon names the square it lies in, and canyons can share one (Pine Creek and Juniper do). The year calendar’s sun positions are worked out once per square, at its centre; across a square that changes the sun’s position by less than 0.05°.</li>
     <li>Everything is reprojected (bilinear) to NAD83 / UTM zone 11N in metres. Where surveys overlap, the newest survey year wins; the USGS publication date doesn’t track the survey year, so it is read from the project name.</li>
   </ul></details>
 </section>
