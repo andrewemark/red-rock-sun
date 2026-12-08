@@ -1,6 +1,7 @@
-"""Build viewer data for every wall in walls.json.
+"""Build viewer data for the faces ("walls") in the configuration: pipeline/region.json and pipeline/canyons/*.json,
+read through model.py (region -> canyon -> area -> face -> route).
 
-Per wall:
+Per face:
   1. Select wall cells: steep, facing the dominant aspect near the anchor, within a height band, connected.
   2. Lay them out in face coordinates (u = metres along the wall, viewer's left->right; v = elevation).
   3. Horizon (skyline) per cell in 180 directions (2 deg): ray-march through the 1 m lidar DEM nearby and the
@@ -9,19 +10,19 @@ Per wall:
      Sky-view factor per point (for each steepness) and monthly Linke turbidity, for the browser's clear-sky
      irradiance on the rock (W/m2): direct + diffuse sky + light reflected off terrain.
   5. Plan view: 4 m DEM, 1.6 km box, plus the horizon beyond it seen from the anchor.
-Writes web/walls/<id>.json, web/walls/<id>.plan.json and web/walls/index.json.
+Writes web/walls/<canyon>/<id>.json, web/walls/<canyon>/<id>.plan.json and web/walls/index.json (the canyons in order and one
+row per face). Run build_overview.py afterwards for the canyons' maps.
 
-Usage: python pipeline/build_walls.py [wall_id ...]     (run from the repo root)
+Usage: python pipeline/build_walls.py [<canyon> | <canyon>/<face id> | <face id> ...]     (run from the repo root)
+Nothing named = everything. Only the terrain squares the named faces lie in are loaded, and other faces are left as built.
 """
-import json, sys, time, base64, gzip, os, numpy as np, pandas as pd, pvlib, rasterio
+import json, sys, time, base64, gzip, os, numpy as np, pandas as pd, pvlib, rasterio, model
 from scipy import ndimage
 from pyproj import Transformer
 from numba import njit, prange
 
-# WALLS_CONFIG: another config with its own `region` (terrain square), for an area outside the main one (see pipeline/walls_calico.json)
-CFG = json.load(open(os.environ.get("WALLS_CONFIG", "pipeline/walls.json")))
-REG, DEF = CFG["region"], CFG["defaults"]
-OUT = "web/walls"; os.makedirs(OUT, exist_ok=True)
+REGION, CANYONS = model.load(); DEF = REGION["defaults"]
+OUT = "web/walls"
 NAZ = 180                                                   # 2-degree azimuth steps
 DIST = np.unique(np.concatenate([np.arange(1.5, 60, 1.0), np.geomspace(60, 21000, 260)]))
 CURV = DIST ** 2 / (2 * 6371000) * (1 - 0.13)
@@ -57,30 +58,32 @@ def horizons(px, py, pz, loc, lx0, ly0, lres, lxmin, lxmax, lymin, lymax, far, f
             out[p, a] = best
     return out
 
-# ---------- load terrain once
-t0 = time.time()
-L = rasterio.open(REG["local_dem"]); z = L.read(1).astype(np.float64); T = L.transform; n = z.shape[0]
-F = rasterio.open(REG["far_dem"]); zf = F.read(1).astype(np.float64); TF = F.transform
-zf = np.where(np.isfinite(zf), zf, np.nanmean(zf)); z = np.where(np.isfinite(z), z, np.nanmean(z))
-lx0, ly0 = T.c, T.f; fx0, fy0 = TF.c, TF.f
-m = 5
-lb = (lx0 + m, lx0 + n - m, ly0 - n + m, ly0 - m)
-zs = ndimage.gaussian_filter(z, 1.0)
-gy, gx = np.gradient(zs); dzde, dzdn = gx, -gy
-slope = np.degrees(np.arctan(np.hypot(dzde, dzdn)))
-aspect = (np.degrees(np.arctan2(-dzde, -dzdn)) + 360) % 360
-nrm = np.stack([-dzde, -dzdn, np.ones_like(z)], -1); nrm /= np.linalg.norm(nrm, axis=-1, keepdims=True)
-print(f"terrain loaded {time.time() - t0:.1f}s")
-
-# ---------- sun positions for a typical year (shared by all walls)
-times = pd.date_range("2027-01-01", "2028-01-01", freq="10min", tz="America/Los_Angeles", inclusive="left")
-sp = pvlib.solarposition.get_solarposition(times, REG["lat"], REG["lon"], altitude=1400)
-alt_all, az_all = sp["apparent_elevation"].values, sp["azimuth"].values
-up = np.nonzero(alt_all > 0)[0]
-S_alt, S_az = alt_all[up], az_all[up]
-S_day = (times.day_of_year.values - 1)[up] % 365; S_slot = (times.hour * 6 + times.minute // 10).values[up]
-S_vec = np.stack([np.sin(np.radians(S_az)) * np.cos(np.radians(S_alt)), np.cos(np.radians(S_az)) * np.cos(np.radians(S_alt)), np.sin(np.radians(S_alt))], 1)
-S_azi = np.round(S_az / 2).astype(int) % NAZ
+# ---------- one terrain square at a time: its two elevation grids, what is derived from them, and the year's sun positions
+def use_terrain(name):
+    """Load the terrain square `name` (region.json `terrain`). Everything below reads these globals, so every face of one
+    square is built before the next square is loaded. The sun positions of the typical year are taken at the square's centre."""
+    global REG, z, T, zf, TF, lx0, ly0, fx0, fy0, lb, slope, aspect, nrm, up, S_alt, S_az, S_day, S_slot, S_vec, S_azi, _zs4
+    t0 = time.time(); REG = REGION["terrain"][name]; _zs4 = None
+    L = rasterio.open(REG["local_dem"]); z = L.read(1).astype(np.float64); T = L.transform; n = z.shape[0]
+    F = rasterio.open(REG["far_dem"]); zf = F.read(1).astype(np.float64); TF = F.transform
+    zf = np.where(np.isfinite(zf), zf, np.nanmean(zf)); z = np.where(np.isfinite(z), z, np.nanmean(z))
+    lx0, ly0 = T.c, T.f; fx0, fy0 = TF.c, TF.f
+    m = 5
+    lb = (lx0 + m, lx0 + n - m, ly0 - n + m, ly0 - m)
+    zs = ndimage.gaussian_filter(z, 1.0)
+    gy, gx = np.gradient(zs); dzde, dzdn = gx, -gy
+    slope = np.degrees(np.arctan(np.hypot(dzde, dzdn)))
+    aspect = (np.degrees(np.arctan2(-dzde, -dzdn)) + 360) % 360
+    nrm = np.stack([-dzde, -dzdn, np.ones_like(z)], -1); nrm /= np.linalg.norm(nrm, axis=-1, keepdims=True)
+    times = pd.date_range("2027-01-01", "2028-01-01", freq="10min", tz="America/Los_Angeles", inclusive="left")
+    sp = pvlib.solarposition.get_solarposition(times, REG["lat"], REG["lon"], altitude=1400)
+    alt_all, az_all = sp["apparent_elevation"].values, sp["azimuth"].values
+    up = np.nonzero(alt_all > 0)[0]
+    S_alt, S_az = alt_all[up], az_all[up]
+    S_day = (times.day_of_year.values - 1)[up] % 365; S_slot = (times.hour * 6 + times.minute // 10).values[up]
+    S_vec = np.stack([np.sin(np.radians(S_az)) * np.cos(np.radians(S_alt)), np.cos(np.radians(S_az)) * np.cos(np.radians(S_alt)), np.sin(np.radians(S_alt))], 1)
+    S_azi = np.round(S_az / 2).astype(int) % NAZ
+    print(f"terrain {name} loaded {time.time() - t0:.1f}s")
 
 def steepen(N, th):
     if not th: return N
@@ -281,7 +284,7 @@ def front_view(w, sel, R, C, X, Y, Zc):
     return view, routes
 
 def build(w):
-    w = {**DEF, **w}; t1 = time.time()
+    w = {**DEF, **w}; t1 = time.time(); path = f"{OUT}/{w['canyon_id']}/{w['id']}"; os.makedirs(os.path.dirname(path), exist_ok=True)
     sel = select_routes(w) if w.get("from_routes") else select(w)
     mask, rr, cc = sel["mask"], sel["rr"], sel["cc"]
     ax, ay, row0, col0, asp0, base = (sel[k] for k in ("ax", "ay", "row0", "col0", "asp0", "base"))
@@ -316,8 +319,8 @@ def build(w):
     q = lambda v: (v * 127).round().astype(np.int8)
     extra = {}
     if w.get("from_routes"):
-        view, vroutes = front_view(w, sel, R, C, X, Y, Zc); extra = dict(view=view, canyon=w.get("canyon", ""))
-    pub = lambda r: {k: v for k, v in r.items() if k != "src"}                      # where a position comes from stays in walls.json, never on the site
+        view, vroutes = front_view(w, sel, R, C, X, Y, Zc); extra = dict(view=view, canyon=w["canyon"])
+    pub = lambda r: {k: v for k, v in r.items() if k != "src"}                      # where a position comes from stays in the canyon file, never on the site
     out = dict(id=w["id"], name=w["name"], lat=w["lat"], lon=w["lon"], routes=(vroutes if extra else [pub(r) for r in w.get("routes", [])]), unplaced=w.get("unplaced", ""), **extra, **({"rough": True} if w.get("rough") else {}),
                aspect=round(float(asp0), 1), base=round(float(base), 1), cell=cs, n=len(R), faceW=W_, faceH=H_,
                umin=float(umin), vmin=float(vmin), hzStep=2,
@@ -325,7 +328,7 @@ def build(w):
                px=b64((X - ax).astype(np.float32)), py=b64((Y - ay).astype(np.float32)), pz=b64(Zc.astype(np.float32)),
                hz=b64(hzq), face=b64(face.astype(np.int16)), **{k: b64(v) for k, v in years.items()},
                **{k: b64(np.round(v * 250).astype(np.uint8)) for k, v in svfs.items()}, tl=tl, albedo=ALBEDO)
-    json.dump(out, open(f"{OUT}/{w['id']}.json", "w"))
+    json.dump(out, open(path + ".json", "w"))
     # plan view
     P, half = 4, 800
     zp = ndimage.uniform_filter(z, P)[row0 - half:row0 + half:P, col0 - half:col0 + half:P]
@@ -333,10 +336,10 @@ def build(w):
     hzc = horizons(np.array([ax]), np.array([ay]), np.array([float(z[row0, col0]) + 2]), z, lx0, ly0, 1.0, *lb,
                    zf, fx0, fy0, TF.a, DIST, CURV, 360, half * 1.1)[0]
     json.dump(dict(res=P, size=zp.shape[0], zmin=zmin, z=b64(np.round((zp - zmin) * 10).astype(np.uint16)),
-                   hzc=b64(np.clip(np.round(hzc * 2.5), 0, 255).astype(np.uint8))), open(f"{OUT}/{w['id']}.plan.json", "w"))
-    size = os.path.getsize(f"{OUT}/{w['id']}.json"); gz = len(gzip.compress(open(f"{OUT}/{w['id']}.json", "rb").read()))
+                   hzc=b64(np.clip(np.round(hzc * 2.5), 0, 255).astype(np.uint8))), open(path + ".plan.json", "w"))
+    size = os.path.getsize(path + ".json"); gz = len(gzip.compress(open(path + ".json", "rb").read()))
     yr = np.frombuffer(base64.b64decode(out["year"]), np.uint8).reshape(365, 144) / 250
-    stats = dict(id=w["id"], name=w["name"], cells=len(R), face_m=f"{W_}x{H_}", aspect=round(float(asp0)),
+    stats = dict(canyon=w["canyon_id"], id=w["id"], name=w["name"], cells=len(R), face_m=f"{W_}x{H_}", aspect=round(float(asp0)),
                  t_select=round(t2 - t1, 1), t_horizon=round(t3 - t2, 1), t_year=round(t4 - t3, 1),
                  mb=round(size / 1e6, 2), mb_gz=round(gz / 1e6, 2),
                  sun_h_jun21=round(yr[171].sum() / 6, 1), sun_h_dec21=round(yr[354].sum() / 6, 1), svf=round(float(svfs["svf"].mean()), 2),
@@ -344,25 +347,24 @@ def build(w):
                  kwh_dec21=round(day_energy(hzq / 2.5, N, np.round(svfs["svf"] * 250) / 250, base, w["lat"], w["lon"], 354), 2))
     print(stats, flush=True)
     # routes (how many) and view (front view w, h) let the viewer lay the page out before the wall's own file arrives
-    return stats, dict(id=w["id"], name=w["name"], aspect=round(float(asp0)), n=len(R), routes=len(out["routes"]),
+    return stats, dict(canyon=w["canyon_id"], area=w["area"], id=w["id"], name=w["name"], aspect=round(float(asp0)), n=len(R), routes=len(out["routes"]),
                        **({"view": [out["view"]["w"], out["view"]["h"]]} if out.get("view") else {}),
-                       **({"canyon": w["canyon"]} if w.get("canyon") else {}), **({"draft": True} if w.get("draft") else {}),
-                       **({"rough": True} if w.get("rough") else {}),
-                       **({"offmap": True} if "WALLS_CONFIG" in os.environ else {}))   # outside the canyon map's terrain square
+                       **({"draft": True} if w.get("draft") else {}), **({"rough": True} if w.get("rough") else {}),
+                       sun=b64(np.clip(np.round(yr.sum(1) / 6 * 10), 0, 255).astype(np.uint8)))   # hours of direct sun (wall average) x10, per day of the typical year
 
 if __name__ == "__main__":
-    only = set(sys.argv[1:])
-    horizons(np.zeros(1), np.zeros(1), np.zeros(1), z, lx0, ly0, 1.0, *lb, zf, fx0, fy0, TF.a, DIST, CURV, 4, 0.0)  # JIT warm-up
-    res = [build(w) for w in CFG["walls"] if not only or w["id"] in only]
-    idx_path = f"{OUT}/index.json"
-    prev = {e["id"]: e for e in json.load(open(idx_path))} if os.path.exists(idx_path) else {}
-    prev.update({e["id"]: e for _, e in res})
-    mine = {w["id"] for w in CFG["walls"]}                  # walls of other configs stay in the list: after walls.json's own, before another config's
-    def merged(prev):
-        own, rest = [prev[w["id"]] for w in CFG["walls"] if w["id"] in prev], [e for i, e in prev.items() if i not in mine]
-        return rest + own if "WALLS_CONFIG" in os.environ else own + rest
-    json.dump(merged(prev), open(idx_path, "w"))
-    st_path = "data/build_stats.json"
-    prev_st = {e["id"]: e for e in json.load(open(st_path))} if os.path.exists(st_path) else {}
-    prev_st.update({s["id"]: s for s, _ in res})
-    json.dump(merged(prev_st), open(st_path, "w"), indent=1)
+    todo = model.pick(CANYONS, sys.argv[1:]); res = []
+    for sq in dict.fromkeys(w["terrain"] for w in todo):       # terrain squares in the order they are first needed
+        use_terrain(sq)
+        horizons(np.zeros(1), np.zeros(1), np.zeros(1), z, lx0, ly0, 1.0, *lb, zf, fx0, fy0, TF.a, DIST, CURV, 4, 0.0)  # JIT warm-up
+        res += [build(w) for w in todo if w["terrain"] == sq]
+    # index.json and build_stats.json keep the configuration's order; faces not rebuilt in this run keep their rows
+    order = [model.key(w) for c in CANYONS for w in c["faces"]]; k = lambda e: e["canyon"] + "/" + e["id"]
+    def merged(path, new, rows=lambda j: j):
+        prev = {k(e): e for e in rows(json.load(open(path)))} if os.path.exists(path) else {}
+        prev.update({k(e): e for e in new})
+        return [prev[i] for i in order if i in prev]
+    walls = merged(f"{OUT}/index.json", [e for _, e in res], lambda j: j["walls"])
+    t0 = REGION["terrain"][CANYONS[0]["terrain"]]
+    json.dump(dict(region=REGION["name"], lat=t0["lat"], lon=t0["lon"], canyons=[dict(id=c["id"], name=c["name"]) for c in CANYONS], walls=walls), open(f"{OUT}/index.json", "w"))
+    json.dump(merged("data/build_stats.json", [s for s, _ in res]), open("data/build_stats.json", "w"), indent=1)

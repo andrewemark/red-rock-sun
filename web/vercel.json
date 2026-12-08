@@ -4,6 +4,7 @@
   ],
   "rewrites": [
     { "source": "/how-it-works", "destination": "/how-it-works.html" },
-    { "source": "/:wall([a-z0-9-]+)", "destination": "/index.html" }
+    { "source": "/:canyon([a-z0-9-]+)", "destination": "/index.html" },
+    { "source": "/:canyon([a-z0-9-]+)/:wall([a-z0-9-]+)", "destination": "/index.html" }
   ]
 }

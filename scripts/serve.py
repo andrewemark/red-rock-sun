@@ -1,10 +1,10 @@
 """Local server for web/ that behaves like the Vercel deployment: /<page> serves web/<page>.html when it exists
-(/how-it-works), other /<wall-id> paths serve index.html (see web/vercel.json), and nothing is cached, so rebuilt wall data shows up on a plain reload.
+(/how-it-works), other /<canyon> and /<canyon>/<wall-id> paths (and old /<wall-id> ones) serve index.html (see web/vercel.json), and nothing is cached, so rebuilt wall data shows up on a plain reload.
 usage: python3 scripts/serve.py [port=8000]   (from the repo root)"""
 import functools, http.server, os, re, sys
 
 WEB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "web")
-SLUG = re.compile(r"^/[a-z0-9-]+/?$")              # same rule as the rewrite in web/vercel.json
+SLUG = re.compile(r"^/[a-z0-9-]+(/[a-z0-9-]+)?/?$")   # same rule as the rewrites in web/vercel.json: one or two words
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):

@@ -42,6 +42,12 @@ body.boot #top .wrap{visibility:hidden}
 .seg{display:inline-flex;border:1px solid var(--edge);border-radius:10px;overflow:hidden}
 .seg button{background:transparent;color:var(--vmut);border:0;padding:0 14px;min-height:44px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--pressed);color:var(--vink)}
+/* front page (body.home): every wall under its canyon, a filter box, and sun bars (share of that day's daylight in direct sun) */
+body.home :is(.wallonly,.nothome),body:not(.home) .homeonly{display:none!important}
+.find{display:block;width:min(100%,26em);background:var(--field);color:var(--vink);border:1px solid var(--edge);border-radius:8px;padding:8px 12px;min-height:44px;margin:4px 0 6px}.find::placeholder{color:var(--vmut)}
+.wt.ht{max-width:640px}.wt.ht th:nth-child(2){width:86px}.wt.ht th:nth-child(3){width:112px}.ht td:nth-child(3){white-space:nowrap}.wt.ht .grp td{padding:26px 6px 8px;font-family:var(--font-head);font-size:24px;line-height:1.1;border-bottom-color:var(--edge)}.wt.ht .grp a{font-family:var(--font-ui);font-size:15px;margin-left:12px}
+.bars{display:inline-flex;align-items:flex-end;gap:2px;height:16px;vertical-align:-2px;margin-right:8px}.bars i{width:5px;border-radius:1px;background:var(--edge)}.bars i.on{background:var(--hot)}
+.bars i:nth-child(1){height:4px}.bars i:nth-child(2){height:8px}.bars i:nth-child(3){height:12px}.bars i:nth-child(4){height:16px}
 .play{background:var(--sun);color:var(--play-ink);border:0;border-radius:10px;min-height:44px;min-width:6.4em;padding:0 16px;font-weight:600;cursor:pointer}
 .slider{display:flex;align-items:center;gap:12px;margin-bottom:10px}
 .slider .trk{position:relative;flex:1;display:flex}@media(max-width:600px){.slider{flex-wrap:wrap;gap:2px 12px}.slider .trk{flex-basis:100%}}
@@ -77,7 +83,7 @@ body.map .wallonly,body:not(.map) .maponly{display:none!important}
 .rough{margin:10px 0 4px;padding:10px 14px;border:2px dashed var(--sun);border-radius:8px;background:var(--field);color:var(--vink);max-width:68ch;font-size:15px}.rough[hidden]{display:none}
 .rough b,.tag{color:var(--hot);font-weight:600;text-transform:uppercase;letter-spacing:.05em}.rough b{margin-right:8px;white-space:nowrap}
 .tag{display:inline-block;margin-left:8px;padding:0 6px;border:1px dashed var(--sun);border-radius:4px;font-size:12px;white-space:nowrap;vertical-align:middle}
-.wl.rough{border-style:dashed;border-color:var(--sun)}.wl.rough span::after{content:' · draft'}.wt .grp td{color:var(--vmut);font-size:13px;padding-top:14px}
+.wl.rough{border-style:dashed;border-color:var(--sun)}.wl.rough span::after{content:' · draft'}.wt .grp td{color:var(--vmut);font-size:13px;padding-top:14px}.wt .grp a{color:var(--hot);font-weight:500;margin-left:8px;white-space:nowrap}.wt .grp b{color:var(--vink);font-weight:600}
 .mapgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
 @media(max-width:820px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
 #mapFig{position:relative;width:100%;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--fig-bg)}
@@ -95,9 +101,9 @@ body.map .wallonly,body:not(.map) .maponly{display:none!important}
 .unp{color:var(--vmut);font-size:13px;margin:10px 0 0;max-width:80ch}
 </style>
 <section class="band" id="top"><div class="wrap">
-  <a class="back wallonly" href="/" data-wall="">← All walls</a>
+  <a class="back nothome" id="back" href="/" data-wall="">← All walls</a>
   <h1 id="h1">Wall sun and shade</h1>
-  <script>/* a wall address is a wall page from the first frame, so nothing appears late and pushes the page down */if(location.pathname.replace(/\//g,'')||/^#(?!map$)./.test(location.hash))document.body.classList.remove('map')</script>
+  <script>/* the kind of page is set from the address before the first frame, so nothing appears late and pushes the page down: / is the front page, /<canyon> a map, /<canyon>/<wall> (or an old #wall link) a wall */{const n=location.pathname.split('/').filter(Boolean).length,h=/^#(?!map$)./.test(location.hash),c=document.body.classList;if(n>1||h)c.remove('map');else if(!n){c.remove('map');c.add('home')}}</script>
   <p class="rough wallonly" id="rough" hidden><b>Rough draft</b>This wall's outline and its route positions were placed quickly and have not been checked. Treat the numbers as a first estimate.</p>
   <p class="sub"><a href="/how-it-works">How it works</a> <span id="status">Loading terrain…</span></p>
   <div class="ctl">
@@ -107,12 +113,15 @@ body.map .wallonly,body:not(.map) .maponly{display:none!important}
       <button id="mNow" aria-pressed="true">At this time</button><button id="mDay" aria-pressed="false">Hours of sun</button><button id="mEnergy" aria-pressed="false">Sun energy</button>
     </div>
     <div class="seg" role="group" aria-label="Face steepness" id="steep" style="display:none"><button data-th="0" aria-pressed="true">As measured</button><button data-th="80" aria-pressed="false">≥80°</button><button data-th="90" aria-pressed="false">Vertical</button></div>
-    <button class="play" id="play" aria-pressed="false">Play day</button>
+    <button class="play nothome" id="play" aria-pressed="false">Play day</button>
   </div>
-  <div class="slider"><span class="time" id="tlabel">–</span><div class="trk"><input type="range" id="time" min="240" max="1230" step="5" value="720" aria-label="Time of day" aria-describedby="sunline"><div id="ticks"></div></div></div>
+  <div class="slider nothome"><span class="time" id="tlabel">–</span><div class="trk"><input type="range" id="time" min="240" max="1230" step="5" value="720" aria-label="Time of day" aria-describedby="sunline"><div id="ticks"></div></div></div>
   <p class="sunline wallonly" id="sunline">&nbsp;</p>
-  <div class="read"><div class="big" id="pct">–</div><span id="r0"></span><span id="r1"></span><span id="r2"></span><span id="r3"></span></div>
-  <div class="mapgrid maponly"><div id="mapFig"><canvas id="map" aria-label="Map of Pine Creek and Juniper Canyon with walls outlined"></canvas><div id="labels"></div></div>
+  <div class="read nothome"><div class="big" id="pct">–</div><span id="r0"></span><span id="r1"></span><span id="r2"></span><span id="r3"></span></div>
+  <div class="homeonly"><input class="find" id="find" type="search" placeholder="Brass Wall, Juniper…" aria-label="Filter walls by name or canyon" autocomplete="off">
+    <p class="unp" style="margin:0 0 4px">Bars show how much of that day's daylight the wall spends in direct sun, for a clear sky. Tap a wall for its sun through the day, or a canyon for its map.</p>
+    <table class="wt ht"><thead><tr><th>Wall</th><th>Faces</th><th>Sun that day</th></tr></thead><tbody id="hbody"></tbody></table></div>
+  <div class="mapgrid maponly"><div id="mapFig"><canvas id="map" aria-label="Map with walls outlined"></canvas><div id="labels"></div></div>
     <div><p class="unp" style="margin:0 0 12px">Sun now = share of the wall in direct sun. Tap a wall on the map or in the list for its face view, day curve and year calendar.</p>
     <table class="wt"><thead><tr><th>Wall</th><th>Faces</th><th class="n">Sun now</th><th class="n">That day</th></tr></thead><tbody id="wbody"></tbody></table></div></div>
   <div class="fig wallonly" id="faceFig"><canvas id="face"></canvas></div>
@@ -314,11 +323,13 @@ const wyr=w=>st.th===80?w.year80:st.th===90?w.year90:w.year;
 const COLS=['#ff6b6b','#4cc9f0','#ffd166','#90e39a','#f28bf2','#ff9f43','#2ee6c5','#b48cff','#e8e8a0','#7fb2ff'];
 function prepGrid(G){const n=G.size;G.zf=new Float32Array(n*n);G.zmax=-1e9;for(let i=0;i<n*n;i++){G.zf[i]=G.z[i]/10+G.zmin;if(G.zf[i]>G.zmax)G.zmax=G.zf[i]}
   G.nrm=new Float32Array(n*n*3);for(let i=1;i<n-1;i++)for(let j=1;j<n-1;j++){const dx=(G.zf[i*n+j+1]-G.zf[i*n+j-1])/(2*G.res),dy=(G.zf[(i-1)*n+j]-G.zf[(i+1)*n+j])/(2*G.res);const L=Math.hypot(dx,dy,1),k=(i*n+j)*3;G.nrm[k]=-dx/L;G.nrm[k+1]=-dy/L;G.nrm[k+2]=1/L}}
-async function loadOverview(){if(O)return;const o=await fetch('/walls/overview.json').then(r=>r.json());o.z=b64(o.z,Uint16Array);o.hzc=b64(o.hzc,Uint8Array);
-  o.wid=new Uint8Array(o.size*o.size);o.walls.forEach((w,k)=>{w.pix=b64(w.pix,Uint32Array);for(const p of w.pix)o.wid[p]=k+1;w.year=b64(w.year,Uint8Array);w.year80=b64(w.year80,Uint8Array);w.year90=b64(w.year90,Uint8Array);w.col=COLS[k%COLS.length]});
-  prepGrid(o);O=o;
-  $('labels').innerHTML=o.walls.map((w,k)=>`<button class="wl${w.rough?' rough':''}" data-id="${w.id}" data-k="${k}"><i style="background:${w.col}"></i><span></span><b></b></button>`).join('');
-  $('labels').querySelectorAll('.wl').forEach(b=>{b.querySelector('span').textContent=o.walls[+b.dataset.k].name;b.addEventListener('click',()=>go(b.dataset.id))})}
+// one map per canyon (/walls/<canyon>/overview.json), fetched once each. O is the map on screen; the others' year maps fill their rows in the list.
+const OV={},OVR={};
+function getOv(c){return OV[c]||=fetch(`/walls/${c}/overview.json`).then(r=>r.json()).then(o=>{o.z=b64(o.z,Uint16Array);o.hzc=b64(o.hzc,Uint8Array);
+  o.wid=new Uint8Array(o.size*o.size);o.walls.forEach((w,k)=>{w.key=c+'/'+w.id;w.pix=b64(w.pix,Uint32Array);for(const p of w.pix)o.wid[p]=k+1;w.year=b64(w.year,Uint8Array);w.year80=b64(w.year80,Uint8Array);w.year90=b64(w.year90,Uint8Array);w.col=COLS[k%COLS.length]});
+  return OVR[c]=o})}
+function setLabels(){$('labels').innerHTML=O?O.walls.map((w,k)=>`<button class="wl${w.rough?' rough':''}" data-id="${w.key}" data-k="${k}"><i style="background:${w.col}"></i><span></span><b></b></button>`).join(''):'';
+  $('labels').querySelectorAll('.wl').forEach(b=>{b.querySelector('span').textContent=O.walls[+b.dataset.k].name;b.addEventListener('click',()=>go(b.dataset.id))})}
 const compass=a=>['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'][Math.round(a/22.5)%16];
 function drawMap(){if(!O)return;const a=sunPos(toUtc(st.y,st.m,st.d,st.min),O.lat,O.lon),n=O.size,G=O;
   $('tlabel').textContent=tLabel();
@@ -330,7 +341,7 @@ function drawMap(){if(!O)return;const a=sunPos(toUtc(st.y,st.m,st.d,st.min),O.la
   for(const w of O.walls){const c=[parseInt(w.col.slice(1,3),16),parseInt(w.col.slice(3,5),16),parseInt(w.col.slice(5,7),16)];for(const p of w.pix){d[p*4]=c[0];d[p*4+1]=c[1];d[p*4+2]=c[2]}}
   ox.putImageData(im,0,0);const dpr=devicePixelRatio||1,S=mc.clientWidth;mc.width=S*dpr;mc.height=S*dpr;const g=mc.getContext('2d');g.scale(dpr,dpr);g.imageSmoothingEnabled=true;g.drawImage(off2,0,0,S,S);
   g.fillStyle=PAL.panel;g.fillRect(8,8,34,40);g.fillStyle=PAL.panelInk;g.font='600 14px '+PAL.font;g.textAlign='center';g.fillText('N',25,44);g.beginPath();g.moveTo(25,13);g.lineTo(31,27);g.lineTo(19,27);g.fill();
-  const bar=S*304.8/(n*G.res);g.fillRect(S-12-bar,S-16,bar,3);g.font='12px '+PAL.font;g.textAlign='right';g.fillText('1,000 ft',S-12,S-22);g.textAlign='start';
+  const bft=n*G.res<1300?500:1000,bar=S*bft*.3048/(n*G.res);g.fillRect(S-12-bar,S-16,bar,3);g.font='12px '+PAL.font;g.textAlign='right';g.fillText(bft===500?'500 ft':'1,000 ft',S-12,S-22);g.textAlign='start';
   if(a.alt>0){const cx=S/2+Math.sin(a.az*D2R)*S*.44,cy=S/2-Math.cos(a.az*D2R)*S*.44;g.fillStyle=PAL.mark;g.beginPath();g.arc(cx,cy,10,0,7);g.fill();g.strokeStyle=PAL.markEdge;g.lineWidth=2;g.stroke()}
   const di=doy(st.y,st.m,st.d),sl=Math.min(143,Math.round(st.min/10));let nl=0;
   const rows=O.walls.map(w=>{const Y=wyr(w),now=a.alt>0?Y[di*144+sl]/250:0;let h=0;for(let q=0;q<144;q++)h+=Y[di*144+q]/250;if(now>.2)nl++;return{w,now,h:h/6,sun:a.alt>0}});
@@ -347,25 +358,28 @@ function drawMap(){if(!O)return;const a=sunPos(toUtc(st.y,st.m,st.d,st.min),O.la
     // (never the wall's own colour: that read as stray highlight)
     const ex=Math.max(x,Math.min(wx,x+bw)),ey=Math.max(y,Math.min(wy,y+bh));g.lineCap='round';
     for(const[c,lw,r]of[['rgba(20,14,10,.7)',3.5,4],[cv('label-ink'),1.5,2.5]]){g.strokeStyle=g.fillStyle=c;g.lineWidth=lw;g.beginPath();g.moveTo(wx,wy);g.lineTo(ex,ey);g.stroke();g.beginPath();g.arc(wx,wy,r,0,7);g.fill()}});
-  $('pct').innerHTML=a.alt>0?`${nb(nl,String(O.walls.length).length)} of ${O.walls.length} walls in sun`:'Sun is down';
+  $('pct').innerHTML=a.alt>0?`${nb(nl,String(O.walls.length).length)} of ${O.walls.length} wall${O.walls.length===1?'':'s'} in sun`:'Sun is down';
   $('r0').innerHTML=a.alt>0?sunTxt(a):'';$('r1').textContent='';$('r2').textContent='';$('r3').textContent='';
-  wallRows(O.walls,rows);offRows(a,di,sl)}
+  listRows(rows)}
 const sunTxt=a=>`Sun <b>${nb(a.az.toFixed(0),3,'°')}</b> azimuth, <b>${nb(a.alt.toFixed(0),2,'°')}</b> up`;
-// the canyon map's wall list; before the map data arrives it is drawn from the wall index with dashes for the numbers, so it keeps its size
-function wallRows(walls,rows){$('wbody').innerHTML=walls.map((w,k)=>{const r=rows&&rows[k];return `<tr><td><span class="num" style="background:${COLS[k%COLS.length]}">${k+1}</span><a href="${addr(w.id)}" data-wall="${w.id}"></a></td><td class="sm">${compass(w.aspect)} ${Math.round(w.aspect)}°</td><td class="n">${r&&r.sun?Math.round(r.now*100)+'%':'–'}</td><td class="n">${r?r.h.toFixed(1)+' h':'–'}</td></tr>`}).join('');
-  [...$('wbody').querySelectorAll('a')].forEach((el,k)=>{el.textContent=walls[k].name;if(walls[k].rough)el.insertAdjacentHTML('afterend',TAG)})}
-// Listed walls that are outside this map (`offmap` in the wall index; once the map data is here, any listed wall it does not have) get rows
-// under "Not on this map"; their year map comes from the wall's own file. The rows are there from the first frame, with dashes until it arrives.
-const OFFY={},TAG='<span class="tag">Rough draft</span>';
-function offRows(a,di,sl){const off=INDEX.filter(w=>!w.draft&&(O?!O.walls.some(o=>o.id===w.id):w.offmap));if(!off.length)return;
-  $('wbody').insertAdjacentHTML('beforeend','<tr class="grp"><td colspan="4">Not on this map</td></tr>'+off.map(w=>{const y=OFFY[w.id],Y=y&&a&&wyr(y);let h=0;if(Y)for(let q=0;q<144;q++)h+=Y[di*144+q]/250;
-    if(y===undefined){OFFY[w.id]=0;fetch(`/walls/${w.id}.json`).then(r=>r.json()).then(j=>{OFFY[w.id]={year:b64(j.year,Uint8Array),year80:b64(j.year80,Uint8Array),year90:b64(j.year90,Uint8Array)};if(view==='map')update()})}
-    return `<tr><td><a href="${addr(w.id)}" data-wall="${w.id}" data-off="${w.id}"></a>${w.rough?TAG:''}</td><td class="sm">${compass(w.aspect)} ${Math.round(w.aspect)}°</td><td class="n">${Y&&a.alt>0?Math.round(Y[di*144+sl]/2.5)+'%':'–'}</td><td class="n">${Y?(h/6).toFixed(1)+' h':'–'}</td></tr>`}).join(''));
-  $('wbody').querySelectorAll('a[data-off]').forEach(el=>{const w=INDEX.find(w=>w.id===el.dataset.off);el.textContent=(w.canyon||'')+': '+w.name})}
+// A map page's wall list: the walls of the canyon on the map, numbered and coloured as on the map. Before the map data arrives the rows
+// are drawn from the wall index with dashes for the numbers, so the list keeps its size.
+const TAG='<span class="tag">Rough draft</span>',esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function listRows(rows){const ws=O?O.walls:INDEX.filter(w=>w.canyon===curC&&!w.draft);
+  $('wbody').innerHTML=ws.map((w,k)=>{const r=rows&&rows[k];return `<tr><td><span class="num" style="background:${COLS[k%COLS.length]}">${k+1}</span><a href="${addr(w.key)}" data-wall="${w.key}">${esc(w.name)}</a>${w.rough?TAG:''}</td><td class="sm">${compass(w.aspect)} ${Math.round(w.aspect)}°</td><td class="n">${r&&r.sun?Math.round(r.now*100)+'%':'–'}</td><td class="n">${r?r.h.toFixed(1)+' h':'–'}</td></tr>`}).join('')}
+// The front page: every wall under its canyon, filtered by the box above it. Sun that day = the wall's hours of direct sun (wall average, from
+// the wall index's `sun`: hours x10 per day of the year) as a share of that day's daylight, drawn as 0 to 4 bars, with the hours beside them.
+const BARS=[.05,.25,.5,.75],BARTXT=['almost no sun','sun for a small part of the day','sun for under half the day','sun for over half the day','sun for most of the day'];
+function drawHome(){const di=doy(st.y,st.m,st.d),q=$('find').value.trim().toLowerCase();let light=0;for(let s=0;s<144;s++)if(sunPos(toUtc(st.y,st.m,st.d,s*10),HERE.lat,HERE.lon).alt>0)light+=1/6;
+  let html='';for(const c of CANYONS){const all=INDEX.filter(w=>w.canyon===c.id&&!w.draft),ws=c.name.toLowerCase().includes(q)?all:all.filter(w=>w.name.toLowerCase().includes(q));if(!ws.length)continue;
+    html+=`<tr class="grp"><td colspan="3"><b>${esc(c.name)}</b><a href="${addr(c.id)}" data-wall="${c.id}">Map →</a></td></tr>`+ws.map(w=>{const h=w.sun?w.sun[di]/10:null,n=h===null?0:BARS.filter(t=>h/light>=t).length;
+      return `<tr><td><a href="${addr(w.key)}" data-wall="${w.key}">${esc(w.name)}</a>${w.rough?TAG:''}</td><td class="sm">${compass(w.aspect)} ${Math.round(w.aspect)}°</td><td>${h===null?'–':`<span class="bars" role="img" aria-label="${BARTXT[n]}">${[1,2,3,4].map(k=>`<i${k<=n?' class="on"':''}></i>`).join('')}</span><span class="sm">${h.toFixed(1)} h</span>`}</td></tr>`}).join('')}
+  $('hbody').innerHTML=html||'<tr><td colspan="3" class="sm">No wall or canyon with that name.</td></tr>'}
+$('find').addEventListener('input',()=>drawHome());
 mc.addEventListener('click',e=>{if(!O)return;const R=mc.getBoundingClientRect(),n=O.size,j=Math.floor((e.clientX-R.left)/R.width*n),i=Math.floor((e.clientY-R.top)/R.height*n);let best=0,bd=1e9;
   for(let di=-10;di<=10;di++)for(let dj=-10;dj<=10;dj++){const ii=i+di,jj=j+dj;if(ii<0||jj<0||ii>=n||jj>=n)continue;const k=O.wid[ii*n+jj];if(k&&di*di+dj*dj<bd){bd=di*di+dj*dj;best=k}}
-  if(best)go(O.walls[best-1].id)});
-let raf=0;function update(){syncUrl();cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{if(view==='map'){drawMap();drawSlider();return}if(!W)return;const u=toUtc(st.y,st.m,st.d,st.min),a=sunPos(u,W.lat,W.lon);
+  if(best)go(O.walls[best-1].key)});
+let raf=0;function update(){syncUrl();cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{if(view==='home'){drawHome();return}if(view==='map'){drawMap();drawSlider();return}if(!W)return;const u=toUtc(st.y,st.m,st.d,st.min),a=sunPos(u,W.lat,W.lon);
   const cs=clearSky(u,a.alt,W.base,W.tl),S=svfA(),f=litCells(a,lit);let es=0;for(let i=0;i<W.n;i++){irr[i]=eRock(cs,lit[i],S[i]);es+=irr[i]}computeDay();$('tlabel').textContent=tLabel();
   // each line has its own cell (see .read), and what varies in a line comes last or sits in a number box, so nothing slides
   if(st.mode==='energy'){let s=0;for(let i=0;i<W.n;i++)s+=energy[i];$('pct').textContent=(s/W.n/1000).toFixed(1)+' kWh/m²';$('r0').innerHTML='<b>average sun energy</b> on the rock';$('r1').textContent='that day, for a clear sky';$('r2').textContent='';$('r3').textContent=''}
@@ -377,7 +391,6 @@ let raf=0;function update(){syncUrl();cancelAnimationFrame(raf);raf=requestAnima
   $('key').innerHTML=st.mode==='day'?'<span><i style="background:'+hx(PAL.dlo)+'"></i>no direct sun</span><span><i style="background:'+hx(PAL.dmid)+'"></i>some</span><span><i style="background:'+hx(PAL.dhi)+'"></i>most (scale tops out at the day\'s max)</span>'
     :st.mode==='energy'?`<span>${grad(PAL.dlo,PAL.dmid,PAL.dhi)}0 to ${EMAX/1000}+ kWh/m² that day (direct, sky and reflected light, clear sky)</span>`
     :`<span>${grad(PAL.shadeLo,PAL.shade)}shade, 0–250 W/m² (sky and reflected light)</span><span>${grad(PAL.graze,PAL.direct)}direct sun, 150–900+ W/m²</span>`;
-  const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
   $('unplaced').textContent=W.unplaced?' Not placed yet: '+W.unplaced:'';$('rbody').innerHTML=ROUTES.map((r,j)=>`<tr class="${r.n==='Peyote Power'?'me':''}"><td><span class="dot">${j+1}</span>${esc(r.n)} <span class="sm">${esc(r.g)}</span></td><td class="n">${a.alt>0?Math.round(routeLit(a,r)*100)+'%<br><span class="sm">'+Math.round(routeAvg(r,irr))+' W/m²</span>':'night'}</td><td class="n">${rHours[j].toFixed(1)} h<br><span class="sm">${(rEnergy[j]/1000).toFixed(1)} kWh/m²</span></td></tr>`).join('');
   drawFace();drawDay();drawSlider();drawPlan(a);drawYear()})}
 function setTime(m){st.min=Math.max(240,Math.min(1230,m));$('time').value=st.min;update()}
@@ -401,7 +414,7 @@ const wallStatus=()=>{$('status').textContent=''};
 // The frame of a wall page, set from the wall index before the wall's own data arrives: heading, the picture's shape,
 // the fixed sentences and as many (empty) route rows as the wall has routes. Loading then fills boxes that are already there.
 let INDEX=[];
-function frame(id){const e=INDEX.find(w=>w.id===id)||{},v=e.view,n=e.routes||0;$('h1').textContent=`${e.name||''}: sun and shade`;$('wall').value=id;
+function frame(id){const e=INDEX.find(w=>w.key===id)||{},v=e.view,n=e.routes||0,c=id.split('/')[0];$('h1').textContent=`${e.name||''}: sun and shade`;$('wall').value=id;BACK(c,(CANYONS.find(x=>x.id===c)||{}).name||'All walls');
   $('rough').hidden=!e.rough;$('faceFig').classList.toggle('view',!!v);if(v)$('faceFig').style.setProperty('--va',v[0]+'/'+v[1]);
   $('vnote').textContent=v?'Seen from in front. The coloured rock is the part the numbers cover; a solid line is placed closely, a soft band is a rough line, faint dots are out of sight.':'Wall seen from the creek; left and right as you face it.';
   $('thNow').firstChild.nodeValue=v?'Sun now, whole line':'Sun now, first ~100 ft';$('rtab').style.display=$('unp').style.display=n?'':'none'}
@@ -410,7 +423,7 @@ function blank(n){W=null;P=null;ROUTES=[];day=null;yImg=null;$('pct').textConten
   $('rbody').innerHTML='<tr><td>&nbsp;</td><td class="n">&nbsp;<br><span class="sm">&nbsp;</span></td><td class="n">&nbsp;<br><span class="sm">&nbsp;</span></td></tr>'.repeat(n);
   $('time').style.removeProperty('--trk');$('ticks').innerHTML='';for(const c of[fc,dc,pc,yc])c.getContext('2d').clearRect(0,0,c.width,c.height)}
 async function loadWall(id){$('status').textContent='Loading terrain…';
-  try{const[w,p]=await Promise.all([fetch(`/walls/${id}.json`).then(r=>r.json()),fetch(`/walls/${id}.plan.json`).then(r=>r.json())]);
+  try{const[w,p]=await Promise.all([fetch(`/walls/${id}.json`).then(r=>r.json()),fetch(`/walls/${id}.plan.json`).then(r=>r.json())]);w.key=id;
   w.nx=b64(w.nx,Int8Array);w.ny=b64(w.ny,Int8Array);w.nz=b64(w.nz,Int8Array);w.px=b64(w.px,Float32Array);w.py=b64(w.py,Float32Array);
   w.hz=b64(w.hz,Uint8Array);w.nh=360/w.hzStep;w.face=b64(w.face,Int16Array);w.year=b64(w.year,Uint8Array);w.year80=b64(w.year80,Uint8Array);w.year90=b64(w.year90,Uint8Array);for(const k of['svf','svf80','svf90'])w[k]=Float32Array.from(b64(w[k],Uint8Array),v=>v/250);w.n0=[w.nx,w.ny,w.nz];if(w.view){w.view.idx=b64(w.view.idx,Int16Array);w.view.tone=b64(w.view.tone,Uint8Array)}if(cur!==id)return;W=w;applySteep();
   p.z=b64(p.z,Uint16Array);p.hzc=b64(p.hzc,Uint8Array);P=p;ROUTES=W.routes||[];dayKey='';
@@ -423,11 +436,16 @@ function nowPacific(){const u=Date.now();let p=new Date(u-8*36e5);if(offH(p.getU
   return{y:p.getUTCFullYear(),m:p.getUTCMonth(),d:p.getUTCDate(),min:p.getUTCHours()*60+p.getUTCMinutes()}}
 const setDateInput=()=>{$('date').value=`${st.y}-${pad(st.m+1)}-${pad(st.d)}`};
 function initDate(){if(st.y)return;const t=nowPacific();st.y=t.y;st.m=t.m;st.d=t.d;st.min=t.min>=420&&t.min<=1140?Math.round(t.min/5)*5:600;setDateInput();$('time').value=st.min}
-// --- addresses: / is the canyon map, /<wall-id> a wall; ?date=YYYY-MM-DD&time=HH:MM (Las Vegas time) [&view=hours|energy]
+// --- addresses: / is the front page (every wall, by canyon), /<canyon> a canyon's map, /<canyon>/<wall id> a wall;
+// ?date=YYYY-MM-DD&time=HH:MM (Las Vegas time) [&view=hours|energy]. A place is '' | '<canyon>' | '<canyon>/<wall id>', and a wall's
+// place is also the path of its data under /walls/. Old addresses (/<wall id>, #<wall id>) are looked up across the canyons.
 // The steepness control (#steep, st.th, &steep=80|90) is hidden and steep= is ignored: results are as measured (user, 2026-12-08).
 // To bring it back: show #steep and set STEEP_UI=true.
-let WALLS=[],cur='';
-const wallFromPath=()=>{const id=decodeURIComponent(location.pathname.replace(/^\/+|\/+$/g,''));return WALLS.includes(id)?id:''};
+let CANYONS=[],WALLS=[],HERE={lat:36.124,lon:-115.493},cur='',curC='';
+const isCanyon=c=>CANYONS.some(x=>x.id===c),oldWall=id=>{const w=INDEX.find(w=>w.id===id);return w?w.key:''};
+function placeFromPath(){const s=decodeURIComponent(location.pathname).split('/').filter(Boolean);if(!s.length)return '';
+  if(s.length===1)return isCanyon(s[0])?s[0]:oldWall(s[0]);
+  const k=s[0]+'/'+s[1];if(WALLS.includes(k))return k;const a=INDEX.find(w=>w.canyon===s[0]&&w.area===s[1]);return a?a.key:isCanyon(s[0])?s[0]:''}
 const STEEP_UI=false;
 function readQuery(){const q=new URLSearchParams(location.search),dt=/^(\d{4})-(\d{2})-(\d{2})$/.exec(q.get('date')||''),tm=/^(\d{1,2}):(\d{2})$/.exec(q.get('time')||'');
   if(dt&&!isNaN(Date.UTC(+dt[1],+dt[2]-1,+dt[3]))){st.y=+dt[1];st.m=+dt[2]-1;st.d=+dt[3];setDateInput()}
@@ -436,16 +454,19 @@ function readQuery(){const q=new URLSearchParams(location.search),dt=/^(\d{4})-(
   st.mode={hours:'day',energy:'energy'}[q.get('view')]||'now';pressMode()}
 // query values are plain (dates, times, numbers), so they are written unencoded to keep 10:30 readable
 function addr(id){const q=new URLSearchParams();if(st.y){q.set('date',`${st.y}-${pad(st.m+1)}-${pad(st.d)}`);q.set('time',`${pad(Math.floor(st.min/60))}:${pad(st.min%60)}`)}
-  if(st.th)q.set('steep',st.th);if(id&&st.mode!=='now')q.set('view',st.mode==='day'?'hours':'energy');const qs=[...q].map(([k,v])=>k+'='+v).join('&');return '/'+(id||'')+(qs?'?'+qs:'')}
+  if(st.th)q.set('steep',st.th);if(id.includes('/')&&st.mode!=='now')q.set('view',st.mode==='day'?'hours':'energy');const qs=[...q].map(([k,v])=>k+'='+v).join('&');return '/'+id+(qs?'?'+qs:'')}
 // keep the address in step with the controls; throttled because browsers limit how often it may change
 let urlT=0;function syncUrl(){if(!WALLS.length)return;clearTimeout(urlT);urlT=setTimeout(()=>{const u=addr(cur);if(u!==location.pathname+location.search)history.replaceState(null,'',u)},300)}
 function go(id){history.pushState(null,'',addr(id));route()}
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-wall]');if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();go(a.dataset.wall)});
-async function showMap(){view='map';document.body.classList.add('map');$('wall').value='map';$('h1').textContent='Pine Creek and Juniper Canyon: sun and shade, wall by wall';$('status').textContent='Loading the canyon…';
-  initDate();$('tlabel').textContent=tLabel();if(!O){$('pct').textContent='–';$('r0').innerHTML='&nbsp;';wallRows(INDEX.filter(w=>!w.draft&&!w.offmap));offRows()}
-  try{await loadOverview();$('status').textContent='Tap a wall to drill in.';update()}catch(err){$('status').textContent='Could not load the canyon map.';console.error(err)}}
-const route=()=>{const id=wallFromPath();cur=id;
-  if(id){view='wall';document.body.classList.remove('map');initDate();$('tlabel').textContent=tLabel();frame(id);if(!W||W.id!==id){blank((INDEX.find(w=>w.id===id)||{}).routes||0);loadWall(id)}else{wallStatus();update()}scrollTo(0,0)}else showMap();
+const BACK=(href,txt)=>{const b=$('back');b.href=addr(href);b.dataset.wall=href;b.textContent='← '+txt};
+function showHome(){view='home';curC='';const c=document.body.classList;c.remove('map');c.add('home');$('wall').value='map';$('h1').textContent='Red Rock: sun and shade, wall by wall';$('status').textContent='';initDate();update()}
+async function showMap(c){view='map';curC=c;const cl=document.body.classList;cl.remove('home');cl.add('map');$('wall').value=c;const nm=CANYONS.find(x=>x.id===c).name;$('h1').textContent=nm+': sun and shade, wall by wall';$('status').textContent='Loading the map…';BACK('','All walls');
+  mc.setAttribute('aria-label','Map of '+nm+' with walls outlined');initDate();$('tlabel').textContent=tLabel();
+  if(O!==(OVR[c]||null)){O=OVR[c]||null;setLabels()}if(!O){$('pct').textContent='–';$('r0').innerHTML='&nbsp;';mc.getContext('2d').clearRect(0,0,mc.width,mc.height);listRows()}
+  try{const o=await getOv(c);if(view!=='map'||curC!==c)return;if(!o.zf)prepGrid(o);if(O!==o){O=o;setLabels()}$('status').textContent='Tap a wall to drill in.';update()}catch(err){$('status').textContent='Could not load the map.';console.error(err)}}
+const route=()=>{const id=placeFromPath();cur=id;
+  if(id.includes('/')){view='wall';document.body.classList.remove('map','home');initDate();$('tlabel').textContent=tLabel();frame(id);if(!W||W.key!==id){blank((INDEX.find(w=>w.key===id)||{}).routes||0);loadWall(id)}else{wallStatus();update()}scrollTo(0,0)}else if(id)showMap(id);else showHome();
   document.body.classList.remove('boot')};
 $('wall').addEventListener('change',e=>go(e.target.value==='map'?'':e.target.value));
 addEventListener('popstate',()=>{readQuery();if(W){applySteep();prepYear()}dayKey='';route()});
@@ -455,8 +476,12 @@ let ver=null,verT=0;const getVer=()=>fetch('/version.json',{cache:'no-store'}).t
 const checkVer=async()=>{if(!ver||Date.now()-verT<60e3)return;verT=Date.now();const v=await getVer();if(v&&v!==ver)location.reload()};
 getVer().then(v=>{ver=v;verT=Date.now()});
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkVer()});addEventListener('pageshow',e=>{if(e.persisted){verT=0;checkVer()}});
-fetch('/walls/index.json').then(r=>r.json()).then(list=>{INDEX=list;WALLS=list.map(w=>w.id);$('wall').innerHTML='<option value="map">All walls (map)</option>'+(L=>{const by={};for(const w of L)(by[w.canyon||'Pine Creek Canyon']||=[]).push(w);return Object.entries(by).map(([c,ws])=>{const g=document.createElement('optgroup');g.label=c;for(const w of ws){const o=document.createElement('option');o.value=w.id;o.textContent=w.name+(w.rough?' (rough draft)':'');g.appendChild(o)}return g.outerHTML}).join('')})(list.filter(w=>!w.draft||location.pathname.replace(/\//g,'')===w.id));
-  const h=location.hash.slice(1);if(h==='map'||WALLS.includes(h))history.replaceState(null,'','/'+(h==='map'?'':h)+location.search);   // old #wall links
+fetch('/walls/index.json').then(r=>r.json()).then(ix=>{CANYONS=ix.canyons;INDEX=ix.walls;if(ix.lat)HERE=ix;for(const w of INDEX){w.key=w.canyon+'/'+w.id;if(w.sun)w.sun=b64(w.sun,Uint8Array)}WALLS=INDEX.map(w=>w.key);
+  $('wall').innerHTML='<option value="map">All walls</option>'+CANYONS.map(c=>{const g=document.createElement('optgroup');g.label=c.name;{const o=document.createElement('option');o.value=c.id;o.textContent=c.name+' (map)';g.appendChild(o)}
+    for(const w of INDEX)if(w.canyon===c.id&&(!w.draft||location.pathname==='/'+w.key)){const o=document.createElement('option');o.value=w.key;o.textContent=w.name+(w.rough?' (rough draft)':'');g.appendChild(o)}return g.children.length>1?g.outerHTML:''}).join('');
+  // old links: #<wall id> and #map, then /<wall id>; and /<canyon>/<area> for an area with several faces. Each becomes today's address, keeping the query.
+  const h=location.hash.slice(1),p=h==='map'?'':(h&&oldWall(h))||placeFromPath(),path=location.pathname.replace(/\/+$/,'')||'/';
+  if(location.hash||path!=='/'+p)history.replaceState(null,'','/'+p+location.search);
   readQuery();route()})
  .catch(err=>{document.body.classList.remove('boot');$('status').textContent='Could not load the wall list.';console.error(err)});
 }

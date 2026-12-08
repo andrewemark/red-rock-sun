@@ -4,23 +4,26 @@ Predicts when each part of a climbing wall is in direct sun, for any date and ti
 Shadows from surrounding cliffs and ridges up to ~21 km away are included. A static web viewer shows the
 wall's outline lit and shaded, a day curve, a plan-view shadow map and a year-round sun calendar.
 
-Current state: 8 walls in Pine Creek Canyon and the two faces of Ginger Buttress in Juniper Canyon, Red Rock, NV. The
-Ginger Buttress faces are made from their routes and drawn from in front, with route lines placed from registered photos.
+Current state: three canyons in Red Rock, NV, each with its own map: 8 walls in Pine Creek Canyon, the two faces of Ginger
+Buttress in Juniper Canyon (made from their routes and drawn from in front, with route lines placed from registered photos),
+and Funk Rock in Calico Basin (a rough draft, placed the quick way). The data is organised as region → canyon → area → face → route.
 
 ## Quick start
 
 ```bash
 pip install -r requirements.txt                       # numpy scipy pandas rasterio pyproj pvlib numba pillow
-# 1. terrain: 1 m lidar box around the canyon + 10 m DEM for the distant skyline (~70 MB, ~20 s)
-python pipeline/fetch_dem.py 36.1240 -115.4930 2300 data/pc_local.tif data/pc_far.tif
-# 2. build all walls in pipeline/walls.json (~1 min on 2 cores), or name some: build_walls.py brass-wall
+# 1. terrain: per terrain square in pipeline/region.json, a 1 m lidar box + 10 m DEM for the distant skyline (~70 MB, ~20 s)
+python pipeline/fetch_dem.py 36.1240 -115.4930 2300 data/pc_local.tif data/pc_far.tif      # Pine Creek and Juniper
+python pipeline/fetch_dem.py 36.1572 -115.4326 1300 data/cb_local.tif data/cb_far.tif      # Calico Basin
+# 2. build every face in pipeline/canyons/*.json (~1 min), or name a canyon, canyon/face or face:
+#    build_walls.py juniper | build_walls.py pine-creek/brass-wall | build_walls.py brass-wall   (the rest is left as built)
 python pipeline/build_walls.py
-# 2b. canyon map for the viewer's landing page (run after build_walls.py)
+# 2b. one map per canyon for the viewer (run after build_walls.py); build_overview.py juniper does one
 python pipeline/build_overview.py
 # 3. check: map of every extracted wall, and browser sun math vs pvlib
 python pipeline/overview_map.py && python tests/check_sun.py
 # 4. view
-python3 scripts/serve.py                              # open http://localhost:8000 (canyon map) or /dark-shadows
+python3 scripts/serve.py                              # open http://localhost:8000 (all walls), /pine-creek (map) or /pine-creek/dark-shadows
 ```
 
 Network: `tnmaccess.nationalmap.gov`, `prd-tnm.s3.amazonaws.com` (USGS) and `api.openbeta.io`.
@@ -46,10 +49,12 @@ First time on a machine: `nix develop -c npx --yes vercel@68.7.0 login`, then
 
 ## Addresses
 
-`/` is the canyon map, `/how-it-works` the method page, and `/<wall-id>` a wall (`web/vercel.json` rewrites those paths to `index.html`; locally
-`scripts/serve.py` does the same). The query holds the moment and settings, and updates as you use the page:
+`/` is the front page (every wall under its canyon, a name filter, and sun bars for the chosen date), `/<canyon>` a canyon's map with
+its own walls (`/pine-creek`, `/juniper`, `/calico-basin`), `/<canyon>/<wall-id>` a wall,
+and `/how-it-works` the method page (`web/vercel.json` rewrites one- and two-word paths to `index.html`; locally `scripts/serve.py` does the same). The query holds the moment and settings, and updates as you use the page:
 `date=YYYY-MM-DD`, `time=HH:MM` (Las Vegas time), `view=hours|energy` (wall
-colouring by hours of sun or by daily sun energy). Example: `/brass-wall?date=2026-12-21&time=10:30`. Old `#<wall-id>` links redirect.
+colouring by hours of sun or by daily sun energy). Example: `/pine-creek/brass-wall?date=2026-12-21&time=10:30`. Addresses from before the canyons (`/<wall-id>`, `#<wall-id>`) are looked up
+across the canyons and rewritten in the browser, keeping the query; `/<canyon>/<area>` opens the area's first face.
 
 ## Docs and work tracking
 
@@ -60,23 +65,29 @@ what to pick up. What landed on main, day by day: [docs/implementation-log/](doc
 ## Layout
 
 ```
-pipeline/walls.json        region + per-wall config (anchor lat/lon, selection params, optional routes)
-                           a wall with `from_routes` {margin, near} is made from its `routes` instead of an anchor: each route
-                           has `line` ("pipeline/photos/<file>#<name>", cast from a registered photo) or `lat`/`lon` (fall
-                           line from the start), `pitches` (m), `fit`; `view` {bearing, dist, frame, aerial} frames the front view
-pipeline/walls_calico.json a second config with its own `region` (terrain square around Ash Spring canyon, Calico Basin) and one draft wall;
-                           build it with `WALLS_CONFIG=pipeline/walls_calico.json python pipeline/build_walls.py` (stop-gap until docs/tasks/canyon-data-model.md)
+pipeline/region.json       the region: `defaults` for face selection, `terrain` (named terrain squares: centre lat/lon, half-width,
+                           1 m and far elevation files) and `canyons` (ids in the order the site lists them)
+pipeline/canyons/<id>.json one canyon: `id`, `name`, `terrain` (the square it lies in; canyons can share one) and `areas`. An area
+                           (what climbers call the place) has `id`, `name`, optional `rough`, `unplaced`, `rrb`, its `routes` and
+                           its `faces`. A face is what is built and has a page: an anchor (`lat`/`lon`, selection params) or
+                           `from_routes` {margin, near} (made from the routes it lists by name in `routes`), optional `view`
+                           {bearing, dist, frame, aerial} for the front view, and `src`. With one face, the face has no id or
+                           name and takes all the area's routes. A route has `n`, `g` and a position: `line`
+                           ("pipeline/photos/<file>#<name>", cast from a registered photo) or `lat`/`lon` (fall line from the
+                           start) with `pitches` (m) and `fit`, or `u`/`up` (metres along and up the area's face)
+pipeline/model.py          reads the two above; gives the build one flat record per face (id = area id, plus -<face id>)
 pipeline/fetch_dem.py      finds USGS tiles via TNM API, reads only the needed window of each COG, -> UTM 11N grids
-pipeline/build_walls.py    wall selection, face layout, skyline per point (Numba), year maps, plan view -> web/walls/
-pipeline/build_overview.py canyon map data for the landing page -> web/walls/overview.json
-pipeline/openbeta_areas.py list walls under an OpenBeta area as walls.json stubs
-pipeline/overview_map.py   review image: all walls on a hillshade (data/overview.png)
+pipeline/build_walls.py    wall selection, face layout, skyline per point (Numba), year maps, plan view -> web/walls/<canyon>/, index.json;
+                           one terrain square is loaded at a time, and only those the named faces need
+pipeline/build_overview.py one map per canyon -> web/walls/<canyon>/overview.json
+pipeline/openbeta_areas.py list walls under an OpenBeta area as stubs for a canyon file
+pipeline/overview_map.py   review image: the faces of one terrain square on a hillshade (data/overview.png)
 tests/check_sun.py         web/sun.js vs pvlib
 tools/route_match/pick.py  picking page: match a photo to the lidar by clicking pairs, solve its camera -> pipeline/photos/<id>.json
 tools/route_match/         also persp.py/drape.py (lidar renders), fetch_naip*.py (aerial flights), register.py (skyline-only solver, superseded)
 pipeline/photos/           solved cameras, control points and lines cast from photos (no photo data; photos stay in data/photos/)
-web/index.html             viewer (single file; canyon map at /, wall pages at /<id>, see "Addresses"; reads walls/index.json,
-                           walls/overview.json, walls/<id>.json, walls/<id>.plan.json)
+web/index.html             viewer (single file; maps at / and /<canyon>, wall pages at /<canyon>/<id>, see "Addresses"; reads walls/index.json,
+                           walls/<canyon>/overview.json, walls/<canyon>/<id>.json, walls/<canyon>/<id>.plan.json)
 web/sun.js                 readable copy of the sun code that index.html inlines
 web/how-it-works.html      public method page (/how-it-works): method, limits, checks, data; update it when the calcs change
 data/                      downloaded DEMs (not packaged), build_stats.json, overview.png
@@ -112,28 +123,36 @@ That sees the tops of cliffs and ridges well and vertical faces poorly.
    and per route come from one live pass over the day in 10-minute steps; the year calendar comes from the precomputed
    maps; plan view ray-marches a 4 m DEM.
 
-### `web/walls/<id>.json`
+### `web/walls/<canyon>/<id>.json`
 
 Arrays are base64 of little-endian typed arrays.
 `n` points; `nx ny nz` int8 normal ×127; `px py` float32 metres east/north of the anchor; `pz` float32 elevation;
 `hz` uint8 [n × 180] skyline ×2.5 (degrees); `face` int16 [faceH × faceW] point index or −1; `year year80 year90`
 uint8 [365 × 144] lit share ×250; `svf svf80 svf90` uint8 [n] tilted sky-view factor ×250 for each steepness
 setting. Also `tl` (12 monthly Linke turbidities, Jan–Dec), `albedo`, `aspect` (deg, clockwise from north), `base`, `umin`, `vmin`, `cell`,
-`hzStep`, `routes` (`n` name, `g` grade, `u` metres along the face, `up` metres above the base, `range`; a route's `src` in `walls.json` is our own record of where its position comes from and is not written to the site), `unplaced` (text: routes on the wall not placed yet, and why).
-Walls made from their routes (`from_routes` in `walls.json`) also carry `canyon` and `view`: `w h` size of the front view,
+`hzStep`, `routes` (`n` name, `g` grade, `u` metres along the face, `up` metres above the base, `range`; a route's `src` in the canyon's file is our own record of where its position comes from and is not written to the site), `unplaced` (text: routes on the wall not placed yet, and why).
+Walls made from their routes (`from_routes` in the canyon's file) also carry `canyon` and `view`: `w h` size of the front view,
 `idx` int16 [h × w] point index per pixel (−1 = other rock or sky), `tone` uint8 [h × w] grey per pixel (0 = sky),
 `bearing` `dist` `fov` `cam` (where the camera is). Their `routes` have `fit` (`traced` | `approx`), `len` m,
 `vl` (the line in view pixels as x, y, 1 = in sight / 0 = hidden, repeated), `vt` (pitch marks, view pixels) and
-`cells` (indices of the points the route's numbers average over) besides `n g u`. `index.json` has one entry per wall:
-`id name aspect n`, `routes` (how many routes the wall's file has), `view` (`[w, h]` of the front view, when there is one) and
-`canyon`, plus `rough` and `offmap` where they apply; the viewer lays a wall page out from it (picture shape, route rows,
-rough-draft banner) and the canyon map's wall list (which walls go under "Not on this map") before the larger files arrive. Entries with
-`draft: true` are left out of the wall list and the canyon map (none at present). `rough: true` (on a wall in the config, its
+`cells` (indices of the points the route's numbers average over) besides `n g u`.
+
+`web/walls/index.json` is `{region, lat, lon, canyons, walls}` (`lat`/`lon`: where the front page works out the day's length): `canyons` is `[{id, name}]` in the order the site lists them, and `walls` has one
+row per face in configuration order: `canyon` (id), `area` (id), `id`, `name aspect n`, `routes` (how many routes the face's file has),
+`view` (`[w, h]` of the front view, when there is one), `sun` (uint8 [365]: hours of direct sun ×10, wall average, per day of the
+typical year: the row sums of `year`; the front page's sun bars are this over the day's daylight hours, cut at 5, 25, 50 and 75 %), plus `rough` where it applies. `<canyon>/<id>` is the face's address and the
+path of its files. The viewer lays a wall page out from its row (picture shape, route rows, rough-draft banner), draws the front page from the
+rows alone, and draws a map page's wall list before the larger files arrive. Rows with
+`draft: true` are left out of the wall list and the maps (none at present). `rough: true` (on a wall in the config, its
 `<id>.json`, its `index.json` entry and its `overview.json` entry) is the opposite of hidden: the wall is shown, and labelled
 "Rough draft" on its page (banner under the title), in the wall menu and list, and on its map label: its outline and route
-positions were placed quickly and not checked. A listed wall that is outside the overview's terrain square (built from another
-config, `offmap: true` in `index.json`) gets a row under "Not on this map" in the list; the viewer reads its `year` maps from its own `<id>.json`.
-`<id>.plan.json`: `z` uint16 [size²] (m − zmin) ×10 at `res` m, north up, centred on the anchor; `hzc` uint8 [360] far skyline.
+positions were placed quickly and not checked. 
+`<canyon>/overview.json` is one canyon's map: `id name lat lon` (the box's centre), `res` (m per cell: 4, or 2 when the box is under
+1.3 km), `size`, `zmin`, `z` uint16 [size²] (m − zmin) ×10, north up, a square around the canyon's faces plus 350 m, kept inside its terrain
+square; `hzc` uint8 [360] skyline beyond the box; and `walls`: `id name aspect n lx ly` (label anchor, 0–1), `pix` uint32 (map cells the
+face covers), `year year80 year90` as in the face's file, `rough`.
+
+`<canyon>/<id>.plan.json`: `z` uint16 [size²] (m − zmin) ×10 at `res` m, north up, centred on the anchor; `hzc` uint8 [360] far skyline.
 
 ## Data sources
 
@@ -176,7 +195,9 @@ to 450 m and the strip-shaped search area was added (faces now run to the top of
 
 1. Offline mobile site: static hosting + service worker (PWA), downloadable per-canyon packs (~0.1–0.5 MB gz per wall).
    Claude artifacts can't do this (sandbox blocks service workers and external fetches); use GitHub Pages or similar.
-2. More canyons: run `openbeta_areas.py`, add walls, `fetch_dem.py` per canyon, review the overview map.
+2. More canyons and areas. A quick rough-draft area: add it to its canyon's file with `rough: true`, its routes (start and length) and
+   one `from_routes` face; `build_walls.py <canyon>/<area>`; `build_overview.py <canyon>`. A new canyon is a new file in
+   `pipeline/canyons/` and its id in `region.json`; ground outside every terrain square needs one `fetch_dem.py` run and a `terrain` entry.
 3. One skyline pass for the whole region (horizon-sweep algorithm) instead of per wall.
 4. Trees: first-return surface model from the lidar point cloud (PDAL, USGS EPT on AWS).
 5. Radiation: clear-sky W/m² is in (see "How it works" 6). Still to do: clouds (Open-Meteo), reflected light from

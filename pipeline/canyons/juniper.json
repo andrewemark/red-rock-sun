@@ -1,0 +1,17 @@
+{
+ "id": "juniper", "name": "Juniper Canyon", "terrain": "pine-creek",
+ "areas": [
+  {"id": "ginger-buttress", "name": "Ginger Buttress",
+   "routes": [
+    {"n": "Unimpeachable Groping", "g": "5.10b", "fit": "traced", "pitches": [40, 37, 15, 37, 24, 24, 46], "line": "pipeline/photos/ginger-buttress-ug-005-lines.json#Unimpeachable Groping", "src": "Line placed from a registered photo topo (3 m on the rock); its start is 4 m from Red Rock Beta's hand-set point. The top of the route is above the end of the line."},
+    {"n": "Power Failure", "g": "5.10", "fit": "approx", "pitches": [40, 49, 49], "lat": 36.11049, "lon": -115.487713, "src": "Start: Red Rock Beta's hand-set point (CC0); the line above it is the fall line, not traced."},
+    {"n": "The Life Aquatic", "g": "5.11", "fit": "approx", "pitches": [21, 27, 27, 27], "lat": 36.110355, "lon": -115.487718, "src": "Start: Red Rock Beta's hand-set point (CC0), at the foot of the water streak; the line above it is the fall line, not traced."},
+    {"n": "Ginger Cracks", "g": "5.9", "fit": "traced", "pitches": [32, 46, 27, 44, 54, 49, 37], "line": "pipeline/photos/ginger-buttress-007-lines.json#Ginger Cracks", "src": "Line placed from a registered photo topo (3 m on the rock); its start is 8 m from Red Rock Beta's hand-set point."},
+    {"n": "Blade Runner", "g": "5.10b", "fit": "traced", "pitches": [34, 40, 34], "line": "pipeline/photos/ginger-buttress-007-lines.json#Blade Runner", "src": "Line placed from a registered photo topo; starts from the top of Ginger Cracks' fifth pitch, 2 m from Red Rock Beta's hand-set point."}
+   ],
+   "faces": [
+    {"id": "east", "name": "East Face", "from_routes": {"margin": 20, "near": 9}, "view": {"aerial": "juniper_2024", "dist": 650}, "src": "Face made from its routes: steep rock within 20 m of their lines, in plan", "routes": ["Unimpeachable Groping", "Power Failure", "The Life Aquatic"]},
+    {"id": "northeast", "name": "North-east Face", "from_routes": {"margin": 20, "near": 9}, "view": {"aerial": "juniper_2024", "dist": 650, "bearing": 45}, "src": "Face made from its routes: steep rock within 20 m of their lines, in plan", "routes": ["Ginger Cracks", "Blade Runner"]}
+   ]}
+ ]
+}

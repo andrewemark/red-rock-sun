@@ -1,5 +1,6 @@
 [
  {
+  "canyon": "pine-creek",
   "id": "dark-shadows",
   "name": "Dark Shadows Wall",
   "cells": 10610,
@@ -17,6 +18,7 @@
   "kwh_dec21": 0.6
  },
  {
+  "canyon": "pine-creek",
   "id": "brass-wall",
   "name": "Brass Wall",
   "cells": 5814,
@@ -34,14 +36,15 @@
   "kwh_dec21": 4.56
  },
  {
+  "canyon": "pine-creek",
   "id": "flight-path",
   "name": "Flight Path Area",
   "cells": 654,
   "face_m": "125x94",
   "aspect": 110,
   "t_select": 0.0,
-  "t_horizon": 0.3,
-  "t_year": 0.3,
+  "t_horizon": 0.4,
+  "t_year": 0.4,
   "mb": 0.41,
   "mb_gz": 0.1,
   "sun_h_jun21": 8.7,
@@ -51,6 +54,7 @@
   "kwh_dec21": 3.47
  },
  {
+  "canyon": "pine-creek",
   "id": "stick-gully",
   "name": "Stick Gully",
   "cells": 3021,
@@ -68,6 +72,7 @@
   "kwh_dec21": 3.7
  },
  {
+  "canyon": "pine-creek",
   "id": "mescalito-east",
   "name": "Mescalito East Face",
   "cells": 5278,
@@ -85,6 +90,7 @@
   "kwh_dec21": 1.12
  },
  {
+  "canyon": "pine-creek",
   "id": "magic-mountain-north",
   "name": "Magic Mountain North Face",
   "cells": 3712,
@@ -102,6 +108,7 @@
   "kwh_dec21": 0.58
  },
  {
+  "canyon": "pine-creek",
   "id": "straight-shooter",
   "name": "Straight Shooter Wall",
   "cells": 2406,
@@ -119,6 +126,7 @@
   "kwh_dec21": 4.53
  },
  {
+  "canyon": "pine-creek",
   "id": "challenger",
   "name": "Challenger Wall",
   "cells": 3717,
@@ -136,6 +144,7 @@
   "kwh_dec21": 0.55
  },
  {
+  "canyon": "juniper",
   "id": "ginger-buttress-east",
   "name": "Ginger Buttress: East Face",
   "cells": 991,
@@ -153,14 +162,15 @@
   "kwh_dec21": 1.77
  },
  {
+  "canyon": "juniper",
   "id": "ginger-buttress-northeast",
   "name": "Ginger Buttress: North-east Face",
   "cells": 940,
   "face_m": "53x274",
   "aspect": 29,
-  "t_select": 0.0,
-  "t_horizon": 0.9,
-  "t_year": 0.7,
+  "t_select": 0.1,
+  "t_horizon": 0.4,
+  "t_year": 0.5,
   "mb": 1.4,
   "mb_gz": 0.28,
   "sun_h_jun21": 6.8,
@@ -170,14 +180,15 @@
   "kwh_dec21": 0.75
  },
  {
+  "canyon": "calico-basin",
   "id": "funk-rock",
   "name": "Funk Rock",
   "cells": 422,
   "face_m": "75x57",
   "aspect": 19,
   "t_select": 0.1,
-  "t_horizon": 0.2,
-  "t_year": 0.4,
+  "t_horizon": 0.1,
+  "t_year": 0.2,
   "mb": 2.14,
   "mb_gz": 0.14,
   "sun_h_jun21": 10.7,

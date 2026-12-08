@@ -137,7 +137,7 @@ true, add a work log line (task, commit), and revise the Plan if the work showed
 A task with `kind: explore` (board shows `(explore)`) answers questions instead of shipping a change. Read
 "Exploratory tasks" in docs/tasks/README.md. In short: work through the Done when questions in order, write the answers
 with evidence (numbers, example records, images) in the findings file the task names under `docs/ideas/`, keep the
-trail in the work log, leave `web/`, `pipeline/`, `walls.json` and generated data alone, and finish with a
+trail in the work log, leave `web/`, `pipeline/` (code and the configuration in `region.json` and `canyons/`) and generated data alone, and finish with a
 recommendation plus new follow-up task files. Show the user anything surprising early rather than at the end:
 explorations change plans. Being thorough matters more than being fast here; check claims against the data rather
 than one page.
