@@ -117,12 +117,12 @@ Arrays are base64 of little-endian typed arrays.
 `hz` uint8 [n × 180] skyline ×2.5 (degrees); `face` int16 [faceH × faceW] point index or −1; `year year80 year90`
 uint8 [365 × 144] lit share ×250; `svf svf80 svf90` uint8 [n] tilted sky-view factor ×250 for each steepness
 setting. Also `tl` (12 monthly Linke turbidities, Jan–Dec), `albedo`, `aspect` (deg, clockwise from north), `base`, `umin`, `vmin`, `cell`,
-`hzStep`, `routes` (`n` name, `g` grade, `u` metres along the face, `up` metres above the base, `range`, `src`), `unplaced` (text: routes on the wall not placed yet, and why).
+`hzStep`, `routes` (`n` name, `g` grade, `u` metres along the face, `up` metres above the base, `range`; a route's `src` in `walls.json` is our own record of where its position comes from and is not written to the site), `unplaced` (text: routes on the wall not placed yet, and why).
 Walls made from their routes (`from_routes` in `walls.json`) also carry `canyon` and `view`: `w h` size of the front view,
 `idx` int16 [h × w] point index per pixel (−1 = other rock or sky), `tone` uint8 [h × w] grey per pixel (0 = sky),
 `bearing` `dist` `fov` `cam` (where the camera is). Their `routes` have `fit` (`traced` | `approx`), `len` m,
 `vl` (the line in view pixels as x, y, 1 = in sight / 0 = hidden, repeated), `vt` (pitch marks, view pixels) and
-`cells` (indices of the points the route's numbers average over) besides `n g u src`. `index.json` entries with
+`cells` (indices of the points the route's numbers average over) besides `n g u`. `index.json` entries with
 `draft: true` are left out of the wall list and the canyon map (none at present).
 `<id>.plan.json`: `z` uint16 [size²] (m − zmin) ×10 at `res` m, north up, centred on the anchor; `hzc` uint8 [360] far skyline.
 

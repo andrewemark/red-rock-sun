@@ -273,7 +273,7 @@ def front_view(w, sel, R, C, X, Y, Zc):
         for a0 in range(0, len(L), 64): dmin = np.minimum(dmin, np.linalg.norm(P3[:, None, :] - L[None, a0:a0 + 64, :], axis=2).min(1))
         cells = np.nonzero(dmin <= wd)[0]
         if len(cells) == 0: cells = np.array([int(np.argmin(dmin))])
-        routes.append(dict(n=r["n"], g=r.get("g", ""), src=r.get("src", ""), fit=r.get("fit", "approx"), len=round(float(seg[-1])), u=round(float((L[0, 0] - sel["ax"]) * right[0] + (L[0, 1] - sel["ay"]) * right[1]), 1),
+        routes.append(dict(n=r["n"], g=r.get("g", ""), fit=r.get("fit", "approx"), len=round(float(seg[-1])), u=round(float((L[0, 0] - sel["ax"]) * right[0] + (L[0, 1] - sel["ay"]) * right[1]), 1),
                            vl=np.column_stack([q.round(1), vis.astype(int)]).ravel().tolist(), vt=tk, cells=cells.tolist()))
     view = dict(w=VW, h=VH, idx=b64(idx.astype(np.int16)), tone=b64(tone), bearing=round(float(np.degrees(b)) % 360, 1), dist=D, fov=round(float(np.degrees(fov)), 1),
                 cam=[round(float(c), 1) for c in Cam])
@@ -316,7 +316,8 @@ def build(w):
     extra = {}
     if w.get("from_routes"):
         view, vroutes = front_view(w, sel, R, C, X, Y, Zc); extra = dict(view=view, canyon=w.get("canyon", ""))
-    out = dict(id=w["id"], name=w["name"], lat=w["lat"], lon=w["lon"], src=w.get("src", ""), routes=(vroutes if extra else w.get("routes", [])), unplaced=w.get("unplaced", ""), **extra,
+    pub = lambda r: {k: v for k, v in r.items() if k != "src"}                      # where a position comes from stays in walls.json, never on the site
+    out = dict(id=w["id"], name=w["name"], lat=w["lat"], lon=w["lon"], routes=(vroutes if extra else [pub(r) for r in w.get("routes", [])]), unplaced=w.get("unplaced", ""), **extra,
                aspect=round(float(asp0), 1), base=round(float(base), 1), cell=cs, n=len(R), faceW=W_, faceH=H_,
                umin=float(umin), vmin=float(vmin), hzStep=2,
                nx=b64(q(N[:, 0])), ny=b64(q(N[:, 1])), nz=b64(q(N[:, 2])),

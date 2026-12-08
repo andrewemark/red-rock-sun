@@ -29,6 +29,12 @@ skip it if the file is missing). What it is: `/Users/andrewmark/local-projects/r
   `eRock` in index.html; keep them the same.
 - Data format in README "web/walls/<id>.json" must match `build_walls.py` output and `loadWall()` in index.html.
 
+## Never on the site
+- Where a wall, route start or line comes from (which database, whose photo or topo, a named climber or guidebook) is
+  our own record: it lives in `walls.json` (`src`), `pipeline/photos/` and the task logs. The viewer and
+  `web/how-it-works.html` never name a source for route or wall positions, and never say what is verified.
+  `build_walls.py` drops `src` from what it writes. (User, 2026-12-08.)
+
 ## Traps
 - Do not name a script `inspect.py` (shadows the stdlib module and breaks numpy/attrs imports).
 - `np.max(...)` / `Math.max(...arr)` on a 160k-element array overflows the JS stack: use a loop (see `prepPlan`).

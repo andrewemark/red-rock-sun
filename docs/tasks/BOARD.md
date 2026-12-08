@@ -3,17 +3,15 @@
 Generated on main by `python3 scripts/tasks.py board --write` (2026-12-08). Don't edit by hand: edit the task files. How this works: [README.md](README.md).
 
 ## Initiatives
-- [one-area-well](initiatives/one-area-well.md) One area done well: Ginger Buttress as a topo with live sun — 0/3 done, 1 in progress, 1 ready, 1 blocked; next: ginger-buttress-mock
+- [one-area-well](initiatives/one-area-well.md) One area done well: Ginger Buttress as a topo with live sun — 3/3 done
 - [photo-topos](initiatives/photo-topos.md) Walls and routes placed from photos — 1/12 done, 1 in progress, 2 ready, 5 blocked, 3 waiting on the user; next: world-anchored-routes
 - [red-rock-wide](initiatives/red-rock-wide.md) All of Red Rock: canyons, verified walls, and finding a wall or route by its sun — 2/17 done, 5 ready, 9 blocked, 1 waiting on the user; next: area-check-tool
 
 ## In progress
-- [photo-registration](photo-registration.md) Register a photo of a wall to the lidar, so anything drawn on it lands on the rock [photo-topos](initiatives/photo-topos.md) — branch task/photo-registration, 11 commits ahead of main, 0/5 done-when ticked, last log 2026-12-08
-- [wall-front-view](wall-front-view.md) Show a wall from where climbers see it: camera views in the build and the viewer [one-area-well](initiatives/one-area-well.md) — branch task/wall-front-view, 15 commits ahead of main, 0/5 done-when ticked, last log 2026-12-08
+- [photo-registration](photo-registration.md) Register a photo of a wall to the lidar, so anything drawn on it lands on the rock [photo-topos](initiatives/photo-topos.md) — branch task/photo-registration, 0 commits ahead of main, 0/5 done-when ticked, last log 2026-12-08
+- [true-rock-steepness](true-rock-steepness.md) Get rock steepness right (lidar makes cliffs look too gentle) — branch task/true-rock-steepness, 0 commits ahead of main, 0/5 done-when ticked
 
 ## Ready
-- P1 [ginger-buttress-mock](ginger-buttress-mock.md) (explore) Static mock of the Ginger Buttress page: the wall from the front with sun and route lines [one-area-well](initiatives/one-area-well.md)
-- P1 [true-rock-steepness](true-rock-steepness.md) Get rock steepness right (lidar makes cliffs look too gentle)
 - P1 [world-anchored-routes](world-anchored-routes.md) Store route positions on the ground, not as distance from the wall anchor [photo-topos](initiatives/photo-topos.md)
 - P2 [area-check-tool](area-check-tool.md) One command that draws an area's maps and measures its sources [red-rock-wide](initiatives/red-rock-wide.md)
 - P2 [energy-on-canyon-map](energy-on-canyon-map.md) Show sun strength and daily energy on the canyon map
@@ -33,7 +31,6 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-08). Don'
 - P5 [trees-surface-model](trees-surface-model.md) Include trees in shade
 
 ## Blocked
-- [ginger-buttress-publish](ginger-buttress-publish.md) Publish Ginger Buttress on its own, with its faces, routes and front view [one-area-well](initiatives/one-area-well.md) — needs wall-front-view, world-anchored-routes, route-topo-lines
 - [red-rock-index](red-rock-index.md) One compact index of every wall and route, for sorting and filtering across canyons [red-rock-wide](initiatives/red-rock-wide.md) — needs canyon-data-model
 - [wall-sort-filter](wall-sort-filter.md) Sort and filter walls to find ones that fit the day (sun pattern, aspect, hours, approach) [red-rock-wide](initiatives/red-rock-wide.md) — needs wall-sun-pattern-icons, red-rock-index
 - [face-outline-control](face-outline-control.md) Let an area hold several faces, each with a set facing direction and outline [red-rock-wide](initiatives/red-rock-wide.md) — needs canyon-data-model
@@ -56,11 +53,14 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-08). Don'
 - [wall-photos-from-user](wall-photos-from-user.md) Guidebook and personal photos of the walls [photo-topos](initiatives/photo-topos.md) — User shares photos (guidebook pages or their own) of Brass Wall, Magic Mountain/Magic Triangle, Mescalito, Straight Shooter and Challenger, ideally with topo lines drawn; also which big multi-pitch trad routes matter most.
 - [custom-domain](custom-domain.md) Connect a custom domain — Choose and register a domain, then point it at Vercel.
 - [how-it-works-md](how-it-works-md.md) Decide what to do with docs/HOW_IT_WORKS.md — Keep, merge into web/how-it-works.html, or drop the engineer tour in docs/HOW_IT_WORKS.md (held uncommitted since 2026-12-07).
-- [topo-photo-permission](topo-photo-permission.md) Ask the trip-report site's author before showing anything traced from their topos [photo-topos](initiatives/photo-topos.md) — User decides whether to ask the author of the trip-report site Red Rock Beta links to, and asks: may route lines traced from their photo topos, or the photos themselves, be shown on the site?
+- [topo-photo-permission](topo-photo-permission.md) Ask the trip-report site's author before showing anything traced from their topos [photo-topos](initiatives/photo-topos.md) — User to say whether the permission also covers showing the photos themselves, and how the author wants to be credited (lines traced from the topos are cleared, 2026-12-08).
 
 ## Done
+- [ginger-buttress-mock](ginger-buttress-mock.md) (explore) Static mock of the Ginger Buttress page: the wall from the front with sun and route lines [one-area-well](initiatives/one-area-well.md) (2026-12-08)
+- [ginger-buttress-publish](ginger-buttress-publish.md) Publish Ginger Buttress on its own, with its faces, routes and front view [one-area-well](initiatives/one-area-well.md) (2026-12-08)
 - [how-it-works-page](how-it-works-page.md) Public How it works page (2026-12-08)
 - [juniper-trial](juniper-trial.md) (explore) Trial Juniper Canyon: one verified route start and a checked wall per area [red-rock-wide](initiatives/red-rock-wide.md) (2026-12-08)
 - [redrockbeta-explore](redrockbeta-explore.md) (explore) Explore Red Rock Beta's open data as the source for routes, starts and wall photos [photo-topos](initiatives/photo-topos.md) (2026-12-08)
 - [sun-strength](sun-strength.md) Clear-sky sun strength on the rock (W/m²) (2026-12-08)
 - [topo-photos-from-trip-reports](topo-photos-from-trip-reports.md) Collect the photo topos for our areas from the trip reports Red Rock Beta links to [red-rock-wide](initiatives/red-rock-wide.md) (2026-12-08)
+- [wall-front-view](wall-front-view.md) Show a wall from where climbers see it: camera views in the build and the viewer [one-area-well](initiatives/one-area-well.md) (2026-12-08)
