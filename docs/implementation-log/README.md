@@ -4,7 +4,8 @@ One file per day, newest first. How to keep it: [.claude/skills/implementation-l
 
 - [2026-12-08](2026-12-08.md): clear-sky sun strength on the rock (W/m²), daily energy per route, "Sun energy"
   view, readable day chart; /how-it-works method page; deployed and committed. Task board and photo-topos
-  initiative; Red Rock Beta exploration merged (findings, no site changes).
+  initiative; Red Rock Beta exploration merged (findings, no site changes). Funk Rock (Calico Basin) made the quick way
+  and published as a rough draft; rough-draft state for walls.
 - [2026-12-07](2026-12-07.md): repo set up; walls to the top of their rock; Peyote Power, Birdland and Community
   Pillar placed from photos; viewer in feet; canyon map landing page; live on Vercel;
   clean shareable addresses with date and time.

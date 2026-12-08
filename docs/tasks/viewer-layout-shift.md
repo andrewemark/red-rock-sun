@@ -32,6 +32,8 @@ moment with the next. Reported by the user on 2026-12-08; which elements move ha
       push the page down.
 - [x] Checked on a phone-sized screen and desktop on the canyon map, `/dark-shadows` and one other wall; no
       console errors. Checks from CLAUDE.md "Validating changes" pass (one step not run, see the log).
+- [x] The rough-draft banner (new on main since this branch was cut) has its space settled before the wall's data
+      arrives; a wall that is not a rough draft leaves no gap. (Added by the owner, 2026-12-08.)
 - [x] On the canyon map, the line from a wall to its label cannot be mistaken for the wall's highlight: it is
       a neutral colour with a dot on the wall, and short. (Added by the owner, 2026-12-08.)
 
@@ -47,7 +49,7 @@ moment with the next. Reported by the user on 2026-12-08; which elements move ha
   part of that initiative.
 
 ## How to check
-About 4 minutes. The links open this branch's copy of the site on port 8001 (launch entry `viewer-branch`, or
+About 5 minutes. The links open this branch's copy of the site on port 8001 (launch entry `viewer-branch`, or
 `python3 scripts/serve.py 8001` from this worktree); port 8000 is still the site as it is on main, for comparison.
 Narrow the browser window to phone width for steps 1 to 3 if you can: that is where it used to jump most.
 
@@ -63,7 +65,11 @@ Narrow the browser window to phone width for steps 1 to 3 if you can: that is wh
 5. [Canyon map, Jun 21, 11:00 am](http://localhost:8001/?date=2026-06-21&time=11:00), window narrowed to phone
    width (the link cannot set the width): every label sits beside its own wall, joined to it by a short pale line
    with a dot on the wall. No long coloured lines across the map; walls 4, 7, 9 and 10 are the ones that had them.
-6. For contrast, the same Dark Shadows page [as it is today](http://localhost:8000/dark-shadows?date=2026-06-21&time=11:00)
+6. [Funk Rock](http://localhost:8001/funk-rock?date=2026-06-21&time=11:00), a rough draft: reload it a few times.
+   The dashed "Rough draft" banner should be under the title from the first frame, and the controls below it
+   should not drop when the picture and numbers arrive. Then open [Dark Shadows](http://localhost:8001/dark-shadows?date=2026-06-21&time=11:00):
+   no banner and no empty gap where it would be.
+7. For contrast, the same Dark Shadows page [as it is today](http://localhost:8000/dark-shadows?date=2026-06-21&time=11:00)
    and [the map as it is today](http://localhost:8000/?date=2026-06-21&time=11:00).
 
 Evidence:
@@ -72,6 +78,7 @@ Evidence:
 - ![Canyon map on a phone, before and after](checks/viewer-layout-shift/map-phone.png)
 - ![A wall page while loading and loaded, before and after](checks/viewer-layout-shift/loading-phone.png)
 - ![Map labels and their pointers on a phone, before and after](checks/viewer-layout-shift/pointers-phone.png)
+- ![Rough-draft banner while loading and loaded, before and after](checks/viewer-layout-shift/banner-phone.png)
 - ![Desktop wall page after the change](checks/viewer-layout-shift/after-desktop-dark-shadows.png)
 - Elements that changed position, measured on the canyon map, Dark Shadows, Brass Wall and Ginger Buttress East at
   375 px and 1280 px: time slider, before up to 59 px (wall pages) and 29 px plus map labels up to 202 px (map);
@@ -196,3 +203,27 @@ of highlight in the wrong place (worst on a phone; walls 4 and 7 in the owner's 
 - Measured on Jun 21 at 375 px and 1280 px: 10 labels, 0 overlapping, 0 moving as the time slider is dragged;
   the map itself still does not move; loading score 0. No console errors.
 - Not checked: other map sizes between phone and desktop, and how it copes with many more walls than 10.
+
+**Added by the owner, 2026-12-08 (through the coordinator): merge main, and the rough-draft banner.** Main had
+gained Funk Rock and a rough-draft state for walls (`bca7abf`): a dashed banner under the title, a tag in the wall
+menu and list, and a "Not on this map" group in the canyon map's list. The banner appeared when the wall's data
+arrived and pushed the page down. New Done when box.
+- Merged `main` into this branch. Conflicts in `web/index.html`, `pipeline/build_walls.py`, `README.md` and
+  `web/walls/index.json`, resolved so both stand: this branch's version with main's rough-draft changes carried in.
+  Nothing rebuilt; `index.json` got `routes` and `view` for Funk Rock from its wall file, as for the others.
+- Banner: `frame()` now shows or hides it from the wall index's `rough` flag, before the wall's own file is
+  asked for, so it is under the title from the first frame (117 px tall at 375 px, 71 px at 1280 px) and absent,
+  with no gap, on other walls. Measured at 375 px: the controls sit at y 285 while loading and when loaded.
+- "Not on this map": the list drawn before the map data arrives could not tell which walls are off the map, so
+  it would have gained a heading row later. `index.json` entries now carry `offmap: true` for a wall built from
+  another config (`build_walls.py` writes it under `WALLS_CONFIG`; set by hand for Funk Rock here, same result as
+  a rebuild). The group and its rows are there from the first frame, with dashes until the wall's year map arrives.
+  Main's `roughRows` and `LIST` became `offRows` and the existing `INDEX`.
+- Measured again after the merge, same harness: `/funk-rock`, `/dark-shadows`, `/ginger-buttress-east`,
+  `/brass-wall` and the map at 375 px and 1280 px. Nothing changes position on the time slider, date steps,
+  colour buttons, Play or notes; loading score 0 on all runs; map labels 0 of 10 moving, with the
+  "Not on this map" group in the list. No console errors. Sun check 1.53 W/m².
+- Pictures: `banner-phone.png` is new. The earlier ones were not retaken: what they show did not change.
+- Not checked: `build_walls.py` was not run after the merge (the brief said rebuild nothing; the merged file
+  parses, and the `offmap` line has not been exercised by a real Calico build). At merge, a build with
+  `WALLS_CONFIG=pipeline/walls_calico.json` should leave `index.json` as it is.

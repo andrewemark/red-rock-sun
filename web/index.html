@@ -73,6 +73,11 @@ body.map :is(#r1,#r2,#r3){display:none}
 #status{color:var(--hot)}
 body.map .wallonly,body:not(.map) .maponly{display:none!important}
 .back{display:inline-block;color:var(--vmut);text-decoration:none;font-size:15px;margin-bottom:10px;padding:8px 0}.back:hover{color:var(--vink)}
+/* rough draft: a wall placed quickly and not checked (`rough` in its data). Banner on its page, tag in the lists, dashed map label. */
+.rough{margin:10px 0 4px;padding:10px 14px;border:2px dashed var(--sun);border-radius:8px;background:var(--field);color:var(--vink);max-width:68ch;font-size:15px}.rough[hidden]{display:none}
+.rough b,.tag{color:var(--hot);font-weight:600;text-transform:uppercase;letter-spacing:.05em}.rough b{margin-right:8px;white-space:nowrap}
+.tag{display:inline-block;margin-left:8px;padding:0 6px;border:1px dashed var(--sun);border-radius:4px;font-size:12px;white-space:nowrap;vertical-align:middle}
+.wl.rough{border-style:dashed;border-color:var(--sun)}.wl.rough span::after{content:' · draft'}.wt .grp td{color:var(--vmut);font-size:13px;padding-top:14px}
 .mapgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
 @media(max-width:820px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
 #mapFig{position:relative;width:100%;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--fig-bg)}
@@ -93,6 +98,7 @@ body.map .wallonly,body:not(.map) .maponly{display:none!important}
   <a class="back wallonly" href="/" data-wall="">← All walls</a>
   <h1 id="h1">Wall sun and shade</h1>
   <script>/* a wall address is a wall page from the first frame, so nothing appears late and pushes the page down */if(location.pathname.replace(/\//g,'')||/^#(?!map$)./.test(location.hash))document.body.classList.remove('map')</script>
+  <p class="rough wallonly" id="rough" hidden><b>Rough draft</b>This wall's outline and its route positions were placed quickly and have not been checked. Treat the numbers as a first estimate.</p>
   <p class="sub"><a href="/how-it-works">How it works</a> <span id="status">Loading terrain…</span></p>
   <div class="ctl">
     <label>Wall <select id="wall"></select></label>
@@ -311,7 +317,7 @@ function prepGrid(G){const n=G.size;G.zf=new Float32Array(n*n);G.zmax=-1e9;for(l
 async function loadOverview(){if(O)return;const o=await fetch('/walls/overview.json').then(r=>r.json());o.z=b64(o.z,Uint16Array);o.hzc=b64(o.hzc,Uint8Array);
   o.wid=new Uint8Array(o.size*o.size);o.walls.forEach((w,k)=>{w.pix=b64(w.pix,Uint32Array);for(const p of w.pix)o.wid[p]=k+1;w.year=b64(w.year,Uint8Array);w.year80=b64(w.year80,Uint8Array);w.year90=b64(w.year90,Uint8Array);w.col=COLS[k%COLS.length]});
   prepGrid(o);O=o;
-  $('labels').innerHTML=o.walls.map((w,k)=>`<button class="wl" data-id="${w.id}" data-k="${k}"><i style="background:${w.col}"></i><span></span><b></b></button>`).join('');
+  $('labels').innerHTML=o.walls.map((w,k)=>`<button class="wl${w.rough?' rough':''}" data-id="${w.id}" data-k="${k}"><i style="background:${w.col}"></i><span></span><b></b></button>`).join('');
   $('labels').querySelectorAll('.wl').forEach(b=>{b.querySelector('span').textContent=o.walls[+b.dataset.k].name;b.addEventListener('click',()=>go(b.dataset.id))})}
 const compass=a=>['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'][Math.round(a/22.5)%16];
 function drawMap(){if(!O)return;const a=sunPos(toUtc(st.y,st.m,st.d,st.min),O.lat,O.lon),n=O.size,G=O;
@@ -343,11 +349,19 @@ function drawMap(){if(!O)return;const a=sunPos(toUtc(st.y,st.m,st.d,st.min),O.la
     for(const[c,lw,r]of[['rgba(20,14,10,.7)',3.5,4],[cv('label-ink'),1.5,2.5]]){g.strokeStyle=g.fillStyle=c;g.lineWidth=lw;g.beginPath();g.moveTo(wx,wy);g.lineTo(ex,ey);g.stroke();g.beginPath();g.arc(wx,wy,r,0,7);g.fill()}});
   $('pct').innerHTML=a.alt>0?`${nb(nl,String(O.walls.length).length)} of ${O.walls.length} walls in sun`:'Sun is down';
   $('r0').innerHTML=a.alt>0?sunTxt(a):'';$('r1').textContent='';$('r2').textContent='';$('r3').textContent='';
-  wallRows(O.walls,rows)}
+  wallRows(O.walls,rows);offRows(a,di,sl)}
 const sunTxt=a=>`Sun <b>${nb(a.az.toFixed(0),3,'°')}</b> azimuth, <b>${nb(a.alt.toFixed(0),2,'°')}</b> up`;
 // the canyon map's wall list; before the map data arrives it is drawn from the wall index with dashes for the numbers, so it keeps its size
 function wallRows(walls,rows){$('wbody').innerHTML=walls.map((w,k)=>{const r=rows&&rows[k];return `<tr><td><span class="num" style="background:${COLS[k%COLS.length]}">${k+1}</span><a href="${addr(w.id)}" data-wall="${w.id}"></a></td><td class="sm">${compass(w.aspect)} ${Math.round(w.aspect)}°</td><td class="n">${r&&r.sun?Math.round(r.now*100)+'%':'–'}</td><td class="n">${r?r.h.toFixed(1)+' h':'–'}</td></tr>`}).join('');
-  [...$('wbody').querySelectorAll('a')].forEach((el,k)=>el.textContent=walls[k].name)}
+  [...$('wbody').querySelectorAll('a')].forEach((el,k)=>{el.textContent=walls[k].name;if(walls[k].rough)el.insertAdjacentHTML('afterend',TAG)})}
+// Listed walls that are outside this map (`offmap` in the wall index; once the map data is here, any listed wall it does not have) get rows
+// under "Not on this map"; their year map comes from the wall's own file. The rows are there from the first frame, with dashes until it arrives.
+const OFFY={},TAG='<span class="tag">Rough draft</span>';
+function offRows(a,di,sl){const off=INDEX.filter(w=>!w.draft&&(O?!O.walls.some(o=>o.id===w.id):w.offmap));if(!off.length)return;
+  $('wbody').insertAdjacentHTML('beforeend','<tr class="grp"><td colspan="4">Not on this map</td></tr>'+off.map(w=>{const y=OFFY[w.id],Y=y&&a&&wyr(y);let h=0;if(Y)for(let q=0;q<144;q++)h+=Y[di*144+q]/250;
+    if(y===undefined){OFFY[w.id]=0;fetch(`/walls/${w.id}.json`).then(r=>r.json()).then(j=>{OFFY[w.id]={year:b64(j.year,Uint8Array),year80:b64(j.year80,Uint8Array),year90:b64(j.year90,Uint8Array)};if(view==='map')update()})}
+    return `<tr><td><a href="${addr(w.id)}" data-wall="${w.id}" data-off="${w.id}"></a>${w.rough?TAG:''}</td><td class="sm">${compass(w.aspect)} ${Math.round(w.aspect)}°</td><td class="n">${Y&&a.alt>0?Math.round(Y[di*144+sl]/2.5)+'%':'–'}</td><td class="n">${Y?(h/6).toFixed(1)+' h':'–'}</td></tr>`}).join(''));
+  $('wbody').querySelectorAll('a[data-off]').forEach(el=>{const w=INDEX.find(w=>w.id===el.dataset.off);el.textContent=(w.canyon||'')+': '+w.name})}
 mc.addEventListener('click',e=>{if(!O)return;const R=mc.getBoundingClientRect(),n=O.size,j=Math.floor((e.clientX-R.left)/R.width*n),i=Math.floor((e.clientY-R.top)/R.height*n);let best=0,bd=1e9;
   for(let di=-10;di<=10;di++)for(let dj=-10;dj<=10;dj++){const ii=i+di,jj=j+dj;if(ii<0||jj<0||ii>=n||jj>=n)continue;const k=O.wid[ii*n+jj];if(k&&di*di+dj*dj<bd){bd=di*di+dj*dj;best=k}}
   if(best)go(O.walls[best-1].id)});
@@ -388,7 +402,7 @@ const wallStatus=()=>{$('status').textContent=''};
 // the fixed sentences and as many (empty) route rows as the wall has routes. Loading then fills boxes that are already there.
 let INDEX=[];
 function frame(id){const e=INDEX.find(w=>w.id===id)||{},v=e.view,n=e.routes||0;$('h1').textContent=`${e.name||''}: sun and shade`;$('wall').value=id;
-  $('faceFig').classList.toggle('view',!!v);if(v)$('faceFig').style.setProperty('--va',v[0]+'/'+v[1]);
+  $('rough').hidden=!e.rough;$('faceFig').classList.toggle('view',!!v);if(v)$('faceFig').style.setProperty('--va',v[0]+'/'+v[1]);
   $('vnote').textContent=v?'Seen from in front. The coloured rock is the part the numbers cover; a solid line is placed closely, a soft band is a rough line, faint dots are out of sight.':'Wall seen from the creek; left and right as you face it.';
   $('thNow').firstChild.nodeValue=v?'Sun now, whole line':'Sun now, first ~100 ft';$('rtab').style.display=$('unp').style.display=n?'':'none'}
 // a different wall is on its way: empty the numbers and pictures of the last one, keeping every box its size
@@ -428,7 +442,7 @@ let urlT=0;function syncUrl(){if(!WALLS.length)return;clearTimeout(urlT);urlT=se
 function go(id){history.pushState(null,'',addr(id));route()}
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-wall]');if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();go(a.dataset.wall)});
 async function showMap(){view='map';document.body.classList.add('map');$('wall').value='map';$('h1').textContent='Pine Creek and Juniper Canyon: sun and shade, wall by wall';$('status').textContent='Loading the canyon…';
-  initDate();$('tlabel').textContent=tLabel();if(!O){$('pct').textContent='–';$('r0').innerHTML='&nbsp;';wallRows(INDEX.filter(w=>!w.draft))}
+  initDate();$('tlabel').textContent=tLabel();if(!O){$('pct').textContent='–';$('r0').innerHTML='&nbsp;';wallRows(INDEX.filter(w=>!w.draft&&!w.offmap));offRows()}
   try{await loadOverview();$('status').textContent='Tap a wall to drill in.';update()}catch(err){$('status').textContent='Could not load the canyon map.';console.error(err)}}
 const route=()=>{const id=wallFromPath();cur=id;
   if(id){view='wall';document.body.classList.remove('map');initDate();$('tlabel').textContent=tLabel();frame(id);if(!W||W.id!==id){blank((INDEX.find(w=>w.id===id)||{}).routes||0);loadWall(id)}else{wallStatus();update()}scrollTo(0,0)}else showMap();
@@ -441,7 +455,7 @@ let ver=null,verT=0;const getVer=()=>fetch('/version.json',{cache:'no-store'}).t
 const checkVer=async()=>{if(!ver||Date.now()-verT<60e3)return;verT=Date.now();const v=await getVer();if(v&&v!==ver)location.reload()};
 getVer().then(v=>{ver=v;verT=Date.now()});
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkVer()});addEventListener('pageshow',e=>{if(e.persisted){verT=0;checkVer()}});
-fetch('/walls/index.json').then(r=>r.json()).then(list=>{INDEX=list;WALLS=list.map(w=>w.id);$('wall').innerHTML='<option value="map">All walls (map)</option>'+(L=>{const by={};for(const w of L)(by[w.canyon||'Pine Creek Canyon']||=[]).push(w);return Object.entries(by).map(([c,ws])=>{const g=document.createElement('optgroup');g.label=c;for(const w of ws){const o=document.createElement('option');o.value=w.id;o.textContent=w.name;g.appendChild(o)}return g.outerHTML}).join('')})(list.filter(w=>!w.draft||location.pathname.replace(/\//g,'')===w.id));
+fetch('/walls/index.json').then(r=>r.json()).then(list=>{INDEX=list;WALLS=list.map(w=>w.id);$('wall').innerHTML='<option value="map">All walls (map)</option>'+(L=>{const by={};for(const w of L)(by[w.canyon||'Pine Creek Canyon']||=[]).push(w);return Object.entries(by).map(([c,ws])=>{const g=document.createElement('optgroup');g.label=c;for(const w of ws){const o=document.createElement('option');o.value=w.id;o.textContent=w.name+(w.rough?' (rough draft)':'');g.appendChild(o)}return g.outerHTML}).join('')})(list.filter(w=>!w.draft||location.pathname.replace(/\//g,'')===w.id));
   const h=location.hash.slice(1);if(h==='map'||WALLS.includes(h))history.replaceState(null,'','/'+(h==='map'?'':h)+location.search);   // old #wall links
   readQuery();route()})
  .catch(err=>{document.body.classList.remove('boot');$('status').textContent='Could not load the wall list.';console.error(err)});

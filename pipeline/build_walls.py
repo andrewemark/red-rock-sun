@@ -18,7 +18,8 @@ from scipy import ndimage
 from pyproj import Transformer
 from numba import njit, prange
 
-CFG = json.load(open("pipeline/walls.json"))
+# WALLS_CONFIG: another config with its own `region` (terrain square), for an area outside the main one (see pipeline/walls_calico.json)
+CFG = json.load(open(os.environ.get("WALLS_CONFIG", "pipeline/walls.json")))
 REG, DEF = CFG["region"], CFG["defaults"]
 OUT = "web/walls"; os.makedirs(OUT, exist_ok=True)
 NAZ = 180                                                   # 2-degree azimuth steps
@@ -317,7 +318,7 @@ def build(w):
     if w.get("from_routes"):
         view, vroutes = front_view(w, sel, R, C, X, Y, Zc); extra = dict(view=view, canyon=w.get("canyon", ""))
     pub = lambda r: {k: v for k, v in r.items() if k != "src"}                      # where a position comes from stays in walls.json, never on the site
-    out = dict(id=w["id"], name=w["name"], lat=w["lat"], lon=w["lon"], routes=(vroutes if extra else [pub(r) for r in w.get("routes", [])]), unplaced=w.get("unplaced", ""), **extra,
+    out = dict(id=w["id"], name=w["name"], lat=w["lat"], lon=w["lon"], routes=(vroutes if extra else [pub(r) for r in w.get("routes", [])]), unplaced=w.get("unplaced", ""), **extra, **({"rough": True} if w.get("rough") else {}),
                aspect=round(float(asp0), 1), base=round(float(base), 1), cell=cs, n=len(R), faceW=W_, faceH=H_,
                umin=float(umin), vmin=float(vmin), hzStep=2,
                nx=b64(q(N[:, 0])), ny=b64(q(N[:, 1])), nz=b64(q(N[:, 2])),
@@ -345,7 +346,9 @@ def build(w):
     # routes (how many) and view (front view w, h) let the viewer lay the page out before the wall's own file arrives
     return stats, dict(id=w["id"], name=w["name"], aspect=round(float(asp0)), n=len(R), routes=len(out["routes"]),
                        **({"view": [out["view"]["w"], out["view"]["h"]]} if out.get("view") else {}),
-                       **({"canyon": w["canyon"]} if w.get("canyon") else {}), **({"draft": True} if w.get("draft") else {}))
+                       **({"canyon": w["canyon"]} if w.get("canyon") else {}), **({"draft": True} if w.get("draft") else {}),
+                       **({"rough": True} if w.get("rough") else {}),
+                       **({"offmap": True} if "WALLS_CONFIG" in os.environ else {}))   # outside the canyon map's terrain square
 
 if __name__ == "__main__":
     only = set(sys.argv[1:])
@@ -354,8 +357,12 @@ if __name__ == "__main__":
     idx_path = f"{OUT}/index.json"
     prev = {e["id"]: e for e in json.load(open(idx_path))} if os.path.exists(idx_path) else {}
     prev.update({e["id"]: e for _, e in res})
-    json.dump([prev[w["id"]] for w in CFG["walls"] if w["id"] in prev], open(idx_path, "w"))
+    mine = {w["id"] for w in CFG["walls"]}                  # walls of other configs stay in the list: after walls.json's own, before another config's
+    def merged(prev):
+        own, rest = [prev[w["id"]] for w in CFG["walls"] if w["id"] in prev], [e for i, e in prev.items() if i not in mine]
+        return rest + own if "WALLS_CONFIG" in os.environ else own + rest
+    json.dump(merged(prev), open(idx_path, "w"))
     st_path = "data/build_stats.json"
     prev_st = {e["id"]: e for e in json.load(open(st_path))} if os.path.exists(st_path) else {}
     prev_st.update({s["id"]: s for s, _ in res})
-    json.dump([prev_st[w["id"]] for w in CFG["walls"] if w["id"] in prev_st], open(st_path, "w"), indent=1)
+    json.dump(merged(prev_st), open(st_path, "w"), indent=1)
