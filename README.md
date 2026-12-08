@@ -124,12 +124,15 @@ Walls made from their routes (`from_routes` in `walls.json`) also carry `canyon`
 `idx` int16 [h × w] point index per pixel (−1 = other rock or sky), `tone` uint8 [h × w] grey per pixel (0 = sky),
 `bearing` `dist` `fov` `cam` (where the camera is). Their `routes` have `fit` (`traced` | `approx`), `len` m,
 `vl` (the line in view pixels as x, y, 1 = in sight / 0 = hidden, repeated), `vt` (pitch marks, view pixels) and
-`cells` (indices of the points the route's numbers average over) besides `n g u`. `index.json` entries with
+`cells` (indices of the points the route's numbers average over) besides `n g u`. `index.json` has one entry per wall:
+`id name aspect n`, `routes` (how many routes the wall's file has), `view` (`[w, h]` of the front view, when there is one) and
+`canyon`, plus `rough` and `offmap` where they apply; the viewer lays a wall page out from it (picture shape, route rows,
+rough-draft banner) and the canyon map's wall list (which walls go under "Not on this map") before the larger files arrive. Entries with
 `draft: true` are left out of the wall list and the canyon map (none at present). `rough: true` (on a wall in the config, its
 `<id>.json`, its `index.json` entry and its `overview.json` entry) is the opposite of hidden: the wall is shown, and labelled
 "Rough draft" on its page (banner under the title), in the wall menu and list, and on its map label: its outline and route
-positions were placed quickly and not checked. A listed wall that is outside the overview's terrain square gets a row under
-"Not on this map" in the list; the viewer reads its `year` maps from its own `<id>.json`.
+positions were placed quickly and not checked. A listed wall that is outside the overview's terrain square (built from another
+config, `offmap: true` in `index.json`) gets a row under "Not on this map" in the list; the viewer reads its `year` maps from its own `<id>.json`.
 `<id>.plan.json`: `z` uint16 [size²] (m − zmin) ×10 at `res` m, north up, centred on the anchor; `hzc` uint8 [360] far skyline.
 
 ## Data sources

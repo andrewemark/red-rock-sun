@@ -343,7 +343,12 @@ def build(w):
                  kwh_jun21=round(day_energy(hzq / 2.5, N, np.round(svfs["svf"] * 250) / 250, base, w["lat"], w["lon"], 171), 2),
                  kwh_dec21=round(day_energy(hzq / 2.5, N, np.round(svfs["svf"] * 250) / 250, base, w["lat"], w["lon"], 354), 2))
     print(stats, flush=True)
-    return stats, dict(id=w["id"], name=w["name"], aspect=round(float(asp0)), n=len(R), **({"canyon": w["canyon"]} if w.get("canyon") else {}), **({"draft": True} if w.get("draft") else {}), **({"rough": True} if w.get("rough") else {}))
+    # routes (how many) and view (front view w, h) let the viewer lay the page out before the wall's own file arrives
+    return stats, dict(id=w["id"], name=w["name"], aspect=round(float(asp0)), n=len(R), routes=len(out["routes"]),
+                       **({"view": [out["view"]["w"], out["view"]["h"]]} if out.get("view") else {}),
+                       **({"canyon": w["canyon"]} if w.get("canyon") else {}), **({"draft": True} if w.get("draft") else {}),
+                       **({"rough": True} if w.get("rough") else {}),
+                       **({"offmap": True} if "WALLS_CONFIG" in os.environ else {}))   # outside the canyon map's terrain square
 
 if __name__ == "__main__":
     only = set(sys.argv[1:])
