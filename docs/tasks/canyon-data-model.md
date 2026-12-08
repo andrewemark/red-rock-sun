@@ -349,4 +349,8 @@ Accepted along the way (owner, 2026-12-08, in the conversation, before building)
   pages hold only their own canyon, and the index carries `sun`. **What this changes**, added: the front page no
   longer loads any map data (index only, 7.4 KB), so the "about 4 MB for the list" note for red-rock-index is
   moot; `red-rock-landing` shrinks to "add sun search on top of this list".
+- Owner, in the conversation, on the running front page: "It's looking great, but I don't like that the Canyon or
+  area text is very small compared to the rows below it." The headings were 13 px (a rule meant for them lost to
+  the map list's). Now 24 px in the heading face, above 15 px rows, with more room above each group. The phone
+  picture in the evidence is from before this change.
 
