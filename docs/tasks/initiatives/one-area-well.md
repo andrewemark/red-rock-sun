@@ -92,4 +92,8 @@ Out of scope until this is live: the index, sorting and filtering, the landing p
   and 54° (mean of their rock 72° and 43°). Sun hours for these faces not computed yet.
 - Per-face views in the mock (`face-views-east-and-northeast.jpg`, `ONLY="<face>"` on `mock.py`): each face from in
   front, only it highlighted and only its routes drawn; the neighbouring face is dim context.
+- User: the highlighted route area should be a hair bigger, and the extents a little bigger. Re-rendered
+  (`face-views-wider.jpg`) with a 20 m margin round the routes instead of 12 m (east face 3,490 m² in plan, facing
+  86°; north-east face 3,420 m², facing 27°) and the frame at 2.1 times the face's height instead of 1.75. Waiting
+  for the user's reaction before fixing the numbers.
 
