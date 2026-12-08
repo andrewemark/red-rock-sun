@@ -64,6 +64,8 @@ pipeline/walls.json        region + per-wall config (anchor lat/lon, selection p
                            a wall with `from_routes` {margin, near} is made from its `routes` instead of an anchor: each route
                            has `line` ("pipeline/photos/<file>#<name>", cast from a registered photo) or `lat`/`lon` (fall
                            line from the start), `pitches` (m), `fit`; `view` {bearing, dist, frame, aerial} frames the front view
+pipeline/walls_calico.json a second config with its own `region` (terrain square around Ash Spring canyon, Calico Basin) and one draft wall;
+                           build it with `WALLS_CONFIG=pipeline/walls_calico.json python pipeline/build_walls.py` (stop-gap until docs/tasks/canyon-data-model.md)
 pipeline/fetch_dem.py      finds USGS tiles via TNM API, reads only the needed window of each COG, -> UTM 11N grids
 pipeline/build_walls.py    wall selection, face layout, skyline per point (Numba), year maps, plan view -> web/walls/
 pipeline/build_overview.py canyon map data for the landing page -> web/walls/overview.json
