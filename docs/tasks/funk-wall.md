@@ -32,8 +32,8 @@ of hand work; the project needs to know whether the short recipe is good enough 
       phone.
 - [x] The wall menu and the wall list mark it "Rough draft"; a rough wall on the map gets a dashed label ending
       "· draft".
-- [ ] Funk Rock is on a map. Not possible yet: the map is one terrain square around Pine Creek and Funk Rock is
-      6 km outside it. It is listed under "Not on this map". Needs `canyon-data-model`.
+- [x] ~~Funk Rock is on a map.~~ Removed: not possible yet. The map is one terrain square around Pine Creek and
+      Funk Rock is 6 km outside it, so it is listed under "Not on this map". Belongs to `canyon-data-model`.
 - [x] The changed rule is recorded where the old one is written; `web/how-it-works.html` and the README say what
       a rough draft is. No source is named on the site.
 - [x] The work log has the clock time of each step, the total, what the owner was asked, and what was slow.
