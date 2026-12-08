@@ -3,6 +3,7 @@ Run from the repo root:
   python tools/route_match/pick.py <photo> <id> [port=8011] [--cam x,y,yaw,pitch,roll,vfov[,cx,cy[,height]]]
 Open http://localhost:<port>. Left: the photo. Right: the lidar seen from the current camera guess. Click a feature on
 one side, then the same feature on the other; six or more pairs, spread over the frame and in depth, then Solve.
+The "Lidar camera" buttons turn, tilt, zoom and move the lidar view by hand when the first guess is far off.
 To judge a solve: "Photo shows" blends the lidar over the photo or alternates squares of the two; "lidar edges" draws the lidar's rock edges on it.
 When the photo has blue sky behind the rock, the skyline is fitted together with the pairs (--no-skyline turns that off).
 The camera and the pairs are saved to pipeline/photos/<id>.json (no photo data; the photo stays in data/photos/).
@@ -190,7 +191,7 @@ PAGE = r"""<!doctype html><meta charset=utf-8><title>Pick control points</title>
 html,body{margin:0;height:100%;background:#1a1412;color:#f1e6d6;font:14px/1.4 system-ui,sans-serif}
 #top{display:flex;gap:14px;align-items:center;padding:8px 12px;border-bottom:1px solid #3a302a;flex-wrap:wrap}
 #top b{font-size:15px}button{background:#e8a35c;border:0;border-radius:6px;padding:6px 12px;font:inherit;font-weight:600;cursor:pointer;color:#1a1412}
-button.q{background:#3a302a;color:#f1e6d6}button:disabled{opacity:.4;cursor:default}
+button.q{background:#3a302a;color:#f1e6d6}#nav button{padding:4px 8px;margin-left:3px;font-weight:400}button:disabled{opacity:.4;cursor:default}
 #main{display:flex;height:calc(100% - 46px)}.pane{flex:1;position:relative;min-width:0;border-right:1px solid #3a302a}
 .pane canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}.tag{position:absolute;left:8px;top:6px;background:#000a;padding:2px 8px;border-radius:4px;pointer-events:none}
 #side{width:250px;overflow:auto;padding:10px;font-size:13px}#side table{border-collapse:collapse;width:100%}#side td{padding:3px 4px;border-bottom:1px solid #3a302a}
@@ -200,6 +201,10 @@ button.q{background:#3a302a;color:#f1e6d6}button:disabled{opacity:.4;cursor:defa
 <label>Photo shows <select id=cmp><option value=photo>photo only<option value=blend>photo + lidar blended<option value=check>checkerboard of the two<option value=lidar>lidar only</select></label>
 <label><input type=checkbox id=edges> lidar edges on photo</label>
 <label><input type=checkbox id=plain> plain lidar (no aerial colour)</label>
+<span id=nav title="Move the lidar camera by hand">Lidar camera:
+<button class=q data-n='{"yaw":-1}'>◀</button><button class=q data-n='{"yaw":1}'>▶</button><button class=q data-n='{"pitch":1}'>▲</button><button class=q data-n='{"pitch":-1}'>▼</button>
+<button class=q data-n='{"zoom":0.85}'>zoom in</button><button class=q data-n='{"zoom":1.18}'>zoom out</button>
+<button class=q data-n='{"step":100}'>closer</button><button class=q data-n='{"step":-100}'>farther</button><button class=q data-n='{"side":-100}'>left</button><button class=q data-n='{"side":100}'>right</button></span>
 <button class=q id=undo>Undo last</button><button id=solve disabled>Solve camera</button></div>
 <div id=main><div class=pane><canvas id=cp></canvas><div class=tag>Photo</div></div>
 <div class=pane><canvas id=cr></canvas><div class=tag>Lidar, from the current camera</div></div>
@@ -230,6 +235,7 @@ imgP.onload=()=>{fit(V.p);draw()};imgR.onload=()=>{if(!V.r.done){fit(V.r);V.r.do
 async function del(i){st=await api('/pairs',{del:i});draw()}
 $('undo').onclick=async()=>{if(pend.p||pend.r){pend={};draw();return}if(st.pairs.length){st=await api('/pairs',{del:st.pairs.length-1});draw()}};
 $('solve').onclick=async()=>{$('msg').textContent='Solving…';$('solve').disabled=true;const r=await api('/solve',{});$('msg').textContent=r.error||'Solved. Judge it with "Photo shows" (blend or checkerboard) and the lidar edges.';await load()};
+for(const b of document.querySelectorAll('#nav button'))b.onclick=async()=>{const n=JSON.parse(b.dataset.n);if(n.yaw)n.yaw*=st.cam[5]/8;if(n.pitch)n.pitch*=st.cam[5]/8;$('msg').textContent='Redrawing…';await api('/nudge',n);$('msg').textContent='';await load()};
 $('edges').onchange=draw;$('plain').onchange=()=>load();
 async function click(k,x,y){if(k=='p'){if(x<0||y<0||x>st.photo[0]||y>st.photo[1])return;pend.p={x,y}}else{const w=await api('/pick',{x,y});if(!w.X){$('msg').textContent='That is sky or outside the terrain.';return}pend.r={x,y,...w}}
   if(pend.p&&pend.r){st=await api('/pairs',{add:{px:pend.p.x,py:pend.p.y,X:pend.r.X,Y:pend.r.Y,Z:pend.r.Z}});pend={};$('msg').textContent=''}draw()}
@@ -268,6 +274,11 @@ class H(BaseHTTPRequestHandler):
                 if "add" in body: S["pairs"].append({k: float(body["add"][k]) for k in ("px", "py", "X", "Y", "Z")})
                 if "del" in body and 0 <= body["del"] < len(S["pairs"]): S["pairs"].pop(body["del"])
                 S["err"] = None; save(); self.send(state())
+            elif self.path == "/nudge":                                    # move the lidar camera by hand: a rough first guess is easier to fix by eye
+                c = S["cam"]; a = np.radians(c[2]); step = float(body.get("step", 0)) ; side = float(body.get("side", 0))
+                c[0] += np.sin(a) * step + np.cos(a) * side; c[1] += np.cos(a) * step - np.sin(a) * side
+                c[2] = (c[2] + float(body.get("yaw", 0))) % 360; c[3] = float(np.clip(c[3] + float(body.get("pitch", 0)), -30, 89)); c[5] = float(np.clip(c[5] * float(body.get("zoom", 1)), 4, 110))
+                S["err"] = None; redraw(); save(); self.send(dict(ok=True))
             elif self.path == "/solve":
                 if len(S["pairs"]) < 4: self.send(dict(error="Four pairs at least; six or more for a full solve."))
                 else: solve(); self.send(dict(ok=True))
