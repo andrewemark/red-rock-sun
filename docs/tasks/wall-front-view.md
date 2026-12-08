@@ -67,3 +67,4 @@ unchanged ([mock](../ideas/ginger-buttress-mock/)).
   on the page takes the view's shape (CSS `--va`) with a maximum height of 86 % of the window.
 - Checked on a 375 px phone screen: no sideways scrolling, figure 338 × 544, lines and marks readable. Data 0.36 and
   0.28 MB gzipped. Sun numbers unchanged (2.7 / 7.8 h and 0.6 / 6.8 h).
+- User: surrounding terrain too dark to read. Brightened in `drawView()` (grey from 14–76 to 26–144, same warm tint); the face still stands out in sun (9:30) and in full shade (15:30).
