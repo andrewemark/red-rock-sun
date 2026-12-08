@@ -364,4 +364,10 @@ Accepted along the way (owner, 2026-12-08, in the conversation, before building)
     key, and the line under the day chart, which said "This date:").
   - `web/how-it-works.html`, README and CLAUDE.md reworded from bars to the dial. Checked on port 8001 at desktop
     width, no console errors; phone width not looked at for this change.
+- Owner: "Isn't there another page that says "Sun Now"? Is that kind of confusing?" Yes: the map list's column and
+  the route table's first column. Both now carry the slider's time: "Sun at 10:55 am" / "All of Sep 30" on a map
+  page, "Sun at 10:55 am, first ~100 ft" (or "whole line") on a wall page, and the map page's explanation reads
+  "Sun at 10:55 am = share of the wall in direct sun then". The headings are on fixed lines and the two columns
+  were widened (map list 70 → 78 px; route table 112 → 126 px, 84 → 108 px on a phone), so nothing moves as the
+  slider goes from 9:55 to 10:55 (measured at 375 px: heading 55 px high and the rows at the same place for both).
 

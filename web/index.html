@@ -89,12 +89,12 @@ body.map .wallonly,body:not(.map) .maponly{display:none!important}
 #mapFig canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
 .wl{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;background:var(--label-bg);color:var(--label-ink);border:1px solid var(--label-edge);border-radius:999px;padding:3px 10px 3px 8px;font:500 13px/1.2 Barlow,system-ui,sans-serif;white-space:nowrap;cursor:pointer;min-height:30px}
 .wl:hover,.wl:focus-visible{border-color:var(--hot)}.wl i{width:9px;height:9px;border-radius:50%;flex:none}.wl b{color:var(--hot);font-weight:600;min-width:2.5em;text-align:right}
-.wt{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed}.wt th:nth-child(2){width:86px}.wt th:nth-child(3){width:70px}.wt th:nth-child(4){width:72px}.wt td,.wt th{padding:9px 6px;border-bottom:1px solid var(--pressed);text-align:left}.wt th{color:var(--vmut);font-weight:500;font-size:13px}
+.wt{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed}.wt th:nth-child(2){width:86px}.wt th:nth-child(3){width:78px}.wt th:nth-child(4){width:72px}.wt td,.wt th{padding:9px 6px;border-bottom:1px solid var(--pressed);text-align:left}.wt th{color:var(--vmut);font-weight:500;font-size:13px}
 .wt .num{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;color:var(--c-mark-ink);font-size:12px;font-weight:600;margin-right:8px}
 .wt td.n{text-align:right;white-space:nowrap}.wt a{color:var(--vink);text-decoration:none;font-weight:500}.wt a:hover{color:var(--hot)}.wt .sm{color:var(--vmut);font-size:13px}
-.rt{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px;table-layout:fixed}.rt th:nth-child(2){width:112px}.rt th:nth-child(3){width:100px}.rt td,.rt th{padding:7px 8px;border-bottom:1px solid var(--pressed);text-align:left}
+.rt{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px;table-layout:fixed}.rt th:nth-child(2){width:126px}.rt th:nth-child(3){width:100px}.rt td,.rt th{padding:7px 8px;border-bottom:1px solid var(--pressed);text-align:left}
 .rt th{color:var(--vmut);font-weight:500;font-size:13px}.rt td.n{text-align:right;white-space:nowrap}.rt .dot{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--hot);color:var(--c-mark-ink);font-weight:600;font-size:13px;margin-right:8px}
-.rt tr.me td{background:var(--field)}.rt .sm{color:var(--vmut);font-size:13px}@media(max-width:600px){.rt{font-size:14px}.rt th:nth-child(2){width:84px}.rt th:nth-child(3){width:90px}}
+.rt tr.me td{background:var(--field)}.rt .sm{color:var(--vmut);font-size:13px}@media(max-width:600px){.rt{font-size:14px}.rt th:nth-child(2){width:108px}.rt th:nth-child(3){width:90px}}
 .tip{position:relative;display:inline-block;cursor:help;color:var(--hot)}.tip.star{font-weight:600;padding:0 6px;margin-left:2px}.tip.note{border-bottom:1px dotted currentColor;color:var(--vmut)}.tipbox{display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:5;width:max-content;max-width:min(320px,80vw);background:var(--field);color:var(--vink);border:1px solid var(--edge);border-radius:8px;padding:8px 10px;font-size:13px;font-weight:400;line-height:1.45;text-align:left;white-space:normal;box-shadow:0 4px 14px #0008}.tip:hover .tipbox,.tip:focus .tipbox,.tip.open .tipbox{display:block}
 .notes{display:flex;flex-wrap:wrap;gap:6px 18px}.tip.note.lt{color:var(--mut)}.more{font-size:13px;margin:10px 0 0}
 .unp{color:var(--vmut);font-size:13px;margin:10px 0 0;max-width:80ch}
@@ -121,12 +121,12 @@ body.map .wallonly,body:not(.map) .maponly{display:none!important}
     <p class="unp" style="margin:0 0 4px">The sun shows how much of the daylight on <span class="dL"></span> the wall spends in direct sun, for a clear sky: the more rays lit, the more of the day. Tap a wall for its sun through the day, or a canyon for its map.</p>
     <table class="wt ht"><thead><tr><th>Wall</th><th>Faces</th><th>Sun on <span class="dS"></span></th></tr></thead><tbody id="hbody"></tbody></table></div>
   <div class="mapgrid maponly"><div id="mapFig"><canvas id="map" aria-label="Map with walls outlined"></canvas><div id="labels"></div></div>
-    <div><p class="unp" style="margin:0 0 12px">Sun now = share of the wall in direct sun. Tap a wall on the map or in the list for its face view, day curve and year calendar.</p>
-    <table class="wt"><thead><tr><th>Wall</th><th>Faces</th><th class="n">Sun now</th><th class="n dS"></th></tr></thead><tbody id="wbody"></tbody></table></div></div>
+    <div><p class="unp" style="margin:0 0 12px">Sun at <span class="tS nb"></span> = share of the wall in direct sun then. Tap a wall on the map or in the list for its face view, day curve and year calendar.</p>
+    <table class="wt"><thead><tr><th>Wall</th><th>Faces</th><th class="n">Sun at<br><span class="tS nb"></span></th><th class="n">All of<br><span class="dS nb"></span></th></tr></thead><tbody id="wbody"></tbody></table></div></div>
   <div class="fig wallonly" id="faceFig"><canvas id="face"></canvas></div>
   <div class="key wallonly" id="key"></div>
   <p class="vnote wallonly" id="vnote">&nbsp;</p>
-  <table class="rt wallonly" id="rtab"><thead><tr><th>Route start<span class="tip star" tabindex="0" role="button" aria-label="About route positions">*<span class="tipbox" role="tooltip">Route positions are approximate: expect them to be off by 30&nbsp;ft or so.</span></span></th><th class="n" id="thNow">Sun now, first ~100 ft</th><th class="n">Sun on <span class="dS"></span></th></tr></thead><tbody id="rbody"></tbody></table>
+  <table class="rt wallonly" id="rtab"><thead><tr><th>Route start<span class="tip star" tabindex="0" role="button" aria-label="About route positions">*<span class="tipbox" role="tooltip">Route positions are approximate: expect them to be off by 30&nbsp;ft or so.</span></span></th><th class="n"><span class="nb">Sun at <span class="tS"></span></span><br><span class="nb" id="thWhat">first ~100 ft</span></th><th class="n">Sun on <span class="dS"></span></th></tr></thead><tbody id="rbody"></tbody></table>
   <p class="unp notes wallonly" id="unp"><span class="tip note" tabindex="0" role="button">* Route positions are approximate<span class="tipbox" role="tooltip">Route positions are approximate: expect them to be off by 30&nbsp;ft or so.<span id="unplaced"></span></span></span><span class="tip note" tabindex="0" role="button">* What W/m² and kWh/m² mean<span class="tipbox" role="tooltip">W/m² is how strongly the sun is hitting the rock at the chosen time; kWh/m² is the total over the day. Both count direct sun, light from the sky and light reflected off the canyon, for a clear sky. For scale, rock facing a midday summer sun gets about 1,000&nbsp;W/m²; a full day of that would be about 8&nbsp;kWh/m².</span></span></p>
 </div></section>
 
@@ -369,8 +369,8 @@ function listRows(rows){const ws=O?O.walls:INDEX.filter(w=>w.canyon===curC&&!w.d
 // The front page: every wall under its canyon, filtered by the box above it. Sun that day = the wall's hours of direct sun (wall average, from
 // the wall index's `sun`: hours x10 per day of the year) as a share of that day's daylight, drawn as a sun with 0 to 8 rays lit (sunDial), with the hours beside them.
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],dShort=()=>MON[st.m]+' '+st.d,dLong=()=>dShort()+', '+st.y;
-// the chosen date in words wherever the page says which day its numbers are for (.dS "Dec 8", .dL "Dec 8, 2026")
-function dateWords(){document.querySelectorAll('.dS').forEach(e=>e.textContent=dShort());document.querySelectorAll('.dL').forEach(e=>e.textContent=dLong())}
+// the chosen date and time in words wherever the page says which moment its numbers are for (.dS "Dec 8", .dL "Dec 8, 2026", .tS "1:00 pm")
+function dateWords(){document.querySelectorAll('.dS').forEach(e=>e.textContent=dShort());document.querySelectorAll('.dL').forEach(e=>e.textContent=dLong());document.querySelectorAll('.tS').forEach(e=>e.textContent=fmtT(st.min))}
 // a small sun as a dial: 8 rays, lit clockwise from the top, one per eighth of the day's daylight the wall is in direct sun (none under 5 %)
 function sunDial(share){const n=share<.05?0:Math.max(1,Math.min(8,Math.round(share*8)));let r='';for(let k=0;k<8;k++){const a=k*Math.PI/4,x=Math.sin(a),y=-Math.cos(a);r+=`<line class="r${k<n?' on':''}" x1="${(x*6.4).toFixed(2)}" y1="${(y*6.4).toFixed(2)}" x2="${(x*9.6).toFixed(2)}" y2="${(y*9.6).toFixed(2)}"/>`}
   return `<svg class="dial" viewBox="-11 -11 22 22" role="img" aria-label="in direct sun for about ${Math.round(share*100)}% of the daylight"><circle class="c${n?' on':''}" r="3.8"/>${r}</svg>`}
@@ -421,7 +421,7 @@ let INDEX=[];
 function frame(id){const e=INDEX.find(w=>w.key===id)||{},v=e.view,n=e.routes||0,c=id.split('/')[0];$('h1').textContent=`${e.name||''}: sun and shade`;$('wall').value=id;BACK(c,(CANYONS.find(x=>x.id===c)||{}).name||'All walls');
   $('rough').hidden=!e.rough;$('faceFig').classList.toggle('view',!!v);if(v)$('faceFig').style.setProperty('--va',v[0]+'/'+v[1]);
   $('vnote').textContent=v?'Seen from in front. The coloured rock is the part the numbers cover; a solid line is placed closely, a soft band is a rough line, faint dots are out of sight.':'Wall seen from the creek; left and right as you face it.';
-  $('thNow').firstChild.nodeValue=v?'Sun now, whole line':'Sun now, first ~100 ft';$('rtab').style.display=$('unp').style.display=n?'':'none'}
+  $('thWhat').textContent=v?'whole line':'first ~100 ft';$('rtab').style.display=$('unp').style.display=n?'':'none'}
 // a different wall is on its way: empty the numbers and pictures of the last one, keeping every box its size
 function blank(n){W=null;P=null;ROUTES=[];day=null;yImg=null;$('pct').textContent='–';for(const k of['r0','r1','r2','r3','key'])$(k).textContent='';$('sunline').innerHTML=$('dayNote').innerHTML='&nbsp;';
   $('rbody').innerHTML='<tr><td>&nbsp;</td><td class="n">&nbsp;<br><span class="sm">&nbsp;</span></td><td class="n">&nbsp;<br><span class="sm">&nbsp;</span></td></tr>'.repeat(n);
