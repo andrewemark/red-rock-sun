@@ -127,7 +127,8 @@ def redraw():
     drape = plain.copy(); bb, A = aerial()
     if A is not None:
         ah, aw = A.shape[:2]; ax = np.clip((hit[..., 0][ok] - bb[0]) / (bb[2] - bb[0]) * aw, 0, aw - 1).astype(int); ay = np.clip((bb[3] - hit[..., 1][ok]) / (bb[3] - bb[1]) * ah, 0, ah - 1).astype(int)
-        drape[ok] = A[ay, ax] * 1.35 * (0.5 + 0.6 * sh[ok])[:, None]
+        inb = (hit[..., 0][ok] > bb[0]) & (hit[..., 0][ok] < bb[2]) & (hit[..., 1][ok] > bb[1]) & (hit[..., 1][ok] < bb[3])   # outside the aerial image: keep the plain shading
+        drape[ok] = np.where(inb[:, None], A[ay, ax] * 1.35 * (0.5 + 0.6 * sh[ok])[:, None], plain[ok])
     # edges at the photo's framing
     C, f, rt, up, fl = basis(p); h2 = render(z, X0, Y0, C, f, rt, up, fl, p[6], p[7], ASP, RW, RH); t = np.where(np.isfinite(h2[..., 3]), h2[..., 3], 6000.0); e = np.zeros((RH, RW), bool)
     e[:, 1:] |= np.abs(np.diff(t, axis=1)) > 0.03 * np.minimum(t[:, 1:], t[:, :-1]); e[1:, :] |= np.abs(np.diff(t, axis=0)) > 0.03 * np.minimum(t[1:, :], t[:-1, :])
@@ -136,7 +137,8 @@ def redraw():
     s2 = 0.25 + 0.75 * np.clip(B.nrm[r2, c2] @ L, 0, 1); match = np.zeros((RH, RW, 3), np.float32); match[...] = (70, 100, 170); match[ok2] = (s2[ok2] * 255)[:, None] * np.array([1.0, 0.95, 0.86])
     if A is not None:
         ax = np.clip((h2[..., 0][ok2] - bb[0]) / (bb[2] - bb[0]) * aw, 0, aw - 1).astype(int); ay = np.clip((bb[3] - h2[..., 1][ok2]) / (bb[3] - bb[1]) * ah, 0, ah - 1).astype(int)
-        match[ok2] = A[ay, ax] * 1.35 * (0.5 + 0.6 * s2[ok2])[:, None]
+        inb = (h2[..., 0][ok2] > bb[0]) & (h2[..., 0][ok2] < bb[2]) & (h2[..., 1][ok2] > bb[1]) & (h2[..., 1][ok2] < bb[3])
+        match[ok2] = np.where(inb[:, None], A[ay, ax] * 1.35 * (0.5 + 0.6 * s2[ok2])[:, None], match[ok2])
     S["match"] = jpg(match)                                               # the lidar at the photo's own framing, for blending over it
     e = ndimage.binary_dilation(e); rgba = np.zeros((RH, RW, 4), np.uint8); rgba[e] = (0, 255, 255, 255); b = io.BytesIO(); Image.fromarray(rgba).save(b, "PNG")
     S.update(hit=hit, rcam=rp, plain=jpg(plain), drape=jpg(drape), edges=b.getvalue(), ver=S["ver"] + 1)
