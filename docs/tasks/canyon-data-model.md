@@ -177,4 +177,30 @@ the canyon is new): name, `rough: true`, its routes (start, length), one face wi
   ginger-buttress-east 7.8 / 2.7, northeast 6.8 / 0.6, funk-rock 10.7 / 0.1, same as before. Whole build: 50 s.
   Output folders, the index's shape and the viewer are unchanged in this step (`offmap` is still written, from the
   terrain square, until step 2 gives each canyon a map).
+- Step 2, built data, maps and addresses.
+  - Built files moved to `web/walls/<canyon>/` (`git mv`, same bytes). `web/walls/index.json` is now
+    `{region, canyons: [{id, name}], walls: [...]}`; each row has `canyon` (id), `area` and `id`. `offmap` is gone.
+    `data/build_stats.json` rows gained `canyon`. A partial rebuild (`build_walls.py calico-basin
+    juniper/ginger-buttress-northeast flight-path`) leaves the index and every other file untouched (compared).
+  - `build_overview.py [canyon ...]` writes `web/walls/<canyon>/overview.json`, one map per canyon, framed on that
+    canyon's faces and kept inside its terrain square: Pine Creek 2144 m square (8 walls; it was 3008 m with Ginger
+    Buttress on it), Juniper 848 m (2), Calico Basin 768 m (1). Boxes under 1.3 km use 2 m cells instead of 4 m, so
+    a small canyon's map is not a blur; the scale bar reads 500 ft on those.
+  - Viewer (`web/index.html`): a place is `''`, `<canyon>` or `<canyon>/<wall id>`; `placeFromPath()` also takes
+    old `/<wall id>` and `/<canyon>/<area>` (first face); old `#<wall id>` and `#map` are rewritten at load. One
+    map per canyon (`getOv`, cached), `/` shows the first canyon. The list (`listRows`) holds every wall grouped by
+    canyon: the shown canyon first with numbers and colours, the others under a heading with "Open its map →",
+    their Sun now / That day read from their own canyon's map data. "Not on this map", `offRows` and the per-wall
+    fetch behind it are gone. A wall page's back link names its canyon and opens that canyon's map.
+    "0 of 1 walls" now reads "0 of 1 wall".
+  - `web/vercel.json` and `scripts/serve.py` send one- and two-word paths to `index.html`.
+  - `pipeline/overview_map.py [canyon] [half]` reads the new configuration (and no longer fails on faces without
+    their own lat/lon); `data/overview.png` came out identical.
+  - Checked in the browser (`viewer-branch`, port 8001), no console errors: `/`, `/pine-creek`, `/juniper`,
+    `/calico-basin` (Funk Rock outlined on its own map, dashed "draft" label), `/calico-basin/funk-rock` (banner),
+    `/funk-rock`, `/ginger-buttress-east?...&view=hours`, `/dark-shadows?...`, `#dark-shadows`, `#map`,
+    `/juniper/ginger-buttress`, `/no-such-wall` (goes to `/`); each old address ends on the new one with its query
+    kept. Dark Shadows, Jun 21, Sun energy: 4.7 kWh/m². Phone width (375): no sideways scroll on a map page.
+  - Not done on purpose: a single word that is both a canyon id and an old wall id resolves to the canyon (none
+    clash today).
 
