@@ -10,7 +10,7 @@ created: 2026-12-08
 done: 2026-12-08
 waiting:            # for parked tasks: what the user needs to decide or do
 user: hands-on      # check (runs alone, ends with a staged check) | hands-on (needs the user throughout)
-checked:            # date the user approved the finished work
+checked: 2026-12-08 # date the user approved the finished work
 ---
 # Canyons, areas, faces and routes in the pipeline, the data and the addresses
 
