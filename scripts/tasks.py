@@ -8,6 +8,8 @@
   python3 scripts/tasks.py initiative new <slug> "Title" [-p 2]
   python3 scripts/tasks.py check        validate every task file (exit 1 on problems)
   python3 scripts/tasks.py board --write   also write docs/tasks/BOARD.md (on main only)
+  python3 scripts/tasks.py review [slug]   finished tasks waiting for the user's check, with how to check each
+                                           (the same list with approve / send back buttons: scripts/review.py)
 
 How state is read (no server, no GitHub):
   - main's copy of each task file is the truth for todo / parked / done. On main the working tree is read (so
@@ -17,14 +19,19 @@ How state is read (no server, no GitHub):
   - Merging the branch into main makes it done on the board (done on main wins over any leftover branch).
   - An initiative (docs/tasks/initiatives/<slug>.md) groups tasks that name it in `initiative:`. It is never
     claimed; its progress is read from its tasks. It is edited on main, like the board.
+  - A task says how much it needs the user in `user:` (check = runs alone and ends with a staged check;
+    hands-on = the user is in the loop throughout). A finished task has a `## How to check` section. The user's
+    decision on it (approved / sent back, with a note) is kept per task in <git dir>/review/<slug>.json, shared
+    by every worktree and never committed; it counts only for the commit it was made on.
 Standard library only; run with any python3 from the repo root.
 """
-import datetime, os, re, subprocess, sys
+import datetime, json, os, re, subprocess, sys
 
 TASKS = "docs/tasks"
 INITS = TASKS + "/initiatives"
 STATUSES = ("todo", "parked", "done")
 INIT_STATUSES = ("active", "parked", "done")
+USERS = ("check", "hands-on")      # check: runs alone, ends with How to check; hands-on: needs the user throughout
 KINDS = ("build", "explore")          # explore: answer questions and write findings; ships no site changes
 SLUG = r"[a-z0-9]+(-[a-z0-9]+)*"
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -51,7 +58,34 @@ def parse(text):
     meta["ticked"] = len(re.findall(r"^\s*- \[[xX]\]", text, re.M))
     logs = re.findall(r"^### (\d{4}-\d{2}-\d{2})", text.split("## Work log", 1)[-1], re.M) if "## Work log" in text else []
     meta["last_log"] = max(logs) if logs else ""
+    meta["how"] = section(text, "How to check")
     return meta
+
+
+def section(text, name):
+    """The body of a `## name` section of a task file, or ''."""
+    m = re.search(rf"^## {re.escape(name)}[ \t]*\n(.*?)(?=^## |\Z)", text, re.S | re.M)
+    return m.group(1).strip() if m else ""
+
+
+def review_dir():
+    d = git("rev-parse", "--path-format=absolute", "--git-common-dir").strip()
+    return os.path.join(d, "review") if d else ""
+
+
+def decision(slug, tip=None):
+    """The user's decision on a finished task, if it was made on this commit of its branch."""
+    try: d = json.load(open(os.path.join(review_dir(), slug + ".json")))
+    except (OSError, ValueError): return {}
+    return d if tip is None or d.get("tip") == tip else {}
+
+
+def decide(slug, what, note, tip):
+    os.makedirs(review_dir(), exist_ok=True)
+    d = {"slug": slug, "decision": what, "note": note, "tip": tip,
+         "at": datetime.datetime.now().astimezone().isoformat(timespec="seconds")}
+    json.dump(d, open(os.path.join(review_dir(), slug + ".json"), "w"), indent=1)
+    return d
 
 
 def branch():
@@ -103,6 +137,10 @@ def load():
             bm = parse(bt); t["branch_status"] = bm.get("status"); t["branch_boxes"] = (bm["ticked"], bm["boxes"])
             t["branch_log"] = bm["last_log"]
             t["ahead"] = git("rev-list", "--count", f"main..{bs[0]}").strip()
+            t["how"] = bm["how"]; t["user"] = bm.get("user") or t.get("user")
+            t["tip"] = git("rev-parse", "--short", bs[0]).strip()
+            t["tip_date"] = git("log", "-1", "--format=%cI", bs[0]).strip()
+            t["decision"] = decision(s, t["tip"])
     return tasks
 
 
@@ -150,6 +188,7 @@ def line(t, sec, md=False):
     name = f"[{t['slug']}]({t['slug']}.md)" if md else t["slug"]
     s = f"{name} {t.get('title', '')}"
     if t.get("kind") == "explore": s = s.replace(name + " ", name + " (explore) ", 1)
+    if t.get("user") == "hands-on": s = s.replace(name + " ", name + " (hands-on) ", 1)
     if t.get("initiative") and not md: s += f" [{t['initiative']}]"
     elif t.get("initiative"): s += f" [{t['initiative']}](initiatives/{t['initiative']}.md)"
     if sec == "Ready": s = f"P{t['priority']} " + s
@@ -158,6 +197,10 @@ def line(t, sec, md=False):
         s += f" — branch {', '.join(t['branches'])}" + (f", {t['ahead']} commits ahead of main" if t.get("ahead") else "")
         if tb: s += f", {tb[0]}/{tb[1]} done-when ticked"
         if t.get("branch_log"): s += f", last log {t['branch_log']}"
+        if sec == "Awaiting review":
+            d = t.get("decision") or {}
+            s += {"approved": "; APPROVED by the user, ready to merge",
+                  "sent-back": f"; SENT BACK by the user: {d.get('note', '')}"}.get(d.get("decision"), "; waiting for the user's check")
     elif sec == "Blocked": s += f" — needs {', '.join(t['depends'])}"
     elif sec.startswith("Parked"): s += f" — {t.get('waiting') or 'see file'}"
     elif sec == "Done": s += f" ({t.get('done', '')})"
@@ -194,6 +237,8 @@ initiative: {init}       # optional: the docs/tasks/initiatives/<slug>.md this t
 created: {today}
 done:
 waiting:            # for parked tasks: what the user needs to decide or do
+user: check         # check (runs alone, ends with a staged check) | hands-on (needs the user throughout)
+checked:            # date the user approved the finished work
 ---
 # {title}
 
@@ -206,6 +251,9 @@ What problem this solves for someone using the site, and why now.
 
 ## Notes
 Design, links, open questions.
+
+## How to check
+Filled in when the work is finished: see the worklist skill, "Finish".
 
 ## Work log
 """
@@ -256,6 +304,9 @@ def check(tasks, inits=None):
         if t.get("initiative") and t["initiative"] not in inits: bad.append(f"{s}: unknown initiative {t['initiative']}")
         if not re.fullmatch(SLUG, s): bad.append(f"{s}: slug must be lowercase words joined by -")
         if (t.get("kind") or "build") not in KINDS: bad.append(f"{s}: kind must be one of {KINDS}")
+        if (t.get("user") or "check") not in USERS: bad.append(f"{s}: user must be one of {USERS}")
+        if t.get("status") == "done" and "user" in t and (len(t.get("how", "")) < 40 or t["how"].startswith("Filled in when")):
+            bad.append(f"{s}: done but '## How to check' is not filled in")
         if t.get("status") not in STATUSES: bad.append(f"{s}: status must be one of {STATUSES}")
         if not t.get("title"): bad.append(f"{s}: missing title")
         for d in t["depends"]:
@@ -311,6 +362,12 @@ if __name__ == "__main__":
             p = prog[a[1]]
             print(f"{p.get('title', '')}  ({INITS}/{a[1]}.md)\n  {init_line(p)}\n  initiative done-when: {p['ticked']}/{p['boxes']} ticked\n")
             print(render(p["rows"]))
+    elif cmd == "review":
+        ts = [t for t in board(load())["Awaiting review"] if not a[1:] or t["slug"] in a[1:]]
+        for t in ts:
+            print(line(t, "Awaiting review") + "\n")
+            print("\n".join("    " + l for l in (t.get("how") or "(no How to check section)").splitlines()) + "\n")
+        if not ts: print("nothing is waiting for the user's check")
     elif cmd == "board":
         tasks = load()
         rows = board(tasks); prog = progress(tasks, load_inits())

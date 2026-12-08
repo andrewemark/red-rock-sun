@@ -11,6 +11,15 @@
       "port": 8000
     },
     {
+      "name": "review",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "scripts/review.py",
+        "8020"
+      ],
+      "port": 8020
+    },
+    {
       "name": "pick",
       "runtimeExecutable": ".venv/bin/python",
       "runtimeArgs": [

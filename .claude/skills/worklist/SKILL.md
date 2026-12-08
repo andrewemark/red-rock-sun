@@ -31,6 +31,10 @@ the photo topos"), pick from `next -i <slug>` and follow the order in its Plan.
 1. Choose: the task the user named, else `tasks.py next`. Skip anything In progress (someone has the branch) or
    Parked (waiting on the user: ask them instead).
 2. Read the task file and anything its Notes link to. If Why or Done when is vague, sharpen it with the user first.
+   Look at `user:` in its front matter. `hands-on` means the user is in the loop throughout: show them things and
+   ask as you go. `check` (the default) means run on your own as far as you can and end with a staged check; you
+   may still stop and ask when a decision is really theirs. If the task was sent back, `tasks.py review <slug>`
+   and the board show the user's note: start from it.
 3. Claim it by creating its branch from `main`, in its own worktree:
    - In the Claude desktop app, start the work as its own session with `use_worktree: true` and
      `branch_name: task-<slug>`, so the branch name contains `task-<slug>`.
@@ -61,11 +65,30 @@ the photo topos"), pick from `next -i <slug>` and follow the order in its Plan.
    three short lines: what question this answered (with the number that answers it), what it makes unnecessary
    (tasks that can be dropped, shrunk or re-ordered), and what it makes worth doing next. "Nothing" is an
    allowed answer to each. The coordinator reads these lines to keep the project's picture current.
-3. Commit. The board now shows the task as Awaiting review.
-4. Tell the user: the branch name, a two-line summary, and the review command `git diff main...<branch>`.
-   Don't merge unless the user asks.
+3. Fill in the task file's `## How to check` section (above the work log). It is what the user sees on the
+   review page, so write it for someone who has two minutes and has not read the log:
+   - First line: how long it takes ("About 2 minutes").
+   - Three to five numbered steps. Each is a link that opens the thing at the exact state to look at (the site's
+     addresses carry the wall, date and time) plus one sentence saying what they should see. Never "run the
+     tests": that is evidence you report, not a step for them.
+   - The evidence you already captured, as bullets: before and after pictures or recordings, and the numbers.
+     Commit pictures under `docs/tasks/checks/<slug>/` and link them as `![what](checks/<slug>/name.png)`. Nothing
+     private (no photos that must stay out of git).
+   - "Not checked:" what you did not verify, plainly.
+   - On a `hands-on` task, also list what the user accepted along the way, in their words, with the time.
+4. Commit. The board now shows the task as Awaiting review, and it appears on the review page
+   (`python3 scripts/review.py`, launch entry `review`, http://localhost:8020; as text: `tasks.py review`).
+5. Stage the check before you end your turn: have the thing running and open at the first step's state, show the
+   pictures in the conversation, give the steps, and ask one yes-or-no question (does it pass?). Tell the user the
+   branch name and that the same check is on the review page. Don't merge unless the user says yes.
+   If they say no, write what was wrong as a dated log line, set `status: todo` on the branch and carry on.
 
 ## Merge (on main, when the user says so)
+
+The user says so either in the conversation or by pressing Approve on the review page: the board then shows the
+task as `APPROVED by the user, ready to merge`. An approval holds only for the commit it was given on. Before
+merging, set `checked: YYYY-MM-DD` in the task file on the branch. `SENT BACK` is the opposite: do not merge;
+the note says what to fix.
 
 ```bash
 git merge --no-ff <branch>                      # rebuild generated data instead of hand-merging conflicts in it
