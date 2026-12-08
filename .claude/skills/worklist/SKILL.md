@@ -82,11 +82,21 @@ the photo topos"), pick from `next -i <slug>` and follow the order in its Plan.
    pictures in the conversation, give the steps, and ask one yes-or-no question (does it pass?). Tell the user the
    branch name and that the same check is on the review page. Don't merge unless the user says yes.
    If they say no, write what was wrong as a dated log line, set `status: todo` on the branch and carry on.
+6. Wait for the decision without holding the turn: start `python3 scripts/tasks.py review --wait <slug>` as a
+   background command and end your turn. It exits when the user presses Approve or Send back on the review page
+   for your current commit, and you are woken with the decision and its note. Then act on it at once: approved
+   with no note, merge as below; approved with a note, do what the note asks first (if that changes the branch,
+   stage the check and wait again); sent back, fix what the note says, then stage and wait again. If the user
+   answers in the conversation instead, that is the same decision: stop the background wait.
 
-## Merge (on main, when the user says so)
+## Merge and deploy (on main, when the user says so)
 
-The user says so either in the conversation or by pressing Approve on the review page: the board then shows the
-task as `APPROVED by the user, ready to merge`. An approval holds only for the commit it was given on. If it carries a note, the note is a
+The user says so either in the conversation or by pressing Approve on the review page, which means "merge it and
+deploy it": the board then shows the task as `APPROVED by the user`. Close the task out in one go, without asking
+again: merge, checks, board, daily log, deploy if the task changed anything the site serves (`scripts/deploy.sh`,
+from main; look at the live page afterwards), then remove the worktree and branch. End your turn with one line
+that states it plainly: merged at which commit, deployed or not and when, anything left open. The coordinator
+reads that line. An approval holds only for the commit it was given on. If it carries a note, the note is a
 condition or a request: read it, do what it asks first, and if that changes the branch the task goes back to
 waiting for the user's check. Before
 merging, set `checked: YYYY-MM-DD` in the task file on the branch. `SENT BACK` is the opposite: do not merge;
@@ -101,8 +111,8 @@ python3 scripts/tasks.py board --write          # refresh docs/tasks/BOARD.md
 If the task has an `initiative:`, update `docs/tasks/initiatives/<slug>.md` too (boxes, work log, Plan); when all its
 tasks are done and its boxes ticked, set it `status: done` with a `done:` date.
 
-Then a short entry in today's daily log (implementation-log skill) linking the task file, commit, and deploy if the
-user asks for one (`scripts/deploy.sh`, from main only). Remove the worktree and delete the branch afterwards
+Then a short entry in today's daily log (implementation-log skill) linking the task file, commit and deploy
+(`scripts/deploy.sh`, from main only; an approval covers it, see above; an explore task ships nothing). Remove the worktree and delete the branch afterwards
 (`git worktree remove …`, `git branch -d …`).
 
 ## Plan a large feature (initiative)

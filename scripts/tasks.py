@@ -9,6 +9,8 @@
   python3 scripts/tasks.py check        validate every task file (exit 1 on problems)
   python3 scripts/tasks.py board --write   also write docs/tasks/BOARD.md (on main only)
   python3 scripts/tasks.py review [slug]   finished tasks waiting for the user's check, with how to check each
+  python3 scripts/tasks.py review --wait <slug>   block until the user decides on that task's current commit, then
+                                           print the decision and exit (run it in the background after staging a check)
                                            (the same list with approve / send back buttons: scripts/review.py)
 
 How state is read (no server, no GitHub):
@@ -25,7 +27,7 @@ How state is read (no server, no GitHub):
     by every worktree and never committed; it counts only for the commit it was made on.
 Standard library only; run with any python3 from the repo root.
 """
-import datetime, json, os, re, subprocess, sys
+import datetime, json, os, re, subprocess, sys, time
 
 TASKS = "docs/tasks"
 INITS = TASKS + "/initiatives"
@@ -362,6 +364,21 @@ if __name__ == "__main__":
             p = prog[a[1]]
             print(f"{p.get('title', '')}  ({INITS}/{a[1]}.md)\n  {init_line(p)}\n  initiative done-when: {p['ticked']}/{p['boxes']} ticked\n")
             print(render(p["rows"]))
+    elif cmd == "review" and a[1:2] == ["--wait"]:
+        if len(a) < 3: sys.exit("usage: tasks.py review --wait <slug>")
+        slug = a[2]
+        while True:                              # the branch may move while waiting: a decision counts for its tip only
+            bs = claims([slug]).get(slug)
+            if not bs: sys.exit(f"{slug}: no task branch any more (merged or deleted)")
+            tip = git("rev-parse", "--short", bs[0]).strip()
+            d = decision(slug, tip)
+            if d.get("decision"):
+                print(f"{slug} at {tip}: {'APPROVED' if d['decision'] == 'approved' else 'SENT BACK'} by the user at {d.get('at', '')}")
+                print("note: " + (d.get("note") or "(none)"))
+                print("An approval with no note is the user's say to merge. A note is a condition or a request: do it first. "
+                      "Sent back: fix what the note says, then stage the check again. See the worklist skill, Finish and Merge.")
+                break
+            time.sleep(2)
     elif cmd == "review":
         ts = [t for t in board(load())["Awaiting review"] if not a[1:] or t["slug"] in a[1:]]
         for t in ts:

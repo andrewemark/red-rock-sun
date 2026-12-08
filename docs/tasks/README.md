@@ -45,7 +45,8 @@ A finished task waits for the user's check before it merges. `python3 scripts/re
 http://localhost:8020) shows every waiting task with its "How to check" ready to follow, and Approve and Send back
 buttons; `python3 scripts/tasks.py review` prints the same list. The decision is kept outside the working tree
 (in the git folder, shared by all worktrees), holds only for the commit it was made on, and shows on the board.
-Nothing merges from the page: a session merges an approved branch and fixes a sent-back one.
+Approve means merge and deploy. The task's session waits on `tasks.py review --wait <slug>`, is woken by the
+decision, and closes the task out: merge, deploy, tidy up; or fixes what a send-back note says.
 
 A finished task's last log entry carries review notes that end with **What this changes** (what it answered, what
 it makes unnecessary, what it makes worth doing next). The order of the board follows the coordinator's picture of

@@ -9,8 +9,9 @@ file), so it can run from any checkout and always shows every branch. For each t
 pictures are shown in place (paths relative to docs/tasks/, read from the task's branch).
 
 Approve and Send back record the user's decision for that commit of the branch (tasks.py `decide`); the board and
-`tasks.py review` show it. Nothing is merged from here: a session merges an approved branch (worklist skill,
-"Merge"), and a session continuing a sent-back task reads the note. Local only: binds to 127.0.0.1.
+`tasks.py review` show it. Approve means merge and deploy. The page itself merges nothing: the task's session is
+waiting on `tasks.py review --wait <slug>`, is woken by the decision, and merges and deploys an approved branch or
+fixes a sent-back one (worklist skill, "Finish" and "Merge"). Local only: binds to 127.0.0.1.
 Standard library only.
 """
 import datetime
@@ -95,12 +96,14 @@ def card(t):
             f'branch <code>{html.escape(b)}</code> at <code>{t.get("tip", "")}</code> · finished {ago(t.get("tip_date"))}</div>')
     how = render(t["how"], b) if t.get("how") else '<p class="warn">This task has no "How to check" section. Send it back.</p>'
     if state == "approved":
-        foot = f'<div class="done ok">Approved {ago(d.get("at"))}{(" with a note: " + html.escape(d["note"])) if d.get("note") else ""}. Waiting for a session to act on it. <button class="link" data-a="clear">Undo</button></div>'
+        foot = f'<div class="done ok">Approved {ago(d.get("at"))}{(" with a note: " + html.escape(d["note"])) if d.get("note") else ""}. Its session merges and deploys it. <button class="link" data-a="clear">Undo</button></div>'
     elif state == "sent":
         foot = f'<div class="done no">Sent back {ago(d.get("at"))}: {html.escape(d.get("note", ""))} <button class="link" data-a="clear">Undo</button></div>'
     else:
         foot = ('<div class="act"><textarea placeholder="Note (needed to send back; optional when approving)"></textarea>'
-                '<button class="yes" data-a="approved">Approve</button><button class="nope" data-a="sent-back">Send back</button></div>')
+                '<button class="yes" data-a="approved">Approve</button><button class="nope" data-a="sent-back">Send back</button></div>'
+                '<p class="fine">Approve means: merge it and deploy it. A note with an approval is done first. '
+                'The task\'s session is waiting and acts as soon as you decide.</p>')
     return f'<section class="card {state}" data-slug="{t["slug"]}">{head}<div class="how">{how}</div>{foot}</section>'
 
 
@@ -122,6 +125,7 @@ button{font:inherit;padding:9px 16px;border-radius:6px;border:1px solid var(--li
 button.yes{background:var(--ok);border-color:var(--ok);color:#fff}button.nope{border-color:var(--no);color:var(--no)}
 button.link{border:0;padding:0;min-width:0;text-decoration:underline;color:var(--mut)}
 .done{margin-top:12px}.done.ok{color:var(--ok)}.done.no{color:var(--no)}
+.fine{color:var(--mut);font-size:13px;margin:8px 0 0}
 ul.plain{list-style:none;padding:0;margin:0}ul.plain li{padding:4px 0;border-bottom:1px solid var(--line)}.empty{color:var(--mut)}
 """
 
