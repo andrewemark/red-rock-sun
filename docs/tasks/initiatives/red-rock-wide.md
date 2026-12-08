@@ -125,3 +125,10 @@ Out of scope: boulders and the short sport crags of Calico (1 m lidar is margina
   juniper-publish (now also needs face-outline-control), photo-registration and wall-outline-from-photos.
 - The user looked at the trial's faces in a scratch preview: some don't capture the whole wall, and verification
   state is not to be shown (Decisions). Plan step 3 revised: outlines before publishing.
+- Merged [canyon-data-model](../canyon-data-model.md) (`bb69cd6`): configuration, built data and addresses are region →
+  canyon → area → face → route. Three canyons on two terrain squares (Pine Creek 8 walls, Juniper: Ginger Buttress's
+  two faces, Calico Basin: Funk Rock as a rough draft), each with its own map; the front page lists every wall by
+  canyon with a name filter and sun bars. The second Done-when box is true except for "verified areas", which the
+  rough-draft decision above replaced, so it is left unticked for the owner to reword. Next in the Plan:
+  red-rock-index (the index rows already carry canyon, area and face ids, and a daily sun total).
+
