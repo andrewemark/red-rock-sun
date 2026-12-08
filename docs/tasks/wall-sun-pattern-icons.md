@@ -1,7 +1,7 @@
 ---
 title: Sun-pattern icons in the canyon map's wall list (all day, morning, afternoon, none)
 status: todo
-priority: 1
+priority: 3
 depends: []
 area: viewer
 kind: build

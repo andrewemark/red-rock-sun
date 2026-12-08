@@ -4,6 +4,9 @@ Read README.md first, then docs/README.md (map of the docs). These are the conve
 Work is tracked as one file per feature in docs/tasks/ with its own work log; branches task/<slug> are claims
 (`python3 scripts/tasks.py` shows the board; how: .claude/skills/worklist/SKILL.md). On a task branch, log in the
 task file; the daily log in docs/implementation-log/ is written on main (how: .claude/skills/implementation-log/SKILL.md).
+Before choosing what to work on, read the coordinator's current view of what matters and what is running:
+`/Users/andrewmark/local-projects/red_rock_sun/docs/coordinator/STATUS.md` (full path on purpose: the folder is not in git, so a worktree does not have it;
+skip it if the file is missing). What it is: `/Users/andrewmark/local-projects/red_rock_sun/docs/coordinator/README.md`.
 
 ## Conventions
 - Projected CRS: EPSG:26911 (NAD83 / UTM 11N), metres. x east, y north. DEM row 0 = north edge.

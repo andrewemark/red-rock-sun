@@ -37,6 +37,11 @@ waiting:            # parked only: what the user needs to decide or do
 ## Work log     ### YYYY-MM-DD headings, newest last: what changed, decisions and why, numbers, what's not verified
 ```
 
+A finished task's last log entry carries review notes that end with **What this changes** (what it answered, what
+it makes unnecessary, what it makes worth doing next). The order of the board follows the coordinator's picture of
+what matters (`/Users/andrewmark/local-projects/red_rock_sun/docs/coordinator/`, not in git); the coordinator sets `priority:` on main and
+records each change in its journal.
+
 ## Initiatives: a large feature made of several tasks
 
 When a request is too big for one branch (several tasks that only together give the user what they asked for), it

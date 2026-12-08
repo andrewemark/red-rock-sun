@@ -1,7 +1,7 @@
 ---
 title: Get rock steepness right (lidar makes cliffs look too gentle)
 status: todo
-priority: 2
+priority: 1
 depends: []
 area: sun-model
 created: 2026-12-08

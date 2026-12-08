@@ -1,7 +1,7 @@
 ---
 title: All of Red Rock: canyons, verified walls, and finding a wall or route by its sun
 status: active      # active | parked | done
-priority: 1         # 1 = first
+priority: 3         # 1 = first
 created: 2026-12-08
 done:
 waiting:            # for parked initiatives: what the user needs to decide or do
@@ -69,6 +69,9 @@ Out of scope: boulders and the short sport crags of Calico (1 m lidar is margina
 (Mt. Charleston, La Madre), weather.
 
 ## Decisions
+- 2026-12-08 (user, recorded by the coordinator): one area done well comes first
+  ([one-area-well](one-area-well.md)), which replaces "breadth before depth" below for now. This initiative and
+  its ready tasks drop to priority 3 so the board stops offering them first. Nothing here is cancelled.
 - 2026-12-08 (user): go to several canyons, and plan for all of them, but on solid footing. One reliably found route
   start per area and good shading of the wall that matters is the place to be; unverified output is not published.
 - 2026-12-08 (user): the data model must support sorting across all canyons and filtering to one or a few, to find

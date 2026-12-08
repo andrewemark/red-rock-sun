@@ -1,7 +1,7 @@
 ---
 title: Test the inline sun code in index.html, not just sun.js
 status: todo
-priority: 1
+priority: 2
 depends: []
 area: tests
 created: 2026-12-08

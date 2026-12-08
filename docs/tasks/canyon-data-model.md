@@ -1,7 +1,7 @@
 ---
 title: Canyons, areas, faces and routes in the pipeline, the data and the addresses
 status: todo        # todo | parked | done
-priority: 1         # 1 = first; the board orders Ready tasks by this, then by created
+priority: 3         # 1 = first; the board orders Ready tasks by this, then by created
 depends: []   # task slugs that must be done first
 area: pipeline
 kind: build         # build | explore (questions answered and findings written; ships no site changes)

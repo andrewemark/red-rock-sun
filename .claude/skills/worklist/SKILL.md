@@ -18,6 +18,10 @@ python3 scripts/tasks.py initiative [slug]   # large features: progress, or one 
 python3 scripts/tasks.py next -i <slug>      # next ready task within one initiative
 ```
 
+Read the coordinator's status first, if it exists: `/Users/andrewmark/local-projects/red_rock_sun/docs/coordinator/STATUS.md` (full path: the folder is not
+in git). It says what matters now and which lines of work are running; the board's order follows it. If the two
+disagree, say so to the user and go by the status.
+
 Tell the user the board in a few lines (active initiatives with progress, what's in progress, awaiting review, the
 top 3 ready) before starting anything, unless they already named the task. If they name an initiative ("keep going on
 the photo topos"), pick from `next -i <slug>` and follow the order in its Plan.
@@ -53,7 +57,10 @@ the photo topos"), pick from `next -i <slug>` and follow the order in its Plan.
 
 1. All Done when boxes ticked (or removed with a reason in the log), checks pass, `python3 scripts/tasks.py check` OK.
 2. In the task file: `status: done`, `done: YYYY-MM-DD`, and a last log entry with **Review notes**: what changed,
-   how it was checked, what to look at, anything left as a new task.
+   how it was checked, what to look at, anything left as a new task. End the notes with **What this changes**,
+   three short lines: what question this answered (with the number that answers it), what it makes unnecessary
+   (tasks that can be dropped, shrunk or re-ordered), and what it makes worth doing next. "Nothing" is an
+   allowed answer to each. The coordinator reads these lines to keep the project's picture current.
 3. Commit. The board now shows the task as Awaiting review.
 4. Tell the user: the branch name, a two-line summary, and the review command `git diff main...<branch>`.
    Don't merge unless the user asks.
