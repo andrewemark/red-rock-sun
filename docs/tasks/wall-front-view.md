@@ -68,3 +68,4 @@ unchanged ([mock](../ideas/ginger-buttress-mock/)).
 - Checked on a 375 px phone screen: no sideways scrolling, figure 338 × 544, lines and marks readable. Data 0.36 and
   0.28 MB gzipped. Sun numbers unchanged (2.7 / 7.8 h and 0.6 / 6.8 h).
 - User: surrounding terrain too dark to read. Brightened in `drawView()` (grey from 14–76 to 26–144, same warm tint); the face still stands out in sun (9:30) and in full shade (15:30).
+- User accepted the look on 2026-12-08: tight framing, brighter surroundings, faces from routes. Open before publishing: the permission question for the three traced lines, the streaky steep rock, hours and energy modes not looked at in the view, page title and back link still say Pine Creek.
