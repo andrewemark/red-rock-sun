@@ -328,13 +328,19 @@ function drawMap(){if(!O)return;const a=sunPos(toUtc(st.y,st.m,st.d,st.min),O.la
   if(a.alt>0){const cx=S/2+Math.sin(a.az*D2R)*S*.44,cy=S/2-Math.cos(a.az*D2R)*S*.44;g.fillStyle=PAL.mark;g.beginPath();g.arc(cx,cy,10,0,7);g.fill();g.strokeStyle=PAL.markEdge;g.lineWidth=2;g.stroke()}
   const di=doy(st.y,st.m,st.d),sl=Math.min(143,Math.round(st.min/10));let nl=0;
   const rows=O.walls.map(w=>{const Y=wyr(w),now=a.alt>0?Y[di*144+sl]/250:0;let h=0;for(let q=0;q<144;q++)h+=Y[di*144+q]/250;if(now>.2)nl++;return{w,now,h:h/6,sun:a.alt>0}});
-  const btns=[...$('labels').querySelectorAll('.wl')],placed=[];
+  // Wall labels: each goes in the nearest free spot around its wall (beside it first, then further out), clear of the other labels and,
+  // when there is room, of the other walls. Label widths do not change with the time, so neither do the spots.
+  const btns=[...$('labels').querySelectorAll('.wl')],placed=[],anch=O.walls.map(w=>[w.lx*S,w.ly*S]),DIRS=[[1,0],[-1,0],[0,1],[0,-1],[.7,.7],[-.7,.7],[.7,-.7],[-.7,-.7]];
   const narrow=S<560;btns.forEach((b,k)=>{const w=O.walls[k];b.querySelector('span').textContent=narrow?String(k+1):w.name;b.querySelector('b').textContent=a.alt>0?Math.round(rows[k].now*100)+'%':'–';b.style.transform='none';
-    const bw=b.offsetWidth,bh=b.offsetHeight;let x=narrow?w.lx*S-bw/2:w.lx*S+8;if(x+bw>S-4)x=w.lx*S-8-bw;x=Math.max(4,Math.min(x,S-bw-4));
-    const y0=Math.min(Math.max(4,w.ly*S-bh/2),S-bh-4),hit=yy=>placed.some(r=>x<r.x+r.w+3&&x+bw+3>r.x&&yy<r.y+r.h+3&&yy+bh+3>r.y);let y=y0;
-    for(let t=1;t<16&&hit(y);t++){const c=y0+(t%2?1:-1)*Math.ceil(t/2)*(bh+3);if(c>=4&&c<=S-bh-4)y=c}
+    const bw=b.offsetWidth,bh=b.offsetHeight,wx=w.lx*S,wy=w.ly*S;
+    const hit=(x,y,pts)=>x<4||y<4||x+bw>S-4||y+bh>S-4||placed.some(r=>x<r.x+r.w+3&&x+bw+3>r.x&&y<r.y+r.h+3&&y+bh+3>r.y)||(pts&&anch.some(([ax,ay],j)=>j!==k&&ax>x-6&&ax<x+bw+6&&ay>y-6&&ay<y+bh+6));
+    let x=0,y=0,ok=false;for(const pts of[1,0]){for(let rad=8;rad<S&&!ok;rad+=8)for(const[cx,cy]of DIRS){x=wx+cx*(rad+bw/2)-bw/2;y=wy+cy*(rad+bh/2)-bh/2;if(!hit(x,y,pts)){ok=true;break}}if(ok)break}
+    if(!ok){x=Math.max(4,Math.min(wx+8,S-bw-4));y=Math.max(4,Math.min(wy-bh/2,S-bh-4))}
     placed.push({x,y,w:bw,h:bh});b.style.transform=`translate(${x}px,${y}px)`;
-    g.strokeStyle=w.col;g.lineWidth=1.5;g.beginPath();g.moveTo(w.lx*S,w.ly*S);g.lineTo(x<w.lx*S?x+bw:x,y+bh/2);g.stroke()});
+    // pointer from the wall to its label: a neutral line with a dot on the wall, to the nearest point of the label
+    // (never the wall's own colour: that read as stray highlight)
+    const ex=Math.max(x,Math.min(wx,x+bw)),ey=Math.max(y,Math.min(wy,y+bh));g.lineCap='round';
+    for(const[c,lw,r]of[['rgba(20,14,10,.7)',3.5,4],[cv('label-ink'),1.5,2.5]]){g.strokeStyle=g.fillStyle=c;g.lineWidth=lw;g.beginPath();g.moveTo(wx,wy);g.lineTo(ex,ey);g.stroke();g.beginPath();g.arc(wx,wy,r,0,7);g.fill()}});
   $('pct').innerHTML=a.alt>0?`${nb(nl,String(O.walls.length).length)} of ${O.walls.length} walls in sun`:'Sun is down';
   $('r0').innerHTML=a.alt>0?sunTxt(a):'';$('r1').textContent='';$('r2').textContent='';$('r3').textContent='';
   wallRows(O.walls,rows)}

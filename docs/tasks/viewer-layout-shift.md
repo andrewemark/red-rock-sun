@@ -32,6 +32,8 @@ moment with the next. Reported by the user on 2026-12-08; which elements move ha
       push the page down.
 - [x] Checked on a phone-sized screen and desktop on the canyon map, `/dark-shadows` and one other wall; no
       console errors. Checks from CLAUDE.md "Validating changes" pass (one step not run, see the log).
+- [x] On the canyon map, the line from a wall to its label cannot be mistaken for the wall's highlight: it is
+      a neutral colour with a dot on the wall, and short. (Added by the owner, 2026-12-08.)
 
 ## Notes
 - CLAUDE.md trap: `aspect-ratio` plus `min-height` on the face figure forces it wider than a phone. Do not bring
@@ -45,7 +47,7 @@ moment with the next. Reported by the user on 2026-12-08; which elements move ha
   part of that initiative.
 
 ## How to check
-About 3 minutes. The links open this branch's copy of the site on port 8001 (launch entry `viewer-branch`, or
+About 4 minutes. The links open this branch's copy of the site on port 8001 (launch entry `viewer-branch`, or
 `python3 scripts/serve.py 8001` from this worktree); port 8000 is still the site as it is on main, for comparison.
 Narrow the browser window to phone width for steps 1 to 3 if you can: that is where it used to jump most.
 
@@ -58,13 +60,18 @@ Narrow the browser window to phone width for steps 1 to 3 if you can: that is wh
    times. The page should appear already in its final shape (heading, tall picture box, route rows) and then fill in.
 4. [Canyon map](http://localhost:8001/?date=2026-06-21&time=11:00): drag the time slider into the night and back.
    The map, the wall labels on it and the wall list stay put.
-5. For contrast, the same Dark Shadows page [as it is today](http://localhost:8000/dark-shadows?date=2026-06-21&time=11:00).
+5. [Canyon map, Jun 21, 11:00 am](http://localhost:8001/?date=2026-06-21&time=11:00), window narrowed to phone
+   width (the link cannot set the width): every label sits beside its own wall, joined to it by a short pale line
+   with a dot on the wall. No long coloured lines across the map; walls 4, 7, 9 and 10 are the ones that had them.
+6. For contrast, the same Dark Shadows page [as it is today](http://localhost:8000/dark-shadows?date=2026-06-21&time=11:00)
+   and [the map as it is today](http://localhost:8000/?date=2026-06-21&time=11:00).
 
 Evidence:
 - ![Time slider on a phone, before and after](checks/viewer-layout-shift/slider-phone.png)
 - ![Hours of sun button on a phone, before and after](checks/viewer-layout-shift/buttons-phone.png)
 - ![Canyon map on a phone, before and after](checks/viewer-layout-shift/map-phone.png)
 - ![A wall page while loading and loaded, before and after](checks/viewer-layout-shift/loading-phone.png)
+- ![Map labels and their pointers on a phone, before and after](checks/viewer-layout-shift/pointers-phone.png)
 - ![Desktop wall page after the change](checks/viewer-layout-shift/after-desktop-dark-shadows.png)
 - Elements that changed position, measured on the canyon map, Dark Shadows, Brass Wall and Ginger Buttress East at
   375 px and 1280 px: time slider, before up to 59 px (wall pages) and 29 px plus map labels up to 202 px (map);
@@ -79,6 +86,7 @@ Things you will see that are new, and are deliberate:
 - Some sentences are split or reworded so each has its own fixed line: "Wall faces 16°, sun behind it" (was
   "behind the wall (faces 16°)"), "At most 12% of the wall in direct sun (at 10:30 am)" (was "Never more than ...
   (most at ...)"), and the line about how the wall is drawn moved from the colour key to its own line under it.
+- Map labels are placed differently: each takes the nearest free spot beside its wall, not on top of it.
 - "How it works" now comes before the loading message, the wall list's explanation sits above the list, and at
   night the map labels show a dash where the percentage goes.
 
@@ -172,3 +180,19 @@ Nothing left as a new task.
 - Makes unnecessary: nothing on the board. Later viewer tasks should put new readouts in reserved cells and run
   `measure.js`.
 - Worth doing next: a look on a real phone, and letting the review flow start a server for the branch it shows.
+
+**Added by the owner, 2026-12-08 (through the coordinator): the map's label pointers.** The line from each wall to
+its label was drawn in the wall's own colour and, when a label had been pushed far from its wall, read as a streak
+of highlight in the wrong place (worst on a phone; walls 4 and 7 in the owner's screenshot). New Done when box.
+- Tried first, as suggested: only redraw the line (neutral, dot on the wall, to the nearest edge of the label).
+  Not enough at phone width: labels were still pushed up to 250 px straight up or down, so the map got several
+  long parallel pale lines, and one label hid behind another.
+- So the placing changed as well (`drawMap` in `web/index.html`, drawing only: no data, no calculation). Each
+  label now takes the nearest free spot around its wall: beside it at 8 px (right, left, below, above, then the
+  diagonals), then further out in 8 px steps, clear of the labels already placed and, when there is room, of the
+  other walls' marks. It used to sit on top of its own wall on a phone and move only up or down.
+- The pointer is a 1.5 px pale line over a dark edge with a dot on the wall, drawn for every label (the dot shows
+  exactly which rock is meant; the label's coloured dot still matches the wall's highlight).
+- Measured on Jun 21 at 375 px and 1280 px: 10 labels, 0 overlapping, 0 moving as the time slider is dragged;
+  the map itself still does not move; loading score 0. No console errors.
+- Not checked: other map sizes between phone and desktop, and how it copes with many more walls than 10.
