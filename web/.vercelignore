@@ -3,3 +3,5 @@
 .vercel
 .gitignore
 .DS_Store
+# Ginger Buttress faces: built locally, not published until the photo-topo permission question is answered
+walls/ginger-buttress-*

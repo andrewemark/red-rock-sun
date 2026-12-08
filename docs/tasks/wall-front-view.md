@@ -34,3 +34,29 @@ unchanged ([mock](../ideas/ginger-buttress-mock/)).
   photo as the tone image.
 
 ## Work log
+### 2026-12-08
+- Started from `task/photo-registration` (not main), because it needs the lines cast there; branch `task/wall-front-view`.
+- `pipeline/build_walls.py`: `route_line` (a cast line from `pipeline/photos/*-lines.json`, or the fall line from a
+  start for the rope length), `select_routes` (a face made from its routes: outline of the lines in plan + 20 m, steep,
+  facing within 60° of the routes' rock; rock within 9 m of a line always in; one solid piece), `view_hits` and
+  `front_view` (camera 650 m out along `view.bearing` or the face's direction, frame = `view.frame` × the face's
+  height, 640 × 512 px; per pixel the face point or −1; grey tone from the named aerial flight × soft shading, plain
+  shading if the image is not on disk; each route's line, pitch marks, hidden stretches and points). Faces may overlap.
+- `pipeline/walls.json`: `ginger-buttress-east` (Unimpeachable Groping traced; Power Failure and The Life Aquatic as
+  fall lines from Red Rock Beta's hand-set starts) and `ginger-buttress-northeast` (Ginger Cracks and Blade Runner
+  traced; view bearing 45°). Both `draft: true`, `canyon: Juniper Canyon`.
+- `web/index.html`: `drawView()` draws the front view (other rock dim, face coloured as before, traced lines solid,
+  rough lines as a soft band, hidden stretches faint, pitch marks, numbered start); routes that come with points use
+  them (`Sun now, whole line`); draft walls are left out of the wall list. `pipeline/build_overview.py` skips drafts.
+  `web/.vercelignore` keeps `walls/ginger-buttress-*` out of a deploy until
+  [topo-photo-permission](topo-photo-permission.md) is answered (three lines come from the photo topos).
+- Numbers: east face 991 points, faces 87°, sun Dec 21 / Jun 21 2.7 / 7.8 h (trial's hand-tuned face 2.3 / 7.7);
+  north-east face 940 points, faces 29°, 0.6 / 6.8 h (trial 0.4 / 7.6). Data 0.40 and 0.44 MB gzipped.
+- Checked: `/ginger-buttress-east` and `/ginger-buttress-northeast` in the browser (picture, lines, table, no console
+  errors); Dark Shadows builds to 9.3 / 0.1 h and 4.73 / 0.60 kWh with its data file unchanged; canyon map shows the
+  same 8 walls and no Ginger Buttress in the list; `tests/check_sun.py` 1.53 W/m² max.
+- README (data format, config), CLAUDE.md (validation numbers) and `web/how-it-works.html` (details under "Finding
+  the rock that counts") updated.
+- Not done: phone layout not looked at; steep rock still streaky; the unrolled `face` raster is still built for these
+  walls but unused; hours and energy modes not looked at in the view; route numbers by pitch; the page title and back
+  link still say Pine Creek; `index.json` and `data/build_stats.json` now list the two drafts.

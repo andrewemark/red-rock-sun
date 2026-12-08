@@ -18,6 +18,7 @@ b64 = lambda a: base64.b64encode(np.ascontiguousarray(a).tobytes()).decode()
 
 walls = []
 for w in CFG["walls"]:
+    if w.get("draft"): continue                                  # not on the canyon map until published
     try: d = json.load(open(f"web/walls/{w['id']}.json"))
     except FileNotFoundError: continue
     ax, ay = tr.transform(w["lon"], w["lat"])

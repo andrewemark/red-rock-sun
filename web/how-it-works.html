@@ -129,6 +129,8 @@ figcaption{color:var(--mut);font-size:15px;margin-top:8px}
     <li>Search area: a 120 m circle in front of the map point that continues 300 m back into the wall as a strip, so a tall face, whose top lies far behind its base, is kept without the wall spreading sideways. Height cap 450 m above the base (Challenger Wall: 180 m, the top of its routes). Largest connected patch touching the point.</li>
     <li>Rock direction (surface normal) is the gradient of the 1 m DEM after Gaussian smoothing with σ = 1 m: <span class="m">n ∝ (−∂z/∂x, −∂z/∂y, 1)</span>, stored as three signed bytes.</li>
     <li>For the face view each spot is painted into a 1 m grid laid out along the wall (left to right as you face it) and by elevation.</li>
+    <li>A second way to choose a wall, being built for walls whose routes have lines (none is on the site yet): the wall is made from its routes. Take the routes’ lines on the ground, the outline round them plus 20 m, and keep the rock inside that is steeper than 50° and faces within 60° of the rock the routes are on. Rock within 9 m of a route always counts, so a route on an arête has both sides. The result is kept as one solid piece.</li>
+    <li>Those walls are drawn from in front: a camera 650 m out, square to the face, with the surrounding rock shown dim. Each picture point remembers which spot on the wall it shows, so the sun test is the same one. A route’s numbers there average the spots within 6 m of its line (12 m where the line is only roughly known), over the whole route.</li>
   </ul></details>
 </section>
 

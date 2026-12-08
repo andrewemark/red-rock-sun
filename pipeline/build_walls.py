@@ -153,9 +153,131 @@ def select(w):
     mask = lab == ids[np.argmax(cnt)]
     return dict(mask=mask, rr=rr, cc=cc, dist=dist, Z=Z, ax=ax, ay=ay, row0=row0, col0=col0, asp0=asp0, base=base)
 
+# ---------- faces made from their routes, and the view from in front (walls with "from_routes")
+TO_LL = Transformer.from_crs("EPSG:26911", "EPSG:4326", always_xy=True)
+VW, VH = 640, 512                                           # size of the front view
+_zs4 = None
+
+def route_line(r):
+    """A route's line on the rock as (n, 3) UTM x, y, elevation, bottom first. `line` = "file#name" of a line cast
+    from a registered photo (pipeline/photos/*-lines.json); otherwise the fall line from `lat`/`lon` for the rope length."""
+    global _zs4
+    if "line" in r:
+        f, _, key = r["line"].partition("#"); L = np.array(json.load(open(f))["lines"][key], float)
+    else:
+        if _zs4 is None: _zs4 = ndimage.gaussian_filter(z, 4.0)
+        x, y = TO_UTM.transform(r["lon"], r["lat"]); pts = [(x, y, z[int(ly0 - y), int(x - lx0)])]; total = sum(r["pitches"]); done = 0.0
+        while done < total and len(pts) < 2000:
+            x, y, e = pts[-1]; i, j = int(ly0 - y), int(x - lx0)
+            gx = (_zs4[i, j + 1] - _zs4[i, j - 1]) / 2; gy = (_zs4[i - 1, j] - _zs4[i + 1, j]) / 2; g = np.hypot(gx, gy)
+            if g < 1e-6: break
+            nx, ny = x + 2 * gx / g, y + 2 * gy / g; q = (nx, ny, z[int(ly0 - ny), int(nx - lx0)])
+            if q[2] < e - 0.5: break
+            done += float(np.linalg.norm(np.subtract(q, pts[-1]))); pts.append(q)
+        L = np.array(pts)
+    if len(L) > 9: L = np.vstack([L[:1], ndimage.uniform_filter1d(L, 9, axis=0, mode="nearest")[1:-1], L[-1:]])
+    return L
+
+def select_routes(w):
+    """A face made from its routes: steep rock inside the outline of the routes' lines (in plan) plus a margin, facing the
+    way the routes' rock faces; rock right beside a route always counts; one solid piece. Same result shape as select()."""
+    from PIL import Image, ImageDraw
+    fr = w["from_routes"]; pad, near, tol = int(fr.get("margin", 20)), int(fr.get("near", 9)), fr.get("aspect_tol", 60)
+    lines = [route_line(r) for r in w["routes"]]; allp = np.vstack(lines)
+    hw = pad + 40; c0, c1 = int(allp[:, 0].min() - lx0) - hw, int(allp[:, 0].max() - lx0) + hw; r0, r1 = int(ly0 - allp[:, 1].max()) - hw, int(ly0 - allp[:, 1].min()) + hw
+    rr, cc = np.mgrid[r0:r1, c0:c1]; S, A, Z = slope[r0:r1, c0:c1], aspect[r0:r1, c0:c1], z[r0:r1, c0:c1]
+    px = lambda L: [(float(x - lx0 - c0), float(ly0 - y - r0)) for x, y in L[:, :2]]
+    from scipy.spatial import ConvexHull
+    im = Image.new("L", (c1 - c0, r1 - r0), 0); d = ImageDraw.Draw(im); hull = allp[ConvexHull(allp[:, :2]).vertices]
+    d.polygon(px(hull), fill=1); ln = Image.new("L", (c1 - c0, r1 - r0), 0); dl = ImageDraw.Draw(ln)
+    for L in lines: dl.line(px(L), fill=1, width=1)
+    lnm = np.asarray(ln).astype(bool); m = ndimage.binary_dilation(np.asarray(im).astype(bool) | lnm, iterations=pad)
+    a = np.radians(aspect[(ly0 - allp[:, 1]).astype(int), (allp[:, 0] - lx0).astype(int)]); a0 = np.degrees(np.arctan2(np.sin(a).mean(), np.cos(a).mean())) % 360
+    dang = np.abs((A - a0 + 180) % 360 - 180)
+    m &= (S > w["min_slope"]) & (dang < tol); m |= ndimage.binary_dilation(lnm, iterations=near) & (S > 35); m = ndimage.binary_closing(m, iterations=2)
+    lab, _ = ndimage.label(m); keep = np.unique(lab[ndimage.binary_dilation(lnm, iterations=4) & m]); m = ndimage.binary_fill_holes(np.isin(lab, keep[keep > 0]))
+    st = m & (S > w["min_slope"]); a = np.radians(A[st]); wt = S[st]; asp0 = (np.degrees(np.arctan2((np.sin(a) * wt).sum(), (np.cos(a) * wt).sum())) + 360) % 360
+    k = int(np.argmin(allp[:, 2])); ax, ay = float(allp[k, 0]), float(allp[k, 1]); col0, row0 = int(ax - lx0), int(ly0 - ay)   # anchor: the lowest point of any route
+    if "lat" not in w: w["lon"], w["lat"] = (round(float(v), 6) for v in TO_LL.transform(ax, ay))
+    return dict(mask=m, rr=rr, cc=cc, dist=np.hypot(rr - row0, cc - col0), Z=Z, ax=ax, ay=ay, row0=row0, col0=col0, asp0=asp0, base=float(Z[m].min()), lines=lines)
+
+@njit(parallel=True, cache=True)
+def view_hits(z, x0, y0, C, f, rt, up, fl, asp, W, H, near):
+    """Per pixel of a camera view: x, y and distance of the first terrain a ray meets (nan = sky)."""
+    out = np.full((H, W, 3), np.nan)
+    for j in prange(H):
+        for i in range(W):
+            d = f * fl + rt * ((i + 0.5) / H - 0.5 * asp) + up * (0.5 - (j + 0.5) / H); d = d / np.sqrt((d ** 2).sum())
+            t = near; tp = t
+            while t < 6000.0:
+                x = C[0] + d[0] * t; y = C[1] + d[1] * t; cc = int(x - x0); rr = int(y0 - y)
+                if rr < 1 or cc < 1 or rr >= z.shape[0] - 1 or cc >= z.shape[1] - 1: break
+                if z[rr, cc] >= C[2] + d[2] * t:
+                    lo = tp; hi = t
+                    for _ in range(7):
+                        m = 0.5 * (lo + hi)
+                        if z[int(y0 - (C[1] + d[1] * m)), int(C[0] + d[0] * m - x0)] >= C[2] + d[2] * m: hi = m
+                        else: lo = m
+                    out[j, i, 0] = C[0] + d[0] * hi; out[j, i, 1] = C[1] + d[1] * hi; out[j, i, 2] = hi
+                    break
+                tp = t; t += 0.7 if t < 900 else 2.5
+    return out
+
+def front_view(w, sel, R, C, X, Y, Zc):
+    """The face seen from in front, wider than the face so the formation reads: per pixel the face point it shows (-1 =
+    other rock, drawn dim), a grey tone for every pixel (0 = sky), and each route's line, pitch marks and points."""
+    v = w.get("view", {}); m = sel["mask"]; rr, cc = sel["rr"], sel["cc"]; r0, c0 = rr[0, 0], cc[0, 0]
+    mx, my, mz = lx0 + cc[m] + 0.5, ly0 - rr[m] - 0.5, sel["Z"][m]; cx, cy = mx.mean(), my.mean(); zlo, zhi = mz.min(), mz.max(); zmid = (zlo + zhi) / 2
+    b = np.radians(v.get("bearing", sel["asp0"])); D = v.get("dist", 650.0)
+    Cx, Cy = cx + np.sin(b) * D, cy + np.cos(b) * D; Cam = np.array([Cx, Cy, max(zmid - 40, z[int(ly0 - Cy), int(Cx - lx0)] + 2)])
+    f = np.array([cx, cy, zmid + 15]) - Cam; f /= np.linalg.norm(f); rt = np.cross(f, [0, 0, 1.0]); rt /= np.linalg.norm(rt); up = np.cross(rt, f)
+    fov = 2 * np.arctan((zhi - zlo) * v.get("frame", 2.1) / 2 / D); fl = 0.5 / np.tan(fov / 2); asp = VW / VH
+    hit = view_hits(z, lx0, ly0, Cam, f, rt, up, fl, asp, VW, VH, 25.0); ok = np.isfinite(hit[..., 0])
+    hr = np.clip((ly0 - np.where(ok, hit[..., 1], ly0 - 5)).astype(int), 0, z.shape[0] - 1); hc = np.clip((np.where(ok, hit[..., 0], lx0 + 5) - lx0).astype(int), 0, z.shape[1] - 1)
+    pm = np.full(m.shape, -1, np.int32); pm[R - r0, C - c0] = np.arange(len(R)); _, ind = ndimage.distance_transform_edt(pm < 0, return_indices=True); pm = pm[ind[0], ind[1]]
+    wr, wc = hr - r0, hc - c0; inw = ok & (wr >= 0) & (wc >= 0) & (wr < m.shape[0]) & (wc < m.shape[1])
+    idx = np.full((VH, VW), -1, np.int32); sel_ = np.zeros((VH, VW), bool); sel_[inw] = m[wr[inw], wc[inw]]; idx[sel_] = pm[wr[sel_], wc[sel_]]
+    def proj(P):
+        q = np.asarray(P, float) - Cam; zc = q @ f; return np.stack([(fl * (q @ rt) / zc + 0.5 * asp) * VH, (0.5 - fl * (q @ up) / zc) * VH], -1), np.linalg.norm(q, axis=1)
+    # in the picture too: one solid piece. Keep the patches a route runs through, fill pinholes.
+    mk = ndimage.binary_closing(idx >= 0, iterations=3); lab, n = ndimage.label(mk); seed = np.zeros((VH, VW), bool)
+    for L in sel["lines"]:
+        q, _ = proj(L); qi = np.round(q).astype(int); g = (qi[:, 0] >= 0) & (qi[:, 0] < VW) & (qi[:, 1] >= 0) & (qi[:, 1] < VH); seed[qi[g, 1], qi[g, 0]] = True
+    kp = np.unique(lab[ndimage.binary_dilation(seed, iterations=4) & mk]); mk = ndimage.binary_fill_holes(np.isin(lab, kp[kp > 0])) & ok
+    _, ind = ndimage.distance_transform_edt(idx < 0, return_indices=True); idx = np.where(mk, idx[ind[0], ind[1]], -1)
+    # tone: an aerial image as grey where one is named and on disk, times a soft shading; plain shading otherwise
+    nn = nrm[hr, hc]; toc = Cam[None, None, :] - np.stack([np.where(ok, hit[..., 0], 0), np.where(ok, hit[..., 1], 0), z[hr, hc]], -1); toc /= np.linalg.norm(toc, axis=-1, keepdims=True)
+    Lf = rt * -0.5 + up * 0.5 - f * 0.7; Lf /= np.linalg.norm(Lf); tone = (0.5 + 0.5 * np.clip((nn * toc).sum(-1), 0, 1)) * (0.75 + 0.25 * np.clip(nn @ Lf, 0, 1))
+    an = v.get("aerial")
+    if an and os.path.exists(f"data/naip/{an}.jpg"):
+        from PIL import Image
+        bb = json.load(open(f"data/naip/{an}.json"))["bbox"]; A = np.asarray(Image.open(f"data/naip/{an}.jpg").convert("L")).astype(np.float32) / 255; ah, aw = A.shape
+        ax_ = np.clip(((hit[..., 0] - bb[0]) / (bb[2] - bb[0]) * aw), 0, aw - 1); ay_ = np.clip(((bb[3] - hit[..., 1]) / (bb[3] - bb[1]) * ah), 0, ah - 1)
+        inb = ok & (hit[..., 0] > bb[0]) & (hit[..., 0] < bb[2]) & (hit[..., 1] > bb[1]) & (hit[..., 1] < bb[3])
+        av = A[np.where(inb, ay_, 0).astype(int), np.where(inb, ax_, 0).astype(int)]; tone = np.where(inb, (0.3 + 0.85 * av ** 0.9) * tone, tone * 0.8)
+    elif an: print(f"  {w['id']}: aerial image data/naip/{an}.jpg not found, view drawn with plain shading")
+    tone = np.where(ok, np.clip(np.round(tone * 200), 1, 255), 0).astype(np.uint8)
+    # routes: line and pitch marks in view pixels (third number: 1 = in sight, 0 = behind other rock), and the face points along the line
+    P3 = np.stack([X, Y, Zc], 1); routes = []; nh = np.array([np.sin(np.radians(sel["asp0"])), np.cos(np.radians(sel["asp0"]))]); right = np.array([-nh[1], nh[0]])
+    for r, L in zip(w["routes"], sel["lines"]):
+        q, dist = proj(L); qi = np.round(q).astype(int); vis = np.ones(len(L), bool)
+        for j, (u_, v_) in enumerate(qi):
+            if 0 <= u_ < VW and 0 <= v_ < VH and ok[v_, u_]: vis[j] = dist[j] <= hit[v_, u_, 2] + 8.0
+        seg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(L, axis=0), axis=1))]; tk = [q[np.searchsorted(seg, c)].round(1).tolist() for c in np.cumsum(r.get("pitches", []))[:-1] if c < seg[-1]]
+        wd = r.get("width", 6 if r.get("fit", "approx") == "traced" else 12)
+        dmin = np.full(len(P3), 1e9)
+        for a0 in range(0, len(L), 64): dmin = np.minimum(dmin, np.linalg.norm(P3[:, None, :] - L[None, a0:a0 + 64, :], axis=2).min(1))
+        cells = np.nonzero(dmin <= wd)[0]
+        if len(cells) == 0: cells = np.array([int(np.argmin(dmin))])
+        routes.append(dict(n=r["n"], g=r.get("g", ""), src=r.get("src", ""), fit=r.get("fit", "approx"), len=round(float(seg[-1])), u=round(float((L[0, 0] - sel["ax"]) * right[0] + (L[0, 1] - sel["ay"]) * right[1]), 1),
+                           vl=np.column_stack([q.round(1), vis.astype(int)]).ravel().tolist(), vt=tk, cells=cells.tolist()))
+    view = dict(w=VW, h=VH, idx=b64(idx.astype(np.int16)), tone=b64(tone), bearing=round(float(np.degrees(b)) % 360, 1), dist=D, fov=round(float(np.degrees(fov)), 1),
+                cam=[round(float(c), 1) for c in Cam])
+    return view, routes
+
 def build(w):
     w = {**DEF, **w}; t1 = time.time()
-    sel = select(w)
+    sel = select_routes(w) if w.get("from_routes") else select(w)
     mask, rr, cc = sel["mask"], sel["rr"], sel["cc"]
     ax, ay, row0, col0, asp0, base = (sel[k] for k in ("ax", "ay", "row0", "col0", "asp0", "base"))
     cs = w["cell"]; mask = mask & ((rr % cs) == 0) & ((cc % cs) == 0)      # thin to one cell per cs x cs metres
@@ -187,7 +309,10 @@ def build(w):
                                                interp_turbidity=False).round(3).tolist()
     t4 = time.time()
     q = lambda v: (v * 127).round().astype(np.int8)
-    out = dict(id=w["id"], name=w["name"], lat=w["lat"], lon=w["lon"], src=w.get("src", ""), routes=w.get("routes", []), unplaced=w.get("unplaced", ""),
+    extra = {}
+    if w.get("from_routes"):
+        view, vroutes = front_view(w, sel, R, C, X, Y, Zc); extra = dict(view=view, canyon=w.get("canyon", ""))
+    out = dict(id=w["id"], name=w["name"], lat=w["lat"], lon=w["lon"], src=w.get("src", ""), routes=(vroutes if extra else w.get("routes", [])), unplaced=w.get("unplaced", ""), **extra,
                aspect=round(float(asp0), 1), base=round(float(base), 1), cell=cs, n=len(R), faceW=W_, faceH=H_,
                umin=float(umin), vmin=float(vmin), hzStep=2,
                nx=b64(q(N[:, 0])), ny=b64(q(N[:, 1])), nz=b64(q(N[:, 2])),
@@ -212,7 +337,7 @@ def build(w):
                  kwh_jun21=round(day_energy(hzq / 2.5, N, np.round(svfs["svf"] * 250) / 250, base, w["lat"], w["lon"], 171), 2),
                  kwh_dec21=round(day_energy(hzq / 2.5, N, np.round(svfs["svf"] * 250) / 250, base, w["lat"], w["lon"], 354), 2))
     print(stats, flush=True)
-    return stats, dict(id=w["id"], name=w["name"], aspect=round(float(asp0)), n=len(R))
+    return stats, dict(id=w["id"], name=w["name"], aspect=round(float(asp0)), n=len(R), **({"canyon": w["canyon"]} if w.get("canyon") else {}), **({"draft": True} if w.get("draft") else {}))
 
 if __name__ == "__main__":
     only = set(sys.argv[1:])
