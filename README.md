@@ -66,6 +66,9 @@ pipeline/build_overview.py canyon map data for the landing page -> web/walls/ove
 pipeline/openbeta_areas.py list walls under an OpenBeta area as walls.json stubs
 pipeline/overview_map.py   review image: all walls on a hillshade (data/overview.png)
 tests/check_sun.py         web/sun.js vs pvlib
+tools/route_match/pick.py  picking page: match a photo to the lidar by clicking pairs, solve its camera -> pipeline/photos/<id>.json
+tools/route_match/         also persp.py/drape.py (lidar renders), fetch_naip*.py (aerial flights), register.py (skyline-only solver, superseded)
+pipeline/photos/           solved cameras, control points and lines cast from photos (no photo data; photos stay in data/photos/)
 web/index.html             viewer (single file; canyon map at /, wall pages at /<id>, see "Addresses"; reads walls/index.json,
                            walls/overview.json, walls/<id>.json, walls/<id>.plan.json)
 web/sun.js                 readable copy of the sun code that index.html inlines
