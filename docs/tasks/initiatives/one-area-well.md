@@ -96,4 +96,15 @@ Out of scope until this is live: the index, sorting and filtering, the landing p
   (`face-views-wider.jpg`) with a 20 m margin round the routes instead of 12 m (east face 3,490 m² in plan, facing
   86°; north-east face 3,420 m², facing 27°) and the frame at 2.1 times the face's height instead of 1.75. Waiting
   for the user's reaction before fixing the numbers.
+- User: looking really good, but no islands in the highlighted area, and the Blade Runner line must not sit on the
+  highlight's edge. Rules added to the faces-from-routes mock (`face-views-solid.jpg`):
+  - a face is one solid piece: only rock joined to its routes' lines, holes filled; in the picture, only pieces a
+    route runs through are kept (a rib in front can cut a face into patches);
+  - rock within 9 m of a route in plan (steeper than 35°) always belongs to the face, whichever way it faces, so a
+    route on an arete has rock on both sides;
+  - faces may overlap. The cause of the Blade Runner edge was that the rock left of it had been given to the east
+    face, which was built first; in its own view a face now shows all of its rock.
+  - stretches of a line hidden behind other rock from the viewpoint are drawn as faint dashes.
+  East face 4,044 m² in plan, facing 88°; north-east face 3,802 m², facing 29°. The north-east view was also turned
+  to a bearing of 45° while chasing this; that was not the fix and the bearing is still open.
 
