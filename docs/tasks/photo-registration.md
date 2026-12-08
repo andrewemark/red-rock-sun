@@ -193,3 +193,13 @@ drawn on a photo turned into a point on the rock. Solving the photo's camera doe
   at the 90th percentile over a grid of the frame (larger only at silhouette edges, where a ray slips to the rock
   behind). So the limit did not matter here and more pairs are not needed. Limit widened to 1.2 in `pick.py`; the
   saved camera was left as the user solved it.
+- Face outlines (user: move on to them). The page has a second mode, "draw a face outline": click round a face on a
+  registered photo, name it, Close outline. The lidar cells seen inside the polygon (closed up in plan) are tinted in
+  the lidar views, listed with area in plan, elevation range, facing direction and share steeper than 50°, and saved
+  as UTM cell centres to `pipeline/photos/<id>-faces.json`; the polygon in photo pixels goes in `<id>.json`
+  (`outlines`). Tested with a rough polygon on the pale slab of `ginger-buttress-ug-005`: 1,773 m² in plan,
+  1563–1801 m, facing 77°, 96 % steeper than 50°; then removed. This is the photo half of
+  [wall-outline-from-photos](wall-outline-from-photos.md) / [face-outline-control](face-outline-control.md);
+  `build_walls.py` does not read these files yet.
+- While testing, a broken edit (the lock's definition swallowed into a comment) made the page fail to load; fixed.
+  The user's own later clicks on the second photo ("messed it up") were discarded by restoring the committed file.

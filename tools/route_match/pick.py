@@ -3,6 +3,8 @@ Run from the repo root:
   python tools/route_match/pick.py <photo> <id> [port=8011] [--cam x,y,yaw,pitch,roll,vfov[,cx,cy[,height]]]
 Open http://localhost:<port>. Left: the photo. Right: the lidar seen from the current camera guess. Click a feature on
 one side, then the same feature on the other; six or more pairs, spread over the frame and in depth, then Solve.
+Mode "draw a face outline": click round a face on the photo, name it, Close outline. The lidar cells seen inside it are
+tinted in the lidar views and saved to pipeline/photos/<id>-faces.json for the wall build.
 The "Lidar camera" buttons turn, tilt, zoom and move the lidar view by hand when the first guess is far off.
 To judge a solve: "Photo shows" blends the lidar over the photo or alternates squares of the two; "lidar edges" draws the lidar's rock edges on it.
 When the photo has blue sky behind the rock, the skyline is fitted together with the pairs (--no-skyline turns that off).
@@ -14,7 +16,7 @@ sys.path.insert(0, "pipeline"); args = sys.argv[1:]; sys.argv = sys.argv[:1]
 import build_walls as B
 from numba import njit, prange
 from scipy import optimize, ndimage
-from PIL import Image
+from PIL import Image, ImageDraw
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 PHOTO, PID = args[0], args[1]
@@ -114,7 +116,9 @@ def aerial():
             if bb[0] < S["cam"][0] + 1500 and bb[2] > S["cam"][0] - 1500: return bb, np.asarray(Image.open(f"data/naip/{name}.jpg").convert("RGB")).astype(np.float32)
     return None, None
 
-S = dict(cam=None, pairs=[], hit=None, rcam=None, ver=0, err=None); LOCK = threading.Lock()
+S = dict(cam=None, pairs=[], hit=None, rcam=None, ver=0, err=None, outlines={}, faces={})
+FCOL = [(90, 220, 240), (240, 120, 220), (250, 220, 90), (130, 240, 130)]   # one tint per face outline
+LOCK = threading.Lock()
 
 def jpg(a): b = io.BytesIO(); Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(b, "JPEG", quality=88); return b.getvalue()
 
@@ -140,6 +144,18 @@ def redraw():
         ax = np.clip((h2[..., 0][ok2] - bb[0]) / (bb[2] - bb[0]) * aw, 0, aw - 1).astype(int); ay = np.clip((bb[3] - h2[..., 1][ok2]) / (bb[3] - bb[1]) * ah, 0, ah - 1).astype(int)
         inb = (h2[..., 0][ok2] > bb[0]) & (h2[..., 0][ok2] < bb[2]) & (h2[..., 1][ok2] > bb[1]) & (h2[..., 1][ok2] < bb[3])
         match[ok2] = np.where(inb[:, None], A[ay, ax] * 1.35 * (0.5 + 0.6 * s2[ok2])[:, None], match[ok2])
+    # face outlines drawn on the photo: the lidar cells seen inside each one, tinted in every lidar picture
+    S["faces"] = {}
+    for k, (name, o) in enumerate(S["outlines"].items()):
+        m = Image.new("L", (RW, RH), 0); ImageDraw.Draw(m).polygon([(x * RH / PH, y * RH / PH) for x, y in o["px"]], fill=1); m = np.asarray(m).astype(bool) & ok2
+        fm = np.zeros(z.shape, bool); fm[r2[m], c2[m]] = True; fm = ndimage.binary_closing(fm, iterations=2); cells = np.flatnonzero(fm); S["faces"][name] = cells
+        if len(cells):
+            rws, cls = np.divmod(cells, z.shape[1]); st = B.slope[rws, cls] > 50; a = np.radians(B.aspect[rws, cls][st])
+            o.update(cells=int(len(cells)), zmin=float(z[rws, cls].min()), zmax=float(z[rws, cls].max()), steep=float(st.mean()),
+                     aspect=(float(np.degrees(np.arctan2(np.sin(a).mean(), np.cos(a).mean())) % 360) if st.any() else None))
+        col = np.array(FCOL[k % len(FCOL)], np.float32)
+        for img, R_, C_, okm in ((drape, rr, cc, ok), (plain, rr, cc, ok), (match, r2, c2, ok2)):
+            inm = np.isin(R_.astype(np.int64) * z.shape[1] + C_, cells) & okm; img[inm] = img[inm] * 0.5 + col * 0.5
     S["match"] = jpg(match)                                               # the lidar at the photo's own framing, for blending over it
     e = ndimage.binary_dilation(e); rgba = np.zeros((RH, RW, 4), np.uint8); rgba[e] = (0, 255, 255, 255); b = io.BytesIO(); Image.fromarray(rgba).save(b, "PNG")
     S.update(hit=hit, rcam=rp, plain=jpg(plain), drape=jpg(drape), edges=b.getvalue(), ver=S["ver"] + 1)
@@ -182,11 +198,14 @@ def solve():
 def save():
     C = basis(S["cam"])[0]
     json.dump(dict(photo=PHOTO, size=[PW, PH], fields="camera p = x, y, yaw, pitch, roll, vfov, cx, cy, height above ground (UTM 11N, degrees, cx/cy as a share of image height)",
-                   p=S["cam"], camera_xyz=[float(v) for v in C], error=S["err"], pairs=S["pairs"]), open(OUT, "w"), indent=1)
+                   p=S["cam"], camera_xyz=[float(v) for v in C], error=S["err"], pairs=S["pairs"], outlines=S["outlines"]), open(OUT, "w"), indent=1)
+    if S["faces"]:                                                        # the cells of each face, as UTM cell centres, for the wall build
+        nc = z.shape[1]; json.dump({n: dict(source=f"outline drawn on photo {PID}", fields="x, y of 1 m lidar cells (UTM 11N, cell centres)",
+                                            cells=[[float(X0 + c % nc + 0.5), float(Y0 - c // nc - 0.5)] for c in cells.tolist()]) for n, cells in S["faces"].items()}, open(OUT.replace(".json", "-faces.json"), "w"))
 
 def state():
     rp = rproj([[q["X"], q["Y"], q["Z"]] for q in S["pairs"]]).tolist() if S["pairs"] else []
-    return dict(pairs=S["pairs"], rpix=rp, cam=S["cam"], err=S["err"], ver=S["ver"], photo=[PW, PH], rsize=[RW, RH], id=PID)
+    return dict(outlines=S["outlines"], fcol=FCOL, pairs=S["pairs"], rpix=rp, cam=S["cam"], err=S["err"], ver=S["ver"], photo=[PW, PH], rsize=[RW, RH], id=PID)
 
 PAGE = r"""<!doctype html><meta charset=utf-8><title>Pick control points</title>
 <style>
@@ -200,6 +219,8 @@ button.q{background:#3a302a;color:#f1e6d6}#nav button{padding:4px 8px;margin-lef
 #msg{color:#f6c882;min-height:1.4em}.bad{color:#ff8a70}label{cursor:pointer}
 </style>
 <div id=top><b id=ttl></b><span id=msg></span><span style="flex:1"></span>
+<label>Mode <select id=mode><option value=pairs>pick pairs<option value=outline>draw a face outline</select></label>
+<span id=otools style="display:none"><input id=fname placeholder="face name, e.g. East face" size=22> <button class=q id=closeo>Close outline</button></span>
 <label>Photo shows <select id=cmp><option value=photo>photo only<option value=blend>photo + lidar blended<option value=check>checkerboard of the two<option value=lidar>lidar only</select></label>
 <label><input type=checkbox id=edges> lidar edges on photo</label>
 <label><input type=checkbox id=plain> plain lidar (no aerial colour)</label>
@@ -214,7 +235,7 @@ button.q{background:#3a302a;color:#f1e6d6}#nav button{padding:4px 8px;margin-lef
 Start with two or three sure ones and <b>Solve camera</b>: the lidar view tightens onto the photo and the next
 ones get easier. Aim for ten, spread across the frame and at different depths.</p><div id=res></div><table id=list></table></div></div>
 <script>
-const $=id=>document.getElementById(id);let st=null,pend={},imgP=new Image(),imgR=new Image(),imgE=new Image(),imgM=new Image();
+const $=id=>document.getElementById(id);let st=null,pend={},cur=[],imgP=new Image(),imgR=new Image(),imgE=new Image(),imgM=new Image();
 const V={p:{c:$('cp'),s:1,x:0,y:0,img:imgP},r:{c:$('cr'),s:1,x:0,y:0,img:imgR}};
 function fit(v){const c=v.c,w=c.clientWidth,h=c.clientHeight;if(!v.img.naturalWidth)return;v.s=Math.min(w/v.img.naturalWidth,h/v.img.naturalHeight);v.x=(w-v.img.naturalWidth*v.s)/2;v.y=(h-v.img.naturalHeight*v.s)/2}
 function draw(){for(const k of['p','r']){const v=V[k],c=v.c,d=devicePixelRatio||1;c.width=c.clientWidth*d;c.height=c.clientHeight*d;const g=c.getContext('2d');g.scale(d,d);g.imageSmoothingEnabled=v.s<2;
@@ -224,22 +245,29 @@ function draw(){for(const k of['p','r']){const v=V[k],c=v.c,d=devicePixelRatio||
       if(m=='check'){const q=Hh/9;g.beginPath();for(let a=0;a*q<W;a++)for(let b=0;b*q<Hh;b++)if((a+b)%2)g.rect(v.x+a*q*v.s,v.y+b*q*v.s,q*v.s,q*v.s);g.clip()}
       g.drawImage(imgM,v.x,v.y,W*v.s,Hh*v.s);g.restore()}
     if(k=='p'&&$('edges').checked&&imgE.naturalWidth){g.globalAlpha=.85;g.drawImage(imgE,v.x,v.y,imgP.naturalWidth*v.s,imgP.naturalHeight*v.s);g.globalAlpha=1}}
+  if(st&&k=='p'){const P=q=>[v.x+q[0]*v.s,v.y+q[1]*v.s];Object.entries(st.outlines).forEach(([nm,o],i)=>{const c=st.fcol[i%st.fcol.length],col=`rgb(${c})`;g.beginPath();o.px.forEach((q,j)=>{const[X,Y]=P(q);j?g.lineTo(X,Y):g.moveTo(X,Y)});g.closePath();g.fillStyle=`rgba(${c},.18)`;g.fill();g.lineWidth=2.5;g.strokeStyle=col;g.stroke();
+      const[X,Y]=P(o.px[0]);g.font='bold 13px system-ui';g.lineWidth=3;g.strokeStyle='#000';g.strokeText(nm,X+6,Y-6);g.fillStyle=col;g.fillText(nm,X+6,Y-6)});
+    if(cur.length){g.beginPath();cur.forEach((q,j)=>{const[X,Y]=P(q);j?g.lineTo(X,Y):g.moveTo(X,Y)});g.lineWidth=2.5;g.strokeStyle='#ff0';g.stroke();for(const q of cur){const[X,Y]=P(q);g.fillStyle='#ff0';g.fillRect(X-3,Y-3,6,6)}}}
   if(!st)continue;const pts=st.pairs.map((q,i)=>k=='p'?[q.px,q.py,i+1]:[st.rpix[i][0],st.rpix[i][1],i+1]);if(pend[k])pts.push([pend[k].x,pend[k].y,'?']);
   for(const[x,y,n]of pts){const X=v.x+x*v.s,Y=v.y+y*v.s;g.lineWidth=3;g.strokeStyle='#000';g.beginPath();g.arc(X,Y,7,0,7);g.stroke();g.lineWidth=1.5;g.strokeStyle=n=='?'?'#ff0':'#6f6';g.beginPath();g.arc(X,Y,7,0,7);g.moveTo(X-11,Y);g.lineTo(X+11,Y);g.moveTo(X,Y-11);g.lineTo(X,Y+11);g.stroke();
     g.font='bold 13px system-ui';g.lineWidth=3;g.strokeStyle='#000';g.strokeText(n,X+10,Y-9);g.fillStyle=n=='?'?'#ff0':'#6f6';g.fillText(n,X+10,Y-9)}}
   list()}
 function list(){if(!st)return;$('solve').disabled=st.pairs.length<2;const e=st.err;
   $('res').innerHTML=e&&e.px.length==st.pairs.length?`<p>Fit: <b>${e.rms_px.toFixed(1)} px</b>, about <b>${e.rms_m.toFixed(1)} m</b> on the rock (root mean square over the pairs).${e.sky_px!=null?` Skyline: <b>${e.sky_px.toFixed(0)} px</b> mean over ${e.sky_cols} columns.`:''}</p>`:(st.pairs.length<6?`<p>${st.pairs.length} pair(s). Solve works from two: aim and zoom first, the position from four, everything from eight.</p>`:'<p>Pairs changed: solve again.</p>');
-  $('list').innerHTML=st.pairs.map((q,i)=>`<tr><td>${i+1}</td><td>${Math.round(q.Z)} m</td><td class="${e&&e.px[i]>25?'bad':''}">${e&&e.px.length==st.pairs.length?e.px[i].toFixed(0)+' px / '+e.m[i].toFixed(1)+' m':''}</td><td><button class=q onclick="del(${i})">×</button></td></tr>`).join('')}
+  $('list').innerHTML=Object.entries(st.outlines).map(([nm,o],i)=>`<tr><td colspan=3 style="color:rgb(${st.fcol[i%st.fcol.length]})"><b>${nm}</b><br>${o.cells||0} m² in plan, ${Math.round(o.zmin||0)}–${Math.round(o.zmax||0)} m, faces ${o.aspect==null?'?':Math.round(o.aspect)+'°'}, ${Math.round((o.steep||0)*100)}% steeper than 50°</td><td><button class=q onclick="delo('${nm.replace(/'/g,'')}')">×</button></td></tr>`).join('')+st.pairs.map((q,i)=>`<tr><td>${i+1}</td><td>${Math.round(q.Z)} m</td><td class="${e&&e.px[i]>25?'bad':''}">${e&&e.px.length==st.pairs.length?e.px[i].toFixed(0)+' px / '+e.m[i].toFixed(1)+' m':''}</td><td><button class=q onclick="del(${i})">×</button></td></tr>`).join('')}
 async function api(path,body){const r=await fetch(path,{method:body?'POST':'GET',body:body?JSON.stringify(body):undefined});return r.json()}
 async function load(first){st=await api('/state');$('ttl').textContent=st.id;imgR.src='/render.jpg?plain='+($('plain').checked?1:0)+'&v='+st.ver;imgE.src='/edges.png?v='+st.ver;imgM.src='/match.jpg?v='+st.ver;if(first)imgP.src='/photo';draw()}
 imgP.onload=()=>{fit(V.p);draw()};imgR.onload=()=>{if(!V.r.done){fit(V.r);V.r.done=1}draw()};imgE.onload=draw;imgM.onload=draw;$('cmp').onchange=draw;
+async function delo(nm){$('msg').textContent='Redrawing…';await api('/outline',{name:nm,del:true});$('msg').textContent='';await load()}
 async function del(i){st=await api('/pairs',{del:i});draw()}
-$('undo').onclick=async()=>{if(pend.p||pend.r){pend={};draw();return}if(st.pairs.length){st=await api('/pairs',{del:st.pairs.length-1});draw()}};
+$('mode').onchange=()=>{$('otools').style.display=$('mode').value=='outline'?'':'none';cur=[];draw()};
+$('closeo').onclick=async()=>{const nm=$('fname').value.trim();if(cur.length<3||!nm){$('msg').textContent='Click three or more points round the face on the photo, and give it a name.';return}$('msg').textContent='Finding the rock inside…';await api('/outline',{name:nm,pts:cur});cur=[];$('msg').textContent='';await load()};
+$('undo').onclick=async()=>{if($('mode').value=='outline'){cur.pop();draw();return}if(pend.p||pend.r){pend={};draw();return}if(st.pairs.length){st=await api('/pairs',{del:st.pairs.length-1});draw()}};
 $('solve').onclick=async()=>{$('msg').textContent='Solving…';$('solve').disabled=true;const r=await api('/solve',{});$('msg').textContent=r.error||'Solved. Judge it with "Photo shows" (blend or checkerboard) and the lidar edges.';await load()};
 for(const b of document.querySelectorAll('#nav button'))b.onclick=async()=>{const n=JSON.parse(b.dataset.n);if(n.yaw)n.yaw*=st.cam[5]/8;if(n.pitch)n.pitch*=st.cam[5]/8;$('msg').textContent='Redrawing…';await api('/nudge',n);$('msg').textContent='';await load()};
 $('edges').onchange=draw;$('plain').onchange=()=>load();
-async function click(k,x,y){if(k=='p'){if(x<0||y<0||x>st.photo[0]||y>st.photo[1])return;pend.p={x,y}}else{const w=await api('/pick',{x,y});if(!w.X){$('msg').textContent='That is sky or outside the terrain.';return}pend.r={x,y,...w}}
+async function click(k,x,y){if($('mode').value=='outline'){if(k=='p'){cur.push([x,y]);draw()}return}
+  if(k=='p'){if(x<0||y<0||x>st.photo[0]||y>st.photo[1])return;pend.p={x,y}}else{const w=await api('/pick',{x,y});if(!w.X){$('msg').textContent='That is sky or outside the terrain.';return}pend.r={x,y,...w}}
   if(pend.p&&pend.r){st=await api('/pairs',{add:{px:pend.p.x,py:pend.p.y,X:pend.r.X,Y:pend.r.Y,Z:pend.r.Z}});pend={};$('msg').textContent=''}draw()}
 for(const k of['p','r']){const v=V[k],c=v.c;let dn=null,mv=false;
   c.addEventListener('wheel',e=>{e.preventDefault();const r=c.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,f=Math.exp(-e.deltaY*0.0015);v.x=mx-(mx-v.x)*f;v.y=my-(my-v.y)*f;v.s*=f;draw()},{passive:false});
@@ -286,6 +314,11 @@ class H(BaseHTTPRequestHandler):
                     nx, ny = piv[0] + dx * np.cos(o) + dy * np.sin(o), piv[1] - dx * np.sin(o) + dy * np.cos(o)
                     if X0 + 30 < nx < X0 + z.shape[1] - 30 and Y0 - z.shape[0] + 30 < ny < Y0 - 30: c[0], c[1] = float(nx), float(ny); c[2] = (c[2] + float(body["orbit"])) % 360
                 S["err"] = None; redraw(); save(); self.send(dict(ok=True))
+            elif self.path == "/outline":                                  # a face outline drawn on the photo (photo pixels), or its removal
+                nm = str(body.get("name", "")).strip()
+                if body.get("del"): S["outlines"].pop(nm, None)
+                elif nm and len(body.get("pts", [])) >= 3: S["outlines"][nm] = dict(px=[[float(x), float(y)] for x, y in body["pts"]])
+                redraw(); save(); self.send(state())
             elif self.path == "/solve":
                 if len(S["pairs"]) < 2: self.send(dict(error="Two pairs at least."))
                 else: solve(); self.send(dict(ok=True))
@@ -295,7 +328,7 @@ if __name__ == "__main__":
     cam = None; SKY = photo_sky(); SKYOK = np.isfinite(SKY); USE_SKY = SKYOK.sum() >= 20 and "--no-skyline" not in args
     if "--cam" in args: v = [float(t) for t in args[args.index("--cam") + 1].split(",")]; cam = v[:6] + (v[6:8] if len(v) >= 8 else [0.0, 0.0]) + ([v[8]] if len(v) > 8 else [1.6])
     if os.path.exists(OUT):
-        d = json.load(open(OUT)); S["pairs"] = d.get("pairs", []); S["err"] = d.get("error"); cam = d.get("p") or cam                                          # a saved solve wins over the first guess
+        d = json.load(open(OUT)); S["outlines"] = d.get("outlines", {}); S["pairs"] = d.get("pairs", []); S["err"] = d.get("error"); cam = d.get("p") or cam                                          # a saved solve wins over the first guess
     if cam is None: sys.exit("no camera guess: pass --cam x,y,yaw,pitch,roll,vfov[,cx,cy[,height]]")
     S["cam"] = cam; redraw(); save()
     print(f"picking page for {PID}: http://localhost:{PORT}", flush=True)
