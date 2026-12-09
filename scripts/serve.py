@@ -18,6 +18,12 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return
+        if path.startswith("/_vercel/"):              # Vercel Web Analytics script: exists only on Vercel, stub it so the console stays clean
+            self.send_response(200)
+            self.send_header("Content-Type", "application/javascript")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
         if SLUG.match(path) and os.path.exists(os.path.join(WEB, path.strip("/") + ".html")):
             self.path = path.rstrip("/") + ".html"
         elif SLUG.match(path) and not os.path.exists(os.path.join(WEB, path.strip("/"))):
