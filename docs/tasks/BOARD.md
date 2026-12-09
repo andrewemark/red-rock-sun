@@ -63,6 +63,7 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-09). Don'
 - [dark-shadows-routes](dark-shadows-routes.md) (hands-on) Dark Shadows Wall's routes, the detailed way [photo-topos](initiatives/photo-topos.md) (2026-12-09)
 - [great-red-book](great-red-book.md) The Great Red Book area, the quick way [red-rock-wide](initiatives/red-rock-wide.md) (2026-12-09)
 - [running-man-wall](running-man-wall.md) Running Man Wall, the quick way: a sample area before a batch [red-rock-wide](initiatives/red-rock-wide.md) (2026-12-09)
+- [detailed-wall-mark](detailed-wall-mark.md) Mark the detailed walls in the wall lists (2026-12-09)
 - [canyon-data-model](canyon-data-model.md) (hands-on) Canyons, areas, faces and routes in the pipeline, the data and the addresses [red-rock-wide](initiatives/red-rock-wide.md) (2026-12-08)
 - [funk-wall](funk-wall.md) (hands-on) Funk Wall, the quick way: sun or shade this afternoon, timed (2026-12-08)
 - [ginger-buttress-mock](ginger-buttress-mock.md) (explore) Static mock of the Ginger Buttress page: the wall from the front with sun and route lines [one-area-well](initiatives/one-area-well.md) (2026-12-08)
