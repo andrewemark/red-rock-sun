@@ -5,7 +5,7 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-09). Don'
 ## Initiatives
 - [one-area-well](initiatives/one-area-well.md) One area done well: Ginger Buttress as a topo with live sun — 3/3 done
 - [photo-topos](initiatives/photo-topos.md) Walls and routes placed from photos — 2/13 done, 4 ready, 4 blocked, 3 waiting on the user; next: world-anchored-routes
-- [red-rock-wide](initiatives/red-rock-wide.md) All of Red Rock: canyons, verified walls, and finding a wall or route by its sun — 5/19 done, 7 ready, 6 blocked, 1 waiting on the user; next: red-rock-index
+- [red-rock-wide](initiatives/red-rock-wide.md) All of Red Rock: canyons, verified walls, and finding a wall or route by its sun — 5/20 done, 8 ready, 6 blocked, 1 waiting on the user; next: red-rock-index
 
 ## In progress
 - [true-rock-steepness](true-rock-steepness.md) Get rock steepness right (lidar makes cliffs look too gentle) — branch task/true-rock-steepness, 5 commits ahead of main, 1/5 done-when ticked, last log 2026-12-08
@@ -21,6 +21,7 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-09). Don'
 - P2 [juniper-photo-verify](juniper-photo-verify.md) Settle the two Juniper starts that matching by eye could not [red-rock-wide](initiatives/red-rock-wide.md)
 - P2 [lit-terrain-reflection](lit-terrain-reflection.md) Reflected light only from terrain in view that is lit
 - P2 [photo-trace-tool](photo-trace-tool.md) Local tool to match a photo to the lidar and draw outlines and topo lines on it [photo-topos](initiatives/photo-topos.md)
+- P2 [rough-draft-routes](rough-draft-routes.md) (hands-on) Rough-draft areas: what to show for routes, so the page earns trust [red-rock-wide](initiatives/red-rock-wide.md)
 - P3 [clouds-forecast](clouds-forecast.md) Use the weather forecast for sun strength
 - P3 [energy-year-calendar](energy-year-calendar.md) Year calendar can show energy, not just share lit
 - P3 [offline-pwa](offline-pwa.md) Use the site offline at the crag
