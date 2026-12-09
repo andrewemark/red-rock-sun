@@ -145,17 +145,20 @@ Walls made from their routes (`from_routes` in the canyon's file) also carry `ca
 `web/walls/index.json` is `{region, lat, lon, canyons, walls}` (`lat`/`lon`: where the front page works out the day's length): `canyons` is `[{id, name}]` in the order the site lists them, and `walls` has one
 row per face in configuration order: `canyon` (id), `area` (id), `id`, `name aspect n`, `routes` (how many routes the face's file has),
 `view` (`[w, h]` of the front view, when there is one), `sun` (uint8 [365]: hours of direct sun ×10, wall average, per day of the
-typical year: the row sums of `year`; the front page's sun dial lights one of its 8 rays per eighth of the day's daylight hours this covers, none under 5 %), plus `rough` where it applies. `<canyon>/<id>` is the face's address and the
+typical year: the row sums of `year`; the front page's sun dial lights one of its 8 rays per eighth of the day's daylight hours this covers, none under 5 %), plus `rough` or `detailed` where it applies. `<canyon>/<id>` is the face's address and the
 path of its files. The viewer lays a wall page out from its row (picture shape, route rows, rough-draft banner), draws the front page from the
 rows alone, and draws a map page's wall list before the larger files arrive. Rows with
 `draft: true` are left out of the wall list and the maps (none at present). `rough: true` (on a wall in the config, its
 `<id>.json`, its `index.json` entry and its `overview.json` entry) is the opposite of hidden: the wall is shown, and labelled
 "Rough draft" on its page (banner under the title), in the wall menu and list, and on its map label: its outline and route
-positions were placed quickly and not checked. 
+positions were placed quickly and not checked. `detailed: true` (in `index.json` and `overview.json` only; never with `rough`) is worked out by the build
+(`model.detailed()`) from the face's own file: it has a front view (`view`) and at least one route traced as a line with pitch
+marks (`fit: "traced"` and `vt`). The viewer tags it "Detailed" beside the name in the front page's and the map page's wall lists
+and in the wall page's title. 
 `<canyon>/overview.json` is one canyon's map: `id name lat lon` (the box's centre), `res` (m per cell: 4, or 2 when the box is under
 1.3 km), `size`, `zmin`, `z` uint16 [size²] (m − zmin) ×10, north up, a square around the canyon's faces plus 350 m, kept inside its terrain
 square; `hzc` uint8 [360] skyline beyond the box; and `walls`: `id name aspect n lx ly` (label anchor, 0–1), `pix` uint32 (map cells the
-face covers), `year year80 year90` as in the face's file, `rough`.
+face covers), `year year80 year90` as in the face's file, `rough`, `detailed`.
 
 `<canyon>/<id>.plan.json`: `z` uint16 [size²] (m − zmin) ×10 at `res` m, north up, centred on the anchor; `hzc` uint8 [360] far skyline.
 

@@ -364,6 +364,7 @@ def build(w):
     return stats, dict(canyon=w["canyon_id"], area=w["area"], id=w["id"], name=w["name"], aspect=round(float(asp0)), n=len(R), routes=len(out["routes"]),
                        **({"view": [out["view"]["w"], out["view"]["h"]]} if out.get("view") else {}),
                        **({"draft": True} if w.get("draft") else {}), **({"rough": True} if w.get("rough") else {}),
+                       **({"detailed": True} if model.detailed(out) else {}),
                        sun=b64(np.clip(np.round(yr.sum(1) / 6 * 10), 0, 255).astype(np.uint8)))   # hours of direct sun (wall average) x10, per day of the typical year
 
 if __name__ == "__main__":

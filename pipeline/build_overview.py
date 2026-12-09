@@ -57,7 +57,7 @@ def overview(c):
     for w, dj, x, y in walls:
         pc = np.clip(((x - ox) / RES).astype(int), 0, size - 1); pr = np.clip(((oy - y) / RES).astype(int), 0, size - 1)
         pix = np.unique(pr * size + pc).astype(np.uint32)
-        out_walls.append(dict(id=w["id"], name=w["name"], aspect=dj["aspect"], n=dj["n"], **({"rough": True} if w.get("rough") else {}),
+        out_walls.append(dict(id=w["id"], name=w["name"], aspect=dj["aspect"], n=dj["n"], **({"rough": True} if w.get("rough") else {}), **({"detailed": True} if model.detailed(dj) else {}),
                               lx=round(float(pc.mean()) / size, 4), ly=round(float(pr.mean()) / size, 4),
                               pix=b64(pix), year=dj["year"], year80=dj["year80"], year90=dj["year90"]))
     json.dump(dict(id=c["id"], name=c["name"], lat=round(lat, 5), lon=round(lon, 5), res=RES, size=size, zmin=zmin,

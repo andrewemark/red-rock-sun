@@ -37,6 +37,13 @@ def faces(canyon, area):
         yield w
 
 
+def detailed(wall):
+    """A face made the detailed way, read from what its built file has (`<id>.json`): a front view, at least one route
+    traced as a line (`fit` "traced", with pitch marks `vt`), and not a rough draft. Marked `detailed` in index.json and
+    the canyon's overview.json, and "Detailed" in the viewer's wall lists."""
+    return bool(wall.get("view")) and not wall.get("rough") and any(r.get("fit") == "traced" and r.get("vt") for r in wall.get("routes", []))
+
+
 def load():
     region = json.load(open("pipeline/region.json")); canyons = []
     for cid in region["canyons"]:
