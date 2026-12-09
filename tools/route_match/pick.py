@@ -1,7 +1,7 @@
 """Picking page: match features between a photo of a wall and the lidar, then solve the photo's camera.
 Run from the repo root:
   python tools/route_match/pick.py <photo> <id> [port=8011] [--cam x,y,yaw,pitch,roll,vfov[,cx,cy[,height]]]
-                                   [--terrain pine-creek] [--aerial <name in data/naip>] [--no-skyline]
+                                   [--terrain pine-creek] [--aerial <name in data/naip>] [--no-skyline] [--colour]
 Open http://localhost:<port>. Left: the photo. Right: the lidar seen from the current camera guess. Click a feature on
 one side, then the same feature on the other; six or more pairs, spread over the frame and in depth, then Solve.
 Mode "draw a face outline": click round a face on the photo, name it, Close outline. The lidar cells seen inside it are
@@ -31,6 +31,8 @@ opt = lambda k, d=None: args[args.index(k) + 1] if k in args else d
 B.use_terrain(opt("--terrain", "pine-creek"))                             # the terrain square (pipeline/region.json) the wall lies in
 OUT = f"pipeline/photos/{PID}.json"; os.makedirs("pipeline/photos", exist_ok=True)
 z = B.z; X0, Y0 = B.lx0, B.ly0
+ZF = B.zf; FX0, FY0, FRES = B.fx0, B.fy0, float(B.TF.a); FAR_MAX = 30000.0      # the far grid, for what lies beyond the square
+_gy, _gx = np.gradient(ZF, FRES); FNRM = np.dstack([-_gx, _gy, np.ones_like(ZF)]); FNRM /= np.linalg.norm(FNRM, axis=2, keepdims=True)   # row 0 is north
 IM = Image.open(PHOTO).convert("RGB"); PW, PH = IM.size; ASP = PW / PH
 RH = 1100; RW = int(RH * ASP)                                             # size of the lidar picture and the edge overlay
 NEAR = 25.0                                                               # metres in front of the camera that rays ignore
@@ -53,11 +55,24 @@ def project(p, P):
     return np.stack([(fl * (v @ rt) / zs + p[6] + 0.5 * ASP) * PH, (0.5 + p[7] - fl * (v @ up) / zs) * PH], -1), zc
 
 @njit
+def far_hit(C, d, t):
+    """Beyond the detailed square: the ray goes on over the coarse far grid (ZF, 30 m), so distant ridges are drawn and can
+    be clicked. A point on it is good to about half a far cell, which at several kilometres is a few photo pixels."""
+    while t < FAR_MAX:
+        fc = (C[0] + d[0] * t - FX0) / FRES - 0.5; fr = (FY0 - (C[1] + d[1] * t)) / FRES - 0.5; c0 = int(fc); r0 = int(fr)
+        if r0 < 0 or c0 < 0 or r0 >= ZF.shape[0] - 1 or c0 >= ZF.shape[1] - 1: return -1.0
+        a = fc - c0; b = fr - r0
+        h = (ZF[r0, c0] * (1 - a) + ZF[r0, c0 + 1] * a) * (1 - b) + (ZF[r0 + 1, c0] * (1 - a) + ZF[r0 + 1, c0 + 1] * a) * b
+        if h - t * t / 1.46e7 >= C[2] + d[2] * t: return t              # earth's curve and refraction, as in the horizon code
+        t += 10.0
+    return -1.0
+
+@njit
 def hits(z, x0, y0, C, d, tmax):
     t = 2.0; tp = t
     while t < tmax:
         x = C[0] + d[0] * t; y = C[1] + d[1] * t; cc = int(x - x0); rr = int(y0 - y)
-        if rr < 1 or cc < 1 or rr >= z.shape[0] - 1 or cc >= z.shape[1] - 1: return -1.0
+        if rr < 1 or cc < 1 or rr >= z.shape[0] - 1 or cc >= z.shape[1] - 1: return far_hit(C, d, t)
         if z[rr, cc] >= C[2] + d[2] * t:
             lo = tp; hi = t
             for _ in range(7):
@@ -161,7 +176,11 @@ def redraw():
     p = list(S["cam"]); rp = p[:]; rp[5] = np.degrees(2 * np.arctan(np.tan(np.radians(p[5] / 2)) * MARGIN)); rp[6] = p[6] / MARGIN; rp[7] = p[7] / MARGIN
     C, f, rt, up, fl = basis(rp); hit = render(z, X0, Y0, C, f, rt, up, fl, rp[6], rp[7], ASP, RW, RH); ok = np.isfinite(hit[..., 0])
     rr = np.clip((Y0 - np.where(ok, hit[..., 1], Y0 - 5)).astype(int), 0, z.shape[0] - 1); cc = np.clip((np.where(ok, hit[..., 0], X0 + 5) - X0).astype(int), 0, z.shape[1] - 1)
-    n = B.nrm[rr, cc]; L = rt * -0.55 + up * 0.45 - f * 0.7; L /= np.linalg.norm(L); sh = 0.25 + 0.75 * np.clip(n @ L, 0, 1)
+    n = B.nrm[rr, cc]
+    far = ok & ((hit[..., 0] < X0 + 1) | (hit[..., 0] > X0 + z.shape[1] - 1) | (hit[..., 1] > Y0 - 1) | (hit[..., 1] < Y0 - z.shape[0] + 1))   # hit the far grid: shade it from that grid's own slopes
+    if far.any():
+        fr_ = np.clip(((FY0 - hit[..., 1][far]) / FRES).astype(int), 0, ZF.shape[0] - 1); fc_ = np.clip(((hit[..., 0][far] - FX0) / FRES).astype(int), 0, ZF.shape[1] - 1); n[far] = FNRM[fr_, fc_]
+    L = rt * -0.55 + up * 0.45 - f * 0.7; L /= np.linalg.norm(L); sh = 0.25 + 0.75 * np.clip(n @ L, 0, 1)
     plain = np.zeros((RH, RW, 3), np.float32); plain[...] = (70, 100, 170); plain[ok] = (sh[ok] * 255)[:, None] * np.array([1.0, 0.95, 0.86])
     drape = plain.copy(); bb, A = aerial()
     if A is not None:
@@ -206,7 +225,7 @@ def solve():
     P = np.array([[q["X"], q["Y"], q["Z"]] for q in use]); px = np.array([[q["px"], q["py"]] for q in use]); n = len(P)
     # the fewer the pairs, the less is solved: 2 = aim and zoom, 3 = + roll, 4 = + position, 6 = + image centre, 8 = + eye height
     free = [2, 3, 5] + ([4] if n >= 3 else []) + ([0, 1] if n >= 4 else []) + ([6, 7] if n >= 6 else []) + ([8] if n >= 8 else []); free.sort()
-    lo = np.array([-1e9, -1e9, -720, -30, -12, 4, -1.2, -1.2, 0.5]); hi = np.array([1e9, 1e9, 720, 89, 12, 110, 1.2, 1.2, 80])
+    lo = np.array([-1e9, -1e9, -720, -30, -12, 4, -1.2, -1.2, 0.5]); hi = np.array([1e9, 1e9, 720, 89, 12, 110, 1.2, 1.2, 400])   # height: a photo taken from a route is far above the lidar's ground at its x, y
     def res(q, base):
         p = np.array(base, float); p[free] = q
         if not (X0 + 20 < p[0] < X0 + z.shape[1] - 20 and Y0 - z.shape[0] + 20 < p[1] < Y0 - 20): return np.full(2 * n + (int(SKYOK.sum()) if USE_SKY else 0), 1e3)
@@ -380,6 +399,7 @@ class H(BaseHTTPRequestHandler):
             else: self.send_response(404); self.end_headers()
 
 if __name__ == "__main__":
+    if "--colour" in args: PAGE = PAGE.replace("id=plain checked", "id=plain")      # start with the aerial colour on: easier on a wall seen from across a valley
     cam = None
     if "--cam" in args: v = [float(t) for t in args[args.index("--cam") + 1].split(",")]; cam = v[:6] + (v[6:8] if len(v) >= 8 else [0.0, 0.0]) + ([v[8]] if len(v) > 8 else [1.6])
     if os.path.exists(OUT):

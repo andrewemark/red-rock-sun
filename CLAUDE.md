@@ -74,6 +74,8 @@ skip it if the file is missing). What it is: `/Users/andrewmark/local-projects/r
    (north face, now including the upper face to the top of Mescalito; guidebooks call it shady all day in winter). Challenger Wall should face ~355° with 0 h on Dec 21.
    `python pipeline/build_walls.py juniper` (Ginger Buttress's two faces, made from their routes, with a front view:
    `/juniper/ginger-buttress-east`) should print sun_h_dec21 ≈ 2.7 / sun_h_jun21 ≈ 7.8 and 0.6 / 6.8.
+   The same command builds Brownstone Wall (three routes from two photos taken from Cloud Tower, with a front view): sun_h_jun21 ≈ 8.8 and
+   sun_h_dec21 ≈ 4.3, 4407 cells, facing 131°.
    `python pipeline/build_walls.py pine-creek/magic-mountain-north` (made from three routes placed from one registered photo, with a front view)
    should print sun_h_jun21 ≈ 6.9 and sun_h_dec21 ≈ 0.1, 1614 cells.
    `python pipeline/build_walls.py calico-basin` (Funk Rock, a rough draft on its own terrain square) should print sun_h_jun21 ≈ 10.7 and sun_h_dec21 ≈ 0.1.

@@ -1,6 +1,6 @@
 """Where did the photographer stand? For a photo with a few pairs already picked (even clustered ones, or all on far cliffs).
 Run from the repo root:
-  python tools/route_match/posgrid.py <photo> <id> [--box x0,y0,x1,y1] [--step 20] [--roll 6] [--terrain pine-creek] [--save]
+  python tools/route_match/posgrid.py <photo> <id> [--box x0,y0,x1,y1] [--step 20] [--roll 6] [--terrain pine-creek] [--cliffs] [--save]
 On a grid of ground positions (default: 700 m each way round the saved camera), aim, tilt, roll and zoom are fitted to the
 picked pairs at each position, and the position is scored by how well the lidar's skyline then lies on the photo's.
 Pairs on distant rock fix the aim and zoom almost whatever the position; the nearer skyline then moves against them as
@@ -21,7 +21,7 @@ for x in np.arange(box[0], box[2] + 1, step):
     for y in np.arange(box[1], box[3] + 1, step):
         if not (K.X0 + 30 < x < K.X0 + K.z.shape[1] - 30 and K.Y0 - K.z.shape[0] + 30 < y < K.Y0 - 30): continue
         g = K.ground(x, y); v = P.mean(0) - np.array([x, y, g + 1.6])
-        if K.B.slope[int(K.Y0 - y), int(x - K.X0)] > 40 or np.hypot(v[0], v[1]) < 60: continue      # nobody stands on a cliff
+        if (K.B.slope[int(K.Y0 - y), int(x - K.X0)] > 40 and "--cliffs" not in a) or np.hypot(v[0], v[1]) < 60: continue      # nobody stands on a cliff, unless the photo was taken from a route (--cliffs)
         p0 = np.array([x, y, np.degrees(np.arctan2(v[0], v[1])) % 360, np.degrees(np.arctan2(v[2], np.hypot(v[0], v[1]))), 0, min(fhi, max(flo, 28)), 0, 0, 1.6])
         def res(q):
             p = p0.copy(); p[free] = q; uv, zc = K.project(p, P); return np.where(zc[:, None] > 1, uv - px, 3000.0).ravel()

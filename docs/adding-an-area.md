@@ -5,7 +5,9 @@ Two ways, decided by the owner on 2026-12-08 ([initiative](tasks/initiatives/pho
 - **Detailed**, for big, popular multi-pitch trad walls and anything on the confirmed shortlist
   ([ideas/redrockbeta.md](ideas/redrockbeta.md)): a photo registered to the lidar, route lines traced from it with
   pitch marks, the face made from those lines, a front view, the owner's check. Published without a label.
-  Done on Ginger Buttress (Juniper, 2026-12-08, hours) and Magic Mountain's north face (Pine Creek, 2026-12-09, 53 minutes).
+  Done on Ginger Buttress (Juniper, 2026-12-08, hours), Magic Mountain's north face (Pine Creek, 2026-12-09, 53 minutes) and
+  Brownstone Wall (Juniper, 2026-12-09, 41 minutes to a built page, three routes from two photos, 6 of the owner's pairs).
+  Tried and stopped on Dark Shadows Wall (2026-12-09): its topos look up from the creek bed and cannot be registered.
 - **Quick**, for sport crags, single-pitch areas and "I need an answer today": starts by eye, fall lines, published as a
   rough draft. Done on Funk Rock (Calico Basin, 2026-12-08, about eleven minutes), Running Man Wall (Calico Hills,
   2026-12-09, 15 routes) and the Great Red Book area (Calico Hills, 2026-12-09, 19 routes, about 4 minutes to a built page). Steps: [The quick way](#the-quick-way) below.
@@ -142,7 +144,7 @@ site never names where a position comes from (`src` in the canyon file is our re
 
 In a worktree, link what git does not carry first: `data/*.tif`, `data/naip`, `data/photos`, `data/rrb`, `.venv`.
 
-| Step | Who | Magic Mountain | Ginger Buttress |
+| Step (with clicked pairs) | Who | Magic Mountain | Ginger Buttress |
 |---|---|---|---|
 | 1 Choose the photo | Claude | 2 min | not timed |
 | 2 Prepare: traces, lens data, first view | Claude | 8 min | the picking page was built that day |
@@ -162,11 +164,24 @@ shows every route you want; a second is only needed for routes the first does no
 (`data/rrb/bundle.json`) for the routes' pitch counts, lengths and start descriptions while you are there, and note
 which other routes the photo draws: they come almost free (Magic Mountain: three routes from one photo).
 
+**Check the view before preparing anything (2 minutes).** A photo registers only if the lidar, seen from where the
+photo was taken, shows things to match. The lidar holds one height per square metre, so it reads well from across a
+valley, square on to the wall, and as a smooth lump from the foot of a steep wall looking up: no corners, roofs or
+ledges. Looking up at 70 degrees or more also turns 2 m of lidar error into 8 to 10 m along the route. So: draw the
+lidar from the photo's rough standpoint first (`tools/quick_area.py look <terrain> <lat> <lon> 70`, or the picking
+page's first view) and put it beside the photo. If you cannot name four features that appear in both, the photo is
+not usable, however good its line is. Dark Shadows Wall stands in a narrow canyon and all three close topos of it
+failed this ([tasks/dark-shadows-routes.md](tasks/dark-shadows-routes.md)); Brownstone Wall's, taken from Cloud Tower
+across the canyon, passed at a glance. A photo that shows more of a wall than its lens can see in one frame is
+stitched, and the solver assumes a single frame.
+
 ### 2. Prepare (Claude, about 5 minutes)
 1. **Traces.** `tools/route_match/autotrace.py <photo> <id> "Route A=red" "Route B=magenta" [--box x0,y0,x1,y1]`
    proposes each route's line and belays from the colours drawn on the topo and writes a check picture. Look at it.
    Fix what it missed by adding points to `traces` in `<id>.json` (dotted stretches are not bridged; where a line forks
-   it takes the shorter branch; a rappel line can stand in for a route nobody drew, marked rough). The owner judges the
+   it takes the shorter branch; a rappel line can stand in for a route nobody drew, marked rough). Title lettering in the
+   line's colour beats the line: run it on a copy of the photo with the lettering painted out, then set `photo` back.
+   Belay marks it finds include bolts and rappel anchors: set the belays by hand. Purple is not one of its colours. The owner judges the
    traces on the page in the next step and can redo any in the mode "trace a route line".
 2. **Lens data.** The tools read the photo's 35 mm focal length if it has one and use it as the largest possible zoom.
    A GPS tag would give the standpoint outright, but check it on a map: Magic Mountain's was 9 km off.
@@ -230,6 +245,59 @@ note; one face with `"from_routes": {"margin": 20, "near": 9}` and a `view`. The
 Before and after for the wall (hours and energy on Jun 21 and Dec 21) and per route; `git status` must show only this
 wall's files, `index.json`, the canyon's `overview.json` and `data/build_stats.json` changed; "Validating changes" in
 `CLAUDE.md`; then finish as the worklist skill says (How to check, pictures, staged check, the owner's approval).
+
+### When clicking pairs is too hard: fit the edges instead (Brownstone Wall, 2026-12-09)
+The owner found pairs "so hard" on Brownstone Wall, and the eight they clicked disagreed with each other by 40 to 70 px:
+at full zoom the lidar on steep rock is a smear, and a clicked point is good to 5 m at best. What worked, with the
+owner's part cut to three pairs:
+1. **Two or three sure pairs**, on the page started with `--colour` (the aerial colour on the lidar: the owner, "super
+   helpful for picking points"). The page now draws the far terrain beyond the detailed square: before, a distant ridge
+   in the photo was simply missing from the lidar view, and the owner matched it to the nearest thing that looked like it.
+2. `posgrid.py ... --cliffs --roll 6` over the rock the photo could have been taken from. A photo "taken from" a
+   route is taken from a cliff, which the search used to skip.
+3. `edgefit.py` from that camera: no pairs. It lays the lidar's occluding edges on the photo's edges, the far skyline
+   on the photo's sky boundary and the aerial photo's bushes on the photo's bushes, with the camera held 1.6 m above
+   the rock at each position it tries. Look at its three pictures: slot rims, wall top, wall sides and the skyline
+   should all sit on the photo's.
+4. `spread.py` with edgefit's best six cameras: how far each route line moves between them is the error bar
+   (Brownstone: 2.3 to 6 m, about 5 m at most along Armatron's first four pitches). **This is weaker evidence than
+   leave-one-out on good pairs**, and it says nothing about an error all six cameras share: add an independent check.
+5. Independent checks that exist without pairs: cast pitch lengths against published ones (The Nightcrawler 45, 34,
+   29, 16, 27 m cast against 46, 37, 30, 20, 24 published), and the line following the feature its description names.
+   A hand-set start from the route database was 27 to 32 m from both Hourglass routes' feet, lower on the apron: such
+   points mark where the scramble begins, not where the topo's line does.
+6. **Check every route against a feature it follows, before showing the owner**: `control.py <photo> <id> "<route>"
+   [--from <belay> --to <belay>]`. For a corner or chimney it reads the rock's depth across the line and says how far
+   from the line the corner's step sits; for an arete it counts the sight lines that pass the rim into the air as the
+   trace is moved sideways. A steady offset is the registration's sideways error at that route: `--turn <px>` turns
+   the photo's aim by it, then `cast.py` and the build again. Brownstone: The Nightcrawler's corner was a steady 4.5 m
+   right of its line, Armatron's arete 2.6 m left; the owner had seen both on the page ("a hair off", "goes out of the
+   area where we do the computation"). A route with no such feature (Time's Up) moves with its photo: say so in `src`.
+7. **Look at the page as the owner will.** Each line should run on coloured rock with rock on both sides, and end in
+   a dot (`"top_belay": true` on a route whose line ends at the last belay the topo marks: without it the page draws
+   no dot there, and the last pitch reads as something else).
+What did not work: fitting edges with the camera's height free (it sinks into the rock or lifts off until fewer edges
+are in view); matching photo patches to the coloured lidar (20 of 213 matched, and inconsistently); my own pairs from
+zoomed crops.
+
+**A closer photo from the same standpoint** (a telephoto of part of the wall): `photo2photo.py` finds it inside the
+registered photo and solves its aim and zoom from matched patches (Brownstone's Hourglass strip: 61 patches, 5 px).
+No pairs, two minutes. Its routes then cast like any others.
+
+**Low-angle rock seen edge-on.** Where a route tops out onto slabs level with the camera, rays skim the rock and slip
+past rims onto rock 15 to 25 m behind. `cast.py` now puts such a point back on its own ray at the distance the line
+was running at (it used to keep it, which made Armatron 279 m long against 207 m published; now 227 m). Position along
+the line of sight stays the least certain part there: say so in `src`.
+
+| Step, Brownstone Wall | Who | Time |
+|---|---|---|
+| View check, task file, Armatron's trace, picking page | Claude | 7 min |
+| First four pairs; standpoint search fails; the far ridge is found missing from the page and added | owner 4 pairs, Claude | 10 min |
+| Two more pairs, standpoint found on the tower's rock | owner 2 pairs, Claude | 4 min |
+| Owner's solve does not agree with itself; edge fit written and run; error bar | Claude | 12 min |
+| Second photo placed inside the first; three lines cast; wall and map built; page looked at | Claude | 8 min |
+With the tools as they are now a wall seen from across a valley should take about 20 minutes and three of the
+owner's pairs.
 
 ## Upgrading a rough draft to detailed
 Keep the area's `id` (the address stays). Replace each route's `lat`/`lon` start with a traced `line`, set `fit` to
