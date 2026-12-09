@@ -105,7 +105,7 @@ What changed: no wall data. A written record of what Dark Shadows Wall's routes 
 list of its topo photos, the evidence that the close ones cannot be registered, and a two-minute check in the
 procedure that would have caught it before any preparation. How it was checked: lidar views beside the photos;
 `tasks.py check`. Look at: the new paragraph in `docs/adding-an-area.md`.
-Time: 13:06 to 13:22 by the machine's clock; the owner spent two short messages.
+Time: 13:06 to about 13:50 by the machine's clock (the times given for the owner's messages are approximate); the owner spent two short messages.
 Left as possible work, no task files made: use the route database's five hand-set starts on this wall (Dark
 Shadows, Risky Business, Excellent Adventure, Slot Machine, Parental Guidance) in place of the guessed 5 m spacing
 (belongs with `world-anchored-routes`); a photo of the wall from the Brass Wall side would make lines possible.
