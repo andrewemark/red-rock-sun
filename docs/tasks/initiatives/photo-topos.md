@@ -102,3 +102,14 @@ Out of scope: per-pitch sun numbers (a follow-up once lines have pitch breaks), 
 - Plan: item 1 above is met. Before the third wall, three changes to the picking page are worth making (a "find
   standpoint" button, coverage and held-out error on the page, tools that talk to the running page): ranked list in
   photo-registration's review notes. No task files made for them yet.
+- Merged [dark-shadows-routes](../dark-shadows-routes.md) and [brownstone-wall](../brownstone-wall.md) together (`7c266d4`),
+  approved by the owner in the conversation. Dark Shadows Wall: its three close topos look up from the creek bed and
+  cannot be registered; routes unchanged; a two-minute view check now comes first in the procedure. Brownstone Wall
+  (Juniper): a new page, Time's Up, The Nightcrawler and Armatron traced from two photos taken on Cloud Tower, 41
+  minutes to a built page. The camera was fitted without clicked pairs (`edgefit.py`: lidar edges, far skyline,
+  bushes); the owner's eight pairs disagreed by 40 to 70 px and three were used, for the standpoint only. Two sideways
+  errors (4.5 m, 2.6 m) were found against features the routes follow and corrected (`control.py`). New:
+  `photo2photo.py`, `spread.py`, the skill `.claude/skills/add-area`.
+- Plan: the three picking-page changes listed on 12-09 are overtaken (the clicking mostly goes away). Next: calibrate
+  the edge fit's spread on Magic Mountain and Ginger Buttress, which have pair-based cameras; then shortlist walls whose
+  topos pass the view check.
