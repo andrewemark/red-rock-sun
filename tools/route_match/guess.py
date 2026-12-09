@@ -3,7 +3,7 @@
 How: the photo's skyline (pick.py's sky_mask: towers, notches and ridges against the sky) is compared with the lidar's
 skyline as seen from each of a few hundred ground positions in front of the wall (bearing = direction from the wall to
 the camera). For each position the lidar skyline is computed once as an angle above the horizon for every 0.1 degree of
-compass direction; aim, tilt, roll (within 3 degrees of level) and zoom are then fitted so the photo's skyline lies on it,
+compass direction; aim, tilt, roll (within 12 degrees of level) and zoom are then fitted so the photo's skyline lies on it,
 which costs almost nothing per try, so every position gets many starts. If the photo carries its lens data (EXIF 35 mm
 focal length) the zoom is held between 0.6 and 1 times the lens's field of view (a crop shows less), which removes most
 wrong answers. (A GPS tag would be better still, but check it on a map first: photo 003's was 9 km off.) The best few are refined, printed as --cam strings and drawn to
@@ -47,7 +47,7 @@ for i, (x, y, b, d) in enumerate(pos):
     for fov in FOVS:
         for dy in (-25, 0, 25):
             for pit in (8, 22, 38):
-                r = optimize.least_squares(resid, [yaw0 + dy, pit, 0, fov], args=(HZ[i],), bounds=([yaw0 - 90, -10, -3, FLO], [yaw0 + 90, 75, 3, FHI]), loss="soft_l1", f_scale=12.0, x_scale=[2, 2, 1, 3], max_nfev=60)
+                r = optimize.least_squares(resid, [yaw0 + dy, pit, 0, fov], args=(HZ[i],), bounds=([yaw0 - 90, -10, -12, FLO], [yaw0 + 90, 75, 12, FHI]), loss="soft_l1", f_scale=12.0, x_scale=[2, 2, 1, 3], max_nfev=60)
                 if best is None or r.cost < best[0]: best = (r.cost, r.x)
     out.append((best[0], i, best[1]))
 out.sort(key=lambda t: t[0]); os.makedirs("data/photos/scratch", exist_ok=True); seeds = []
@@ -59,7 +59,7 @@ fine = np.array([(pos[i, 0] + dx, pos[i, 1] + dy, n) for n, (_, i, _) in enumera
 fz = np.array([K.ground(x, y) + 1.6 for x, y in fine[:, :2]])
 HF = B.horizons(fine[:, 0].copy(), fine[:, 1].copy(), fz, B.z, B.lx0, B.ly0, 1.0, *B.lb, B.zf, B.fx0, B.fy0, B.TF.a, dist, curv, NAZ, 0.0); res = []
 for k, (x, y, n) in enumerate(fine):
-    q0 = seeds[int(n)][2]; r = optimize.least_squares(resid, q0, args=(HF[k],), bounds=([q0[0] - 90, -10, -3, FLO], [q0[0] + 90, 75, 3, FHI]), loss="soft_l1", f_scale=12.0, x_scale=[2, 2, 1, 3], max_nfev=80); res.append((r.cost, k, r.x))
+    q0 = seeds[int(n)][2]; r = optimize.least_squares(resid, q0, args=(HF[k],), bounds=([q0[0] - 90, -10, -12, FLO], [q0[0] + 90, 75, 12, FHI]), loss="soft_l1", f_scale=12.0, x_scale=[2, 2, 1, 3], max_nfev=80); res.append((r.cost, k, r.x))
 res.sort(key=lambda t: t[0]); picked = []; pos = np.column_stack([fine[:, :2], np.degrees(np.arctan2(fine[:, 0] - wall[0], fine[:, 1] - wall[1])) % 360, np.hypot(fine[:, 0] - wall[0], fine[:, 1] - wall[1])]); HZ = HF
 for c, i, q in res:
     if all(np.hypot(pos[i, 0] - pos[j, 0], pos[i, 1] - pos[j, 1]) > 80 for _, j, _ in picked): picked.append((c, i, q))

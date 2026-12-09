@@ -50,7 +50,7 @@ skip it if the file is missing). What it is: `/Users/andrewmark/local-projects/r
   face made from those lines, a front view, the user's check. Ginger Buttress is the example. **Quick** for sport
   crags and same-day answers: starts by eye, fall lines, published as a rough draft. Funk Rock is the example.
 - Do not give a big trad wall the quick treatment because it is faster. If unsure which a wall is, ask the user.
-  Steps for both are to be written in docs/adding-an-area.md (task `area-procedure`).
+  Steps: docs/adding-an-area.md (the detailed way is written, with Magic Mountain as the second example; the quick way's steps are still to come, task `area-procedure`).
 
 ## Traps
 - Do not name a script `inspect.py` (shadows the stdlib module and breaks numpy/attrs imports).
@@ -74,6 +74,8 @@ skip it if the file is missing). What it is: `/Users/andrewmark/local-projects/r
    (north face, now including the upper face to the top of Mescalito; guidebooks call it shady all day in winter). Challenger Wall should face ~355° with 0 h on Dec 21.
    `python pipeline/build_walls.py juniper` (Ginger Buttress's two faces, made from their routes, with a front view:
    `/juniper/ginger-buttress-east`) should print sun_h_dec21 ≈ 2.7 / sun_h_jun21 ≈ 7.8 and 0.6 / 6.8.
+   `python pipeline/build_walls.py pine-creek/magic-mountain-north` (made from three routes placed from one registered photo, with a front view)
+   should print sun_h_jun21 ≈ 6.9 and sun_h_dec21 ≈ 0.1, 1590 cells.
    `python pipeline/build_walls.py calico-basin` (Funk Rock, a rough draft on its own terrain square) should print sun_h_jun21 ≈ 10.7 and sun_h_dec21 ≈ 0.1.
    A restructuring that should not change numbers: every `web/walls/<canyon>/<id>.json` and `.plan.json` must come out byte-identical (`git status` clean after a rebuild).
 3. `python pipeline/overview_map.py` (Pine Creek's terrain square; `overview_map.py calico-basin 400` for another canyon's), then look at

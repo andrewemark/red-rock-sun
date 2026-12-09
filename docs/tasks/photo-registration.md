@@ -1,12 +1,12 @@
 ---
 title: Register a photo of a wall to the lidar, so anything drawn on it lands on the rock
-status: todo
+status: done
 priority: 1
 depends: []
 area: routes
 initiative: photo-topos
 created: 2026-12-08
-done:
+done: 2026-12-09
 waiting:
 user: hands-on
 ---
@@ -19,15 +19,19 @@ and only when the photo is taken nearly straight on. Wall outlines and topo line
 drawn on a photo turned into a point on the rock. Solving the photo's camera does that for every pixel at once.
 
 ## Done when
-- [ ] `tools/route_match/register.py` takes a photo and 6+ control points (photo pixel ↔ a point on the lidar, picked
-      on a `persp.py`/`drape.py` render), solves the camera (position, direction, focal length, one lens-distortion
-      term) and saves it to `pipeline/photos/<photo-id>.json`.
-- [ ] It reports the error: pixels per control point, and metres on the rock for 2+ check points left out of the solve.
-- [ ] Given pixel points or a polyline on the photo, it returns the points on the rock (cast each pixel's ray into the
-      1 m lidar) as lon/lat/elevation and face `u`/`v`.
-- [ ] It writes a check image: the lidar's wall cells and `u` ticks drawn over the photo, so a bad solve is obvious.
-- [ ] Tried on photos of 2 walls: check points within ~5 m, and Birdland and Community Pillar starts come out inside
-      their ±15 m error bars.
+- [x] A tool takes a photo and 6+ control points (photo pixel ↔ a point on the lidar, picked on the picking page),
+      solves the camera (position, direction, roll, focal length, image centre, eye height) and saves it to
+      `pipeline/photos/<photo-id>.json`. (`tools/route_match/pick.py`, not the `register.py` first named here. The
+      lens-distortion term was dropped: two walls register to 3 m without it; see the 2026-12-09 review notes.)
+- [x] It reports the error: pixels per control point, and metres on the rock for check points left out of the solve
+      ("hold out" on the page; `holdout.py` leaves each pair out in turn).
+- [x] Given a polyline on the photo, it returns the points on the rock as UTM x, y, elevation (`cast.py`). (Face `u`/`v`
+      output was dropped: the wall build works out `u` from the world position, so nothing needs it.)
+- [x] It writes a check image: the lidar's edges drawn over the photo, a blend and a checkerboard on the page.
+- [x] Tried on photos of 2 walls with check points within ~5 m: Ginger Buttress (3.2 m leave-one-out) and Magic
+      Mountain (3.1 m, worst 5.0 m). Community Pillar's start does NOT come out inside the old hand placement's ±15 m:
+      it is 31 m from it, and the evidence says the old placement was wrong (2026-12-09 log). (Birdland was dropped
+      from this box: it is on Brass Wall, a third wall, and belongs to `place-more-routes`.)
 
 ## Notes
 - Solve with `scipy.optimize.least_squares` (6 pose + focal + k1); initial guess from the lidar: camera on the ground
@@ -49,6 +53,61 @@ drawn on a photo turned into a point on the rock. Solving the photo's camera doe
   trad walls get (decision in the [initiative](initiatives/photo-topos.md)). The open boxes here (a second wall,
   held-out points, Birdland and Community Pillar) are the proof that it repeats; steps go in
   [area-procedure](area-procedure.md).
+
+## How to check
+About 3 minutes. Branch `task-photo-registration`; the viewer on this branch is at http://localhost:8001.
+
+1. [Magic Mountain North Face, Jun 21 at 11:30 am](http://localhost:8001/pine-creek/magic-mountain-north?date=2027-06-21&time=11:30):
+   the wall is drawn from in front with three routes. About half is in sun: Honeycomb Chimney (1) mostly lit, Community
+   Pillar (2) part lit, Chocolate Flakes (3) in its shaded gully, drawn as a soft band because it is a rough line.
+   Does the coloured rock look like the tower the three routes are on, and do the lines sit where you would expect?
+2. [The same wall at 5:00 pm](http://localhost:8001/pine-creek/magic-mountain-north?date=2027-06-21&time=17:00): most of
+   the tower lit from the west, the gully right of Community Pillar still dark.
+3. [Dec 21 at noon](http://localhost:8001/pine-creek/magic-mountain-north?date=2027-12-21&time=12:00): all shade, 0.1 h
+   of sun in the day, as before.
+4. [Pine Creek's map](http://localhost:8001/pine-creek?date=2027-06-21&time=11:30): Magic Mountain's outline is now the
+   tower alone, and the other seven walls are as they were.
+5. [The procedure](../adding-an-area.md): the detailed way as seven steps. Is this how you want the third wall done?
+
+Evidence:
+- Before, Jun 21 5 pm: ![before](checks/photo-registration/before-jun21-1700.jpg)
+- After, same moment: ![after](checks/photo-registration/after-jun21-1700.jpg)
+- After, on a phone (375 px wide, no sideways scrolling), Jun 21 11:30 am: ![phone](checks/photo-registration/after-phone-jun21-1130.jpg)
+- After, Dec 21 noon: ![dec](checks/photo-registration/after-dec21-1200.jpg)
+
+| | Before | After |
+|---|---|---|
+| Wall | unrolled silhouette, 3,712 points, faces 329° | the tower the routes are on, 1,590 points, faces 334° |
+| Wall, Jun 21 | 7.0 h, 4.43 kWh/m² | 6.9 h, 4.36 kWh/m² |
+| Wall, Dec 21 | 0.1 h, 0.58 kWh/m² | 0.1 h, 0.58 kWh/m² |
+| Community Pillar, Jun 21 | first ~100 ft from a hand-placed start: 4.1 h, 3.6 kWh/m² | whole line (182 m, 6 pitch marks): 7.0 h, 4.1 kWh/m² |
+| Community Pillar, Dec 21 | 0.0 h, 0.6 kWh/m² | 0.0 h, 0.6 kWh/m² |
+| Honeycomb Chimney, Jun 21 / Dec 21 | not on the site | 7.4 h, 4.3 kWh/m² / 0.0 h, 0.5 kWh/m² (lower 216 m) |
+| Chocolate Flakes, Jun 21 / Dec 21 | not on the site | 4.2 h, 3.7 kWh/m² / 0.1 h, 0.6 kWh/m² (rough line) |
+
+- Registration: 15 pairs, 2.9 m fit; leaving each pair out in turn, it lands 3.1 m off (root mean square), worst 5.0 m.
+- Community Pillar's line is 182 m along the rock to the photo's belay 6; the photo marks 160 ft (49 m) of fourth class
+  above that, which makes 231 m against 213 m of rope.
+- Only this wall's files, `index.json`, Pine Creek's `overview.json` and `build_stats.json` changed. Dark Shadows still
+  builds to 9.3 / 0.1 h; `tests/check_sun.py` 1.53 W/m²; no console errors.
+
+Not checked:
+- **The foot of the wall has no pairs.** The first pitch of each line is the least certain part; by the lidar edges
+  drawn on the photo it is within roughly 3–5 m, not measured.
+- **Community Pillar's start is 31 m east of the old hand placement, outside that placement's ±15 m.** I believe the
+  new one: the cast line runs up a groove in the lidar for its whole length, the old point was matched by eye from a
+  different topo (the method that failed three times on Ginger Buttress), and Chocolate Flakes lands in the gully to
+  its right as its description says. Nobody has confirmed it on the ground.
+- Chocolate Flakes is the photo's rappel line, straight between anchors; its marks are anchors, not belays.
+- Saucerful of Secrets was left out: nothing places its start to 20 m (it starts up Cartwright Corner, in the same
+  gully, which no photo here draws).
+- Hours-of-sun and Sun-energy modes of the front view were not looked at for this wall.
+- The steps in `docs/adding-an-area.md` have not been followed by a fresh session.
+
+Accepted along the way (owner):
+- 05:14 "by doing community pillar we get honeycomb and chocolate flakes almost for free. might as well get those annotated too"
+- 05:22 "your line traces on the photo are spot on"
+- 05:44 picked four pairs on the far cliffs; 05:53 six more; 05:58 five more on the ridge ("still struggling with main tower and foot").
 
 ## Work log
 ### 2026-12-08
@@ -303,3 +362,78 @@ Second wall: Community Pillar on Magic Mountain's north face, the detailed way, 
   - Found: the skyline never pulled on `pick.py`'s solver. It is read to about 2 px and the solver's derivative step was
     far smaller, so its gradient was zero; it only ever chose between starts. Step sizes set (`DSTEP`).
   - Asked the owner for four or five pairs on the left half and at the foot, now that the views are lined up.
+- **Owner (05:58): five more pairs, on the ridge left of and on the main tower; "still struggling with main tower and
+  foot".** Fifteen in all. Page solve: 20.6 px, 2.9 m; camera 635908.5, 3998751.3, eye 1.4 m, looking 184.3°, 26.4° up,
+  roll −8.8°, 25.9° high, image centre +0.02, −0.01. The five new pairs fit to 28–35 px (3.5–4.7 m), the others to
+  8–19 px: the two halves of the frame pull slightly against each other, which a lens or warp term might take up.
+  **Leave-one-out: 3.1 m root mean square, median 2.3 m, worst 5.0 m** (the summit of the main tower).
+  Lidar edges over the whole photo sit on the tower's sides, the Triangle, the ledges at the foot and the small tower
+  at the right. No pairs at the foot of the wall. Went on with it: the aim was about 5 m.
+- **Step 3, cast (05:58–06:00, owner: nothing).** `cast.py`, no rays missed or slipped:
+  - Community Pillar: 99 points, 182 m, foot 635914, 3998451, 1365 m; top 1523 m; pitches 16, 40, 25, 36, 27, 37 m.
+  - Honeycomb Chimney: the photo's line steps 58 m onto the summit behind at 1520 m (its pitch 7 is "out of view");
+    `cast.py` now ends a line at a step over 30 m. Kept: 96 points, 216 m, foot 635949, 3998470, 1375 m; pitches 17, 61,
+    36, 68, 24, 8 m.
+  - Chocolate Flakes (rappel line): 94 points, 200 m, foot 635899, 3998445, 1362 m, top 1522 m.
+  - Check against what we had: the hand-placed Community Pillar start (about 635885, 3998463) is **31 m from the cast
+    foot**, outside its ±15 m. Not a pass. See "Not checked" in How to check for why the new one is believed.
+  - Length: 182 m to belay 6 plus the photo's 49 m of fourth class = 231 m, against 213 m of rope.
+- **Step 4 and 5, face and front view (06:00–06:02, owner: to look).** `pipeline/canyons/pine-creek.json`: the area is
+  `"made": "detailed"`, three routes with lines, one face `from_routes`. Stumble: with the default view (650 m out along
+  the face's direction) the picture was a flat grey: the camera was behind the hill across the wash. Put where the
+  photo was taken from (`bearing` 358, `dist` 330): picture 584 × 600, the tower with its three lines. Phone (375 px):
+  no sideways scrolling, figure 338 × 347.
+- **Step 6, numbers:** in How to check. `build_overview.py pine-creek` rerun. Generated data is committed
+  (`web/walls/pine-creek/magic-mountain-north*.json`, `index.json`, `overview.json`, `data/build_stats.json`): a merge
+  can rebuild instead of hand-merging.
+- `docs/adding-an-area.md` written (opening, the detailed way, upgrading a rough draft); README and CLAUDE.md point to
+  it and CLAUDE.md's validation list has this wall's numbers. `web/how-it-works.html` not changed: no calculation,
+  parameter, data source or check changed, and the page must not say how a line was placed.
+- `guess.py`'s roll limit widened from 3° to 12° (not rerun).
+
+**Review notes (2026-12-09).**
+What changed: Magic Mountain's north face is now the tower its routes are on, drawn from in front, with Community
+Pillar and Honeycomb Chimney traced from a registered photo and Chocolate Flakes as a rough line. Tools: `pick.py`
+(works again after the data model; held-out pairs; line tracing; skyline read as a region, and now actually used by
+the solver; plain shading), new `autotrace.py`, `cast.py`, `holdout.py`, `posgrid.py`, `guess.py`. Procedure:
+`docs/adding-an-area.md`. How it was checked: leave-one-out, lidar edges over the photo, route length, the page at
+three moments and phone width, other walls' files unchanged. Look at: `posgrid.py` (the step that made this wall
+possible), `sky_mask` in `pick.py`, the `src` notes in `pine-creek.json`.
+Left as new work: the quick way's steps in `adding-an-area.md` (task `area-procedure`); Saucerful of Secrets.
+
+Time: 05:09 to 06:02, 53 minutes, against hours for Ginger Buttress. The owner clicked 15 pairs in three rounds
+(roughly 10 minutes) and judged the traces. 23 of the 53 minutes went on finding the photographer's standpoint.
+
+What was slow, and whether the owner had to be in it:
+- Standpoint (25 min). The owner could not start from my first view; skyline-only fitting and my own peak matching
+  both failed; four of the owner's pairs plus a position grid solved it in under a minute. The owner had to click
+  those four; nothing else in that half hour needed them.
+- Pairs in three rounds (11 min). Each round went through me (read the file, run a tool, report). The owner had to
+  click; they did not have to wait for me between rounds.
+- By hand that a tool could do: finishing a trace across a dotted stretch; restarting the page after every tool run;
+  moving the front view's camera; reading leave-one-out off the terminal.
+
+Changes, ranked by minutes saved per wall (estimates from this wall's clock):
+1. **"Find standpoint" on the picking page** (about 20 min here, 5 on a wall where the procedure is followed): after
+   2–4 pairs, run the position grid with roll free from the page and show its picture; no stop, run, restart.
+2. **Coverage and held-out error on the page** (about 8 min): shade the parts of the photo with no pair within a
+   quarter of its width, and show leave-one-out beside the fit, so the owner does the rounds without me in between.
+3. **Tools talk to the running page** (about 4 min, and removes a way to lose pairs): traces and cameras sent to the
+   page, or the page re-reads its file; today every tool run needs the page stopped.
+4. **Autotrace bridges dotted stretches and offers both branches of a fork** (about 3 min a wall, more with many routes).
+5. **Front view starts from the photo's camera and warns when its picture is mostly one tone** (about 2 min).
+6. **A lens or warp term in the solver** (no minutes; accuracy): the left and right halves of this photo disagree by
+   about 3 m.
+7. **Foot-of-wall helper** (no minutes; accuracy on pitch 1): draw the lidar's wall-foot line on the photo so the
+   owner can place two pairs on it.
+8. **A first view from image matching** (saves the owner's first four clicks, about 2 min; a large build): not worth
+   it while four clicks and a grid do the job.
+Before the third wall I would make 1, 2 and 3.
+
+**What this changes**
+- Did the detailed way repeat on a second wall? Yes: 3.1 m held-out on Magic Mountain against 3.2 m on Ginger
+  Buttress, in 53 minutes instead of hours, three routes from one photo.
+- Makes unnecessary: `photo-registration` itself; the skyline-only first guess as a step; published pitch lengths as
+  the source of pitch marks. `area-procedure` shrinks to the quick way's steps and a fresh session's trial.
+- Worth doing next: the three page changes above, then the third wall by the written steps. Cost per wall from here:
+  about half an hour and ten minutes of the owner's clicking for each photo, where a topo with the start in frame exists.

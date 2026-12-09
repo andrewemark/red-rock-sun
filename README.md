@@ -4,7 +4,8 @@ Predicts when each part of a climbing wall is in direct sun, for any date and ti
 Shadows from surrounding cliffs and ridges up to ~21 km away are included. A static web viewer shows the
 wall's outline lit and shaded, a day curve, a plan-view shadow map and a year-round sun calendar.
 
-Current state: three canyons in Red Rock, NV, each with its own map: 8 walls in Pine Creek Canyon, the two faces of Ginger
+Current state: three canyons in Red Rock, NV, each with its own map: 8 walls in Pine Creek Canyon (Magic Mountain's north face made
+from its routes and drawn from in front, like Ginger Buttress), the two faces of Ginger
 Buttress in Juniper Canyon (made from their routes and drawn from in front, with route lines placed from registered photos),
 and Funk Rock in Calico Basin (a rough draft, placed the quick way). The data is organised as region → canyon → area → face → route.
 
@@ -61,6 +62,7 @@ across the canyons and rewritten in the browser, keeping the query; `/<canyon>/<
 [docs/README.md](docs/README.md) maps the docs. The feature list is [docs/tasks/](docs/tasks/README.md), one file
 per feature with its own work log; `python3 scripts/tasks.py` shows the board and `python3 scripts/tasks.py next`
 what to pick up. What landed on main, day by day: [docs/implementation-log/](docs/implementation-log/README.md).
+How to add an area, the detailed way for big trad walls and the quick way for the rest: [docs/adding-an-area.md](docs/adding-an-area.md).
 
 ## Layout
 
