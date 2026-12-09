@@ -7,8 +7,8 @@ Two ways, decided by the owner on 2026-12-08 ([initiative](tasks/initiatives/pho
   pitch marks, the face made from those lines, a front view, the owner's check. Published without a label.
   Done on Ginger Buttress (Juniper, 2026-12-08, hours) and Magic Mountain's north face (Pine Creek, 2026-12-09, 53 minutes).
 - **Quick**, for sport crags, single-pitch areas and "I need an answer today": starts by eye, fall lines, published as a
-  rough draft. Done on Funk Rock (Calico Basin, 2026-12-08, about eleven minutes) and Running Man Wall (Calico Hills,
-  2026-12-09, 15 routes). Steps: [The quick way](#the-quick-way) below.
+  rough draft. Done on Funk Rock (Calico Basin, 2026-12-08, about eleven minutes), Running Man Wall (Calico Hills,
+  2026-12-09, 15 routes) and the Great Red Book area (Calico Hills, 2026-12-09, 19 routes, 8 minutes to a built page). Steps: [The quick way](#the-quick-way) below.
 - Unsure which a wall is: ask the owner. Do not give a big trad wall the quick treatment because it is faster.
 
 A wall's area in `pipeline/canyons/<canyon>.json` says how it was made: `"made": "detailed"`, or `"rough": true` for the quick way.
@@ -48,6 +48,10 @@ is from the edge of each terrain square.
   owner's call: ask once, with your pick.
 - **The map point is usually all there is.** Every route of Running Man Wall carried the same approximate point; Funk
   Rock had no point in the database at all, and one came from the area's page on another site.
+- **Look for routes with their own points first.** `routes` says how many distinct points the routes carry. In the
+  Great Red Book area 9 of 36 routes had a point not marked approximate, and they lay in a line along the foot of
+  the slab: that fixed the crag and the wall's direction at once, and the rest were placed between them. Use such a
+  point as the route's start as it is, and one of them as the origin for `starts`.
 
 ### 2. Find the crag from the point (1 to 5 minutes)
 `tools/quick_area.py look <terrain> <lat> <lon> [half_m] --name <area>` writes `data/quick/<area>-plan.png` (steep rock
@@ -99,6 +103,11 @@ changed after a full rebuild; "Validating changes" in `CLAUDE.md`; then finish a
 check", give the sun numbers for today and Jun 21 and say plainly what is a guess.
 
 ### What goes wrong
+- **A slab.** Lidar reads slabs at 45 to 65 degrees, under the 55 the foot-finder wants: `starts --steep 45`. The face
+  selection (steeper than 50) still took the Great Red Book slab in one piece; check the picture for holes.
+- **A rib or boulders in front of the wall.** `starts` stops at the first steep rock it meets, which may be a rib in
+  front with a corridor behind it (the right half of the Great Red Book area). The foot heights it prints give it away:
+  a start 20 m lower than its neighbours is on the wrong rock. Give those routes `@d` to start looking further in.
 - **One approximate point for everything.** Normal. The crag is then found from the lidar (step 2), and the point is
   only an anchor for distances. If the point is 50 m or more from any band that fits, stop and ask.
 - **Many similar bands.** The Calico Hills are rows of parallel cliffs facing the same way. Height, features named in
