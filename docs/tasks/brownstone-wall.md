@@ -10,7 +10,7 @@ created: 2026-12-09
 done: 2026-12-09
 waiting:            # for parked tasks: what the user needs to decide or do
 user: hands-on        # check (runs alone, ends with a staged check) | hands-on (needs the user throughout)
-checked:            # date the user approved the finished work
+checked: 2026-12-09
 ---
 # Brownstone Wall, the detailed way
 
@@ -149,6 +149,15 @@ draw far terrain; fixed); "that render you did on the lidar with some color is s
   - On "a few m": the checks so far found 4.5 m (Hourglass, sideways) and 2.6 m (Armatron, sideways), each corrected
     against a feature the route follows. What is left is my estimate, about 3 m sideways and up the wall; Armatron's
     last two pitches can be further off along the line of sight (they are on set-back rock seen edge-on).
+- Owner: "we did some good work in this session to correct the registraiton. do we have that procedure saved ... my
+  goal is to get better and better at the skill for building these". Saved: `tools/route_match/control.py` (the two
+  checks that found the 4.5 m and 2.6 m errors, with `--turn` to apply them), steps 6 and 7 in the edge-fit section of
+  `docs/adding-an-area.md`, and a skill, `.claude/skills/add-area/SKILL.md`, that points at the procedure and says how
+  to leave it better after each wall. Run on the corrected routes: The Nightcrawler's corner +1.1 m from its line,
+  no sight line past a rim; Armatron 12 of 384 past the rim, the fewest within 36 px.
+- **Owner: "and yes you can publish"** (about 15:10, at 01737cb, before the tool and skill were added; nothing the
+  site serves changed after it). The branch includes the Dark Shadows finding, which the owner closed with "Stop,
+  pick another wall".
 
 **Review notes (2026-12-09).**
 What changed: Brownstone Wall is a new page with three traced routes; four tools (`edgefit.py`, `spread.py`,

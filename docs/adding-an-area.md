@@ -266,10 +266,16 @@ owner's part cut to three pairs:
    29, 16, 27 m cast against 46, 37, 30, 20, 24 published), and the line following the feature its description names.
    A hand-set start from the route database was 27 to 32 m from both Hourglass routes' feet, lower on the apron: such
    points mark where the scramble begins, not where the topo's line does.
-6. **Use a feature the route follows as a control.** The Nightcrawler climbs a corner; across its cast line the lidar
-   showed that corner a steady 4.5 m to the right (depth across the line, sampled along it), and the owner saw the same
-   on the page. The photo's aim was turned to put the line on it. Do this for every route that follows a corner, a
-   chimney or an arete, before showing the owner.
+6. **Check every route against a feature it follows, before showing the owner**: `control.py <photo> <id> "<route>"
+   [--from <belay> --to <belay>]`. For a corner or chimney it reads the rock's depth across the line and says how far
+   from the line the corner's step sits; for an arete it counts the sight lines that pass the rim into the air as the
+   trace is moved sideways. A steady offset is the registration's sideways error at that route: `--turn <px>` turns
+   the photo's aim by it, then `cast.py` and the build again. Brownstone: The Nightcrawler's corner was a steady 4.5 m
+   right of its line, Armatron's arete 2.6 m left; the owner had seen both on the page ("a hair off", "goes out of the
+   area where we do the computation"). A route with no such feature (Time's Up) moves with its photo: say so in `src`.
+7. **Look at the page as the owner will.** Each line should run on coloured rock with rock on both sides, and end in
+   a dot (`"top_belay": true` on a route whose line ends at the last belay the topo marks: without it the page draws
+   no dot there, and the last pitch reads as something else).
 What did not work: fitting edges with the camera's height free (it sinks into the rock or lifts off until fewer edges
 are in view); matching photo patches to the coloured lidar (20 of 213 matched, and inconsistently); my own pairs from
 zoomed crops.
