@@ -18,7 +18,7 @@ skip it if the file is missing). What it is: `/Users/andrewmark/local-projects/r
 - Year maps use a fixed typical year (2027) and are indexed by day-of-year 0..364; Dec 31 of leap years maps to 364.
 - The data is region (Red Rock) → canyon → area → face → route (`pipeline/model.py` explains the files). A canyon is a group of
   areas with a map of its own (Calico Basin is one, though not a canyon) and names its terrain square in `pipeline/region.json`;
-  canyons can share a square (Juniper uses Pine Creek's). An area is what climbers call the place; a face is one stretch of rock,
+  canyons can share a square (Juniper uses Pine Creek's, the Calico Hills use Calico Basin's). An area is what climbers call the place; a face is one stretch of rock,
   the thing that is built and has a page ("wall" on the site). Routes belong to the area. A face's id is its area's id, plus
   `-<face>` when the area has several (`ginger-buttress-east`), unique within its canyon; `<canyon>/<face id>` is its address
   and the path of its data under `web/walls/`.
@@ -50,7 +50,7 @@ skip it if the file is missing). What it is: `/Users/andrewmark/local-projects/r
   face made from those lines, a front view, the user's check. Ginger Buttress is the example. **Quick** for sport
   crags and same-day answers: starts by eye, fall lines, published as a rough draft. Funk Rock is the example.
 - Do not give a big trad wall the quick treatment because it is faster. If unsure which a wall is, ask the user.
-  Steps: docs/adding-an-area.md (the detailed way is written, with Magic Mountain as the second example; the quick way's steps are still to come, task `area-procedure`).
+  Steps: docs/adding-an-area.md (both ways are written: Magic Mountain is the detailed way's second example, Running Man Wall the quick way's; `tools/quick_area.py` is the quick way's helper).
 
 ## Traps
 - Do not name a script `inspect.py` (shadows the stdlib module and breaks numpy/attrs imports).
@@ -77,6 +77,8 @@ skip it if the file is missing). What it is: `/Users/andrewmark/local-projects/r
    `python pipeline/build_walls.py pine-creek/magic-mountain-north` (made from three routes placed from one registered photo, with a front view)
    should print sun_h_jun21 ≈ 6.9 and sun_h_dec21 ≈ 0.1, 1614 cells.
    `python pipeline/build_walls.py calico-basin` (Funk Rock, a rough draft on its own terrain square) should print sun_h_jun21 ≈ 10.7 and sun_h_dec21 ≈ 0.1.
+   `python pipeline/build_walls.py calico-hills` (Running Man Wall, a rough draft on Calico Basin's square, 414 m from its edge, with a front
+   view wider than the usual shape) should print sun_h_jun21 ≈ 8.9 and sun_h_dec21 ≈ 7.1, 1907 cells, facing 218°.
    A restructuring that should not change numbers: every `web/walls/<canyon>/<id>.json` and `.plan.json` must come out byte-identical (`git status` clean after a rebuild).
 3. `python pipeline/overview_map.py` (Pine Creek's terrain square; `overview_map.py calico-basin 400` for another canyon's), then look at
    data/overview.png: each colour must sit on the named face.

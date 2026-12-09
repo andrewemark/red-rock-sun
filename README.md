@@ -4,10 +4,11 @@ Predicts when each part of a climbing wall is in direct sun, for any date and ti
 Shadows from surrounding cliffs and ridges up to ~21 km away are included. A static web viewer shows the
 wall's outline lit and shaded, a day curve, a plan-view shadow map and a year-round sun calendar.
 
-Current state: three canyons in Red Rock, NV, each with its own map: 8 walls in Pine Creek Canyon (Magic Mountain's north face made
+Current state: four groups of walls ("canyons") in Red Rock, NV, each with its own map: 8 walls in Pine Creek Canyon (Magic Mountain's north face made
 from its routes and drawn from in front, like Ginger Buttress), the two faces of Ginger
 Buttress in Juniper Canyon (made from their routes and drawn from in front, with route lines placed from registered photos),
-and Funk Rock in Calico Basin (a rough draft, placed the quick way). The data is organised as region → canyon → area → face → route.
+Funk Rock in Calico Basin and Running Man Wall in the Calico Hills (rough drafts, placed the quick way; the two groups share
+one terrain square). The data is organised as region → canyon → area → face → route.
 
 ## Quick start
 
@@ -15,7 +16,7 @@ and Funk Rock in Calico Basin (a rough draft, placed the quick way). The data is
 pip install -r requirements.txt                       # numpy scipy pandas rasterio pyproj pvlib numba pillow
 # 1. terrain: per terrain square in pipeline/region.json, a 1 m lidar box + 10 m DEM for the distant skyline (~70 MB, ~20 s)
 python pipeline/fetch_dem.py 36.1240 -115.4930 2300 data/pc_local.tif data/pc_far.tif      # Pine Creek and Juniper
-python pipeline/fetch_dem.py 36.1572 -115.4326 1300 data/cb_local.tif data/cb_far.tif      # Calico Basin
+python pipeline/fetch_dem.py 36.1572 -115.4326 1300 data/cb_local.tif data/cb_far.tif      # Calico Basin and Calico Hills
 # 2. build every face in pipeline/canyons/*.json (~1 min), or name a canyon, canyon/face or face:
 #    build_walls.py juniper | build_walls.py pine-creek/brass-wall | build_walls.py brass-wall   (the rest is left as built)
 python pipeline/build_walls.py
@@ -51,7 +52,7 @@ First time on a machine: `nix develop -c npx --yes vercel@68.7.0 login`, then
 ## Addresses
 
 `/` is the front page (every wall under its canyon, a name filter, and a sun dial per wall for the chosen date), `/<canyon>` a canyon's map with
-its own walls (`/pine-creek`, `/juniper`, `/calico-basin`), `/<canyon>/<wall-id>` a wall,
+its own walls (`/pine-creek`, `/juniper`, `/calico-basin`, `/calico-hills`), `/<canyon>/<wall-id>` a wall,
 and `/how-it-works` the method page (`web/vercel.json` rewrites one- and two-word paths to `index.html`; locally `scripts/serve.py` does the same). The query holds the moment and settings, and updates as you use the page:
 `date=YYYY-MM-DD`, `time=HH:MM` (Las Vegas time), `view=hours|energy` (wall
 colouring by hours of sun or by daily sun energy). Example: `/pine-creek/brass-wall?date=2026-12-21&time=10:30`. Addresses from before the canyons (`/<wall-id>`, `#<wall-id>`) are looked up
@@ -86,6 +87,8 @@ pipeline/openbeta_areas.py list walls under an OpenBeta area as stubs for a cany
 pipeline/overview_map.py   review image: the faces of one terrain square on a hillshade (data/overview.png)
 tests/check_sun.py         web/sun.js vs pvlib
 tools/route_match/pick.py  picking page: match a photo to the lidar by clicking pairs, solve its camera -> pipeline/photos/<id>.json
+tools/quick_area.py        the quick way's helper: an area's routes and map point, pictures to find the crag, starts on the cliff foot,
+                           and the picture of the selected rock for the owner's check (docs/adding-an-area.md)
 tools/route_match/         also persp.py/drape.py (lidar renders), fetch_naip*.py (aerial flights), register.py (skyline-only solver, superseded)
 pipeline/photos/           solved cameras, control points and lines cast from photos (no photo data; photos stay in data/photos/)
 web/index.html             viewer (single file; maps at / and /<canyon>, wall pages at /<canyon>/<id>, see "Addresses"; reads walls/index.json,
