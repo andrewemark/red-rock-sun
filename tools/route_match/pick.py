@@ -14,7 +14,8 @@ A first guess is needed: --cam (UTM 11N position, yaw degrees clockwise from nor
 view; cx, cy = image-centre shift as a share of image height, for cropped photos), or an existing <id>.json.
 Check points: tick "hold out" beside a pair and it is left out of the solve; its error is then a measured one.
 Mode "trace a route line": click along a route's line on the photo from the bottom up, name it, Save line. The clicks are
-kept in <id>.json (`traces`); tools/route_match/cast.py puts them on the rock.
+kept in <id>.json (`traces`); tools/route_match/cast.py puts them on the rock. A second line named "<route> belays" holds one
+click per belay (drawn as yellow rings): cast.py turns them into pitch lengths. autotrace.py proposes both from a topo's colours.
 Other tools use this file's functions with `import pick` after setting sys.argv to [prog, photo, id, ...]."""
 import sys, os, io, json, threading, numpy as np
 sys.path.insert(0, "pipeline"); args = sys.argv[1:]; sys.argv = sys.argv[:1]
@@ -270,7 +271,7 @@ function draw(){for(const k of['p','r']){const v=V[k],c=v.c,d=devicePixelRatio||
     if(k=='p'&&$('edges').checked&&imgE.naturalWidth){g.globalAlpha=.85;g.drawImage(imgE,v.x,v.y,imgP.naturalWidth*v.s,imgP.naturalHeight*v.s);g.globalAlpha=1}}
   if(st&&k=='p'){const P=q=>[v.x+q[0]*v.s,v.y+q[1]*v.s];Object.entries(st.outlines).forEach(([nm,o],i)=>{const c=st.fcol[i%st.fcol.length],col=`rgb(${c})`;g.beginPath();o.px.forEach((q,j)=>{const[X,Y]=P(q);j?g.lineTo(X,Y):g.moveTo(X,Y)});g.closePath();g.fillStyle=`rgba(${c},.18)`;g.fill();g.lineWidth=2.5;g.strokeStyle=col;g.stroke();
       const[X,Y]=P(o.px[0]);g.font='bold 13px system-ui';g.lineWidth=3;g.strokeStyle='#000';g.strokeText(nm,X+6,Y-6);g.fillStyle=col;g.fillText(nm,X+6,Y-6)});
-    Object.entries(st.traces).forEach(([nm,t])=>{g.beginPath();t.forEach((q,j)=>{const[X,Y]=P(q);j?g.lineTo(X,Y):g.moveTo(X,Y)});g.lineWidth=2.5;g.strokeStyle='#0ff';g.stroke();for(const q of t){const[X,Y]=P(q);g.fillStyle='#0ff';g.fillRect(X-2,Y-2,4,4)}
+    Object.entries(st.traces).forEach(([nm,t])=>{if(nm.endsWith(' belays')){for(const q of t){const[X,Y]=P(q);g.lineWidth=2;g.strokeStyle='#ff0';g.beginPath();g.arc(X,Y,6,0,7);g.stroke()}return}g.beginPath();t.forEach((q,j)=>{const[X,Y]=P(q);j?g.lineTo(X,Y):g.moveTo(X,Y)});g.lineWidth=2.5;g.strokeStyle='#0ff';g.stroke();for(const q of t){const[X,Y]=P(q);g.fillStyle='#0ff';g.fillRect(X-2,Y-2,4,4)}
       const[X,Y]=P(t[0]);g.font='bold 13px system-ui';g.lineWidth=3;g.strokeStyle='#000';g.strokeText(nm,X+6,Y+14);g.fillStyle='#0ff';g.fillText(nm,X+6,Y+14)});
     if(cur.length){g.beginPath();cur.forEach((q,j)=>{const[X,Y]=P(q);j?g.lineTo(X,Y):g.moveTo(X,Y)});g.lineWidth=2.5;g.strokeStyle='#ff0';g.stroke();for(const q of cur){const[X,Y]=P(q);g.fillStyle='#ff0';g.fillRect(X-3,Y-3,6,6)}}}
   if(!st)continue;const pts=st.pairs.map((q,i)=>k=='p'?[q.px,q.py,i+1]:[st.rpix[i][0],st.rpix[i][1],i+1]);if(pend[k])pts.push([pend[k].x,pend[k].y,'?']);
