@@ -131,4 +131,9 @@ Out of scope: boulders and the short sport crags of Calico (1 m lidar is margina
   canyon with a name filter and sun bars. The second Done-when box is true except for "verified areas", which the
   rough-draft decision above replaced, so it is left unticked for the owner to reword. Next in the Plan:
   red-rock-index (the index rows already carry canyon, area and face ids, and a daily sun total).
-
+### 2026-12-09
+- Merged [running-man-wall](../running-man-wall.md) (`cdb1838`): Running Man Wall as a rough draft in a fourth group,
+  Calico Hills, on Calico Basin's terrain square (15 of 24 routes, faces 218°, 7.1 h on Dec 21, 8.9 h on Jun 21). A
+  sample of the quick way on a hard case, approved by the owner ("Yes, publish it"); 9 minutes to a built page. The
+  quick way is now written in [docs/adding-an-area.md](../../adding-an-area.md) with a helper, `tools/quick_area.py`.
+  A batch of five more Calico Hills areas is the owner's to start; none has been checked against the terrain square.

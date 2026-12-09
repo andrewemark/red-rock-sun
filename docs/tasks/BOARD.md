@@ -5,7 +5,7 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-09). Don'
 ## Initiatives
 - [one-area-well](initiatives/one-area-well.md) One area done well: Ginger Buttress as a topo with live sun — 3/3 done
 - [photo-topos](initiatives/photo-topos.md) Walls and routes placed from photos — 2/13 done, 4 ready, 4 blocked, 3 waiting on the user; next: world-anchored-routes
-- [red-rock-wide](initiatives/red-rock-wide.md) All of Red Rock: canyons, verified walls, and finding a wall or route by its sun — 3/17 done, 7 ready, 6 blocked, 1 waiting on the user; next: red-rock-index
+- [red-rock-wide](initiatives/red-rock-wide.md) All of Red Rock: canyons, verified walls, and finding a wall or route by its sun — 4/18 done, 7 ready, 6 blocked, 1 waiting on the user; next: red-rock-index
 
 ## In progress
 - [true-rock-steepness](true-rock-steepness.md) Get rock steepness right (lidar makes cliffs look too gentle) — branch task/true-rock-steepness, 5 commits ahead of main, 1/5 done-when ticked, last log 2026-12-08
@@ -55,6 +55,7 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-09). Don'
 
 ## Done
 - [photo-registration](photo-registration.md) (hands-on) Register a photo of a wall to the lidar, so anything drawn on it lands on the rock [photo-topos](initiatives/photo-topos.md) (2026-12-09)
+- [running-man-wall](running-man-wall.md) Running Man Wall, the quick way: a sample area before a batch [red-rock-wide](initiatives/red-rock-wide.md) (2026-12-09)
 - [canyon-data-model](canyon-data-model.md) (hands-on) Canyons, areas, faces and routes in the pipeline, the data and the addresses [red-rock-wide](initiatives/red-rock-wide.md) (2026-12-08)
 - [funk-wall](funk-wall.md) (hands-on) Funk Wall, the quick way: sun or shade this afternoon, timed (2026-12-08)
 - [ginger-buttress-mock](ginger-buttress-mock.md) (explore) Static mock of the Ginger Buttress page: the wall from the front with sun and route lines [one-area-well](initiatives/one-area-well.md) (2026-12-08)
