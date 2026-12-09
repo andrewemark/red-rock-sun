@@ -8,7 +8,7 @@
  "p": [
   635935.0,
   3997433.0,
-  294.6665760237584,
+  295.1235839420737,
   -10.572109133581927,
   2.40024816716704,
   16.713432441246173,
@@ -20,7 +20,8 @@
   "note": "camera derived from brownstone-003's: same standpoint, this photo found inside that one by matching patches",
   "matches": 61,
   "median_px_in_003": 5.030999061464192,
-  "p90_px_in_003": 11.793035472385261
+  "p90_px_in_003": 11.793035472385261,
+  "corner": "aim turned 0.46 degrees right (70 px, 4.5 m on the rock): between belays 1 and 4 The Nightcrawler's traced line ran a steady 4.5 m left of the 7 m deep corner the lidar shows (quartiles 60 to 80 px over 74 samples); the owner saw the same on the page. Time's Up moves with it."
  },
  "pairs": [],
  "outlines": {},

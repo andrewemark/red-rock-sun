@@ -266,6 +266,10 @@ owner's part cut to three pairs:
    29, 16, 27 m cast against 46, 37, 30, 20, 24 published), and the line following the feature its description names.
    A hand-set start from the route database was 27 to 32 m from both Hourglass routes' feet, lower on the apron: such
    points mark where the scramble begins, not where the topo's line does.
+6. **Use a feature the route follows as a control.** The Nightcrawler climbs a corner; across its cast line the lidar
+   showed that corner a steady 4.5 m to the right (depth across the line, sampled along it), and the owner saw the same
+   on the page. The photo's aim was turned to put the line on it. Do this for every route that follows a corner, a
+   chimney or an arete, before showing the owner.
 What did not work: fitting edges with the camera's height free (it sinks into the rock or lifts off until fewer edges
 are in view); matching photo patches to the coloured lidar (20 of 213 matched, and inconsistently); my own pairs from
 zoomed crops.

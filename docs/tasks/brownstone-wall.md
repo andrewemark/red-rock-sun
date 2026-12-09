@@ -49,16 +49,18 @@ Hourglass close-up).
    the Hourglass, with 2 running up the edge of the big shaded chimney on its right; route 3 (Armatron) up the right
    side of the wall to the crest. Is each line where her topo draws it?
 2. Same page, the belay dots: Armatron has six, The Nightcrawler five (the fifth is her optional extra pitch), Time's
-   Up six. Do they sit at the ledges she marks?
+   Up six; the last dot of each is the end of its line, the top of the last pitch she marks. Nothing is drawn above
+   it (her scramble from Armatron's pitch 6 to the top is not on the page). Do they sit at the ledges she marks?
 3. [10 am the same day](http://localhost:8002/juniper/brownstone-wall?date=2027-10-15&time=10:00): nearly all in sun
    (96 % with only Armatron in; the wall faces south-east). Does a morning-sun wall match what you know of it?
 4. [Juniper's map](http://localhost:8002/juniper): a third wall, up-canyon and left of Ginger Buttress.
 
 Evidence:
-- The wall: 4,512 points, 311 x 218 m, faces 131 degrees. Jun 21 8.8 h and 6.1 kWh/m2; Dec 21 4.2 h and 3.4 kWh/m2.
-  Oct 15, whole lines: Time's Up 7.0 h, The Nightcrawler 6.6 h, Armatron 7.8 h.
-- Pitch lengths, cast against published: The Nightcrawler 45, 34, 29, 16, 27 m against 46, 37, 30, 20, 24. Time's Up
-  30, 26, 19, 26, 20, 13 against 34, 21, 18, 27, 27, 15. Armatron 227 m in all against 207 (no published pitches).
+- The wall: 4,413 points, faces 130 degrees. Jun 21 8.8 h and 6.1 kWh/m2; Dec 21 4.3 h and 3.4 kWh/m2.
+  Oct 15, whole lines: Time's Up 6.9 h, The Nightcrawler 6.2 h, Armatron 7.8 h.
+- Pitch lengths, cast against published: The Nightcrawler 44, 37, 37, 16, 27 m against 46, 37, 30, 20, 24 (45, 34, 29,
+  16, 27 before the line was moved into the corner: on the corner's side wall the cast line wanders in depth).
+  Time's Up 30, 27, 17, 26, 21, 13 against 34, 21, 18, 27, 27, 15. Armatron 227 m in all against 207 (no published pitches).
 - Camera: found without clicked pairs in the fit. The far skyline sits within 3 px; the lidar's slot rims, wall top
   and right edge sit on the photo's (pictures shown in the conversation; they contain the photo, so not in git).
   Six equally good cameras move Armatron's line by 2.3 to 6.0 m on average, about 5 m at most on its first four pitches.
@@ -117,6 +119,22 @@ draw far terrain; fixed); "that render you did on the lidar with some color is s
 - README (current state), CLAUDE.md (validation numbers), `docs/adding-an-area.md` (edge-fit way, timings).
   `web/how-it-works.html` not changed: it says routes are placed from photos and descriptions and names no method.
 - Merged `task/dark-shadows-routes` into this branch (both edit the same lines of the procedure).
+
+- **Owner on the staged check (about 14:50):** "it kinda seems like the armatron line goes too high. stephs topo marks
+  the top of p6 and then a scramble to the top from there ... the hourglass nightcrawler route looks a hair off bc it
+  climbs in a corner for a decent stretch." Then: "i could be wrong on nightcrawler! but def check armatron".
+  - Armatron: the line does end at her belay 6 (1839 m; the owner's own pair on that spot gave 1834 m). The page drew
+    dots at belays 1 to 5 only: the build leaves out the mark at the end of the last pitch, so pitch 6 read as a
+    scramble above "the last belay". New route flag `top_belay` in the canyon file: `build_walls.py` then marks the
+    line's end too. Set on the three Brownstone routes; other walls' files are unchanged (Ginger Buttress rebuilt:
+    no diff). Whether every traced route should get it is the owner's call.
+  - The Nightcrawler: the owner was right. Across the traced line the lidar shows a 7 m deep corner a steady 70 px
+    (4.5 m) to its right, from belay 1 to belay 4 (74 samples, quartiles 60 to 80 px). The Hourglass photo's aim was
+    turned 0.46 degrees so the line lies on it; Time's Up moves 4.5 m with it. Recast and rebuilt: 4,413 points;
+    The Nightcrawler's Oct 15 sun 6.2 h (was 6.6: it is now in the corner's shade). This is a control feature used
+    after the fit: it says the registration was about 4.5 m off sideways at the Hourglass, inside the 2 to 6 m spread
+    but all of it in one direction. Armatron, 250 m to the right on the other photo, has no such feature to check
+    against and may carry a similar offset.
 
 **Review notes (2026-12-09).**
 What changed: Brownstone Wall is a new page with three traced routes; four tools (`edgefit.py`, `spread.py`,

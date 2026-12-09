@@ -274,6 +274,7 @@ def front_view(w, sel, R, C, X, Y, Zc):
         for j, (u_, v_) in enumerate(qi):
             if 0 <= u_ < VW and 0 <= v_ < VH and ok[v_, u_]: vis[j] = dist[j] <= hit[v_, u_, 2] + 8.0
         seg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(L, axis=0), axis=1))]; tk = [q[np.searchsorted(seg, c)].round(1).tolist() for c in np.cumsum(r.get("pitches", []))[:-1] if c < seg[-1]]
+        if r.get("top_belay") and r.get("pitches"): tk.append(q[-1].round(1).tolist())   # the line ends at the last belay the topo marks: mark it too
         wd = r.get("width", 6 if r.get("fit", "approx") == "traced" else 12)
         dmin = np.full(len(P3), 1e9)
         for a0 in range(0, len(L), 64): dmin = np.minimum(dmin, np.linalg.norm(P3[:, None, :] - L[None, a0:a0 + 64, :], axis=2).min(1))
