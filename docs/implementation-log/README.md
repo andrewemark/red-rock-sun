@@ -5,6 +5,7 @@ One file per day, newest first. How to keep it: [.claude/skills/implementation-l
 - [2026-12-09](2026-12-09.md): Magic Mountain's north face the detailed way (Community Pillar, Honeycomb Chimney,
   Chocolate Flakes from one registered photo); picking tools; docs/adding-an-area.md.
   Running Man Wall the quick way as a rough draft in a new Calico Hills group; the quick way written down.
+  The Great Red Book area the quick way, with Great Red Book's line beside its corner.
 - [2026-12-08](2026-12-08.md): clear-sky sun strength on the rock (W/m²), daily energy per route, "Sun energy"
   view, readable day chart; /how-it-works method page; deployed and committed. Task board and photo-topos
   initiative; Red Rock Beta exploration merged (findings, no site changes). Funk Rock (Calico Basin) made the quick way

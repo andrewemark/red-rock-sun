@@ -137,3 +137,8 @@ Out of scope: boulders and the short sport crags of Calico (1 m lidar is margina
   sample of the quick way on a hard case, approved by the owner ("Yes, publish it"); 9 minutes to a built page. The
   quick way is now written in [docs/adding-an-area.md](../../adding-an-area.md) with a helper, `tools/quick_area.py`.
   A batch of five more Calico Hills areas is the owner's to start; none has been checked against the terrain square.
+- Merged [great-red-book](../great-red-book.md) (`bd59ab2`): the Great Red Book area as a rough draft in the Calico
+  Hills, the first area made by following the written quick way (19 of 36 routes, faces 237°, 6.7 h on Dec 21, 9.0 h
+  on Jun 21; about 4 minutes to a built page). Great Red Book's own line was then drawn beside its corner from the
+  lidar at the owner's request. The owner: route lines are "pretty off", the area's sun information "great and
+  useful". Cannibal Crag is skipped on the owner's word (very overhanging).
