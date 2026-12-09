@@ -91,3 +91,14 @@ Out of scope: per-pitch sun numbers (a follow-up once lines have pitch breaks), 
   route start and one wall per area. Breadth before depth (proposed by Claude, accepted by the user as the plan):
   place-more-routes, the 15 Pine Creek routes with topo lines, comes after that. Photo topos now have a source:
   [topo-photos-from-trip-reports](../topo-photos-from-trip-reports.md).
+### 2026-12-09
+- Merged [photo-registration](../photo-registration.md) (`30415d2`), approved by the owner on the review page. The
+  detailed way repeated on a second wall: Magic Mountain's north face, 15 pairs, 3.1 m held out (Ginger Buttress
+  3.2 m), 53 minutes against hours, three routes from one photo (Community Pillar and Honeycomb Chimney traced,
+  Chocolate Flakes rough). New tools: `autotrace.py`, `cast.py`, `holdout.py`, `posgrid.py`. Community Pillar's start
+  is 31 m from the earlier hand placement, which is replaced; Birdland was not done (it is on Brass Wall).
+- [area-procedure](../area-procedure.md): the detailed half of `docs/adding-an-area.md` is written from that wall;
+  the quick way's steps and a fresh session's trial are still open.
+- Plan: item 1 above is met. Before the third wall, three changes to the picking page are worth making (a "find
+  standpoint" button, coverage and held-out error on the page, tools that talk to the running page): ranked list in
+  photo-registration's review notes. No task files made for them yet.

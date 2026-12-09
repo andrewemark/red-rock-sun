@@ -1,17 +1,16 @@
 # Board
 
-Generated on main by `python3 scripts/tasks.py board --write` (2026-12-08). Don't edit by hand: edit the task files. How this works: [README.md](README.md).
+Generated on main by `python3 scripts/tasks.py board --write` (2026-12-09). Don't edit by hand: edit the task files. How this works: [README.md](README.md).
 
 ## Initiatives
 - [one-area-well](initiatives/one-area-well.md) One area done well: Ginger Buttress as a topo with live sun — 3/3 done
-- [photo-topos](initiatives/photo-topos.md) Walls and routes placed from photos — 1/13 done, 4 ready, 5 blocked, 3 waiting on the user; next: photo-registration
-- [red-rock-wide](initiatives/red-rock-wide.md) All of Red Rock: canyons, verified walls, and finding a wall or route by its sun — 3/17 done, 6 ready, 7 blocked, 1 waiting on the user; next: red-rock-index
+- [photo-topos](initiatives/photo-topos.md) Walls and routes placed from photos — 2/13 done, 4 ready, 4 blocked, 3 waiting on the user; next: world-anchored-routes
+- [red-rock-wide](initiatives/red-rock-wide.md) All of Red Rock: canyons, verified walls, and finding a wall or route by its sun — 3/17 done, 7 ready, 6 blocked, 1 waiting on the user; next: red-rock-index
 
 ## In progress
-- [true-rock-steepness](true-rock-steepness.md) Get rock steepness right (lidar makes cliffs look too gentle) — branch task/true-rock-steepness, 4 commits ahead of main, 0/5 done-when ticked, last log 2026-12-08
+- [true-rock-steepness](true-rock-steepness.md) Get rock steepness right (lidar makes cliffs look too gentle) — branch task/true-rock-steepness, 5 commits ahead of main, 1/5 done-when ticked, last log 2026-12-08
 
 ## Ready
-- P1 [photo-registration](photo-registration.md) Register a photo of a wall to the lidar, so anything drawn on it lands on the rock [photo-topos](initiatives/photo-topos.md)
 - P1 [red-rock-index](red-rock-index.md) One compact index of every wall and route, for sorting and filtering across canyons [red-rock-wide](initiatives/red-rock-wide.md)
 - P1 [world-anchored-routes](world-anchored-routes.md) Store route positions on the ground, not as distance from the wall anchor [photo-topos](initiatives/photo-topos.md)
 - P2 [area-check-tool](area-check-tool.md) One command that draws an area's maps and measures its sources [red-rock-wide](initiatives/red-rock-wide.md)
@@ -19,7 +18,9 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-08). Don'
 - P2 [energy-on-canyon-map](energy-on-canyon-map.md) Show sun strength and daily energy on the canyon map
 - P2 [face-outline-control](face-outline-control.md) Let an area hold several faces, each with a set facing direction and outline [red-rock-wide](initiatives/red-rock-wide.md)
 - P2 [inline-sun-check](inline-sun-check.md) Test the inline sun code in index.html, not just sun.js
+- P2 [juniper-photo-verify](juniper-photo-verify.md) Settle the two Juniper starts that matching by eye could not [red-rock-wide](initiatives/red-rock-wide.md)
 - P2 [lit-terrain-reflection](lit-terrain-reflection.md) Reflected light only from terrain in view that is lit
+- P2 [photo-trace-tool](photo-trace-tool.md) Local tool to match a photo to the lidar and draw outlines and topo lines on it [photo-topos](initiatives/photo-topos.md)
 - P3 [clouds-forecast](clouds-forecast.md) Use the weather forecast for sun strength
 - P3 [energy-year-calendar](energy-year-calendar.md) Year calendar can show energy, not just share lit
 - P3 [offline-pwa](offline-pwa.md) Use the site offline at the crag
@@ -33,9 +34,7 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-08). Don'
 
 ## Blocked
 - [wall-sort-filter](wall-sort-filter.md) Sort and filter walls to find ones that fit the day (sun pattern, aspect, hours, approach) [red-rock-wide](initiatives/red-rock-wide.md) — needs wall-sun-pattern-icons, red-rock-index
-- [juniper-photo-verify](juniper-photo-verify.md) Settle the two Juniper starts that matching by eye could not [red-rock-wide](initiatives/red-rock-wide.md) — needs topo-photos-from-trip-reports, photo-registration
 - [juniper-publish](juniper-publish.md) Publish Juniper Canyon's verified walls [red-rock-wide](initiatives/red-rock-wide.md) — needs juniper-trial, canyon-data-model, verification-standard, face-outline-control
-- [photo-trace-tool](photo-trace-tool.md) Local tool to match a photo to the lidar and draw outlines and topo lines on it [photo-topos](initiatives/photo-topos.md) — needs photo-registration
 - [pine-creek-to-standard](pine-creek-to-standard.md) Bring Pine Creek's walls and routes up to the evidence standard [red-rock-wide](initiatives/red-rock-wide.md) — needs verification-standard, world-anchored-routes
 - [place-more-routes](place-more-routes.md) Place the popular routes as topo lines [photo-topos](initiatives/photo-topos.md) — needs route-topo-lines, photo-registration, redrockbeta-explore
 - [red-rock-landing](red-rock-landing.md) Landing page for all of Red Rock, with a page per canyon [red-rock-wide](initiatives/red-rock-wide.md) — needs red-rock-index
@@ -55,6 +54,7 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-08). Don'
 - [topo-photo-permission](topo-photo-permission.md) Ask the trip-report site's author before showing anything traced from their topos [photo-topos](initiatives/photo-topos.md) — User to say whether the permission also covers showing the photos themselves, and how the author wants to be credited (lines traced from the topos are cleared, 2026-12-08).
 
 ## Done
+- [photo-registration](photo-registration.md) (hands-on) Register a photo of a wall to the lidar, so anything drawn on it lands on the rock [photo-topos](initiatives/photo-topos.md) (2026-12-09)
 - [canyon-data-model](canyon-data-model.md) (hands-on) Canyons, areas, faces and routes in the pipeline, the data and the addresses [red-rock-wide](initiatives/red-rock-wide.md) (2026-12-08)
 - [funk-wall](funk-wall.md) (hands-on) Funk Wall, the quick way: sun or shade this afternoon, timed (2026-12-08)
 - [ginger-buttress-mock](ginger-buttress-mock.md) (explore) Static mock of the Ginger Buttress page: the wall from the front with sun and route lines [one-area-well](initiatives/one-area-well.md) (2026-12-08)
