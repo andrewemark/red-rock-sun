@@ -10,7 +10,7 @@ created: 2026-12-09
 done: 2026-12-09
 waiting:            # for parked tasks: what the user needs to decide or do
 user: check         # check (runs alone, ends with a staged check) | hands-on (needs the user throughout)
-checked:            # date the user approved the finished work
+checked: 2026-12-09
 ---
 # Mark the detailed walls in the wall lists
 
@@ -101,3 +101,4 @@ Dark Shadows is not detailed: its detailed-way task stopped without lines.
 - Which walls have the full treatment, visible in the lists? 4 of 14 now say "Detailed", 3 say "Rough draft".
 - Makes unnecessary: nothing.
 - Worth doing next: `rough-draft-routes` can lean on the three states; Cloud Tower gets the mark from its data.
+- 2026-12-09: the owner approved in the conversation ("Yes, merge it"); merged and deployed from main.
