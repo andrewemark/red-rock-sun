@@ -6,7 +6,7 @@ wall's outline lit and shaded, a day curve, a plan-view shadow map and a year-ro
 
 Current state: four groups of walls ("canyons") in Red Rock, NV, each with its own map: 8 walls in Pine Creek Canyon (Magic Mountain's north face made
 from its routes and drawn from in front, like Ginger Buttress), the two faces of Ginger
-Buttress in Juniper Canyon (made from their routes and drawn from in front, with route lines placed from registered photos),
+Buttress and Brownstone Wall in Juniper Canyon (made from their routes and drawn from in front, with route lines placed from registered photos),
 Funk Rock in Calico Basin, and Running Man Wall and the Great Red Book area in the Calico Hills (rough drafts, placed the quick way; the two groups share
 one terrain square). The data is organised as region → canyon → area → face → route.
 

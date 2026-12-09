@@ -12,6 +12,16 @@
    "faces": [
     {"id": "east", "name": "East Face", "from_routes": {"margin": 20, "near": 9}, "view": {"aerial": "juniper_2024", "dist": 650}, "src": "Face made from its routes: steep rock within 20 m of their lines, in plan", "routes": ["Unimpeachable Groping", "Power Failure", "The Life Aquatic"]},
     {"id": "northeast", "name": "North-east Face", "from_routes": {"margin": 20, "near": 9}, "view": {"aerial": "juniper_2024", "dist": 650, "bearing": 45}, "src": "Face made from its routes: steep rock within 20 m of their lines, in plan", "routes": ["Ginger Cracks", "Blade Runner"]}
+   ]},
+  {"id": "brownstone-wall", "name": "Brownstone Wall", "made": "detailed",
+   "unplaced": "Not placed: the wall's other routes (about 28, among them Black Dagger, Sweet Thin, Requiem for a Tadpole, High Anxiety, Pro Choice and Birthday Cake) have no line on a photo that is registered yet.",
+   "routes": [
+    {"n": "Time's Up", "g": "5.12a", "fit": "traced", "pitches": [30, 26, 19, 26, 20, 13], "line": "pipeline/photos/brownstone-004-lines.json#Time's Up", "src": "Line traced by hand from a telephoto photo topo of the Hourglass, taken from the same standpoint as the whole-wall photo and placed inside it by matching 61 patches (5 px). Pitch lengths against the published 34, 21, 18, 27, 27, 15 m. Red Rock Beta's hand-set start is 32 m from the line's foot, lower on the apron."},
+    {"n": "The Nightcrawler", "g": "5.10+", "fit": "traced", "pitches": [45, 34, 29, 16, 27], "line": "pipeline/photos/brownstone-004-lines.json#The Nightcrawler", "src": "As Time's Up, same photo. Pitch lengths against the published 46, 37, 30, 20, 24 m. Red Rock Beta's hand-set start is 27 m from the line's foot, lower on the apron. The fifth pitch is the photo's optional extra pitch."},
+    {"n": "Armatron", "g": "5.9", "fit": "traced", "pitches": [30, 41, 41, 32, 46, 37], "line": "pipeline/photos/brownstone-003-lines.json#Armatron", "src": "Line traced on a photo topo taken from high on Cloud Tower, registered to the lidar by fitting the lidar's rock edges, the far skyline and the bushes at the wall's foot (no hand-picked pairs in the fit); equally good cameras move the line 2 to 5 m. 227 m along the rock against 207 m published. Top two pitches lie on low-angle rock seen edge-on: their position along the line of sight is less sure."}
+   ],
+   "faces": [
+    {"from_routes": {"margin": 20, "near": 9}, "view": {"aerial": "juniper_2024", "dist": 565, "bearing": 140}, "src": "Face made from its routes: steep rock within 20 m of their lines, in plan. View from where the photo topos were taken."}
    ]}
  ]
 }
