@@ -108,6 +108,10 @@ check", give the sun numbers for today and Jun 21 and say plainly what is a gues
 - **A rib or boulders in front of the wall.** `starts` stops at the first steep rock it meets, which may be a rib in
   front with a corridor behind it (the right half of the Great Red Book area). The foot heights it prints give it away:
   a start 20 m lower than its neighbours is on the wrong rock. Give those routes `@d` to start looking further in.
+- **A route beside a corner or an arete.** A fall line wanders off the feature, and the feature's shade is the point.
+  Where the lidar shows the corner (a line of steep rock facing across the wall), draw that one route's line beside
+  it and give the route a `line` (Great Red Book: `pipeline/photos/great-red-book-corner-lines.json`, 3 m left of the
+  crease, `width` 3.5). The other routes stay fall lines.
 - **One approximate point for everything.** Normal. The crag is then found from the lidar (step 2), and the point is
   only an anchor for distances. If the point is 50 m or more from any band that fits, stop and ask.
 - **Many similar bands.** The Calico Hills are rows of parallel cliffs facing the same way. Height, features named in

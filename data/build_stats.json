@@ -219,18 +219,18 @@
   "canyon": "calico-hills",
   "id": "great-red-book",
   "name": "The Great Red Book Area",
-  "cells": 1691,
+  "cells": 1669,
   "face_m": "191x100",
   "aspect": 237,
-  "t_select": 0.0,
+  "t_select": 0.1,
   "t_horizon": 0.6,
   "t_year": 0.9,
   "mb": 3.4,
   "mb_gz": 0.42,
   "sun_h_jun21": 9.0,
-  "sun_h_dec21": 6.8,
+  "sun_h_dec21": 6.7,
   "svf": 0.68,
-  "kwh_jun21": 6.5,
-  "kwh_dec21": 4.32
+  "kwh_jun21": 6.48,
+  "kwh_dec21": 4.33
  }
 ]

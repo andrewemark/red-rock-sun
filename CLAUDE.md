@@ -79,7 +79,7 @@ skip it if the file is missing). What it is: `/Users/andrewmark/local-projects/r
    `python pipeline/build_walls.py calico-basin` (Funk Rock, a rough draft on its own terrain square) should print sun_h_jun21 ≈ 10.7 and sun_h_dec21 ≈ 0.1.
    `python pipeline/build_walls.py calico-hills` (Running Man Wall, a rough draft on Calico Basin's square, 414 m from its edge, with a front
    view wider than the usual shape) should print sun_h_jun21 ≈ 8.9 and sun_h_dec21 ≈ 7.1, 1907 cells, facing 218°; and for the
-   Great Red Book area (a slab, rough draft) 9.0 and 6.8, 1691 cells, facing 237°.
+   Great Red Book area (a slab, rough draft; Great Red Book's own line follows its corner) 9.0 and 6.7, 1669 cells, facing 237°.
    A restructuring that should not change numbers: every `web/walls/<canyon>/<id>.json` and `.plan.json` must come out byte-identical (`git status` clean after a rebuild).
 3. `python pipeline/overview_map.py` (Pine Creek's terrain square; `overview_map.py calico-basin 400` for another canyon's), then look at
    data/overview.png: each colour must sit on the named face.
