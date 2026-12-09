@@ -29,14 +29,14 @@ it or quietly do the quick version. The user wants big, popular trad walls done 
 - [ ] The quick way as numbered steps with the commands, taken from [funk-wall](funk-wall.md): find the area and
       its routes, check the terrain covers it, place starts, build the face from its routes, show the user the
       selected rock, publish as a rough draft. With the time each step took.
-- [ ] The detailed way as numbered steps with the commands, taken from [photo-registration](photo-registration.md)
+- [x] The detailed way as numbered steps with the commands, taken from [photo-registration](photo-registration.md)
       and [wall-front-view](wall-front-view.md): choose photos (and whether we may show them or lines from
       them), register each with `tools/route_match/pick.py` (how many pairs, where to put them, what error is
       good enough, what the user does and what Claude does), cast the lines, pitch marks from lengths, the face
       from the lines, the front view's camera and framing, the user's check, publish without the rough-draft
       label. With the time each step took on Ginger Buttress and where it should now be faster.
-- [ ] What makes a quick area into a detailed one later, so a rough draft can be upgraded without starting again.
-- [ ] A wall's configuration records which way it was made, so the board and the site can tell them apart.
+- [x] What makes a quick area into a detailed one later, so a rough draft can be upgraded without starting again.
+- [x] A wall's configuration records which way it was made, so the board and the site can tell them apart.
 - [ ] Tried by someone who was not there: a fresh session follows the detailed steps on one more wall (this can be
       the second wall that [photo-registration](photo-registration.md) still needs) and the steps are corrected
       where it stumbled.
@@ -53,3 +53,12 @@ it or quietly do the quick version. The user wants big, popular trad walls done 
 Filled in when the work is finished: see the worklist skill, "Finish".
 
 ## Work log
+### 2026-12-09
+- From the `photo-registration` session (branch `task-photo-registration`, with the coordinator's leave to edit this
+  file): `docs/adding-an-area.md` now exists with the opening (which way to use), the detailed way as seven steps with
+  commands, who does what, pair counts, the error that is good enough and times on both walls, and how a rough draft
+  is upgraded. README and `CLAUDE.md` point to it. A wall records how it was made: `"made": "detailed"` on the area
+  (Magic Mountain; Ginger Buttress was not edited), `"rough": true` for the quick way; nothing on the board or site
+  reads `made` yet.
+- Left open: the first box (the file exists and is pointed to, but its quick half is a pointer, not steps), the quick
+  way's steps, and the trial by a fresh session. Magic Mountain was not that trial: the steps were written from it.

@@ -31,12 +31,14 @@
    "faces": [
     {"lat": 36.12301, "lon": -115.49265, "src": "OpenBeta area point"}
    ]},
-  {"id": "magic-mountain-north", "name": "Magic Mountain North Face", "unplaced": "Most routes here are not placed yet, including Saucerful of Secrets and the other Magic Triangle Area routes.",
+  {"id": "magic-mountain-north", "name": "Magic Mountain North Face", "made": "detailed", "unplaced": "Saucerful of Secrets, Cartwright Corner and the Magic Triangle routes are not placed yet. Honeycomb Chimney's last pitches are out of sight from in front and are not drawn.",
    "routes": [
-    {"n": "Community Pillar", "g": "5.9", "u": -20, "src": "Matched theCrag's photo topo of the Magic Triangle Area to a lidar render draped with USGS aerial imagery: base of the left side of the tall varnished pillar, left of the chimney beside the Magic Triangle, so expect ±50 ft. 7 pitches, 800 ft (theCrag)."}
+    {"n": "Honeycomb Chimney", "g": "5.9", "fit": "traced", "pitches": [17, 61, 36, 68, 24, 8], "line": "pipeline/photos/magic-mountain-003-lines.json#Honeycomb Chimney", "src": "Line placed from a registered photo topo (magic-mountain-003, 15 pairs, 3 m on the rock), to the photo's belay 7; pitch lengths measured along the rock between the photo's belays. The corner pitch and the optional summit pitch are out of the photo's view."},
+    {"n": "Community Pillar", "g": "5.9", "fit": "traced", "pitches": [16, 40, 25, 36, 27, 42, 20], "line": "pipeline/photos/magic-mountain-003-lines.json#Community Pillar", "src": "Line placed from a registered photo topo (magic-mountain-003, 15 pairs, 3 m on the rock), by the right-hand wide crack between the photo's belays 3 and 4, past its belay 6 and up the dotted fourth-class finish to the crest of the pillar (the walk to the unroping spot beyond is out of sight); pitch lengths measured along the rock between the photo's belays (the photo's author counts 6 pitches, Red Rock Beta 8). The start is 31 m east of the earlier hand placement (u = -20 from the area point, matched by eye to theCrag's topo), which is replaced."},
+    {"n": "Chocolate Flakes", "g": "5.10+", "fit": "approx", "pitches": [43, 27, 25, 45, 61], "line": "pipeline/photos/magic-mountain-003-lines.json#Chocolate Flakes", "src": "Rough: the photo topo draws only the rappel line (straight between anchors), and Red Rock Beta says the descent rappels the route. Marks are the rappel anchors, not the belays."}
    ],
    "faces": [
-    {"lat": 36.12126, "lon": -115.49023, "src": "OpenBeta area point"}
+    {"from_routes": {"margin": 20, "near": 9}, "view": {"aerial": "magic-mountain-north", "dist": 330, "bearing": 358}, "src": "Face made from its routes: steep rock within 20 m of their lines, in plan. View from where the photo topo was taken (650 m out the camera is behind the hill across the wash). Before 2026-12-09: an anchor at OpenBeta's area point (36.12126, -115.49023), unrolled."}
    ]},
   {"id": "straight-shooter", "name": "Straight Shooter Wall",
    "faces": [

@@ -53,6 +53,19 @@
         "637534,3997708,255,16.5,0,18"
       ],
       "port": 8012
+    },
+    {
+      "name": "pick-mm",
+      "runtimeExecutable": ".venv/bin/python",
+      "runtimeArgs": [
+        "tools/route_match/pick.py",
+        "data/photos/trip-reports/pine-creek/community-pillar/003_overlay-honeycomb-and-community-revised-scaled.jpg",
+        "magic-mountain-003",
+        "8013",
+        "--cam",
+        "635850,3998850,175,14,0,34"
+      ],
+      "port": 8013
     }
   ]
 }
