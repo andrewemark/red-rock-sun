@@ -6,6 +6,7 @@ Two ways, decided by the owner on 2026-12-08 ([initiative](tasks/initiatives/pho
   ([ideas/redrockbeta.md](ideas/redrockbeta.md)): a photo registered to the lidar, route lines traced from it with
   pitch marks, the face made from those lines, a front view, the owner's check. Published without a label.
   Done on Ginger Buttress (Juniper, 2026-12-08, hours) and Magic Mountain's north face (Pine Creek, 2026-12-09, 53 minutes).
+  Tried and stopped on Dark Shadows Wall (2026-12-09): its topos look up from the creek bed and cannot be registered.
 - **Quick**, for sport crags, single-pitch areas and "I need an answer today": starts by eye, fall lines, published as a
   rough draft. Done on Funk Rock (Calico Basin, 2026-12-08, about eleven minutes), Running Man Wall (Calico Hills,
   2026-12-09, 15 routes) and the Great Red Book area (Calico Hills, 2026-12-09, 19 routes, about 4 minutes to a built page). Steps: [The quick way](#the-quick-way) below.
@@ -162,11 +163,25 @@ shows every route you want; a second is only needed for routes the first does no
 (`data/rrb/bundle.json`) for the routes' pitch counts, lengths and start descriptions while you are there, and note
 which other routes the photo draws: they come almost free (Magic Mountain: three routes from one photo).
 
+**Check the view before preparing anything (2 minutes; Dark Shadows Wall, 2026-12-09).** A photo registers only if
+the lidar, seen from where the photo was taken, shows things to click. The lidar holds one height per square metre,
+so it reads well from across a valley, square on to the wall, and as a smooth lump from the foot of a steep wall
+looking up: no corners, roofs or ledges. Looking up at 70 degrees or more also turns 2 m of lidar error into 8 to
+10 m along the route. So: draw the lidar from the photo's rough standpoint first (`tools/quick_area.py look <terrain>
+<lat> <lon> 70`, or the picking page's first view) and put it beside the photo. If you cannot name four features
+that appear in both, the photo is not usable, however good its line is. Dark Shadows Wall stands in a narrow canyon
+and all three close topos of it failed this; 25 minutes went on traces and first views before the check was made.
+A topo taken from across the canyon or from another summit passes; one taken from the creek bed or the foot of the
+route does not. Also: a photo that shows more of a wall than its lens can see in one frame is stitched, and the
+solver assumes a single frame.
+
 ### 2. Prepare (Claude, about 5 minutes)
 1. **Traces.** `tools/route_match/autotrace.py <photo> <id> "Route A=red" "Route B=magenta" [--box x0,y0,x1,y1]`
    proposes each route's line and belays from the colours drawn on the topo and writes a check picture. Look at it.
    Fix what it missed by adding points to `traces` in `<id>.json` (dotted stretches are not bridged; where a line forks
-   it takes the shorter branch; a rappel line can stand in for a route nobody drew, marked rough). The owner judges the
+   it takes the shorter branch; a rappel line can stand in for a route nobody drew, marked rough). Title lettering in the
+   line's colour beats the line: run it on a copy of the photo with the lettering painted out, then set `photo` back.
+   Belay marks it finds include bolts and rappel anchors: set the belays by hand. Purple is not one of its colours. The owner judges the
    traces on the page in the next step and can redo any in the mode "trace a route line".
 2. **Lens data.** The tools read the photo's 35 mm focal length if it has one and use it as the largest possible zoom.
    A GPS tag would give the standpoint outright, but check it on a map: Magic Mountain's was 9 km off.

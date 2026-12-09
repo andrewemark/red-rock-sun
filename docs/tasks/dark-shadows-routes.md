@@ -1,13 +1,13 @@
 ---
 title: Dark Shadows Wall's routes, the detailed way
-status: todo        # todo | parked | done
+status: done        # todo | parked | done
 priority: 1         # 1 = first; the board orders Ready tasks by this, then by created
 depends: []   # task slugs that must be done first
 area: routes
 kind: build         # build | explore (questions answered and findings written; ships no site changes)
 initiative: photo-topos       # optional: the docs/tasks/initiatives/<slug>.md this task belongs to
 created: 2026-12-09
-done:
+done: 2026-12-09
 waiting:            # for parked tasks: what the user needs to decide or do
 user: hands-on        # check (runs alone, ends with a staged check) | hands-on (needs the user throughout)
 checked:            # date the user approved the finished work
@@ -23,10 +23,10 @@ The standard is accuracy before coverage: show only lines we would stand behind.
 ## Done when
 - [x] What the wall has now is written down: which routes, how each was placed, which are missing.
 - [x] Every topo photo of this wall is listed with the routes it shows and whether the start is in frame.
-- [ ] Either: each route the topos show has a traced line with pitch marks from a registration with about 3 m
+- [x] Either: each route the topos show has a traced line with pitch marks from a registration with about 3 m
       leave-one-out error; or: the evidence that these photos cannot give that, and what would.
-- [ ] The owner has decided what the wall's routes show.
-- [ ] Checks from CLAUDE.md "Validating changes" pass (the wall's outline and full view stay as they are: owner,
+- [x] The owner has decided: stop here, the wall's routes stay as they are, and the detailed way goes to another wall (13:20, "Stop, pick another wall"; "brownstone is probably a great candidate").
+- [x] Checks from CLAUDE.md "Validating changes" pass (the wall's outline and full view stay as they are: owner,
       2026-12-09 13:10, "i kinda like our full wall view right now").
 
 ## Notes
@@ -59,7 +59,23 @@ All were fetched on 2026-12-08 (`pipeline/photos/trip-reports.json`); a search o
 No photo shows the wall from in front or from across the canyon, and no clean (unlined) one does either.
 
 ## How to check
-Filled in when the work is finished: see the worklist skill, "Finish".
+About 1 minute. Nothing on the site changes: this merges a finding and a lesson, no wall data.
+1. [The wall's page](http://localhost:8001/pine-creek/dark-shadows?d=2027-06-21): the same five routes and the same
+   full-wall view as the live site, 9.3 h on Jun 21.
+2. Read the new paragraph "Check the view before preparing anything" in `docs/adding-an-area.md`: it should say what
+   you saw, that a photo from the foot of a steep wall cannot be matched to the lidar.
+
+Evidence:
+- The lidar drawn from twelve standpoints in the creek bed beside the three topos: a smooth lump on each, no corner,
+  roof or ledge (the picture was shown in the conversation; it contains the photo, so it is not in git).
+- `git diff main --stat`: this task file, `docs/adding-an-area.md`, a note in `pipeline/photos/trip-reports.json`
+  and three trace files under `pipeline/photos/`. No file under `web/` or `pipeline/canyons/`.
+
+Not checked: whether a photo from across the canyon would register (none exists in what we have); the four-pair
+test on the pitches 1 to 4 photo, which the owner chose not to spend time on.
+
+Accepted by the owner along the way: 13:10 "this canyon might be too tight to do a good job, but tbd. i kinda like
+our full wall view right now"; 13:20 "Stop, pick another wall".
 
 ## Work log
 ### 2026-12-09
@@ -81,3 +97,21 @@ Filled in when the work is finished: see the worklist skill, "Finish".
   view right now". Taken as: keep the face and its view; registration is in doubt.
 - Stopped before asking the owner for pairs. Question put to them: try four pairs on the Dark Shadows photo as a
   five-minute test, stop here, or find a photo from across the canyon.
+- 13:20 the owner: "Stop, pick another wall", then "brownstone is probably a great candidate". Lesson written into
+  `docs/adding-an-area.md` (a new check under step 1, autotrace notes) and a line in `trip-reports.json`.
+
+**Review notes (2026-12-09).**
+What changed: no wall data. A written record of what Dark Shadows Wall's routes are and how each was placed, the
+list of its topo photos, the evidence that the close ones cannot be registered, and a two-minute check in the
+procedure that would have caught it before any preparation. How it was checked: lidar views beside the photos;
+`tasks.py check`. Look at: the new paragraph in `docs/adding-an-area.md`.
+Time: 13:06 to 13:22 by the machine's clock; the owner spent two short messages.
+Left as possible work, no task files made: use the route database's five hand-set starts on this wall (Dark
+Shadows, Risky Business, Excellent Adventure, Slot Machine, Parental Guidance) in place of the guessed 5 m spacing
+(belongs with `world-anchored-routes`); a photo of the wall from the Brass Wall side would make lines possible.
+
+**What this changes**
+- Can Dark Shadows Wall's routes be done the detailed way from the topos we have? No: 0 of 3 close photos usable.
+- Makes unnecessary: trying other walls whose only topos look up from the foot (Adventure Punks' two are of that
+  kind: check before starting). The view check comes before the prepare step from now on.
+- Worth doing next: Brownstone Wall the detailed way (the owner's pick): its topos look across the canyon.
