@@ -10,7 +10,7 @@ created: 2026-12-09
 done: 2026-12-09
 waiting:            # for parked tasks: what the user needs to decide or do
 user: check         # check (runs alone, ends with a staged check) | hands-on (needs the user throughout)
-checked:            # date the user approved the finished work
+checked: 2026-12-09 # date the user approved the finished work
 ---
 # Running Man Wall, the quick way: a sample area before a batch
 
@@ -181,3 +181,4 @@ the machine's.
   all, one session, one at a time since they share `calico-hills.json` and `index.json`). For a batch I would do
   differently: check all five against the terrain square first and fetch once; ask the owner one question for the
   whole batch, not one per area; make fixes 1 to 3 above before starting; show all five pictures on one review page.
+- **Approved.** Asked "Is the orange rock Running Man Wall, and may it go live as a rough draft?", the owner answered in the conversation: "Yes, publish it". Merge and deploy follow on main.
