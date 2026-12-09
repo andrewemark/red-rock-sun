@@ -56,11 +56,11 @@ Hourglass close-up).
 4. [Juniper's map](http://localhost:8002/juniper): a third wall, up-canyon and left of Ginger Buttress.
 
 Evidence:
-- The wall: 4,413 points, faces 130 degrees. Jun 21 8.8 h and 6.1 kWh/m2; Dec 21 4.3 h and 3.4 kWh/m2.
+- The wall: 4,407 points, faces 131 degrees. Jun 21 8.8 h and 6.1 kWh/m2; Dec 21 4.3 h and 3.4 kWh/m2.
   Oct 15, whole lines: Time's Up 6.9 h, The Nightcrawler 6.2 h, Armatron 7.8 h.
 - Pitch lengths, cast against published: The Nightcrawler 44, 37, 37, 16, 27 m against 46, 37, 30, 20, 24 (45, 34, 29,
   16, 27 before the line was moved into the corner: on the corner's side wall the cast line wanders in depth).
-  Time's Up 30, 27, 17, 26, 21, 13 against 34, 21, 18, 27, 27, 15. Armatron 227 m in all against 207 (no published pitches).
+  Time's Up 30, 27, 17, 26, 21, 13 against 34, 21, 18, 27, 27, 15. Armatron 218 m in all against 207 (no published pitches).
 - Camera: found without clicked pairs in the fit. The far skyline sits within 3 px; the lidar's slot rims, wall top
   and right edge sit on the photo's (pictures shown in the conversation; they contain the photo, so not in git).
   Six equally good cameras move Armatron's line by 2.3 to 6.0 m on average, about 5 m at most on its first four pitches.
@@ -135,6 +135,20 @@ draw far terrain; fixed); "that render you did on the lidar with some color is s
     after the fit: it says the registration was about 4.5 m off sideways at the Hourglass, inside the 2 to 6 m spread
     but all of it in one direction. Armatron, 250 m to the right on the other photo, has no such feature to check
     against and may carry a similar offset.
+- **Owner (about 15:00):** "i also notice the route for armatron goes out of the area where we do the computation?
+  confused", then "maybe wall is just not steep enough there", then "if were confident our route lines are only up to a
+  few m off, i think we're ok, i was just surprised by armatron a bit".
+  - Not steepness: the lidar is 55 to 75 degrees at the line and 6 and 12 m to either side, bottom to top (one sample
+    of 15 degrees on a ledge at 1816 m). Two causes, both mine. (1) Points whose sight line slipped past the rim had
+    been put on their own ray "at the distance the line was running at", which is in the air just past the rim:
+    `cast.py` now takes the nearest photo pixel (within 40) whose ray does hit the near rock. (2) The whole-wall
+    photo's aim was about 2.6 m off: 26 of 384 sight lines along the trace missed the rim; the fewest, 13 to 14,
+    miss at 12 to 24 px left (those left are real set-backs at belay 5 and the top). Aim turned 0.26 degrees.
+  - Recast: Armatron 218 m (207 published), pitches 32, 39, 41, 32, 36, 39, top at 1833 m. On the page it now runs
+    inside the coloured rock with rock on both sides. Wall rebuilt; Ginger Buttress's files unchanged.
+  - On "a few m": the checks so far found 4.5 m (Hourglass, sideways) and 2.6 m (Armatron, sideways), each corrected
+    against a feature the route follows. What is left is my estimate, about 3 m sideways and up the wall; Armatron's
+    last two pitches can be further off along the line of sight (they are on set-back rock seen edge-on).
 
 **Review notes (2026-12-09).**
 What changed: Brownstone Wall is a new page with three traced routes; four tools (`edgefit.py`, `spread.py`,

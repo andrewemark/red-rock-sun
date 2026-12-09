@@ -8,7 +8,7 @@
  "p": [
   635935.0,
   3997433.0,
-  309.1362210897654,
+  308.8800749325845,
   -5.0812937023340226,
   0.25738961776171315,
   33.65760505357554,
@@ -24,7 +24,8 @@
  "error": {
   "note": "camera fitted by tools/route_match/edgefit.py: lidar edges on photo edges, far skyline (3 px median), bushes; position searched on a 2 m grid over Cloud Tower's rock. The owner's pairs are kept as hold-outs: they disagree with each other by 40 to 70 px and were not used.",
   "spread_m": "Armatron's line moves 2.3 to 6.0 m (mean) between the six best cameras; about 5 m at most along the first four pitches",
-  "standpoint_from_pairs": "635934, 3997440 (posgrid on three of the owner's pairs), 7 m from the fitted 635935, 3997433"
+  "standpoint_from_pairs": "635934, 3997440 (posgrid on three of the owner's pairs), 7 m from the fitted 635935, 3997433",
+  "rim": "aim turned 0.26 degrees left (15 px, 2.6 m on the rock) after the fit: Armatron follows the right-hand arete of its buttress, and with the fitted aim 26 of 384 sight lines along the trace passed the rim into the air; 13 to 14 do at 12 to 24 px left, the fewest (the rest are real set-backs at belay 5 and at the top). brownstone-004's camera was derived before this turn and has its own correction."
  },
  "pairs": [
   {

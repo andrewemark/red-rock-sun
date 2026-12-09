@@ -2,8 +2,8 @@
   python tools/route_match/cast.py <photo> <id> [--check "<name>=<x>,<y>" ...] [--terrain pine-creek]
 Reads the camera and `traces` from pipeline/photos/<id>.json (made on the picking page or by autotrace.py). Each trace is
 walked every 3 photo pixels and each pixel's ray is cast into the 1 m lidar. Points where the ray slips past an edge onto
-rock far behind (more than 10 m beyond the distance the line was running at; --slip) are put back on the near rock, on
-their own ray at that distance, and counted, and a line that steps more than
+rock far behind (more than 10 m beyond the distance the line was running at; --slip) are put back on the near rock (the nearest
+pixel within 40 whose ray hits it; failing that, their own ray at that distance) and counted, and a line that steps more than
 30 m at once (the route goes out of sight) is ended there. A trace named "<route> belays"
 gives one click per belay: the route's pitch lengths are then measured along the rock between them.
 Writes pipeline/photos/<id>-lines.json: `lines` (x, y, elevation, bottom first), `pitches` (metres, where belays were
@@ -28,10 +28,15 @@ for name, T in d.get("traces", {}).items():
     if name.endswith(" belays"): continue
     T = np.array(T, float); s = np.r_[0, np.cumsum(np.hypot(*np.diff(T, axis=0).T))]; q = np.arange(0, s[-1], 3.0); P = np.stack([np.interp(q, s, T[:, 0]), np.interp(q, s, T[:, 1])], 1)
     W = [ray(*xy) for xy in P]; ok = np.array([w is not None for w in W]); W = np.array([w for w in W if w is not None]); P = P[ok]
-    slip = np.zeros(len(W), bool); base = W[0, 3]                       # a ray that slips past an edge lands on rock far behind, all at once: the route is
-    for i in range(1, len(W)):                                            # on the near rock, so such a point is put on its own ray at the distance of the last
-        if W[i, 3] - base > SLIP: W[i, :3] = C + (W[i, :3] - C) / W[i, 3] * base; W[i, 3] = base; slip[i] = True   # point that did not slip. A line that moves
-        else: base = W[i, 3]                                              # away gradually (3 px at a time) is followed.
+    slip = np.zeros(len(W), bool); base = W[0, 3]; RING = sorted(((dx, dy) for dx in range(-40, 41, 2) for dy in range(-40, 41, 2) if dx or dy), key=lambda o: o[0] ** 2 + o[1] ** 2)
+    for i in range(1, len(W)):                                            # a ray that slips past a rim lands on rock far behind, all at once. The route is on
+        if W[i, 3] - base > SLIP:                                         # the near rock: take the nearest photo pixel (within 40) whose ray does hit the near
+            slip[i] = True                                                # rock, so the point stays on the rim; failing that, the ray's own point at the
+            for dx, dy in RING:                                           # distance the line was running at (in the air just past the rim)
+                w2 = ray(P[i, 0] + dx, P[i, 1] + dy)
+                if w2 is not None and abs(w2[3] - base) <= SLIP / 2: W[i] = w2; break
+            else: W[i, :3] = C + (W[i, :3] - C) / W[i, 3] * base; W[i, 3] = base
+        else: base = W[i, 3]                                              # a line that moves away gradually (3 px at a time) is followed
     keep = [0]
     for i in range(1, len(W)):
         if np.linalg.norm(W[i, :3] - W[keep[-1], :3]) >= 1.5: keep.append(i)
