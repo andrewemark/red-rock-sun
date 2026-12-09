@@ -199,6 +199,8 @@ def rproj(P):
     rp = S["rcam"]; C, f, rt, up, fl = basis(rp); v = np.asarray(P, float).reshape(-1, 3) - C; zc = np.maximum(v @ f, 1.0)
     return np.stack([(fl * (v @ rt) / zc + rp[6] + 0.5 * ASP) * RH, (0.5 + rp[7] - fl * (v @ up) / zc) * RH], -1)
 
+DSTEP = np.array([2e-6, 2e-7, 2e-3, 1e-2, 2e-2, 1e-2, 0.2, 0.2, 0.3])        # relative steps for the solver's derivatives: the skyline is read to about
+                                                                          # 2 px, so with the default (tiny) step it never pulled on the fit at all
 def solve():
     use = [q for q in S["pairs"] if not q.get("hold")]                    # pairs marked "hold out" are check points: not in the fit
     P = np.array([[q["X"], q["Y"], q["Z"]] for q in use]); px = np.array([[q["px"], q["py"]] for q in use]); n = len(P)
@@ -217,13 +219,13 @@ def solve():
         if k: b[5] = float(np.clip(b[5] * np.exp(rng.normal(0, 0.3)), 6, 100))
         if k:                                                              # aim the start at the middle of the points
             v = P.mean(0) - np.array([b[0], b[1], ground(b[0], b[1]) + b[8]]); b[2] = np.degrees(np.arctan2(v[0], v[1])) % 360; b[3] = np.degrees(np.arctan2(v[2], np.hypot(v[0], v[1])))
-        try: r = optimize.least_squares(res, b[free], args=(b,), bounds=(lo[free], hi[free]), loss="soft_l1", f_scale=15.0, x_scale=np.array([20, 20, 2, 2, 1, 3, 0.03, 0.03, 2])[free], max_nfev=120 if USE_SKY else 400)
+        try: r = optimize.least_squares(res, b[free], args=(b,), bounds=(lo[free], hi[free]), loss="soft_l1", f_scale=15.0, x_scale=np.array([20, 20, 2, 2, 1, 3, 0.03, 0.03, 2])[free], max_nfev=120 if USE_SKY else 400, diff_step=DSTEP[free] if USE_SKY else None)
         except Exception: continue
         if best is None or r.cost < best[0]: p = b.copy(); p[free] = r.x; best = (r.cost, p)
     for _ in range(2):                                                     # polish: first direction, zoom and image centre at the best position, then everything
         for fr in ([2, 3, 4, 5, 6, 7], free):
             fr = [i for i in fr if i in free]; free_, free[:] = free[:], fr; b = best[1].copy()
-            r = optimize.least_squares(res, b[fr], args=(b,), bounds=(lo[fr], hi[fr]), loss="soft_l1", f_scale=15.0, x_scale=np.array([20, 20, 2, 2, 1, 3, 0.03, 0.03, 2])[fr], max_nfev=300)
+            r = optimize.least_squares(res, b[fr], args=(b,), bounds=(lo[fr], hi[fr]), loss="soft_l1", f_scale=15.0, x_scale=np.array([20, 20, 2, 2, 1, 3, 0.03, 0.03, 2])[fr], max_nfev=300, diff_step=DSTEP[fr] if USE_SKY else None)
             if r.cost < best[0]: b[fr] = r.x; best = (r.cost, b)
             free[:] = free_
     S["cam"] = [float(v) for v in best[1]]; S["err"] = errors(S["cam"], len(free)); redraw(); save()

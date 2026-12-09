@@ -292,3 +292,14 @@ Second wall: Community Pillar on Magic Mountain's north face, the detailed way, 
     Roll limit in `guess.py` to be widened; not rerun.
   - Lesson for the procedure: the owner's first pairs do not need to be spread out. Two to four on anything they
     recognise (far skyline included), then `posgrid.py`, gives a start good enough to pick the rest.
+- **Owner (05:53): six more pairs "I was confident in... still not across cliff".** Ten in all: four on the far cliffs,
+  four on the Magic Triangle, one far, one on the pillar right of Community Pillar. None left of photo x = 1244 (of
+  2560), where both traced routes are, and none at the foot of the wall.
+  - The page's solve on them: 12.7 px, 1.9 m; camera within 3 m of the posgrid answer; roll −8.1°. Leave-one-out
+    (`holdout.py`): 2.2 m root mean square, worst 2.8 m. That measures the right half only.
+  - The left half is extrapolated. Lidar edges drawn on the photo there look right to perhaps 20–30 px (3–5 m): the
+    recess left of the tower, the ledge at Honeycomb Chimney's start and the blocks at Community Pillar's start all sit
+    close. The skyline does not confirm it (30 px median, with errors of both signs; labels sit on the ridge there).
+  - Found: the skyline never pulled on `pick.py`'s solver. It is read to about 2 px and the solver's derivative step was
+    far smaller, so its gradient was zero; it only ever chose between starts. Step sizes set (`DSTEP`).
+  - Asked the owner for four or five pairs on the left half and at the foot, now that the views are lined up.
