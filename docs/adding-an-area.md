@@ -7,11 +7,116 @@ Two ways, decided by the owner on 2026-12-08 ([initiative](tasks/initiatives/pho
   pitch marks, the face made from those lines, a front view, the owner's check. Published without a label.
   Done on Ginger Buttress (Juniper, 2026-12-08, hours) and Magic Mountain's north face (Pine Creek, 2026-12-09, 53 minutes).
 - **Quick**, for sport crags, single-pitch areas and "I need an answer today": starts by eye, fall lines, published as a
-  rough draft. Done on Funk Rock (about eleven minutes). Its steps are not written here yet: see
-  [tasks/funk-wall.md](tasks/funk-wall.md) and the task [area-procedure](tasks/area-procedure.md).
+  rough draft. Done on Funk Rock (Calico Basin, 2026-12-08, about eleven minutes) and Running Man Wall (Calico Hills,
+  2026-12-09, 15 routes). Steps: [The quick way](#the-quick-way) below.
 - Unsure which a wall is: ask the owner. Do not give a big trad wall the quick treatment because it is faster.
 
 A wall's area in `pipeline/canyons/<canyon>.json` says how it was made: `"made": "detailed"`, or `"rough": true` for the quick way.
+
+## The quick way
+
+For a sport crag or a single-pitch area: route starts placed by eye to about 20 m along the wall, fall lines for the
+route lines, the face made from its routes, published as a rough draft, which the site labels. **Claude** does all of
+it; **the owner** answers at most two questions (where the area sits on the site, if it is the first in its group; and
+"is the orange rock the crag?") and approves. No photo is registered and nothing is downloaded: photos and topos on other
+sites are looked at in the browser, not saved. Commands run from the repo root with `.venv/bin/python`; in a worktree,
+link `data/*.tif`, `data/naip`, `data/rrb` and `.venv` first.
+
+| Step | Who | Running Man Wall (24 routes, 15 placed) | Funk Rock (9 routes) |
+|---|---|---|---|
+| 1 Routes, the map point, terrain | Claude | 1.5 min | 1 min (plus 18 s to fetch a new square) |
+| 2 Find the crag from the point | Claude | 5 min for 2 and 3 together, with the pictures made by hand | 1 min |
+| 3 Place the starts | Claude | and the tool below written on the way | 1 min |
+| 4 Canyon file, build, map | Claude, owner if a new group | 1 min, with one build fault fixed (see "What goes wrong") | 1 min |
+| 5 Look at the selected rock | Claude, then the owner | 2 min, with the front view's framing fixed | 1 min |
+| 6 Checks, staged check | Claude, owner approves | see [tasks/running-man-wall.md](tasks/running-man-wall.md) | about 5 min |
+
+Times are by the machine's clock. Running Man Wall was built and on its page 9 minutes after the start. With
+`tools/quick_area.py` (written during it) steps 1 to 5 should take 5 to 10 minutes for a crag whose routes have
+descriptions; the checks and the write-up in step 6 take about as long again.
+
+### 1. The area's routes, its map point and the terrain (1 minute)
+`tools/quick_area.py routes <area>` (the last word of its Red Rock Beta path, or the whole path) prints the routes left
+to right with grade, type, length, stars and where the text says each starts; the one map point; and how far that point
+is from the edge of each terrain square.
+- **Terrain.** The point should be well inside a square: the build needs 1 m terrain for the wall itself and uses the
+  coarser far grid beyond the edge, so 200 m of room is enough for the sun answer. If it is outside every square, fetch
+  a new one (README "Quick start", 20 s) and name it in `pipeline/region.json`: ask the owner first if that means a
+  new group on the site.
+- **Which canyon.** A canyon is a group with its own map; canyons can share a terrain square. Use the name climbers
+  use for the place (Running Man Wall went into a new "Calico Hills" on Calico Basin's square). A new group is the
+  owner's call: ask once, with your pick.
+- **The map point is usually all there is.** Every route of Running Man Wall carried the same approximate point; Funk
+  Rock had no point in the database at all, and one came from the area's page on another site.
+
+### 2. Find the crag from the point (1 to 5 minutes)
+`tools/quick_area.py look <terrain> <lat> <lon> [half_m] --name <area>` writes `data/quick/<area>-plan.png` (steep rock
+coloured by the way it faces, beside the aerial photo) and `data/quick/<area>-front.png` (the terrain from in front,
+with metres along the wall and elevation), and lists the steep bands near the point. Look at both.
+The crag is the band that agrees with everything known: the facing the area's page gives, the route lengths (the
+band is at least as tall as the longest route), the elevation, and the features the descriptions name (a gully at one
+end, a cleft, a block, a slab). The point is normally at the foot of the wall or on the approach's last metres.
+If two bands fit equally, do not pick: show the owner the plan picture with both marked and ask.
+
+### 3. Place the starts (1 to 5 minutes)
+1. **Choose the routes.** Not all of them: the ones that mark the two ends of the wall, the well-known ones (stars,
+   and the other site's "classics"), and one for each distinct part (a gully, an upper tier, a slab). Leave out routes that
+   share a start with one already in, cross others on a diagonal, start high in a gully or on a detached block, or have
+   no description to place them by; list them in the area's `unplaced`.
+2. **Give each a distance along the wall**, in metres to the right of the map point for someone facing the wall, from
+   the descriptions ("9 m left of ...", "at the right edge of the cleft") and the left-to-right order. Anchor on a
+   feature you can see in both the text and the lidar (where a cliff splits, a prow, a corner); spread the rest between
+   anchors. Routes on a tier set back above the main wall get `@d`, the distance behind the point to start looking.
+3. `tools/quick_area.py starts <terrain> <lat> <lon> <bearing> --rrb <area> --name <area> "Route=u" "Route=u@d" ...`
+   with the bearing that `look` printed (or the wall's strike as you read it). It drops each start on the foot of the
+   cliff, prints the route lines for the canyon's file with grade and length filled in, and writes
+   `data/quick/<area>-starts.png`. Look at it: every number should sit on the foot of the band, in order.
+4. Add a `src` note to each route: what the distance was read from and how far off it may be. That is our record;
+   the site never shows it.
+
+### 4. The canyon's file, the build and the map (1 minute)
+In `pipeline/canyons/<canyon>.json` (a new canyon also goes in `pipeline/region.json` `canyons`; its id must not be an
+existing wall's id): an area with `id`, `name`, `"rough": true`, `rrb`, `unplaced`, the `routes` from step 3, and one face
+`{"from_routes": {"margin": 20, "near": 9}, "view": {"dist": 300}, "src": "..."}`. Then
+`pipeline/build_walls.py <canyon>/<area>` and `pipeline/build_overview.py <canyon>` (7 s and 2 s).
+- **One face or two.** One, when the rock the routes are on faces within about 60 degrees of one direction, even if
+  it has a gully or a set-back tier (Running Man Wall: main wall, a west-facing gully wall and an upper tier, one
+  face at 218 degrees). Two, with ids and names, when the crag turns a corner so that one part is in sun while the
+  other is in shade for hours: then each face lists its routes, as Ginger Buttress does.
+
+### 5. Look at the selected rock (1 minute, then the owner)
+`tools/quick_area.py show <canyon>/<area> docs/tasks/checks/<task>/selected-rock.png` draws the selected rock in orange
+in plan on the aerial and from in front, with the route lines numbered. Check: the orange covers the band and nothing
+in front of or behind it; each line climbs rock; no line stops after a few metres (a fall line ends where the rock
+drops away: move that start). Then the page (`python3 scripts/serve.py <port>`, `/<canyon>/<area>`): every route number
+inside the front view, the rough-draft banner under the title, phone width.
+This picture is what the owner is asked about: "is the orange rock the crag, and do the routes sit about where they
+should?"
+
+### 6. Checks and the owner's check
+`git status` must show only this wall's files, `index.json`, the canyon's `overview.json` and `data/build_stats.json`
+changed after a full rebuild; "Validating changes" in `CLAUDE.md`; then finish as the worklist skill says. In "How to
+check", give the sun numbers for today and Jun 21 and say plainly what is a guess.
+
+### What goes wrong
+- **One approximate point for everything.** Normal. The crag is then found from the lidar (step 2), and the point is
+  only an anchor for distances. If the point is 50 m or more from any band that fits, stop and ask.
+- **Many similar bands.** The Calico Hills are rows of parallel cliffs facing the same way. Height, features named in
+  the descriptions and the aerial's rock colour told them apart on Running Man Wall; where they do not, ask the owner.
+- **Starts that cannot be told apart.** Routes described only relative to each other get even spacing between two
+  anchors; say so in `src`. On a wall that faces one way their sun numbers barely differ (Running Man Wall's main-wall
+  routes: 7.7 to 8.1 h on the same day), so the order matters more than the metres.
+- **No topo to check the order against.** Then the left-to-right order in the database is the only evidence; say so.
+- **A wall near the edge of its terrain square.** The plan view wants 800 m round the wall; the build now fills what
+  lies beyond the square from the far grid (it used to stop with an error).
+- **A long crag.** The front view was cut off at the sides for a wall much wider than tall; it now widens to 2:1 and
+  then steps back, so every route is in the picture.
+- **The selection is taller than the routes.** The face is the steep rock round the route lines plus 20 m, so on a
+  70 m band with 35 m routes the wall's average includes rock above the anchors. Route rows use only the rock beside
+  each line.
+
+### Later: from rough draft to detailed
+See "Upgrading a rough draft to detailed" below. The area's id and address stay; routes are upgraded one at a time.
 
 ## The detailed way
 
@@ -119,4 +224,5 @@ Keep the area's `id` (the address stays). Replace each route's `lat`/`lon` start
 stay as rough lines (`fit: approx`) beside traced ones: the page draws them as a soft band.
 
 ## What would make the next wall faster
-See the ranked list in [tasks/photo-registration.md](tasks/photo-registration.md), review notes of 2026-12-09.
+The detailed way: the ranked list in [tasks/photo-registration.md](tasks/photo-registration.md), review notes of 2026-12-09.
+The quick way: the list in [tasks/running-man-wall.md](tasks/running-man-wall.md), review notes of 2026-12-09.

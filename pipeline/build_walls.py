@@ -238,6 +238,8 @@ def front_view(w, sel, R, C, X, Y, Zc):
     # frame it like a photo topo: the face fills most of the picture, and the picture's shape follows the face
     q = np.stack([mx, my, mz], 1) - Cam; qz = q @ f; fu, fv = (q @ rt) / qz, (q @ up) / qz
     fl = 1.0 / ((fv.max() - fv.min()) * v.get("frame", 1.3)); asp = float(np.clip((fu.max() - fu.min()) * v.get("sides", 2.4) * fl, 0.62, 1.25))
+    need = (fu.max() - fu.min()) * fl * 1.1                                         # a face too wide for that shape (a long crag): a wider picture,
+    if need > asp: asp = float(min(need, 2.0)); fl *= min(1.0, asp / need)          # up to 2:1, then seen from further off, so no route is cut off
     pcx, pcy = -fl * (fu.max() + fu.min()) / 2, fl * (fv.max() + fv.min()) / 2      # image-centre shift that puts the face in the middle
     VW = int(round(VH * asp)); fov = 2 * np.arctan(0.5 / fl)
     hit = view_hits(z, lx0, ly0, Cam, f, rt, up, fl, asp, pcx, pcy, VW, VH, 25.0); ok = np.isfinite(hit[..., 0])
@@ -282,6 +284,17 @@ def front_view(w, sel, R, C, X, Y, Zc):
     view = dict(w=VW, h=VH, idx=b64(idx.astype(np.int16)), tone=b64(tone), bearing=round(float(np.degrees(b)) % 360, 1), dist=D, fov=round(float(np.degrees(fov)), 1),
                 cam=[round(float(c), 1) for c in Cam])
     return view, routes
+
+def plan_grid(row0, col0, half, P):
+    """Elevations for a face's plan view: 2 x half metres square round the anchor, one value per P metres, from the 1 m
+    square. A face nearer than `half` to the square's edge gets the part beyond the edge from the far grid, so the anchor
+    stays in the middle of the plan."""
+    n = z.shape[0]; zu = ndimage.uniform_filter(z, P); r_ = np.arange(row0 - half, row0 + half, P); c_ = np.arange(col0 - half, col0 + half, P)
+    if r_[0] >= 0 and c_[0] >= 0 and r_[-1] < n and c_[-1] < n: return zu[row0 - half:row0 + half:P, col0 - half:col0 + half:P]
+    yy, xx = np.meshgrid(ly0 - r_ - 0.5, lx0 + c_ + 0.5, indexing="ij")
+    zp = ndimage.map_coordinates(zf, [(fy0 - yy) / -TF.e - 0.5, (xx - fx0) / TF.a - 0.5], order=1, mode="nearest")
+    ir = (r_ >= 0) & (r_ < n); ic = (c_ >= 0) & (c_ < n); zp[np.ix_(ir, ic)] = zu[np.ix_(r_[ir], c_[ic])]
+    return zp
 
 def build(w):
     w = {**DEF, **w}; t1 = time.time(); path = f"{OUT}/{w['canyon_id']}/{w['id']}"; os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -331,7 +344,7 @@ def build(w):
     json.dump(out, open(path + ".json", "w"))
     # plan view
     P, half = 4, 800
-    zp = ndimage.uniform_filter(z, P)[row0 - half:row0 + half:P, col0 - half:col0 + half:P]
+    zp = plan_grid(row0, col0, half, P)
     zmin = float(np.floor(zp.min()))
     hzc = horizons(np.array([ax]), np.array([ay]), np.array([float(z[row0, col0]) + 2]), z, lx0, ly0, 1.0, *lb,
                    zf, fx0, fy0, TF.a, DIST, CURV, 360, half * 1.1)[0]

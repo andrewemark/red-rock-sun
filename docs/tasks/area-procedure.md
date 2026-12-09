@@ -23,10 +23,10 @@ two task logs and in tools nobody has documented, so the next session to add a b
 it or quietly do the quick version. The user wants big, popular trad walls done the detailed way, every time.
 
 ## Done when
-- [ ] `docs/adding-an-area.md` exists and README "Docs and work tracking" and `CLAUDE.md` point to it. It opens with
+- [x] `docs/adding-an-area.md` exists and README "Docs and work tracking" and `CLAUDE.md` point to it. It opens with
       which way to use: detailed for big multi-pitch trad walls and anything on the confirmed shortlist; quick
       for sport crags, single-pitch areas and "I need an answer today"; and what to do when unsure (ask the user).
-- [ ] The quick way as numbered steps with the commands, taken from [funk-wall](funk-wall.md): find the area and
+- [x] The quick way as numbered steps with the commands, taken from [funk-wall](funk-wall.md): find the area and
       its routes, check the terrain covers it, place starts, build the face from its routes, show the user the
       selected rock, publish as a rough draft. With the time each step took.
 - [x] The detailed way as numbered steps with the commands, taken from [photo-registration](photo-registration.md)
@@ -62,3 +62,10 @@ Filled in when the work is finished: see the worklist skill, "Finish".
   reads `made` yet.
 - Left open: the first box (the file exists and is pointed to, but its quick half is a pointer, not steps), the quick
   way's steps, and the trial by a fresh session. Magic Mountain was not that trial: the steps were written from it.
+- From the `running-man-wall` session (branch `task-running-man-wall`, with the coordinator's leave to edit this file):
+  "The quick way" is now written in `docs/adding-an-area.md` as six numbered steps with commands, who does what, times
+  on Running Man Wall and Funk Rock, what goes wrong, and a pointer to the upgrade section; the opening names both
+  examples. It was written from Running Man Wall as it was done, with a new helper, `tools/quick_area.py`. First two
+  boxes ticked.
+- Left open: only the last box, the trial of the detailed steps by a fresh session. The quick steps have likewise been
+  followed by nobody but the session that wrote them; the batch of five would be their trial.
