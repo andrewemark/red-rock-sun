@@ -7,6 +7,7 @@ Two ways, decided by the owner on 2026-12-08 ([initiative](tasks/initiatives/pho
   pitch marks, the face made from those lines, a front view, the owner's check. Published without a label.
   Done on Ginger Buttress (Juniper, 2026-12-08, hours), Magic Mountain's north face (Pine Creek, 2026-12-09, 53 minutes) and
   Brownstone Wall (Juniper, 2026-12-09, 41 minutes to a built page, three routes from two photos, 6 of the owner's pairs).
+  Tried and stopped on Dark Shadows Wall (2026-12-09): its topos look up from the creek bed and cannot be registered.
 - **Quick**, for sport crags, single-pitch areas and "I need an answer today": starts by eye, fall lines, published as a
   rough draft. Done on Funk Rock (Calico Basin, 2026-12-08, about eleven minutes), Running Man Wall (Calico Hills,
   2026-12-09, 15 routes) and the Great Red Book area (Calico Hills, 2026-12-09, 19 routes, about 4 minutes to a built page). Steps: [The quick way](#the-quick-way) below.
@@ -178,7 +179,9 @@ stitched, and the solver assumes a single frame.
 1. **Traces.** `tools/route_match/autotrace.py <photo> <id> "Route A=red" "Route B=magenta" [--box x0,y0,x1,y1]`
    proposes each route's line and belays from the colours drawn on the topo and writes a check picture. Look at it.
    Fix what it missed by adding points to `traces` in `<id>.json` (dotted stretches are not bridged; where a line forks
-   it takes the shorter branch; a rappel line can stand in for a route nobody drew, marked rough). The owner judges the
+   it takes the shorter branch; a rappel line can stand in for a route nobody drew, marked rough). Title lettering in the
+   line's colour beats the line: run it on a copy of the photo with the lettering painted out, then set `photo` back.
+   Belay marks it finds include bolts and rappel anchors: set the belays by hand. Purple is not one of its colours. The owner judges the
    traces on the page in the next step and can redo any in the mode "trace a route line".
 2. **Lens data.** The tools read the photo's 35 mm focal length if it has one and use it as the largest possible zoom.
    A GPS tag would give the standpoint outright, but check it on a map: Magic Mountain's was 9 km off.
