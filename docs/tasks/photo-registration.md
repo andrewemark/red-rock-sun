@@ -77,17 +77,16 @@ Evidence:
 
 | | Before | After |
 |---|---|---|
-| Wall | unrolled silhouette, 3,712 points, faces 329° | the tower the routes are on, 1,590 points, faces 334° |
-| Wall, Jun 21 | 7.0 h, 4.43 kWh/m² | 6.9 h, 4.36 kWh/m² |
+| Wall | unrolled silhouette, 3,712 points, faces 329° | the tower the routes are on, 1,614 points, faces 335° |
+| Wall, Jun 21 | 7.0 h, 4.43 kWh/m² | 6.9 h, 4.39 kWh/m² |
 | Wall, Dec 21 | 0.1 h, 0.58 kWh/m² | 0.1 h, 0.58 kWh/m² |
-| Community Pillar, Jun 21 | first ~100 ft from a hand-placed start: 4.1 h, 3.6 kWh/m² | whole line (182 m, 6 pitch marks): 7.0 h, 4.1 kWh/m² |
-| Community Pillar, Dec 21 | 0.0 h, 0.6 kWh/m² | 0.0 h, 0.6 kWh/m² |
+| Community Pillar, Jun 21 | first ~100 ft from a hand-placed start: 4.1 h, 3.6 kWh/m² | whole line (207 m to the crest of the pillar, 6 pitch marks): 7.9 h, 4.4 kWh/m² |
+| Community Pillar, Dec 21 | 0.0 h, 0.6 kWh/m² | 0.0 h, 0.5 kWh/m² |
 | Honeycomb Chimney, Jun 21 / Dec 21 | not on the site | 7.4 h, 4.3 kWh/m² / 0.0 h, 0.5 kWh/m² (lower 216 m) |
 | Chocolate Flakes, Jun 21 / Dec 21 | not on the site | 4.2 h, 3.7 kWh/m² / 0.1 h, 0.6 kWh/m² (rough line) |
 
 - Registration: 15 pairs, 2.9 m fit; leaving each pair out in turn, it lands 3.1 m off (root mean square), worst 5.0 m.
-- Community Pillar's line is 182 m along the rock to the photo's belay 6; the photo marks 160 ft (49 m) of fourth class
-  above that, which makes 231 m against 213 m of rope.
+- Community Pillar's line is 207 m along the rock, from its foot to the crest of the pillar (1543 m), against 213 m of rope.
 - Only this wall's files, `index.json`, Pine Creek's `overview.json` and `build_stats.json` changed. Dark Shadows still
   builds to 9.3 / 0.1 h; `tests/check_sun.py` 1.53 W/m²; no console errors.
 
@@ -437,3 +436,14 @@ Before the third wall I would make 1, 2 and 3.
   the source of pitch marks. `area-procedure` shrinks to the quick way's steps and a fresh session's trial.
 - Worth doing next: the three page changes above, then the third wall by the written steps. Cost per wall from here:
   about half an hour and ten minutes of the owner's clicking for each photo, where a topo with the start in frame exists.
+
+- **Owner (06:08), on the staged check: "the topo line doesn't go to the top for community, which is a bit unexpected."**
+  Right, and my omission: the photo continues above belay 6 as dots (its "4th, 160'" finish) to the crest of the pillar,
+  and I had ended the hand-added part of the trace at the belay. Five points added along the dots to the crest; recast:
+  Community Pillar 108 points, **207 m along the rock** (rope 213 m), top 635916, 3998387, 1543 m; pitches 16, 40, 25, 36,
+  27, 42, 20. Rebuilt the wall and the map: 1,614 points, faces 335°, Jun 21 6.9 h and 4.39 kWh/m², Dec 21 0.1 h and
+  0.58; Community Pillar's whole line Jun 21 7.9 h and 4.4 kWh/m² (was 7.0 h and 4.1 for the line cut at belay 6: the
+  top of the pillar is the sunniest part). The other two routes unchanged. Numbers in How to check, the after picture
+  and CLAUDE.md updated. The length check now passes on its own, without adding the photo's 160 ft.
+  For the tools: autotrace should bridge dotted stretches (change 4 in the list), and cast.py's length against the
+  rope length would have flagged this before the owner did, had I compared 182 with 213 instead of explaining it away.

@@ -90,7 +90,9 @@ run the tool, start the page.
 `pipeline/photos/<id>-lines.json`. It reports each line's length along the rock, its foot and top, pitch lengths
 measured between the belays marked on the photo, rays that slipped past an edge, and how far each `--check` point is
 from the line. A line that steps more than 30 m at once (the route goes out of sight) is ended there.
-Checks to make and report: the line's length against the rope length for the pitches it covers; an independent start
+Checks to make and report: the line's length against the rope length for the pitches it covers (a line 15 % short means
+the trace stops early: on Community Pillar the dotted finish above the last belay had been left off, and the owner
+caught it); an independent start
 if one exists (a hand-set point from the route database); and, in step 6, that the line follows the feature the
 route's description names. Pitch marks come from the photo's belays, not from published pitch lengths: the route
 database had no lengths for seven of Community Pillar's eight pitches.

@@ -75,7 +75,7 @@ skip it if the file is missing). What it is: `/Users/andrewmark/local-projects/r
    `python pipeline/build_walls.py juniper` (Ginger Buttress's two faces, made from their routes, with a front view:
    `/juniper/ginger-buttress-east`) should print sun_h_dec21 ≈ 2.7 / sun_h_jun21 ≈ 7.8 and 0.6 / 6.8.
    `python pipeline/build_walls.py pine-creek/magic-mountain-north` (made from three routes placed from one registered photo, with a front view)
-   should print sun_h_jun21 ≈ 6.9 and sun_h_dec21 ≈ 0.1, 1590 cells.
+   should print sun_h_jun21 ≈ 6.9 and sun_h_dec21 ≈ 0.1, 1614 cells.
    `python pipeline/build_walls.py calico-basin` (Funk Rock, a rough draft on its own terrain square) should print sun_h_jun21 ≈ 10.7 and sun_h_dec21 ≈ 0.1.
    A restructuring that should not change numbers: every `web/walls/<canyon>/<id>.json` and `.plan.json` must come out byte-identical (`git status` clean after a rebuild).
 3. `python pipeline/overview_map.py` (Pine Creek's terrain square; `overview_map.py calico-basin 400` for another canyon's), then look at
