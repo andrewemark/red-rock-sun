@@ -10,7 +10,7 @@ created: 2026-12-09
 done: 2026-12-09
 waiting:            # for parked tasks: what the user needs to decide or do
 user: check         # check (runs alone, ends with a staged check) | hands-on (needs the user throughout)
-checked:            # date the user approved the finished work
+checked: 2026-12-09 # date the user approved the finished work
 ---
 # The Great Red Book area, the quick way
 
@@ -141,3 +141,7 @@ Followed "The quick way" in `docs/adding-an-area.md`. Clock times are the machin
 - Makes unnecessary: nothing.
 - Worth doing next: the owner's pick from The Gallery, Panty Wall and The Fringe; and this area as a candidate for
   the detailed way, since its routes are long and the classic follows a corner the fall line cannot.
+- **Accepted by the owner**, asked whether the corner's shade looks right and whether the area may go live as a rough
+  draft: "yeah, these route lines are pretty off but this is rough draft and the sun info for the area is great and
+  useful". Taken as yes to publishing as a rough draft. The route lines are known to be off: that is the first thing
+  to fix if this area is upgraded. Merge and deploy follow on main.
