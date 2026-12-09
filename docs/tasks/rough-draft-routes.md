@@ -29,7 +29,13 @@ Today a rough-draft page draws those lines much as a detailed page draws traced 
 own sun numbers from a band round its line. A climber cannot tell which part of the page to believe. The wall's
 outline and its sun are sound; the individual lines and the per-route numbers built on them are not.
 
+The standard, in the owner's words the same morning: "i want this site to have fantastic accuracy, and not just
+spray bad info. i love what we've done with the big routes, and we just need to find the right disclaimers or
+improvements for the sport crags to get them out of draft, and even the draft areas we should think."
+
 ## Done when
+- [ ] Written down what takes a sport crag out of draft: what has to be true of its outline, its routes and its
+      numbers, how that is checked, and how long it takes. A sport crag should not need the full detailed way.
 - [ ] Decided with the owner what a rough-draft area shows for its routes, from options tried on the three live
       drafts and looked at on a phone. At least: no lines (a list of routes on a wall whose outline is right);
       starts only, as numbered marks with no line; a wide soft zone per route or per group of routes; lines as
