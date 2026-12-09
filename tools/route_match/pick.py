@@ -83,18 +83,35 @@ def render(z, x0, y0, C, f, rt, up, fl, cx, cy, asp, W, H):
 NCOL = 72                                                                 # columns the skyline is compared on
 SKYW = 0.5                                                                # weight of one skyline column against one clicked pair
 
-def photo_sky():
-    """Row (0 top .. 1 bottom) where blue sky ends in each of NCOL columns; nan = no sky found, -1 = rock to the top edge."""
-    A = np.asarray(IM).astype(np.float32); r, g, b = A[..., 0], A[..., 1], A[..., 2]; sky = (b > r * 1.15) & (b > g * 1.02) & (b > 90)
-    rock = ndimage.binary_closing(ndimage.binary_opening(~sky, iterations=max(2, PH // 250)), iterations=2)   # drops letters drawn on the sky
-    cols = np.linspace(0, PW - 1, NCOL).astype(int); rows = np.full(NCOL, np.nan)
+def sky_mask():
+    """The photo's sky: brighter in blue than in red, smooth, and joined to the top edge. Labels, arrows and legend boxes
+    drawn on the sky are holes in it and are filled. (Colour alone fails: hazy shaded cliffs are as blue as a pale sky.)"""
+    A = np.asarray(IM).astype(np.float32); r, g, b = A[..., 0], A[..., 1], A[..., 2]; k = max(1.0, PH / 900)
+    rough = ndimage.gaussian_gradient_magnitude(A.mean(-1), k) * k
+    sky = (b > r * 1.1) & (b > 100) & (b > g * 0.85) & (rough < 5.0)
+    sky = ndimage.binary_opening(sky, iterations=int(2 * k)); sky = ndimage.binary_erosion(ndimage.binary_dilation(sky, iterations=int(3 * k)), iterations=int(3 * k), border_value=1)
+    pad = np.pad(sky, ((1, 0), (1, 1)), constant_values=True); lab, _ = ndimage.label(pad); pad = ndimage.binary_fill_holes(lab == lab[0, 0])
+    return pad[1:, 1:-1]
+
+def photo_sky(ncol=NCOL):
+    """Row (0 top .. 1 bottom) where the sky ends in each of ncol columns; nan = nothing to compare in that column (no sky
+    at its top, or the sky ends on a white legend box)."""
+    sky = sky_mask(); cols = np.linspace(0, PW - 1, ncol).astype(int); rows = np.full(ncol, np.nan)
+    if sky.mean() < 0.02: return rows
+    A = np.asarray(IM).astype(np.float32); paper = A.min(-1) > 215; d = max(4, PH // 30)   # a white legend box is not a skyline
     for k, c in enumerate(cols):
-        run = 0
-        for j in range(PH):
-            run = run + 1 if rock[j, c] else 0
-            if run > 0.06 * PH: rows[k] = (j - run + 1) / PH; break
-        if np.isfinite(rows[k]) and rows[k] < 0.02: rows[k] = np.nan      # rock (or a label) at the top edge: nothing to compare
+        if not sky[: max(3, PH // 100), c].any(): continue
+        ns = np.nonzero(~sky[:, c])[0]
+        if len(ns) and ns[0] > 0.03 * PH and paper[ns[0] + 2:ns[0] + 2 + d, max(c - 3, 0):c + 4].mean() < 0.3: rows[k] = ns[0] / PH   # at the very top: a box, or rock that runs out of the frame
     return rows
+
+def exif_fov():
+    """Vertical field of view of the uncropped frame from the photo's own lens data (35 mm-equivalent focal length), or None.
+    A cropped photo shows less, so this is an upper limit."""
+    try:
+        f35 = Image.open(PHOTO).getexif().get_ifd(0x8769).get(0xA405)
+        return float(np.degrees(2 * np.arctan((12.0 if PW >= PH else 18.0) / float(f35)))) if f35 else None
+    except Exception: return None
 
 @njit(parallel=True)
 def sky_rows(z, x0, y0, C, f, rt, up, fl, cx, cy, asp, nc):
@@ -247,7 +264,7 @@ button.q{background:#3a302a;color:#f1e6d6}#nav button{padding:4px 8px;margin-lef
 <span id=otools style="display:none"><input id=fname placeholder="name" size=22> <button class=q id=closeo>Close outline</button></span>
 <label>Photo shows <select id=cmp><option value=photo>photo only<option value=blend>photo + lidar blended<option value=check>checkerboard of the two<option value=lidar>lidar only</select></label>
 <label><input type=checkbox id=edges> lidar edges on photo</label>
-<label><input type=checkbox id=plain> plain lidar (no aerial colour)</label>
+<label><input type=checkbox id=plain checked> plain lidar (no aerial colour)</label>
 <span id=nav title="Move the lidar camera by hand">Lidar camera:
 <button class=q data-n='{"yaw":-1}'>◀</button><button class=q data-n='{"yaw":1}'>▶</button><button class=q data-n='{"pitch":1}'>▲</button><button class=q data-n='{"pitch":-1}'>▼</button>
 <button class=q data-n='{"zoom":0.85}'>zoom in</button><button class=q data-n='{"zoom":1.18}'>zoom out</button>

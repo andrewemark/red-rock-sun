@@ -256,3 +256,25 @@ Second wall: Community Pillar on Magic Mountain's north face, the detailed way, 
 - **Before** (main's data, `checks/photo-registration/before-jun21-1700.jpg`): 3,712 points, faces 329°, an unrolled
   silhouette 242 × 280 m. Jun 21: 7.0 h, 4.43 kWh/m²; Dec 21: 0.1 h, 0.58 kWh/m². Community Pillar, first ~100 ft from a
   start placed by hand at `u` = −20 (about 635885, 3998463): Jun 21 4.1 h and 3.6 kWh/m²; Dec 21 0.0 h and 0.6 kWh/m².
+- **Owner (05:22): the traces are spot on; the lidar camera is too far off to start from.** Asked for a way to estimate
+  it better, "maybe by trying to align peaks or features". 05:23–05:46 went on that, and it is not solved:
+  - Found: `pick.py` read this photo's skyline wrongly (a pale sky failed its blue test, so it latched onto labels). The
+    first guess and any joint solve were being fitted to rubbish. Rewritten (`sky_mask`: smooth, bluer than red, joined
+    to the top edge, labels filled; columns ending on a white legend box or at the very top dropped). The ridge with
+    its towers and notches is now read correctly on 85 of 160 columns.
+  - Found: the photo carries lens data (Sony RX100, 47 mm equivalent, so at most 28.6° high; a crop shows less). Its GPS
+    tag is 9 km from the wall: unusable. `guess.py` holds the zoom to the lens when there is one (`--no-exif` frees it).
+  - `guess.py` rewritten: lidar skyline as a 0.1° panorama from ~440 ground positions, aim/tilt/roll/zoom fitted to the
+    photo's skyline at each, then a 12 m grid round the best five. About 1–3 minutes. **It does not find the camera on
+    this photo:** the best fits stay 20–25 px off and look-alike positions from 100 m to 1,100 m score the same, with
+    the zoom free or held. A one-dimensional ridge line does not pin six numbers; same lesson as Ginger Buttress.
+  - Tried matching named towers by eye (tower tops from the lidar, the Triangle's apex, the old hand-placed start):
+    no assignment solved better than 60–80 px, so at least one of my identifications is wrong. Picking by eye from
+    renders failed again, as the Ginger Buttress log warned.
+  - What did help: a plain-shaded lidar view (no aerial colour) from 450 m north reads far better than the draped one,
+    whose aerial image smears into streaks on steep rock. By proportions the photo is from roughly north, 400–500 m
+    out, zoom near the lens's 28°, which is about where the first start was. So the start may have been near enough
+    and the picture unreadable. The page now opens plain-shaded and wider (camera 635850, 3998850, looking 175°).
+  - Not solved, to list for the tools: a first guess that can be trusted. Ideas, cheapest first: the owner clicks two
+    obvious features (apex, summit) and the page solves aim and zoom (exists); a known standpoint (a GPS tag that is
+    right, or the owner pointing at a map); matching the photo against lidar views by image features.
