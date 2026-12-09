@@ -11,10 +11,10 @@
       Prints the steep bands near the point (size, height, facing) and the bearing it looked along: the direction a viewer
       in front of the wall looks, which is the facing of the largest band near the point plus 180, unless --bearing is given.
 
-  quick_area.py starts <terrain> <lat> <lon> <bearing> [--rrb <place path>] [--name N] "Route=u" "Route=u@d" ...
+  quick_area.py starts <terrain> <lat> <lon> <bearing> [--rrb <place path>] [--name N] [--steep 55] "Route=u" "Route=u@d" ...
       Puts each route's start at the foot of the cliff `u` metres to the right of the map point, for a viewer looking along
       <bearing>. The foot is the first 6 m run of rock steeper than 55 degrees going into the wall from 30 m in front of
-      the point (`@d`: start looking d metres behind the point instead, for a tier set back above the main wall).
+      the point (`@d`: start looking d metres behind the point instead, for a tier set back above the main wall; --steep 45 for a slab).
       Prints one line per route for the canyon's file, with grade and length from the bundle when --rrb names the area,
       the height of steep rock above each start to compare with the route's length, and writes data/quick/<N>-starts.png.
 
@@ -210,18 +210,19 @@ def foot(b, u, d0=-30.0, run=6, steep=55):
 
 
 def cmd_starts(args):
-    o, a = opts(args, "rrb", "name"); terrain, lat, lon, bearing = a[0], float(a[1]), float(a[2]), float(a[3]); name = o.get("name", "look")
+    o, a = opts(args, "rrb", "name", "steep"); steep = float(o.get("steep", 55)); terrain, lat, lon, bearing = a[0], float(a[1]), float(a[2]), float(a[3]); name = o.get("name", "look")
     cx, cy = TO_UTM.transform(lon, lat); want = []
     for s in a[4:]:
         n, _, v = s.rpartition("="); u, _, d = v.partition("@"); want.append((n, float(u), float(d) if d else -30.0))
     us = [u for _, u, _ in want]; half = int(max(abs(min(us)), abs(max(us))) + 70); b = Box(terrain, cx, cy, half, bearing)
     by = {c["name"]: c for c in bundle_routes(o["rrb"])[1]} if "rrb" in o else {}; marks = [(cx, cy, "", (255, 255, 255))]; rows = []
     for k, (n, u, d0) in enumerate(sorted(want, key=lambda w: w[1])):
-        ft = foot(b, u, d0)
+        ft = foot(b, u, d0, steep=steep)
         if ft is None: print(f"  {n}: no steep rock found at u = {u:.0f}"); continue
         x, y, e, ht = ft; ln, la = TO_LL.transform(x, y); c = by.get(n); L = ((c or {}).get("length") or {}).get("totalM")
         if by and c is None: print(f"  {n}: not in the bundle under that name; grade and length left for you")
-        r = {"n": n, "g": ((c or {}).get("grade") or {}).get("yds", "?"), "fit": "approx", "pitches": [L or 0], "lat": round(la, 6), "lon": round(ln, 6)}
+        pl = [q.get("lengthM") for q in (c or {}).get("pitches") or []]
+        r = {"n": n, "g": ((c or {}).get("grade") or {}).get("yds", "?"), "fit": "approx", "pitches": pl if pl and all(pl) else [L or 0], "lat": round(la, 6), "lon": round(ln, 6)}
         rows.append(json.dumps(r, ensure_ascii=False)); marks.append((x, y, str(k + 1), (0, 255, 255)))
         flag = "" if not L else ("   <- rock is much shorter than the route: wrong tier or wrong place?" if ht < 0.6 * L else "")
         print(f"  {k + 1:2d} u {u:5.0f}  foot {e:6.0f} m  steep rock above {ht:3.0f} m  route {L or '?'} m  {n}{flag}")
