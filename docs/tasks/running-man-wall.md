@@ -142,12 +142,17 @@ the machine's.
   new wall, the shared square, the pointer to the written quick way).
 - Generated data committed: `web/walls/calico-hills/` (wall, plan, overview), `web/walls/index.json` (one row added),
   `data/build_stats.json`. On merge, rebuild rather than hand-merge.
+- **06:37 the board could not see this task.** `scripts/tasks.py` read task files from main only, so a task created on
+  its own branch never reached "Awaiting review" or the review page. `load()` now also takes a task file that exists
+  only on the branch claiming it. Until this is merged, the review page shows this task only when run from this
+  worktree (it is: port 8020).
 - Not committed: the `viewer-rmw` entry in `.claude/launch.json` (this worktree only).
 
 **Review notes**
 - Changed: new `pipeline/canyons/calico-hills.json`; `pipeline/region.json` (fourth canyon); `pipeline/build_walls.py`
   (`plan_grid()` for a wall near its square's edge; the front view widens for a long crag); new `tools/quick_area.py`;
   `docs/adding-an-area.md` (the quick way); README, CLAUDE.md, `web/how-it-works.html`; `.gitignore` (`data/quick/`);
+  `scripts/tasks.py` (a task created on its own branch shows on the board);
   generated data for one wall and one map; this file and its picture; `area-procedure` (boxes and a log line).
 - Checked: CLAUDE.md validation steps 1, 2 and 4 in full; step 3 run for the new group only.
 - Look at: the picture first. Then whether a 15-route crag on a phone needs the route numbers thinned.

@@ -129,9 +129,23 @@ def claims(slugs):
     return found
 
 
+def branch_only_files(known):
+    """{slug: text} for task files that are not on main yet and sit on a branch claiming that slug (a task created on
+    its own branch), so the board and the review page show it before it is merged."""
+    out = {}
+    for b in git("for-each-ref", "--format=%(refname:short)", "refs/heads").split():
+        if not re.search(r"(^|[/-])task[-/]", b): continue
+        for path in git("ls-tree", "--name-only", b, TASKS + "/").split():
+            s = os.path.basename(path)[:-3]
+            if path.endswith(".md") and s not in known and s not in out and s not in ("README", "BOARD") and claims([s]).get(s) == [b]:
+                out[s] = git("show", f"{b}:{path}")
+    return out
+
+
 def load():
-    files = main_files()
+    files = main_files(); only = branch_only_files(files); files.update(only)
     tasks = {s: {"slug": s, **parse(t)} for s, t in files.items()}
+    for s in only: tasks[s]["status"] = "todo"     # not on main yet: its own branch says how far it got (branch_status)
     for s, bs in claims(list(tasks)).items():
         t = tasks[s]; t["branches"] = bs
         bt = git("show", f"{bs[0]}:{TASKS}/{s}.md")
