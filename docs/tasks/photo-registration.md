@@ -278,3 +278,17 @@ Second wall: Community Pillar on Magic Mountain's north face, the detailed way, 
   - Not solved, to list for the tools: a first guess that can be trusted. Ideas, cheapest first: the owner clicks two
     obvious features (apex, summit) and the page solves aim and zoom (exists); a known standpoint (a GPS tag that is
     right, or the owner pointing at a map); matching the photo against lidar views by image features.
+- **Owner (05:44): four pairs, all on the far cliffs behind the wall** ("clustered so not sure how helpful"). They were
+  what unlocked it (05:45–05:52):
+  - The page's own solve on them was poor (121 px): four clustered pairs cannot fix a position.
+  - New `tools/route_match/posgrid.py`: at each ground position on a grid, fit aim, tilt, roll and zoom to the pairs,
+    then score the skyline. Far pairs fix aim and zoom whatever the position; the near wall's ridge then moves against
+    them as the position changes, and that parallax picks the position out. 25 s for 1,200 positions.
+  - With roll held within 6° nothing fitted (best 42–47 px, roll at its limit). With roll free to 15°: one clear answer,
+    camera 635911, 3998750 (about 300 m north of the wall's foot), looking 184°, 26° up, **roll −9°**, 25.9° high (the
+    lens says at most 28.6°, so a modest crop). Pairs 11–16 px, skyline median 24 px, and the lidar's edges drawn on the
+    photo follow the tower's sides, the Triangle's edges and the foot of the wall.
+  - Why the earlier search failed: `guess.py` held roll within 3°. A hand-held photo of a wall can be 9° off level.
+    Roll limit in `guess.py` to be widened; not rerun.
+  - Lesson for the procedure: the owner's first pairs do not need to be spread out. Two to four on anything they
+    recognise (far skyline included), then `posgrid.py`, gives a start good enough to pick the rest.
