@@ -234,3 +234,25 @@ Second wall: Community Pillar on Magic Mountain's north face, the detailed way, 
     off on the skyline (labels and far cliffs spoil this photo's skyline) but showed the right side of the wall; three
     hand-made candidates nearer in were wrong, and 350 m out on a bearing of about 355° looked like the photo.
     Start: `--cam 635840,3998800,175,19,0,31`, launch entry `pick-mm`, port 8013.
+- Owner (05:14, while the page was being set up): Community Pillar gives Honeycomb Chimney and Chocolate Flakes almost
+  for free; annotate those too. Both are on photo 003: Honeycomb Chimney as a drawn line with belays (traced), Chocolate
+  Flakes as its rappel line with anchors (the database says the descent rappels the route; goes in as a rough line).
+- Coordinator (05:15, the owner's words): "the goal will be to streamline the process by what we learn via this 2nd
+  one." Each step below says what was slow, what needed the owner and whether it had to, and what a tool could do; small
+  clear fixes are made as they come up.
+- **While the owner picks (05:15–05:18, owner: nothing).**
+  - The route database has almost no pitch lengths for this wall (Community Pillar: none of 8), so "pitch marks from the
+    pitch lengths" cannot be done as on Ginger Buttress. The photo marks its belays, so pitch lengths are measured along
+    the cast line between the belays instead. Better anyway: the marks sit where the photo's author put them.
+  - New `tools/route_match/autotrace.py`: proposes each route's trace and belays from the colours drawn on the topo
+    (shortest way through the paint, lowest to highest point; cyan dots on it are belays). On 003: Honeycomb Chimney
+    whole (7 belays), Community Pillar to belay 5 (it does not bridge the dotted top; five clicks added by hand, and it
+    took the right-hand wide crack where the line forks), Chocolate Flakes failed (green text) and was set by hand from
+    the rappel anchors. The owner sees them on the page in cyan and can redo any in "trace a route line".
+  - New `tools/route_match/cast.py` (replaces scratch `cast.py`): traces onto the rock, slipped rays dropped, pitch lengths
+    from belays, `--check name=x,y` distances. New `tools/route_match/holdout.py`: leave-one-out for a saved camera.
+  - Stumble: autotrace wrote `<id>.json` while the page was running, which would have been overwritten by the page's
+    next save. Restarted the page (no pairs yet). To fix properly: the page should re-read the file, or take traces by POST.
+- **Before** (main's data, `checks/photo-registration/before-jun21-1700.jpg`): 3,712 points, faces 329°, an unrolled
+  silhouette 242 × 280 m. Jun 21: 7.0 h, 4.43 kWh/m²; Dec 21: 0.1 h, 0.58 kWh/m². Community Pillar, first ~100 ft from a
+  start placed by hand at `u` = −20 (about 635885, 3998463): Jun 21 4.1 h and 3.6 kWh/m²; Dec 21 0.0 h and 0.6 kWh/m².
