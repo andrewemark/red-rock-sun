@@ -8,7 +8,7 @@ Two ways, decided by the owner on 2026-12-08 ([initiative](tasks/initiatives/pho
   Done on Ginger Buttress (Juniper, 2026-12-08, hours) and Magic Mountain's north face (Pine Creek, 2026-12-09, 53 minutes).
 - **Quick**, for sport crags, single-pitch areas and "I need an answer today": starts by eye, fall lines, published as a
   rough draft. Done on Funk Rock (Calico Basin, 2026-12-08, about eleven minutes), Running Man Wall (Calico Hills,
-  2026-12-09, 15 routes) and the Great Red Book area (Calico Hills, 2026-12-09, 19 routes, 8 minutes to a built page). Steps: [The quick way](#the-quick-way) below.
+  2026-12-09, 15 routes) and the Great Red Book area (Calico Hills, 2026-12-09, 19 routes, about 4 minutes to a built page). Steps: [The quick way](#the-quick-way) below.
 - Unsure which a wall is: ask the owner. Do not give a big trad wall the quick treatment because it is faster.
 
 A wall's area in `pipeline/canyons/<canyon>.json` says how it was made: `"made": "detailed"`, or `"rough": true` for the quick way.

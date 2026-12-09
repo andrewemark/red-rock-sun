@@ -94,8 +94,8 @@ Followed "The quick way" in `docs/adding-an-area.md`. Clock times are the machin
 - **07:05 build and picture.** Added the area to `pipeline/canyons/calico-hills.json`. Built in 6 s: 1,691 points,
   faces 237°, Dec 21 6.8 h, Jun 21 9.0 h. `quick_area.py show`: the slab in one piece, lines fanning across it. On
   the page the front view shows the dihedral as a shaded stripe at route 10, an independent sign that Great Red
-  Book's point is right. **Built and on its page 8 minutes after the start**, with no fault in the build.
-- **07:06 to 07:10 checks.** Full rebuild: only this wall's files, `index.json`, the Calico Hills `overview.json` and
+  Book's point is right. **Built and on its page about 4 minutes after the start (checks done by 07:06)**, with no fault in the build.
+- **07:05 to 07:06 checks.** Full rebuild: only this wall's files, `index.json`, the Calico Hills `overview.json` and
   `build_stats.json` changed. Browser checks as under "How to check".
 - Docs: `docs/adding-an-area.md` gains three things the steps missed (routes with their own points, slabs, a rib in
   front of the wall); README and CLAUDE.md name the new wall and its figures.
@@ -113,7 +113,7 @@ Followed "The quick way" in `docs/adding-an-area.md`. Clock times are the machin
 - Look at: the picture, and whether routes 12 to 19 are in the right order and about the right place.
 
 **What this changes**
-- Question answered: does the written quick way work when followed? Yes: 8 minutes to a built page with 19 routes
+- Question answered: does the written quick way work when followed? Yes: about 4 minutes to a built page with 19 routes
   and no build fault, against 9 for Running Man Wall while the tool was being written. Routes with their own points
   made the left half far more certain than anything on Running Man Wall.
 - Makes unnecessary: nothing.
