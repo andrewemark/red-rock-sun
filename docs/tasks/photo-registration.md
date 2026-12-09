@@ -8,6 +8,7 @@ initiative: photo-topos
 created: 2026-12-08
 done:
 waiting:
+user: hands-on
 ---
 # Register a photo of a wall to the lidar, so anything drawn on it lands on the rock
 
@@ -210,3 +211,26 @@ drawn on a photo turned into a point on the rock. Solving the photo's camera doe
   The user's own later clicks on the second photo ("messed it up") were discarded by restoring the committed file.
 - Merged to main with [wall-front-view](wall-front-view.md) on 2026-12-08 while still open: the tool works and two
   photos are registered, but this task's own boxes are not all met (see "Where this stands"). Left as todo.
+
+### 2026-12-09
+Second wall: Community Pillar on Magic Mountain's north face, the detailed way, with the owner (branch `task-photo-registration`). Times are the clock's.
+- Plan: one topo (`community-pillar/003`), registered on the picking page with held-out check points; cast the line with
+  pitch marks; the face from its routes with a front view; numbers before and after; the steps written into
+  `docs/adding-an-area.md` as they happen.
+- **Step 1, photos (05:09–05:11, owner: nothing).** `pine-creek/community-pillar/003` only: the whole north face nearly
+  straight on from the slope in front, foot to summit skyline, Community Pillar drawn with six numbered belays and an
+  arrow at its start (2560 × 1890). `007` is the clean photo from the same side, closer and looking up more steeply; kept
+  as the spare. No second topo of the route exists in the index.
+- **Step 2, set-up (05:11–05:16, owner: nothing).** Stumbles, all in the tools:
+  - `pick.py` no longer started: since the data model, `build_walls.py` loads no terrain on import. It now calls
+    `use_terrain` (`--terrain`, default `pine-creek`).
+  - It only knew the Juniper aerial images. It now takes the smallest image in `data/naip/` that covers the rock in
+    front of the camera (`--aerial` to name one); `magic-mountain-north` was already on disk.
+  - No way to hold a pair out: each pair now has a "hold out" tick; held-out pairs are left out of the solve and their
+    error is shown apart (`held_px`, `held_m` in the saved `error`).
+  - Lines were picked by colour in a scratch script: the page has a third mode, "trace a route line" (clicks saved as
+    `traces` in `<id>.json`).
+  - First camera guess: new `tools/route_match/guess.py` (skyline fit over a fan of positions, 37 s). Its best was 73 px
+    off on the skyline (labels and far cliffs spoil this photo's skyline) but showed the right side of the wall; three
+    hand-made candidates nearer in were wrong, and 350 m out on a bearing of about 355° looked like the photo.
+    Start: `--cam 635840,3998800,175,19,0,31`, launch entry `pick-mm`, port 8013.

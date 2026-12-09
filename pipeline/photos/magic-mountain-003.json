@@ -1,0 +1,28 @@
+{
+ "photo": "data/photos/trip-reports/pine-creek/community-pillar/003_overlay-honeycomb-and-community-revised-scaled.jpg",
+ "size": [
+  2560,
+  1890
+ ],
+ "fields": "camera p = x, y, yaw, pitch, roll, vfov, cx, cy, height above ground (UTM 11N, degrees, cx/cy as a share of image height)",
+ "p": [
+  635840.0,
+  3998800.0,
+  175.0,
+  19.0,
+  0.0,
+  31.0,
+  0.0,
+  0.0,
+  1.6
+ ],
+ "camera_xyz": [
+  635840.0,
+  3998800.0,
+  1285.2617431640624
+ ],
+ "error": null,
+ "pairs": [],
+ "outlines": {},
+ "traces": {}
+}
