@@ -9,6 +9,7 @@ created: 2026-12-08
 done: 2026-12-09
 waiting:
 user: hands-on
+checked: 2026-12-09
 ---
 # Register a photo of a wall to the lidar, so anything drawn on it lands on the rock
 
@@ -447,3 +448,5 @@ Before the third wall I would make 1, 2 and 3.
   and CLAUDE.md updated. The length check now passes on its own, without adding the photo's 160 ft.
   For the tools: autotrace should bridge dotted stretches (change 4 in the list), and cast.py's length against the
   rope length would have flagged this before the owner did, had I compared 182 with 213 instead of explaining it away.
+- **Approved by the owner on the review page, 06:12, at b39d0da**, with the note: "pretty good! hopefully we ended up with
+  a good procedure we can further refine as we go with each wall." Read as a comment, not a condition: merged and deployed.
