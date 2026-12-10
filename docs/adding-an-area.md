@@ -7,6 +7,7 @@ Two ways, decided by the owner on 2026-12-08 ([initiative](tasks/initiatives/pho
   pitch marks, the face made from those lines, a front view, the owner's check. Published without a label.
   Done on Ginger Buttress (Juniper, 2026-12-08, hours), Magic Mountain's north face (Pine Creek, 2026-12-09, 53 minutes) and
   Brownstone Wall (Juniper, 2026-12-09, 41 minutes to a built page, three routes from two photos, 6 of the owner's pairs).
+  Birdland on Brass Wall (Pine Creek, 2026-12-10, 26 minutes to a built page, one route, no pairs at all).
   Tried and stopped on Dark Shadows Wall (2026-12-09): its topos look up from the creek bed and cannot be registered.
 - **Quick**, for sport crags, single-pitch areas and "I need an answer today": starts by eye, fall lines, published as a
   rough draft. Done on Funk Rock (Calico Basin, 2026-12-08, about eleven minutes), Running Man Wall (Calico Hills,
@@ -167,7 +168,8 @@ which other routes the photo draws: they come almost free (Magic Mountain: three
 **Check the view before preparing anything (2 minutes).** A photo registers only if the lidar, seen from where the
 photo was taken, shows things to match. The lidar holds one height per square metre, so it reads well from across a
 valley, square on to the wall, and as a smooth lump from the foot of a steep wall looking up: no corners, roofs or
-ledges. Looking up at 70 degrees or more also turns 2 m of lidar error into 8 to 10 m along the route. So: draw the
+ledges. In between is fine: Brass Wall's topo is taken from the approach, 215 m out and looking up 28 degrees, and
+the lidar from there shows the skyline's blocks and the gullies either side of the buttress. Looking up at 70 degrees or more also turns 2 m of lidar error into 8 to 10 m along the route. So: draw the
 lidar from the photo's rough standpoint first (`tools/quick_area.py look <terrain> <lat> <lon> 70`, or the picking
 page's first view) and put it beside the photo. If you cannot name four features that appear in both, the photo is
 not usable, however good its line is. Dark Shadows Wall stands in a narrow canyon and all three close topos of it
@@ -279,6 +281,52 @@ owner's part cut to three pairs:
 What did not work: fitting edges with the camera's height free (it sinks into the rock or lifts off until fewer edges
 are in view); matching photo patches to the coloured lidar (20 of 213 matched, and inconsistently); my own pairs from
 zoomed crops.
+
+### With no pairs at all: skyline and gullies (Brass Wall, 2026-12-10)
+For a topo taken from in front of the wall, where edgefit.py has few rims to hold on to. Twelve minutes of machine
+time, none of the owner's.
+1. **Paint the title out** of a copy of the photo (`data/photos/scratch/<id>-notitle.jpg`) if anything is drawn on the
+   sky. With Birdland's title in the sky the same camera read 25 px off instead of 2.
+2. `standpoint.py <copy> <id> <box> 20 --foot <px,py> --near <x,y>`: the skyline fitted from every ground position, with
+   the sight line through the route's foot held within 60 m of the wall's map point. That condition is what works:
+   `guess.py` and the same search without it gave look-alikes (19 px everywhere, no winner); with it, one cluster
+   30 m across at 2 to 3 px. Then again at 10 m round the best. If the best positions sit on the edge of the box, widen it.
+3. **Draw the lidar from there beside the photo** before going on: this is also the view check done properly.
+4. `gullyfit.py <photo> <id> <out> <rough camera> <box> 5 "<gully>=x0,y0,x1,y1" ... --sky <copy>`: the lidar's gully
+   bottoms (rock further away than the rock either side, along each row) against the photo's dark lines, with the
+   skyline. Give it every chimney or corner that runs a long way down the wall, either side of the routes. Brass Wall:
+   skyline 2 px median and 80 % within 4 px, the chimney left of the Birdland buttress and the corner right of it both
+   under 1 px. Look at `<out>-proof.jpg` and show it to the owner.
+5. `spread.py` with `<out>.json`: Birdland 0.9 to 3.5 m. A second fit made a different way gave the same line to
+   0.5 m on average and 1.9 m at most.
+- **The skyline will not be perfect and need not be.** The 1 m lidar rounds off overhung blocks and fills slots
+  narrower than a few metres: Brass Wall's worst columns (11 to 40 px at the summit block's corner, 88 px in a slot
+  between towers) are those, not the camera. Judge by the median, by whether the misses are at such features, and by
+  whether the error has the same sign right across the frame (a tilt) or not. The owner saw the misses at once.
+- **Gullies used in the fit are not an independent check.** With three, keep one out. What stays independent: pitch
+  lengths, and the spread.
+- **A face route has nothing along it to check** (`control.py` finds no corner or rim). Say so in `src`.
+- **The foot.** A topo's line starts at the ground, and the ray through its lowest pixels meets the talus or a boulder
+  in front of the wall. One camera then cast a 90 m line with 304 points "slipped" where another, 7 m away, cast
+  185 m. Start the trace 10 to 15 px above the lowest point, and expect the foot to be the loosest part (10 m along
+  the line of sight here).
+- **Count the belay dots on the page.** The page draws a smoothed line and places dots by `pitches`; `cast.py` measures
+  the raw line, which the 1 m lidar's steps make longer (Birdland 185 m against 173 m smoothed and 174 m published).
+  With the raw lengths the dots crept up the line and the fifth fell off its end. Measure `pitches` along the
+  smoothed line between the belays in `<id>-lines.json` (smooth as `route_line()` in build_walls.py does) until
+  `cast.py` prints them itself.
+- **A see-through line.** `autotrace.py "<route>=softred"` for a translucent red line, `--bridge 16` where belay labels
+  cover it.
+- **One route makes a narrow face.** See the skill: ask the owner what the page should be.
+
+| Step, Birdland on Brass Wall | Who | Time |
+|---|---|---|
+| What was done before, task file, view check (lidar drawn from several standpoints) | Claude | 9 min |
+| Trace and belays; standpoint search; edge fit tried; gully fit; spread | Claude | 10 min |
+| Cast, pitch lengths, control | Claude | 2 min |
+| Face decision put to the owner, canyon file, build, map, page | Claude, owner one choice | 5 min |
+| Proof picture, tools written from the scratch scripts, second fit, checks | Claude, owner looks | 15 min |
+With `standpoint.py` and `gullyfit.py` as they are now, a wall with a topo from in front should take about 15 minutes.
 
 **A closer photo from the same standpoint** (a telephoto of part of the wall): `photo2photo.py` finds it inside the
 registered photo and solves its aim and zoom from matched patches (Brownstone's Hourglass strip: 61 patches, 5 px).

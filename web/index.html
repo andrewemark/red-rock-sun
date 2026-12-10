@@ -425,7 +425,7 @@ function cellCols(o){let mx=0;if(st.mode==='day')for(let i=0;i<W.n;i++)if(hours[
     else{const e=irr[i];c=lit[i]>0?mix(PAL.graze,PAL.direct,Math.min(1,Math.max(0,(e-150)/750))):mix(PAL.shadeLo,PAL.shade,Math.min(1,e/250))}
     o[i*3]=c[0]/255;o[i*3+1]=c[1]/255;o[i*3+2]=c[2]/255}}
 function d3ui(){const v=$('vnote');$('faceFig').classList.toggle('d3',d3on);$('d3b').setAttribute('aria-pressed',d3on);$('d3flat').setAttribute('aria-pressed',!d3on);
-  if(!d3on&&window.Wall3D)Wall3D.close();if(v.dataset.flat)v.textContent=d3on?'3D view, still being tried out. Drag to turn it; pinch or use + and − to zoom; two fingers move it. The coloured rock is the part the numbers cover; the rock around it is shaded only to show what casts the shadows.':v.dataset.flat}
+  if(!d3on&&window.Wall3D)Wall3D.close();v.textContent=''}
 async function d3open(){const id=cur;if(!W||W.key!==id)return;$('d3b').classList.add('busy');
   try{await d3load();if(cur!==id||!d3on||!W)return;Wall3D.onview=v=>{cam3=v||null;syncUrl()};await Wall3D.open($('faceFig'),W,P,id,camV());if(cur!==id||!d3on){Wall3D.close();return}cols3=new Float32Array(W.n*3);update()}
   catch(err){console.error(err);d3on=false;d3ui();$('vnote').textContent='The 3D view could not be loaded on this device.'}finally{$('d3b').classList.remove('busy')}}
@@ -453,8 +453,7 @@ const wallStatus=()=>{$('status').textContent=''};
 let INDEX=[];
 function frame(id){const e=INDEX.find(w=>w.key===id)||{},v=e.view,n=e.routes||0,c=id.split('/')[0];$('h1').innerHTML=`${esc(e.name||'')}: sun and shade${e.detailed?DET:''}`;$('wall').value=id;BACK(c,(CANYONS.find(x=>x.id===c)||{}).name||'All walls');
   $('rough').hidden=!e.rough;$('faceFig').classList.toggle('view',!!v);if(v)$('faceFig').style.setProperty('--va',v[0]+'/'+v[1]);
-  $('vnote').textContent=v?'Seen from in front. The coloured rock is the part the numbers cover; a solid line is placed closely, a soft band is a rough line, faint dots are out of sight.':'Wall seen from the creek; left and right as you face it.';
-  $('vnote').dataset.flat=$('vnote').textContent;d3ui();$('thWhat').textContent=v?'whole line':'first ~100 ft';$('rtab').style.display=$('unp').style.display=n?'':'none'}
+  d3ui();$('thWhat').textContent=v?'whole line':'first ~100 ft';$('rtab').style.display=$('unp').style.display=n?'':'none'}
 // a different wall is on its way: empty the numbers and pictures of the last one, keeping every box its size
 function blank(n){if(window.Wall3D)Wall3D.close();W=null;P=null;ROUTES=[];day=null;yImg=null;$('pct').textContent='–';for(const k of['r0','r1','r2','r3','key'])$(k).textContent='';$('sunline').innerHTML=$('dayNote').innerHTML='&nbsp;';
   $('rbody').innerHTML='<tr><td>&nbsp;</td><td class="n">&nbsp;<br><span class="sm">&nbsp;</span></td><td class="n">&nbsp;<br><span class="sm">&nbsp;</span></td></tr>'.repeat(n);

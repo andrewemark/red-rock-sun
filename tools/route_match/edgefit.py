@@ -43,9 +43,10 @@ rr = (K.Y0 - Y).astype(int); cc = (X - K.X0).astype(int); flat = K.B.slope[rr, c
 Cg = K.basis(pg)[0]; vis = []
 for q in V:
     dd = q - Cg; dist = np.linalg.norm(dd); dd = dd / dist; t = K.hits(K.z, K.X0, K.Y0, Cg + dd * K.NEAR, dd, 5000.0); vis.append(t < 0 or t + K.NEAR > dist - 6)
-V = V[np.array(vis)]; V = V[::max(1, len(V) // 5000)]
+V = V[np.array(vis, bool)]; V = V[::max(1, len(V) // 5000)]
+if len(V) < 50: WV = 0.0; print("too few bushes in the aerial photo to compare (%d): left out" % len(V))
 pgreen = ((g_ > r_ + 2) & (g_ > b_ + 8) & (gray < 150)).astype(float); pgreen[mask] = 0; PGm = ndimage.gaussian_filter(pgreen, 6)
-NG = np.concatenate([V + np.array([dx, dy, 0]) for dx, dy in [(9, 0), (-9, 0), (0, 9), (0, -9)]])       # ring round the bushes: should be bare
+NG = np.concatenate([V + np.array([dx, dy, 0]) for dx, dy in [(9, 0), (-9, 0), (0, 9), (0, -9)]]) if len(V) else V       # ring round the bushes: should be bare
 print(len(V), "vegetation points", flush=True)
 okc = np.isfinite(SK); print(len(P), "edge points,", int(okc.sum()), "sky columns", flush=True)
 def parts(p):
@@ -55,7 +56,7 @@ def parts(p):
     def samp(Q):
         uv, zc = K.project(p, Q); x, y = uv[:, 0], uv[:, 1]; ok = (zc > 1) & (x > 2) & (y > 2) & (x < K.PW - 3) & (y < K.PH - 3)
         return (ndimage.map_coordinates(PGm, [np.where(ok, y, 0), np.where(ok, x, 0)], order=1) * ok).mean()
-    return eg + WV * (samp(V) - 0.25 * samp(NG)), lid[okc] - SK[okc]
+    return eg + (WV * (samp(V) - 0.25 * samp(NG)) if WV else 0.0), lid[okc] - SK[okc]
 def cost(q, base):
     p = base.copy(); p[2:6] = q; eg, se = parts(p); return -eg + 0.4 * np.minimum(np.abs(se), 80).mean() / 80
 res = []

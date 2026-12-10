@@ -42,5 +42,5 @@ for sh in range(-66, 67, 6):
         else: base = v
     out.append((sh, n))
 near = [t for t in out if abs(t[0]) <= 36]; best = min(near, key=lambda t: (t[1], abs(t[0])));   # further than 36 px the trace is on other rock altogether
- print("rim: sight lines of", len(P), "that pass the rim, by how far the trace is moved (px):", " ".join(f"{sh:+d}:{n}" for sh, n in out))
+print("rim: sight lines of", len(P), "that pass the rim, by how far the trace is moved (px):", " ".join(f"{sh:+d}:{n}" for sh, n in out))
 print(f"     fewest ({best[1]}) at {best[0]:+d} px ({best[0] * mpp:+.1f} m); now {dict(out)[0]}" + ("" if best[0] == 0 or dict(out)[0] - best[1] < 5 else f"  (to move the line there: --turn {-best[0]})"))
