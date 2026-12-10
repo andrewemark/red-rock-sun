@@ -46,3 +46,24 @@ Buttress, Magic Mountain, Brownstone) have an extent somebody set; this one, the
 Filled in when the work is finished: see the worklist skill, "Finish".
 
 ## Work log
+### 2026-12-10
+- 06:49 start. Branch `task-dark-shadows-extent` in its own worktree (`../red_rock_sun-dark-shadows-extent`); data and
+  `.venv` linked from the main checkout.
+- **How the cropped pages were done.** All of them (Ginger Buttress x2, Brownstone, Magic Mountain, Funk Rock, Running
+  Man, Great Red Book) are faces made from their routes' lines (`from_routes`: steep rock inside the outline of the
+  lines plus 20 m). None has a set outline (`face-outline-control` was never built) and none is a crop of the view.
+- **Which means here, and why.** A set outline (`outline` on the face: a closed list of lat/lon; only rock inside it
+  counts), added to `select()` in `build_walls.py`. Not `from_routes`: this wall has no lines to make a face from
+  (2026-12-09, `dark-shadows-routes`: 0 of 3 photos usable), and fall lines from five starts spaced by guess would
+  let guesses set the extent. An outline says directly where the wall ends, which is what the owner asked for. The
+  facing direction is still measured within 40 m of the anchor, so it stays 16.3 degrees and the routes' positions
+  along the wall (`u`, metres from the anchor) do not move on the rock.
+- **What the rock looks like** (`checks/dark-shadows-extent/terrain-proposal-a.jpg`: steep rock by facing direction,
+  blue north, green north-east, orange east/south; yellow rulers = metres left/right of Dark Shadows' start). The
+  north face of Mescalito is one band 480 m long. A rib comes down to the creek 45 m left of Dark Shadows' start,
+  right at Parental Guidance; left of it the face carries on 150 m to the toe of Mescalito, outside the narrow
+  canyon. The current face (radius 170) takes all of that on the left and runs 170 m right.
+- **Proposal A** (red line in the same picture): left end on the crest of that rib, right end 130 m right of Dark
+  Shadows' start (Peyote Power is at 91 m), top unchanged. 6382 cells instead of 10610; Jun 21 10.1 h / 4.79 kWh,
+  Dec 21 0.1 h / 0.59 kWh (before: 9.3 / 0.1 h, 4.73 / 0.60 kWh). Pictures: `before-3d.jpg`, `proposal-a-3d.jpg`,
+  `plan-before-proposal-a.jpg`. Not accepted yet: questions put to the owner (ends, top, what "routes area" means).
