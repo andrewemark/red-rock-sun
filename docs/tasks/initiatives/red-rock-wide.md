@@ -142,3 +142,6 @@ Out of scope: boulders and the short sport crags of Calico (1 m lidar is margina
   on Jun 21; about 4 minutes to a built page). Great Red Book's own line was then drawn beside its corner from the
   lidar at the owner's request. The owner: route lines are "pretty off", the area's sun information "great and
   useful". Cannibal Crag is skipped on the owner's word (very overhanging).
+- Merged [dark-shadows-extent](../dark-shadows-extent.md) (`4b9e1fe`): Dark Shadows Wall inside a set outline, the first
+  face to have one (`outline` in `select()`; 10610 to 6382 cells, Jun 21 9.3 to 10.1 h). This is the `outline` half
+  of face-outline-control; its `aspect`, cut-off warning and map drawing are still open.
