@@ -206,3 +206,5 @@ awesome"); the Safari freeze fixed ("Works now"); the plan to ship it as a beta 
   Checked on the desktop: same pictures, 46 % and 9.3 h as before, modes and "Flat view" still work, no console
   errors. **Not measured on the phone**: the owner to retry. If it is still slow, what is left per step is the page's
   own work, the same as in the flat view (the view from above traces 160,000 cells), and the two draws of the model.
+- Owner, after reloading on the phone: "fast enough for now. even the \"2d\" version is slow on the phone though." So
+  the 3D slider is accepted for the beta, and the page's own slider cost is a task of its own: `slider-speed-on-phone`.
