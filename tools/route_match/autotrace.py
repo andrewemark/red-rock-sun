@@ -1,8 +1,8 @@
 """Propose route traces from the coloured lines drawn on a photo topo, for the picking page to show and the owner to judge.
 Run from the repo root:
-  python tools/route_match/autotrace.py <photo> <id> "<route name>=<colour>" ... [--box x0,y0,x1,y1] [--out check.jpg]
-colour: red | magenta | green | yellow | blue. For each route: the pixels of that colour (largest connected run, dots and
-dashes bridged; --box limits where to look, in photo pixels, to keep titles and legends out), the shortest way through them
+  python tools/route_match/autotrace.py <photo> <id> "<route name>=<colour>" ... [--box x0,y0,x1,y1] [--bridge px] [--out check.jpg]
+colour: red | softred (a see-through red line, paler on light rock) | magenta | green | yellow | blue. For each route: the pixels of that colour (largest connected run, dots and
+dashes bridged; --box limits where to look, in photo pixels, to keep titles and legends out; --bridge is how far paint is grown to join pieces, default 1/130 of the height: raise it where belay labels cover the line), the shortest way through them
 from the lowest to the highest point, thinned to a click every ~25 px, written to pipeline/photos/<id>.json as
 `traces[<route>]` (bottom first). Saturated cyan dots on the line are taken as belays and written as `traces["<route> belays"]`.
 Where a line forks, the shorter branch is taken: redo that stretch by hand on the page if the other one is wanted.
@@ -15,7 +15,7 @@ from scipy.sparse.csgraph import dijkstra
 a = sys.argv[1:]; photo, pid = a[0], a[1]; opt = lambda k, d=None: a[a.index(k) + 1] if k in a else d
 routes = [t.split("=") for t in a[2:] if "=" in t and not t.startswith("--")]
 IM = Image.open(photo).convert("RGB"); A = np.asarray(IM).astype(np.float32); r, g, b = A[..., 0], A[..., 1], A[..., 2]; H, W = r.shape
-COL = dict(red=(r > 150) & (r > 2.2 * g) & (r > 2.2 * b), magenta=(r > 150) & (b > 150) & (g < 0.55 * np.minimum(r, b)),
+COL = dict(softred=(r > 150) & (r - g > 70) & (np.abs(g - b) < 35) & (r > 1.6 * g), red=(r > 150) & (r > 2.2 * g) & (r > 2.2 * b), magenta=(r > 150) & (b > 150) & (g < 0.55 * np.minimum(r, b)),
            green=(g > 170) & (r < 0.6 * g) & (b < 0.6 * g), yellow=(r > 200) & (g > 200) & (b < 90), blue=(b > 170) & (r < 0.5 * b) & (g < 0.6 * b))
 cyan = (r < 90) & (g > 170) & (b > 170)
 box = [int(v) for v in opt("--box", f"0,0,{W},{H}").split(",")]; inbox = np.zeros((H, W), bool); inbox[box[1]:box[3], box[0]:box[2]] = True
@@ -24,7 +24,7 @@ out = json.load(open(f"pipeline/photos/{pid}.json")) if os.path.exists(f"pipelin
 tr = out.setdefault("traces", {}); chk = IM.copy(); dr = ImageDraw.Draw(chk)
 for name, col in routes:
     m = COL[col] & inbox; m = ndimage.binary_opening(m, iterations=1)
-    big = ndimage.binary_dilation(m, iterations=max(6, H // 130)); lab, n = ndimage.label(big); sz = ndimage.sum(m, lab, range(1, n + 1)); big = lab == 1 + int(np.argmax(sz))
+    big = ndimage.binary_dilation(m, iterations=int(opt("--bridge", max(6, H // 130)))); lab, n = ndimage.label(big); sz = ndimage.sum(m, lab, range(1, n + 1)); big = lab == 1 + int(np.argmax(sz))
     s = big[::K, ::K]; ys, xs = np.nonzero(s); idx = -np.ones(s.shape, int); idx[ys, xs] = np.arange(len(ys)); core = ndimage.binary_dilation(m, iterations=2)[::K, ::K]
     ii, jj, ww = [], [], []
     for dy, dx in ((0, 1), (1, 0), (1, 1), (1, -1)):
