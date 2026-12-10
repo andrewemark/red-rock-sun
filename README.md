@@ -9,7 +9,7 @@ from its routes and drawn from in front, like Ginger Buttress), the two faces of
 Buttress and Brownstone Wall in Juniper Canyon (made from their routes and drawn from in front, with route lines placed from registered photos),
 Funk Rock in Calico Basin, and Running Man Wall and the Great Red Book area in the Calico Hills (rough drafts, placed the quick way; the two groups share
 one terrain square), and on a third terrain square the pillar of the Aeolian Wall on Mt. Wilson that Inti Watana climbs (its line placed from a photo
-taken 2 km away). The data is organised as region → canyon → area → face → route.
+taken 2 km away) and Resolution Arete beside it, on a page of its own (line placed from a photo 3 km away, no pitch marks). The data is organised as region → canyon → area → face → route.
 
 ## Quick start
 
@@ -92,7 +92,12 @@ tools/route_match/pick.py  picking page: match a photo to the lidar by clicking 
 tools/quick_area.py        the quick way's helper: an area's routes and map point, pictures to find the crag, starts on the cliff foot,
                            and the picture of the selected rock for the owner's check (docs/adding-an-area.md)
 tools/route_match/farfit.py  a photo's camera from a kilometre or more away, no pairs: lidar skyline and occluding rock edges on the photo's edges
-                           (standpoint.py gives it a rough camera; a camera may stand outside the 1 m square, on the far grid)
+                           (standpoint.py gives it a rough camera; a camera may stand outside the 1 m square, on the far grid; --each reads the
+                           edges afresh at every position, slower and needed to hold the camera's place sideways)
+tools/route_match/localshift.py  is a fitted camera right in one part of the frame? slides the lidar's edges over the photo's inside a box
+                           (a camera can fit the skyline and be 30 m off at the wall's foot: run it on the lower, middle and upper wall)
+tools/route_match/linefit.py  ties a second photo's camera to a first through a route both draw (a test more than a fit: if no camera holds
+                           both the skyline and the line, the cameras or the drawings disagree)
 tools/route_match/proof.py  the pictures for the owner's check of a placed route: photo, lidar laid on it with the cast lines drawn back, lidar alone
 tools/route_match/         also persp.py/drape.py (lidar renders), fetch_naip*.py (aerial flights), register.py (skyline-only solver, superseded)
 pipeline/photos/           solved cameras, control points and lines cast from photos (no photo data; photos stay in data/photos/)

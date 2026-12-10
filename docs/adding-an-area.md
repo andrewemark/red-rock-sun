@@ -370,10 +370,31 @@ all over the frame. No pairs, none of the owner's time. Every tool below needs `
   (a 50 ft pitch gets more of the line than a 125 ft one). With no marks on the line, `pitches` are the published
   lengths scaled to the drawn line, and the record says the dots are not seen.
 - **A second photo from another place is the best check there is, and it checks the drawing too.** Fit it the same
-  way, cast the same route, and project each cast line into the other photo. On Mt. Wilson the two registrations agreed
-  (each line lands on the same rock in both photos, and the top of one lands 3.5 m from where the other marks the
-  junction with Resolution Arete) while the two drawings were 15 to 37 m apart, either side of a chimney: one overlay
-  was marked approximate by its author and it was. Use the route's own overlay; never average two drawings.
+  way, cast the same route, and project each cast line into the other photo. **Compare along the whole line, not at
+  one end.** On Mt. Wilson the two agreed at the top (3.5 m) and were 15 to 37 m apart lower down, and that was first
+  written up, and published in the route's record, as "the registrations agree, the drawings differ". It was the
+  second camera: 300 m out of place sideways, right at the skyline and 30 m off on the towers at the wall's foot.
+  Refitted, the first photo's line lies on the second photo's drawing within 5 px (1.5 m) from foot to top. A
+  disagreement that grows down the wall is a camera, not a drawing. Never average two drawings.
+- **A skyline fit does not hold the camera's place sideways.** The skyline is all at one distance; only rock in front
+  of other rock (the towers at the foot against the wall behind) says where the camera stands across the line of sight:
+  100 m sideways moved the foot 35 px against the skyline from 3 km. `farfit.py` scored every position on the edges
+  seen from the rough camera, which favours the rough camera: use `--each` (edges read afresh at each position; 11 min
+  for 130 positions) on a grid of 30 m, not 150. Then `localshift.py` on boxes low, middle and high: the best shift
+  must be near zero in each, with a score clearly under the rest. Look at the lidar edges drawn on the photo at the
+  wall's foot yourself (`localshift.py --out`).
+- **An arete or a ridge of towers seen from below: `cast.py --steps 8`.** The route keeps stepping onto rock further
+  back. Without it `cast.py` took every step for a slip past a rim and "put back" 569 of 600 points, up to 190 m in
+  front of the rock (Resolution Arete). Where the line runs on the very edge, equally good cameras put it on the edge
+  or 30 to 80 m behind: say so in the record; `spread.py` shows which stretches.
+- **Trace along the centre of the drawn line.** `autotrace.py` cuts the corners of a wiggly line by up to 6 px (a click
+  every 25 px, smoothed): move each point to the centre of the paint within 7 px, every 8 px along (done by hand for
+  Resolution Arete; not yet in the tool). Dotted stretches by hand from 4x crops. A line drawn along the skyline cannot
+  be placed: end the route where the solid line ends.
+- **The same photograph is often on several pages at different crops.** Check the date and time in the photo's data
+  before counting a newly fetched overlay as a second viewpoint (three of Mt. Wilson's overlays are one phone shot).
+- **Two routes on rock facing different ways get a page each.** One face over Resolution Arete and Inti Watana gave
+  Inti Watana 2.7 h of December sun where its own rock gets 0.8.
 - **Autotrace loses a thin green line on sunlit orange rock** (it kept the shaded third). Trace the rest by hand from
   3x crops; the two agreed to 3 px where they overlapped. `--bridge 40` where labels sit on the line.
 - **Size.** A whole face 460 m tall is about 21,000 points and a 6.7 MB file at the usual 2 m (twice the largest so

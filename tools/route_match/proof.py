@@ -7,7 +7,7 @@ Reads the camera from pipeline/photos/<id>.json and the lines from pipeline/phot
   <out>-route.jpg  the same three at the photo's own pixels, cut to the routes plus --pad pixels:
   1. the photo as it is (with its author's drawn lines);
   2. the photo with the lidar from the fitted camera on it: skyline magenta, occluding rock edges cyan, and each cast line
-     drawn back from the world in yellow (orange where it was carried below what the photo shows, cast.py --foot-down);
+     drawn back from the world in yellow;
   3. the lidar alone from that camera, shaded, with the same lines.
 What to look for: in 2 the cyan and magenta sit on the photo's rims and skyline right beside the route, and the yellow
 line lies on the author's line (it must: it is that line cast and drawn back; a gap means rays slipped). In 3 the line

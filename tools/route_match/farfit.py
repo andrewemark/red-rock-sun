@@ -3,7 +3,11 @@ photo's edges. For a telephoto of a big wall from a kilometre or more (Mt. Wilso
 ribs stand in front of one another all over the frame. Run from the repo root:
   python tools/route_match/farfit.py <photo> <id> <out prefix> <x,y,yaw,pitch,roll,vfov: a rough camera, from standpoint.py>
          <x0,y0,x1,y1: ground to search> <step m> [--sky <copy with labels painted out of the sky>] [--fov lo,hi]
-         [--terrain pine-creek] [--rounds 2] [--mask x0,y0,x1,y1 ...]
+         [--terrain pine-creek] [--rounds 2] [--mask x0,y0,x1,y1 ...] [--each] [--jump 15]
+--each: read the lidar's edges afresh at every ground position (slower). Without it every position is scored on the
+edges seen from the rough camera, which favours that camera: photo 015 of Mt. Wilson kept a camera that was right at the
+skyline and 30 m off at the wall's foot. Check a fit with localshift.py in the lower, middle and upper wall.
+--jump: metres of distance jump that make an edge (and that share of 500 m of distance; default 15 m, 3 %).
 How it works:
 - From the rough camera the lidar is drawn at half the photo's size; an occluding edge is where the distance jumps by
   more than 3 % (at least 15 m) between neighbouring pixels. The nearer side's point is kept, in the world.
@@ -22,6 +26,7 @@ import sys, json, numpy as np
 a = sys.argv[1:]; opt = lambda k, d=None: a[a.index(k) + 1] if k in a else d
 photo, pid, out = a[0], a[1], a[2]; cam = [float(v) for v in a[3].split(",")]; box = [float(v) for v in a[4].split(",")]; step = float(a[5])
 flo, fhi = [float(v) for v in opt("--fov", "3,90").split(",")]; ROUNDS = int(opt("--rounds", 2))
+JUMP = float(opt("--jump", 15)); EACH = "--each" in a
 rects = [[int(v) for v in a[i + 1].split(",")] for i, t in enumerate(a) if t == "--mask"]
 sys.argv = ["pick", opt("--sky", photo), pid] + (["--terrain", opt("--terrain")] if "--terrain" in a else []); sys.path.insert(0, "tools/route_match"); import pick as K
 from PIL import Image
@@ -37,7 +42,7 @@ def edges(p):
     h2, w2 = H // 2, W // 2; C, f, rt, up, fl = K.basis(p); h = K.render(K.z, K.X0, K.Y0, C, f, rt, up, fl, p[6], p[7], K.ASP, w2, h2); t = np.where(np.isfinite(h[..., 3]), h[..., 3], 9e4); pts = []
     for ax in (0, 1):
         tt = t if ax == 0 else t.T; hh = h if ax == 0 else h.transpose(1, 0, 2); near = np.minimum(tt[:-1], tt[1:]); far = np.maximum(tt[:-1], tt[1:])
-        e = (far - near > np.maximum(15, 0.03 * near)) & (near > 150) & (far < 8e4)                       # rock in front of rock, not the skyline (that has its own term)
+        e = (far - near > np.maximum(JUMP, JUMP / 500 * near)) & (near > 150) & (far < 8e4)                       # rock in front of rock, not the skyline (that has its own term)
         pts.append(np.where((tt[:-1] < tt[1:])[..., None], hh[:-1, :, :3], hh[1:, :, :3])[e])
     P = np.concatenate(pts); return P[::max(1, len(P) // 5000)]
 def edge_px(p, P):
@@ -57,6 +62,7 @@ for rnd in range(1, ROUNDS + 1):
             bse = np.array([x, y, 0, 0, 0, 0, 0, 0, 1.6]); v0 = tgt - K.basis(pc)[0]; v1 = tgt - np.array([x, y, K.ground(x, y) + 1.6])
             s0 = np.array(pc[2:6]); s0[0] += np.degrees(np.arctan2(v1[0], v1[1]) - np.arctan2(v0[0], v0[1])); s0[1] += np.degrees(np.arctan2(v1[2], np.hypot(*v1[:2])) - np.arctan2(v0[2], np.hypot(*v0[:2])))
             s0[3] = min(max(s0[3] * np.linalg.norm(v0) / np.linalg.norm(v1), flo + .05), fhi - .05)              # keep the wall the same size in the frame from the new distance
+            if EACH: pe = bse.copy(); pe[2:6] = s0; P = edges(pe)                                                # the edges as they are from here, not from the rough camera
             sim = np.vstack([s0] + [s0 + np.array([0.3, 0.3, 0.5, 0.4]) * np.eye(4)[i] for i in range(4)])
             res = optimize.minimize(cost, s0, args=(bse, P), method="Nelder-Mead", options=dict(initial_simplex=sim, xatol=3e-3, fatol=1e-3, maxiter=260))
             p = bse.copy(); p[2:6] = res.x; resl.append((res.fun, p))
