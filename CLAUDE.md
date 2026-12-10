@@ -35,6 +35,10 @@ skip it if the file is missing). What it is: `/Users/andrewmark/local-projects/r
   eighth, none under 5 %) is described in `web/how-it-works.html` ("The small sun beside each wall") and README (`index.json`); change the three together.
 - The W/m² formula (direct + DHI × svf + albedo × GHI × (1 − svf)) exists in `day_energy()` in build_walls.py and
   `eRock` in index.html; keep them the same.
+- The 3D view (beta): `web/wall3d.js` draws it, `d3open`/`cellCols` in index.html load it on demand and hand it the wall's colours
+  (`cellCols` repeats the colour rules of `drawFace`/`drawView`: change the three together), and `build_walls.py` writes its
+  `<id>.3d.json`. Its file format is in README; what it shows and how rough the surrounding rock's shadows are is in
+  `web/how-it-works.html` ("What each view is built from"). Nothing of it may load before the switch is used.
 - Data format in README "web/walls/<canyon>/<id>.json" must match `build_walls.py` output and `loadWall()` in index.html;
   `index.json` and `<canyon>/overview.json` there must match `build_walls.py`, `build_overview.py` and the viewer's start-up and `getOv()`.
 
@@ -89,4 +93,6 @@ skip it if the file is missing). What it is: `/Users/andrewmark/local-projects/r
    and 0.1 h on Dec 21), a canyon's map (`/calico-basin`),
    `/pine-creek/dark-shadows` and one other wall, and the old addresses `/dark-shadows` and `#dark-shadows` (both must end up at
    `/pine-creek/dark-shadows` with the query kept); no console errors, and the address keeps up as you move the slider.
+   On a wall page, the network list must show no `wall3d.js` or `.3d.json` until the "3D beta" switch on the picture is used; with it on
+   (`/juniper/ginger-buttress-east?date=2026-06-21&time=11:30&3d=1`) the wall turns under a drag, shows the same 98 % in sun and its three routes.
    After changing any wall, rerun `python pipeline/build_overview.py <canyon>` so that canyon's map outlines and sun numbers match.

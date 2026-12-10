@@ -10,7 +10,7 @@ Per face:
      Sky-view factor per point (for each steepness) and monthly Linke turbidity, for the browser's clear-sky
      irradiance on the rock (W/m2): direct + diffuse sky + light reflected off terrain.
   5. Plan view: 4 m DEM, 1.6 km box, plus the horizon beyond it seen from the anchor.
-Writes web/walls/<canyon>/<id>.json, web/walls/<canyon>/<id>.plan.json and web/walls/index.json (the canyons in order and one
+Writes web/walls/<canyon>/<id>.json, web/walls/<canyon>/<id>.plan.json, web/walls/<canyon>/<id>.3d.json and web/walls/index.json (the canyons in order and one
 row per face). Run build_overview.py afterwards for the canyons' maps.
 
 Usage: python pipeline/build_walls.py [<canyon> | <canyon>/<face id> | <face id> ...]     (run from the repo root)
@@ -351,6 +351,17 @@ def build(w):
                    zf, fx0, fy0, TF.a, DIST, CURV, 360, half * 1.1)[0]
     json.dump(dict(res=P, size=zp.shape[0], zmin=zmin, z=b64(np.round((zp - zmin) * 10).astype(np.uint16)),
                    hzc=b64(np.clip(np.round(hzc * 2.5), 0, 255).astype(np.uint8))), open(path + ".plan.json", "w"))
+    # 3D view (the viewer fetches it only when its 3D switch is used): the 1 m elevations round the face, M3 metres past
+    # its cells on every side, and each route's line on the ground where the face is made from its routes
+    M3 = 120; ra, rb = max(0, int(R.min()) - M3), min(z.shape[0], int(R.max()) + M3 + 1); ca, cb = max(0, int(C.min()) - M3), min(z.shape[1], int(C.max()) + M3 + 1)
+    z3 = z[ra:rb, ca:cb]; z3min = float(np.floor(z3.min())); rel = lambda L: np.column_stack([L[:, 0] - ax, L[:, 1] - ay, L[:, 2]]).round(1).ravel().tolist()
+    r3 = []
+    for r, L in zip(w.get("routes", []), sel.get("lines", [])):
+        seg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(L, axis=0), axis=1))]; tk = [L[np.searchsorted(seg, c)] for c in np.cumsum(r.get("pitches", []))[:-1] if c < seg[-1]]
+        if r.get("top_belay") and r.get("pitches"): tk.append(L[-1])
+        r3.append(dict(l=rel(L), t=rel(np.array(tk)) if tk else []))
+    json.dump(dict(x0=round(float(lx0 + ca + 0.5 - ax), 2), y0=round(float(ly0 - ra - 0.5 - ay), 2), w=int(cb - ca), h=int(rb - ra), zmin=z3min,
+                   z=b64(np.round((z3 - z3min) * 10).astype(np.uint16)), routes=r3), open(path + ".3d.json", "w"))
     size = os.path.getsize(path + ".json"); gz = len(gzip.compress(open(path + ".json", "rb").read()))
     yr = np.frombuffer(base64.b64decode(out["year"]), np.uint8).reshape(365, 144) / 250
     stats = dict(canyon=w["canyon_id"], id=w["id"], name=w["name"], cells=len(R), face_m=f"{W_}x{H_}", aspect=round(float(asp0)),
