@@ -125,3 +125,4 @@ Filled in when the work is finished: see the worklist skill, "Finish".
   the Chromium pane (150 slider steps, no errors, address updated once). **Not verified in Safari**: the owner to
   retry; if it still freezes, look at the 4096 shadow map and the 840,000-number colour upload per step next.
 - Committed on main with the board refreshed, so a task session's worktree has the prototype.
+- Safari: the owner reloaded and reported "Works now". So the freeze was the address rewrite ending the drawing loop; the shadow map and colour upload are not suspects.
