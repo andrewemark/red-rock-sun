@@ -38,7 +38,8 @@ skip it if the file is missing). What it is: `/Users/andrewmark/local-projects/r
 - The 3D view (beta): `web/wall3d.js` draws it, `d3open`/`cellCols` in index.html load it on demand and hand it the wall's colours
   (`cellCols` repeats the colour rules of `drawFace`/`drawView`: change the three together), and `build_walls.py` writes its
   `<id>.3d.json`. Its file format is in README; what it shows and how rough the surrounding rock's shadows are is in
-  `web/how-it-works.html` ("What each view is built from"). Nothing of it may load before the switch is used.
+  `web/how-it-works.html` ("What each view is built from"). A wall page opens in 3D (owner, 2026-12-10); `3d=0` or "Flat" gives the flat
+  picture. Only wall pages load it: never the front page or a map.
 - Data format in README "web/walls/<canyon>/<id>.json" must match `build_walls.py` output and `loadWall()` in index.html;
   `index.json` and `<canyon>/overview.json` there must match `build_walls.py`, `build_overview.py` and the viewer's start-up and `getOv()`.
 
@@ -93,6 +94,7 @@ skip it if the file is missing). What it is: `/Users/andrewmark/local-projects/r
    and 0.1 h on Dec 21), a canyon's map (`/calico-basin`),
    `/pine-creek/dark-shadows` and one other wall, and the old addresses `/dark-shadows` and `#dark-shadows` (both must end up at
    `/pine-creek/dark-shadows` with the query kept); no console errors, and the address keeps up as you move the slider.
-   On a wall page, the network list must show no `wall3d.js` or `.3d.json` until the "Flat | 3D" switch on the picture is set to 3D; with it on
-   (`/juniper/ginger-buttress-east?date=2026-06-21&time=11:30&3d=1`) the wall turns under a drag, shows the same 98 % in sun and its three routes.
+   A wall page opens in 3D (`/juniper/ginger-buttress-east?date=2026-06-21&time=11:30`): the wall turns under a drag, shows 98 % in sun and its three
+   routes; "Flat" on the switch gives the flat picture and puts `3d=0` in the address. The front page, a map, and a wall page opened with `3d=0`
+   must show no `wall3d.js` or `.3d.json` in the network list.
    After changing any wall, rerun `python pipeline/build_overview.py <canyon>` so that canyon's map outlines and sun numbers match.

@@ -75,7 +75,7 @@ body.map :is(#r1,#r2,#r3){display:none}
 #faceFig{width:100%;aspect-ratio:340/185;border-radius:8px;overflow:hidden;background:var(--fig-bg)}
 #faceFig.view{aspect-ratio:var(--va,5/4);max-height:86vh}
 /* the 3D view (beta): its own shape, never taller than 70 % of the screen so there is always page to scroll by beside it */
-#faceFig.d3{aspect-ratio:16/10;max-height:70vh}@media(max-width:600px){#faceFig.d3{aspect-ratio:4/5}}#faceFig.d3>#face{visibility:hidden}
+#faceFig.d3{aspect-ratio:16/10;max-height:70vh}@media(max-width:600px){#faceFig.d3{aspect-ratio:4/5}}#faceFig.d3:has(.w3)>#face{visibility:hidden}/* the flat picture stays in sight until the 3D one has arrived */
 /* Flat | 3D: a two-way switch on the picture's top left corner, both choices always in sight, the one in use filled */
 #d3seg{position:absolute;top:8px;left:8px;z-index:3;background:var(--label-bg);border-color:var(--label-edge)}
 #d3seg button{min-height:36px;padding:0 13px;font-size:14px;color:var(--label-ink)}#d3seg button[aria-pressed=true]{background:var(--c-mark);color:var(--c-mark-ink);font-weight:600}
@@ -136,7 +136,7 @@ body.map .wallonly,body:not(.map) .maponly{display:none!important}
   <div class="mapgrid maponly"><div id="mapFig"><canvas id="map" aria-label="Map with walls outlined"></canvas><div id="labels"></div></div>
     <div><p class="unp" style="margin:0 0 12px">Sun at <span class="tS nb"></span> = share of the wall in direct sun then. Tap a wall on the map or in the list for its face view, day curve and year calendar.</p>
     <table class="wt"><thead><tr><th>Wall</th><th>Faces</th><th class="n">Sun at<br><span class="tS nb"></span></th><th class="n">All of<br><span class="dS nb"></span></th></tr></thead><tbody id="wbody"></tbody></table></div></div>
-  <div class="fig wallonly" id="faceFig"><canvas id="face"></canvas><div class="seg" id="d3seg" role="group" aria-label="Show the wall as"><button id="d3flat" aria-pressed="true">Flat</button><button id="d3b" aria-pressed="false">3D<small>beta</small></button></div></div>
+  <div class="fig wallonly d3" id="faceFig"><canvas id="face"></canvas><div class="seg" id="d3seg" role="group" aria-label="Show the wall as"><button id="d3flat" aria-pressed="false">Flat</button><button id="d3b" aria-pressed="true">3D<small>beta</small></button></div></div>
   <div class="key wallonly" id="key"></div>
   <p class="vnote wallonly" id="vnote">&nbsp;</p>
   <table class="rt wallonly" id="rtab"><thead><tr><th>Route start<span class="tip star" tabindex="0" role="button" aria-label="About route positions">*<span class="tipbox" role="tooltip">Route positions are approximate: expect them to be off by 30&nbsp;ft or so.</span></span></th><th class="n"><span class="nb">Sun at <span class="tS"></span></span><br><span class="nb" id="thWhat">first ~100 ft</span></th><th class="n">Sun on <span class="dS"></span></th></tr></thead><tbody id="rbody"></tbody></table>
@@ -411,10 +411,11 @@ let raf=0;function update(){syncUrl();dateWords();cancelAnimationFrame(raf);raf=
   $('unplaced').textContent=W.unplaced?' Not placed yet: '+W.unplaced:'';$('rbody').innerHTML=ROUTES.map((r,j)=>`<tr class="${r.n==='Peyote Power'?'me':''}"><td><span class="dot">${j+1}</span>${esc(r.n)} <span class="sm">${esc(r.g)}</span></td><td class="n">${a.alt>0?Math.round(routeLit(a,r)*100)+'%<br><span class="sm">'+Math.round(routeAvg(r,irr))+' W/m²</span>':'night'}</td><td class="n">${rHours[j].toFixed(1)} h<br><span class="sm">${(rEnergy[j]/1000).toFixed(1)} kWh/m²</span></td></tr>`).join('');
   const in3=d3on&&window.Wall3D&&Wall3D.ready===cur&&cols3&&cols3.length===W.n*3;if(in3){cellCols(cols3);Wall3D.update(a,cols3)}else drawFace();/* the flat picture is hidden behind the 3D one: not drawn then */
   drawDay();drawSlider();drawPlan(a);drawYear()})}
-// --- 3D view (beta). Nothing of it is fetched until the switch on the wall picture is used (or the address says 3d=1):
-// then /wall3d.js, once, and the wall's own .3d.json. The wall's colours are worked out here, per cell, exactly as for the
+// --- 3D view (beta), the picture a wall page opens with (owner, 2026-12-10); "Flat" on the switch, or 3d=0 in the address,
+// gives the flat one. A wall page fetches /wall3d.js, once, and the wall's own .3d.json; the front page and the maps fetch neither.
+// Until they arrive, and on a device that cannot draw it, the flat picture shows. The wall's colours are worked out here, per cell, exactly as for the
 // flat picture, and handed over; wall3d.js draws them on the terrain and adds the other rock's shadows for context.
-let d3on=false,d3lib=null,cols3=null;
+let d3on=true,d3lib=null,cols3=null;
 const d3load=()=>d3lib||(d3lib=new Promise((ok,no)=>{const s=document.createElement('script');s.src='/wall3d.js';s.onload=ok;s.onerror=()=>{d3lib=null;no(new Error('wall3d.js'))};document.head.appendChild(s)}));
 function cellCols(o){let mx=0;if(st.mode==='day')for(let i=0;i<W.n;i++)if(hours[i]>mx)mx=hours[i];
   for(let i=0;i<W.n;i++){let c;if(st.mode==='day'){const t=Math.min(1,hours[i]/Math.max(6,mx));c=t<.5?mix(PAL.dlo,PAL.dmid,t*2):mix(PAL.dmid,PAL.dhi,t*2-1)}
@@ -485,10 +486,10 @@ function readQuery(){const q=new URLSearchParams(location.search),dt=/^(\d{4})-(
   if(dt&&!isNaN(Date.UTC(+dt[1],+dt[2]-1,+dt[3]))){st.y=+dt[1];st.m=+dt[2]-1;st.d=+dt[3];setDateInput()}
   if(tm){st.min=Math.max(240,Math.min(1230,(+tm[1])*60+(+tm[2])));$('time').value=st.min}
   const th=STEEP_UI?+q.get('steep'):0;st.th=th===80||th===90?th:0;document.querySelectorAll('[data-th]').forEach(o=>o.setAttribute('aria-pressed',+o.dataset.th===st.th));
-  st.mode={hours:'day',energy:'energy'}[q.get('view')]||'now';pressMode();d3on=q.get('3d')==='1';d3ui()}
+  st.mode={hours:'day',energy:'energy'}[q.get('view')]||'now';pressMode();d3on=q.get('3d')!=='0';d3ui()}
 // query values are plain (dates, times, numbers), so they are written unencoded to keep 10:30 readable
 function addr(id){const q=new URLSearchParams();if(st.y){q.set('date',`${st.y}-${pad(st.m+1)}-${pad(st.d)}`);q.set('time',`${pad(Math.floor(st.min/60))}:${pad(st.min%60)}`)}
-  if(st.th)q.set('steep',st.th);if(id.includes('/')&&st.mode!=='now')q.set('view',st.mode==='day'?'hours':'energy');if(id.includes('/')&&d3on)q.set('3d',1);const qs=[...q].map(([k,v])=>k+'='+v).join('&');return '/'+id+(qs?'?'+qs:'')}
+  if(st.th)q.set('steep',st.th);if(id.includes('/')&&st.mode!=='now')q.set('view',st.mode==='day'?'hours':'energy');if(id.includes('/')&&!d3on)q.set('3d',0);const qs=[...q].map(([k,v])=>k+'='+v).join('&');return '/'+id+(qs?'?'+qs:'')}
 // keep the address in step with the controls; throttled because browsers limit how often it may change
 let urlT=0;function syncUrl(){if(!WALLS.length)return;clearTimeout(urlT);urlT=setTimeout(()=>{const u=addr(cur);if(u!==location.pathname+location.search)history.replaceState(null,'',u)},300)}
 function go(id){history.pushState(null,'',addr(id));route()}

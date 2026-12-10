@@ -41,7 +41,8 @@ the toggle is hit", then "Yes, start it" to a beta toggle). What is left for lat
 - [x] The open questions in Notes are each answered in the work log (2026-12-10, "Open questions").
 - [x] The view exists for every built face, made by the build (`<id>.3d.json`, 14 faces), and the wall's sun matches
       the flat view's for the same moment (it is the same per-cell result: 98 %, 46 %, 85 % on the three walls checked).
-- [x] Nothing of it is downloaded until the switch is used or the address says `3d=1` (network list checked).
+- [x] A wall page opens in 3D (owner, at the merge: "lets actually default to 3d"); "Flat" or `3d=0` gives the flat picture. The
+      front page, the maps and a wall page opened with `3d=0` download nothing of it (network list checked).
 - [x] It works at phone width in the preview pane (drag turns it, the page does not get wider, the figure leaves room
       to scroll). Speed and touch on a real phone: not verified, the owner's check.
 - [x] README data format and addresses, `web/how-it-works.html` and CLAUDE.md are updated; the page says nothing
@@ -90,9 +91,9 @@ the toggle is hit", then "Yes, start it" to a beta toggle). What is left for lat
 
 ## How to check
 About 3 minutes, best on your phone. The branch's site runs at http://localhost:8002 (started from this task's worktree).
-1. [Ginger Buttress east, flat](http://localhost:8002/juniper/ginger-buttress-east?date=2026-06-21&time=11:30): the usual
-   picture, with a "Flat | 3D beta" switch on its top left corner, "Flat" filled in. Nothing else has changed.
-2. Press "3D": the wall becomes a model, 98 % in sun as before, with its three routes and pitch marks. Drag to
+1. [Ginger Buttress east](http://localhost:8002/juniper/ginger-buttress-east?date=2026-06-21&time=11:30): the
+   wall opens as a 3D model, with a "Flat | 3D beta" switch on its top left corner, "3D" filled in.
+2. The model shows 98 % in sun, with its three routes and pitch marks. Drag to
    turn it, use + and − (or pinch) to zoom, ⟲ to go back. Move the time slider: the shade moves on the wall and the rock.
 3. [Dark Shadows at 4 pm, opened in 3D](http://localhost:8002/pine-creek/dark-shadows?date=2026-06-21&time=16:00&3d=1):
    46 % in sun, the shade line across the wall obvious. Try "Hours of sun" and "Sun energy": the wall recolours.
@@ -106,7 +107,7 @@ Evidence
 - ![Brownstone at phone width](checks/wall-3d-view/brownstone-phone.jpg)
 - ![Dark Shadows at phone width](checks/wall-3d-view/dark-shadows-phone.jpg)
 - ![Running Man Wall at phone width](checks/wall-3d-view/running-man-phone.jpg)
-- Network list on a wall page before the switch: no `wall3d.js`, no `.3d.json`. After: one of each.
+- Network list: one `wall3d.js` and one `.3d.json` on a wall page; neither on the front page, a map, or a wall page opened with `3d=0`.
 - The 3D files: 14, 6.7 MB in all, 280 to 760 KB each (120 to 420 KB compressed). Every existing wall file byte-identical.
 - `tests/check_sun.py` passes (max 1.53 W/m²); front page, `/calico-basin`, `/dark-shadows` and `#dark-shadows` load
   as before with no console errors.
@@ -212,3 +213,8 @@ awesome"); the Safari freeze fixed ("Works now"); the plan to ship it as a beta 
   "3D beta" or "Flat view" depending on the state) is now a two-way switch, "Flat | 3D beta", on the picture's top
   left corner, both choices always shown and the one in use filled in the mark colour.
 - Owner: "Yes, merge and deploy" (2026-12-10), after trying it on the phone and asking for the two-way switch.
+- **3D by default** (owner, while the merge was starting: "hey lets actually default to 3d..."). This reverses the
+  earlier "wouldn't want to download it unless the toggle is hit": every wall page now fetches `wall3d.js` and the
+  wall's `.3d.json` (120 to 420 KB compressed) unless the address says `3d=0`. `3d=1` is no longer written; old
+  links with it still open in 3D. The flat picture stays in sight until the model has arrived, and is what a
+  device without WebGL2 gets. README, `web/how-it-works.html` and CLAUDE.md say so.

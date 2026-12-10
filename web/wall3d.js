@@ -1,4 +1,5 @@
-// The wall page's 3D view (beta). Loaded by index.html the first time its 3D switch is used, never before, together
+// The wall page's 3D view (beta), the picture a wall page opens with. Loaded by index.html on a wall page (not on the
+// front page or a map, and not when the address says 3d=0 until the switch is set to 3D), together
 // with the wall's /walls/<canyon>/<id>.3d.json (1 m elevations round the wall and the routes' lines on the ground).
 //
 // What is drawn: the 4 m square from the wall's .plan.json with the 1 m patch set into it, as one surface you can
