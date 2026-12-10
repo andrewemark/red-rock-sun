@@ -93,6 +93,7 @@ tools/quick_area.py        the quick way's helper: an area's routes and map poin
                            and the picture of the selected rock for the owner's check (docs/adding-an-area.md)
 tools/route_match/farfit.py  a photo's camera from a kilometre or more away, no pairs: lidar skyline and occluding rock edges on the photo's edges
                            (standpoint.py gives it a rough camera; a camera may stand outside the 1 m square, on the far grid)
+tools/route_match/proof.py  the pictures for the owner's check of a placed route: photo, lidar laid on it with the cast lines drawn back, lidar alone
 tools/route_match/         also persp.py/drape.py (lidar renders), fetch_naip*.py (aerial flights), register.py (skyline-only solver, superseded)
 pipeline/photos/           solved cameras, control points and lines cast from photos (no photo data; photos stay in data/photos/)
 web/index.html             viewer (single file; maps at / and /<canyon>, wall pages at /<canyon>/<id>, see "Addresses"; reads walls/index.json,

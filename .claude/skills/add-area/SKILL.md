@@ -28,15 +28,18 @@ after every wall; this file only says how to use it and how to leave it better. 
 4. `spread.py` for how far the lines move between equally good cameras. Look at the fit's proof picture yourself,
    and show it to the owner: they will ask for it.
 5. A closer photo from the same standpoint: `photo2photo.py`, no registration of its own.
-6. `cast.py`; compare pitch lengths and the total with the published ones. A line much shorter than published may
-   start above a foot the photo cannot see (Inti Watana: 32 m in a slot; `--foot-down`). If the topo marks no belays
-   on the line, say so: pitch numbers written beside it are not positions.
+6. `cast.py`; compare pitch lengths and the total with the published ones. A line much shorter than published is a
+   question, not a licence to extend it: never add to a line what no photo shows (Inti Watana, 32 m added and taken
+   out again). If the topo marks no belays on the line, say so: pitch numbers written beside it are not positions.
 6b. If a second photo from another place draws the same route, fit it too and project each cast line into the other
    photo. It tells a registration error from a drawing error (Mt. Wilson: registrations agreed, drawings 15 to 37 m
    apart).
 7. `control.py` on every route that follows a corner, chimney or arete; `--turn` what it finds; cast again.
 8. Canyon file, build, map; look at the page: every line on coloured rock, every line ending in a dot.
-9. The owner's check, with the topo beside the page. They know the wall: what looks "a hair off" to them has been
+9. **Proof pictures, always, before the check is staged:** `proof.py` for each registered photo (the photo, the lidar
+   laid on it with the cast lines drawn back, the lidar alone with the lines; `--lines` a second photo's). Look at
+   them yourself first, then show them with the check. The owner will not approve a placement on numbers alone.
+10. The owner's check, with the topo beside the page. They know the wall: what looks "a hair off" to them has been
    right every time so far.
 
 If a wall has only one or two routes placed, a face made from them is a strip of the wall. Put that to the owner with

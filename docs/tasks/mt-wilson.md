@@ -67,11 +67,12 @@ Branch `task/mt-wilson`; the page is served from the worktree on port 8001.
    the view is from where the topo was taken. Inti Watana (1) should run up the pillar right of the lower towers of
    Resolution Arete and left of the dark chimney, and end at the notch where the pillar meets the arete. Is the line
    where the topo draws it, and is the coloured rock the pillar?
-2. Same page, the foot: the line starts lower than the topo's, in the shaded slot behind the rock in front. The topo's
-   line begins at the lowest rock the camera could see; the lidar shows the wall going on down 32 m to the slot's
-   floor, and the published lengths need those metres. Does the route start down in that slot?
-3. Same page, the twelve dots: the topo marks no belays on its line, so these are the published pitch lengths laid along
-   the line, not places anyone saw. Keep them, or should a route without marked belays show none?
+2. The proof pictures in the conversation (four, private, not in git): the topo, the topo with the lidar's skyline
+   (magenta) and rock edges (cyan) laid on it and the cast line drawn back in yellow, and the lidar alone with the same
+   line; once for the whole frame and once cut to the route, for each of the two photos. Do the cyan rims beside the
+   route sit on the photo's rock, and does the yellow line in the lidar panel run up the rock you expect?
+3. Same page, the twelve dots: the topo marks no belays on its line, so these are the published pitch lengths, shrunk
+   to the line's length and laid along it, not places anyone saw. Keep them, or should a route without marked belays show none?
 4. [1 pm the same day](http://localhost:8001/mt-wilson/aeolian-wall?date=2027-04-15&time=13:00&3d=0): the pillar is in
    shade; "sun on at least a quarter of the wall" 6:15 am to 12:40 pm. Does shade from about 12:40 in mid April match
    what you know of the route?
@@ -88,10 +89,12 @@ Evidence:
 - **A second, independent camera** (photo 015, 2.9 km out on the other side, fitted the same way): each photo's cast
   line, projected into the other photo, lands on the same rock it sits on in its own, and this line's top lands 3.5 m
   from where 015 marks the junction with Resolution Arete. Both tops are at 1957 m.
-- **Length:** 298 m from the topo's lowest point to the top anchor; 330 m with the hidden 32 m (318 m as the page draws
-  it), against 347 m (the topo's own pitch lengths) and 349 m (route database): 5 to 9 % short.
-- **The wall:** 1,011 points, 46 x 329 m, facing 50 degrees; 7.1 h of sun and 4.71 kWh/m2 on Jun 21, 0.8 h and
-  0.69 kWh/m2 on Dec 21. Inti Watana's whole line on Apr 15: 4.7 h, 3.3 kWh/m2.
+- **Length:** 298 m along the rock from the topo's lowest point to the top anchor (286 m as the page draws it), against
+  347 m (the topo's own pitch lengths) and 349 m (route database): 14 to 18 % short, more than on any wall so far. The
+  foot (1686 m) is level with the head of the gully in the lidar and the top (1957 m) is where the second photo and
+  Resolution Arete's fifteenth belay put it, so the published lengths are taken to run long. Not explained further.
+- **The wall:** 945 points, 46 x 317 m, facing 51 degrees; 7.3 h of sun and 4.81 kWh/m2 on Jun 21, 0.8 h and
+  0.70 kWh/m2 on Dec 21.
 - Checks: `tests/check_sun.py` passes (1.53 W/m2). Every wall rebuilt: no other wall's file changed (`git status` shows
   only the new `web/walls/mt-wilson/`, `index.json` and `data/build_stats.json`), and the validation numbers hold (Dark
   Shadows 10.1 / 0.1 h, 4.79 / 0.59 kWh, 6382; Challenger 355 degrees, 0.0 h; Ginger 7.8 / 2.7 and 6.8 / 0.6; Brownstone
@@ -105,15 +108,17 @@ Not checked:
 - **Which drawing is right.** Photo 015 draws Inti Watana 15 to 37 m further right, on the far side of the dark chimney.
   It says its lines are approximate and 014 is the route's own overlay, so 014 is used; only someone who has climbed
   it can confirm the route is on the pillar left of the chimney.
-- **The lowest 32 m**, which no photo shows: taken straight down the wall to the slot's floor. Where along the slot
-  the first bolts are is not known (perhaps 10 m either way).
+- **Why the line is 14 to 18 % shorter than the published pitch lengths** (see Length).
 - **Every belay.** None is marked on the topo.
 - **The lens.** A crop off the frame's centre would be shared by every camera tried.
 - Nothing of the rest of the Aeolian Wall, and not Resolution Arete: its only overlay is the approximate one.
-- A real phone; not deployed. No pictures are committed under `docs/tasks/checks/`: the useful ones show the private photo.
+- A real phone; not deployed. After the rebuild without the extension only the wall page (flat) was looked at again.
+  No pictures are committed under `docs/tasks/checks/`: the useful ones show the private photo.
 - `web/how-it-works.html`: read, nothing on it became wrong (it does not count terrain squares), so not edited.
 
 Accepted along the way (owner, 2026-12-10): "Go: Inti Watana" on the stage 1 report (photo 014, with 015 as the cross-check).
+On the first staged check: "it's awesome but i really need more proof with lidar/photo overlay or lines co drawn for each
+of these kinds of tasks to feel confident. it needs to be part of the prep in the last step". Done, see the log.
 
 ## Work log
 
@@ -281,4 +286,23 @@ keep belay dots nobody marked. Left as follow-ups: Resolution Arete (needs a bet
   tall wall is heavy (a face made from routes is small).
 - Worth doing next: Black Velvet (Frogland, Refried Brains) the same way; a rule for routes whose topo marks no
   belays; asking the topos' author which Inti Watana line is right, if the owner cannot say.
+
+**After the owner's word on the first staged check** (09:00 to 09:15). They asked for proof pictures, lidar on photo
+and lines drawn together, as a standing part of the last step.
+- New tool `tools/route_match/proof.py`: per registered photo, three panels (the photo; the photo with the lidar's
+  skyline, rock edges and the cast lines drawn back from the world; the lidar alone with the lines), whole frame and
+  cut to the routes, `--lines` for a second photo's line. Written into `docs/adding-an-area.md` step 7 and the skill
+  as a step before the check is staged, with the owner's words.
+- **The first proof picture showed a mistake of mine.** The 32 m "hidden foot" I had added below the topo's line is
+  in plain view in the photo: the rock in front lies below it in the frame. In the lidar the gully floor climbs to
+  1682 to 1690 m 12 to 15 m south-east of the topo's foot: its head, which is where the route is said to start. So
+  the author drew the start where she meant it. Extension removed, `cast.py --foot-down` removed (a tool for adding
+  what no photo shows should not exist), records corrected. The line is 298 m (286 as drawn) against 347 to 349 m
+  published and that gap is now stated as unexplained instead of explained away.
+- Rebuilt: 945 points (1,011), 46 x 317 m, facing 51, 7.3 / 0.8 h, 4.81 / 0.70 kWh/m2. `pitches` now the published
+  lengths times 0.82. CLAUDE.md's validation line changed to match. Only `web/walls/mt-wilson/*`, `index.json` and
+  `data/build_stats.json` changed.
+- Resolution Arete (the owner asked): no good line in hand. The index holds only 015 and 013 for it, both marked
+  approximate, and 015 misdrew Inti Watana by 15 to 37 m. The route database links the route's own trip-report page,
+  which was never fetched and is where a proper overlay would be if there is one.
 

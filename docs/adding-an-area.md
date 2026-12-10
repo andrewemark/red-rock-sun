@@ -246,6 +246,13 @@ note; one face with `"from_routes": {"margin": 20, "near": 9}` and a `view`. The
   moment when it is part in sun and part in shade, and at phone width (375 px: no sideways scrolling).
 
 ### 7. Numbers, checks and the owner's check (Claude)
+**Proof pictures first, every time** (owner, 2026-12-10: "i really need more proof with lidar/photo overlay or lines co
+drawn for each of these kinds of tasks to feel confident. it needs to be part of the prep in the last step").
+`tools/route_match/proof.py <photo> <id> data/quick/<wall>-<id>-proof [--terrain <square>] [--lines <other id>]` for every
+registered photo a line was cast from: the photo, the photo with the lidar's skyline and rock edges and the cast lines
+drawn back on it, and the lidar alone with the same lines; whole frame and cut to the routes. Look at them yourself
+before the owner does (on Mt. Wilson the first one showed a mistake of mine), then put them in the conversation with
+the check. They show the photo, so they stay in `data/quick/` and out of git; "How to check" says they were shown.
 Before and after for the wall (hours and energy on Jun 21 and Dec 21) and per route; `git status` must show only this
 wall's files, `index.json`, the canyon's `overview.json` and `data/build_stats.json` changed; "Validating changes" in
 `CLAUDE.md`; then finish as the worklist skill says (How to check, pictures, staged check, the owner's approval).
@@ -349,11 +356,12 @@ all over the frame. No pairs, none of the owner's time. Every tool below needs `
    edges against the photo's edges, two rounds. Mt. Wilson: skyline 2.3 px, edges 2.8 px (a camera 1 degree off: 6.0),
    55 s for 45 positions. Look at `<out>-proof.jpg` beside the route: the rims near the line should sit on the photo's.
 6. `spread.py ... --terrain <square>`: Inti Watana 0.5 to 2.8 m between the six best cameras.
-- **Compare the cast length with the published one before anything else.** Inti Watana cast 298 m against 347 m: the
-  route starts in a slot behind rock that hides the wall's lowest 32 m from the camera, and the topo's line simply
-  begins at the lowest rock in view. Look at the lidar below the cast foot: if the wall carries on down steeply to a
-  floor, `cast.py --foot-down "<route>"` carries the line down the fall line to it and records how much is unseen. Say
-  so in `src` and in "Not checked".
+- **A cast line shorter than published: look before explaining it.** Inti Watana cast 298 m against 347 m. The lidar
+  showed the wall going on 32 m below the cast foot to a gully floor, and I took the foot to be hidden behind rock in
+  front and carried the line down. The proof picture (below) showed that rock in plain view under the topo's line: the
+  author had drawn the start where she meant it, level with the head of the gully. The extension was taken out. Both
+  ends had support (the gully head's height; the second photo's top), so the published lengths were taken to run long,
+  and the record says the 14 to 18 % is not explained. Never add to a line what no photo shows.
 - **Look for belay marks before promising them.** Pitch numbers and lengths written beside a line are laid out to be
   read, not placed: on Inti Watana's topo their spacing has nothing to do with the pitch lengths printed next to them
   (a 50 ft pitch gets more of the line than a 125 ft one). With no marks on the line, `pitches` are the published
@@ -375,8 +383,9 @@ all over the frame. No pairs, none of the owner's time. Every tool below needs `
 | Size trial (whole wall built, viewer, phone width) | Claude | 4 min |
 | View check of four photos: three standpoint searches each for two of them, edges drawn on both | Claude | 20 min |
 | Trace (auto, then by hand), `farfit.py` written and run twice, spread | Claude | 7 min |
-| Cast; the short line traced to a hidden foot; second photo fitted and cast; the two drawings compared | Claude | 6 min |
+| Cast; the short line looked into; second photo fitted and cast; the two drawings compared | Claude | 6 min |
 | Canyon file, build, map, page flat and 3D, phone width, full rebuild and checks | Claude | 6 min |
+| Proof pictures (`proof.py` written), a wrong extension of the foot found in them and taken out, rebuilt | Claude, owner asked for them | 12 min |
 With the tools as they are now, a wall seen from a kilometre or more should take about 20 minutes, half of it
 standpoint searches.
 

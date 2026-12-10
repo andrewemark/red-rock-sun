@@ -1,5 +1,5 @@
 """Put the route lines traced on a registered photo onto the rock. Run from the repo root:
-  python tools/route_match/cast.py <photo> <id> [--check "<name>=<x>,<y>" ...] [--terrain pine-creek] [--foot-down "<route>" ...]
+  python tools/route_match/cast.py <photo> <id> [--check "<name>=<x>,<y>" ...] [--terrain pine-creek]
 Reads the camera and `traces` from pipeline/photos/<id>.json (made on the picking page or by autotrace.py). Each trace is
 walked every 3 photo pixels and each pixel's ray is cast into the 1 m lidar. Points where the ray slips past an edge onto
 rock far behind (more than 10 m beyond the distance the line was running at; --slip) are put back on the near rock (the nearest
@@ -8,10 +8,7 @@ pixel within 40 whose ray hits it; failing that, their own ray at that distance)
 gives one click per belay: the route's pitch lengths are then measured along the rock between them.
 Writes pipeline/photos/<id>-lines.json: `lines` (x, y, elevation, bottom first), `pitches` (metres, where belays were
 marked) and `belays` (x, y, elevation). Prints each line's length along the rock, where its foot and top are, and how far
-each --check point (UTM 11N) is from the nearest line and from its foot: use points that were NOT used in the solve.
---foot-down: for a route that starts in a slot or gully behind rock in front of the wall, so the photo's line begins part of
-the way up (Inti Watana, 2026-12-10: 298 m cast against 347 m published). The line is carried down the rock's fall line
-from its lowest cast point until the rock eases below 50 degrees; `hidden_foot_m` records how much was added unseen."""
+each --check point (UTM 11N) is from the nearest line and from its foot: use points that were NOT used in the solve."""
 import sys, json, numpy as np
 a = sys.argv[1:]; photo, pid = a[0], a[1]
 checks = {t.split("=")[0]: [float(v) for v in t.split("=")[1].split(",")] for i, t in enumerate(a) if i and a[i - 1] == "--check"}
@@ -19,7 +16,6 @@ sys.argv = ["pick", photo, pid] + (["--terrain", a[a.index("--terrain") + 1]] if
 sys.path.insert(0, "tools/route_match"); import pick as K
 from scipy import ndimage
 d = json.load(open(K.OUT)); p = d["p"]; C, f, rt, up, fl = K.basis(p)
-DOWN = [t for i, t in enumerate(a) if i and a[i - 1] == "--foot-down"]      # routes whose foot is hidden behind rock in front
 SLIP = float(a[a.index("--slip") + 1]) if "--slip" in a else 10.0       # metres beyond the line's running distance that count as a slip
 def ray(px, py):
     dd = f * fl + rt * ((px + 0.5) / K.PH - 0.5 * K.ASP - p[6]) + up * (0.5 + p[7] - (py + 0.5) / K.PH); dd /= np.linalg.norm(dd)
@@ -47,16 +43,6 @@ for name, T in d.get("traces", {}).items():
     L = W[keep, :3]; Lp = P[keep]; big = np.nonzero(np.linalg.norm(np.diff(L, axis=0), axis=1) > 30)[0]
     if len(big):                                                          # the photo's line steps onto rock far behind (a hidden stretch): the line ends there
         print(f"{name}: a {np.linalg.norm(L[big[0] + 1] - L[big[0]]):.0f} m step at elevation {L[big[0], 2]:.0f} m: line ended there, {len(L) - big[0] - 1} points above it dropped"); L, Lp = L[:big[0] + 1], Lp[:big[0] + 1]
-    if name in DOWN:                                                      # the wall below the lowest point the photo shows, down to where it eases
-        gy, gx = np.gradient(ndimage.gaussian_filter(K.z, 1.0)); x, y = L[0, :2]; ext = []
-        for _ in range(80):
-            r_, c_ = int(K.Y0 - y), int(x - K.X0); g = np.array([gx[r_, c_], -gy[r_, c_]]); sl = np.hypot(*g)
-            if np.degrees(np.arctan(sl)) < 50: break
-            x -= g[0] / sl; y -= g[1] / sl; ext.append([x, y, K.z[int(K.Y0 - y), int(x - K.X0)]])
-        ext = [e for i, e in enumerate(ext) if i % 2 == 1]
-        if ext:
-            E = np.array(ext[::-1]); hid = float(np.linalg.norm(np.diff(np.vstack([E, L[:1]]), axis=0), axis=1).sum()); L = np.vstack([E, L]); Lp = np.vstack([np.repeat(Lp[:1], len(E), 0), Lp])
-            out.setdefault("hidden_foot_m", {})[name] = round(hid, 1); print(f"{name}: foot taken {hid:.0f} m down the rock below the photo's lowest point, to {E[0].round(0).tolist()} (not seen in the photo)")
     seg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(L, axis=0), axis=1))]; out["lines"][name] = L.round(1).tolist()
     print(f"{name}: {len(L)} points, {seg[-1]:.0f} m along the rock, foot {L[0].round(0).tolist()}, top {L[-1].round(0).tolist()}, {int((~ok).sum())} missed, {int(slip.sum())} slipped past an edge and put back on the near rock")
     jump = np.linalg.norm(np.diff(L, axis=0), axis=1)
