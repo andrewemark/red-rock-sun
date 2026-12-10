@@ -54,7 +54,7 @@ First time on a machine: `nix develop -c npx --yes vercel@68.7.0 login`, then
 `/` is the front page (every wall under its canyon, a name filter, and a sun dial per wall for the chosen date), `/<canyon>` a canyon's map with
 its own walls (`/pine-creek`, `/juniper`, `/calico-basin`, `/calico-hills`), `/<canyon>/<wall-id>` a wall,
 and `/how-it-works` the method page (`web/vercel.json` rewrites one- and two-word paths to `index.html`; locally `scripts/serve.py` does the same). The query holds the moment and settings, and updates as you use the page:
-`date=YYYY-MM-DD`, `time=HH:MM` (Las Vegas time), `view=hours|energy` (wall
+`date=YYYY-MM-DD`, `time=HH:MM` (Las Vegas time), `3d=0` (a wall page opens with the flat picture instead of the 3D view), `view=hours|energy` (wall
 colouring by hours of sun or by daily sun energy). Example: `/pine-creek/brass-wall?date=2026-12-21&time=10:30`. Addresses from before the canyons (`/<wall-id>`, `#<wall-id>`) are looked up
 across the canyons and rewritten in the browser, keeping the query; `/<canyon>/<area>` opens the area's first face.
 
@@ -93,6 +93,8 @@ tools/route_match/         also persp.py/drape.py (lidar renders), fetch_naip*.p
 pipeline/photos/           solved cameras, control points and lines cast from photos (no photo data; photos stay in data/photos/)
 web/index.html             viewer (single file; maps at / and /<canyon>, wall pages at /<canyon>/<id>, see "Addresses"; reads walls/index.json,
                            walls/<canyon>/overview.json, walls/<canyon>/<id>.json, walls/<canyon>/<id>.plan.json)
+web/wall3d.js              the wall page's 3D view (beta), the picture a wall page opens with. index.html loads it, and
+                           walls/<canyon>/<id>.3d.json, on a wall page unless the address says 3d=0 (then when the switch is set to 3D)
 web/sun.js                 readable copy of the sun code that index.html inlines
 web/how-it-works.html      public method page (/how-it-works): method, limits, checks, data; update it when the calcs change
 data/                      downloaded DEMs (not packaged), build_stats.json, overview.png
@@ -161,6 +163,12 @@ square; `hzc` uint8 [360] skyline beyond the box; and `walls`: `id name aspect n
 face covers), `year year80 year90` as in the face's file, `rough`, `detailed`.
 
 `<canyon>/<id>.plan.json`: `z` uint16 [size²] (m − zmin) ×10 at `res` m, north up, centred on the anchor; `hzc` uint8 [360] far skyline.
+
+`<canyon>/<id>.3d.json` (for the 3D view, fetched by a wall page that shows it): `z` uint16 [h × w] (m − `zmin`) ×10, the 1 m elevations from 120 m
+before the face's first cell to 120 m past its last, row 0 north; sample (r, c) is `x0 + c` m east and `y0 − r` m north of the
+anchor, the origin of `px`/`py`. `routes`: one entry per route of the face, in the wall file's order, for faces made from their
+routes (empty otherwise): `l` = the line on the ground as flat [east, north, elevation] metres (east and north from the anchor),
+`t` = the pitch marks in the same form.
 
 ## Data sources
 

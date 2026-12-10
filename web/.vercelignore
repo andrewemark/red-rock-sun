@@ -3,5 +3,3 @@
 .vercel
 .gitignore
 .DS_Store
-# throwaway 3D prototype (web/proto3d.html), never deployed
-proto3d*

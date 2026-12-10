@@ -74,6 +74,15 @@ body.map .big{--bigw:8.4em}
 body.map :is(#r1,#r2,#r3){display:none}
 #faceFig{width:100%;aspect-ratio:340/185;border-radius:8px;overflow:hidden;background:var(--fig-bg)}
 #faceFig.view{aspect-ratio:var(--va,5/4);max-height:86vh}
+/* the 3D view (beta): its own shape, never taller than 70 % of the screen so there is always page to scroll by beside it */
+#faceFig.d3{aspect-ratio:16/10;max-height:70vh}@media(max-width:600px){#faceFig.d3{aspect-ratio:4/5}}#faceFig.d3:has(.w3)>#face{visibility:hidden}/* the flat picture stays in sight until the 3D one has arrived */
+/* Flat | 3D: a two-way switch on the picture's top left corner, both choices always in sight, the one in use filled */
+#d3seg{position:absolute;top:8px;left:8px;z-index:3;background:var(--label-bg);border-color:var(--label-edge)}
+#d3seg button{min-height:36px;padding:0 13px;font-size:14px;color:var(--label-ink)}#d3seg button[aria-pressed=true]{background:var(--c-mark);color:var(--c-mark-ink);font-weight:600}
+#d3b small{opacity:.75;margin-left:4px;font-weight:400}#d3b.busy{opacity:.6}
+.w3{position:absolute;inset:0}.w3 canvas{position:absolute;inset:0;width:100%;height:100%}.w3 .gl{touch-action:none;cursor:grab}.w3 .ov{pointer-events:none}
+.w3n{position:absolute;right:8px;top:8px;width:40px;height:40px;border-radius:50%;background:var(--label-bg);border:1px solid var(--label-edge);pointer-events:none}
+.w3z{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px}.w3z button{width:40px;height:40px;padding:0;border-radius:8px;border:1px solid var(--label-edge);background:var(--label-bg);color:var(--label-ink);font-size:20px;line-height:1;cursor:pointer}
 .key{display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px 18px;color:var(--vmut);font-size:13px;margin-top:10px;min-height:1.55em}@media(max-width:600px){.key{min-height:calc(3.1em + 6px)}}
 .vnote{color:var(--vmut);font-size:13px;margin:6px 0 0;max-width:80ch}
 .key i{display:inline-block;width:22px;height:10px;border-radius:2px;vertical-align:middle;margin-right:6px}
@@ -127,7 +136,7 @@ body.map .wallonly,body:not(.map) .maponly{display:none!important}
   <div class="mapgrid maponly"><div id="mapFig"><canvas id="map" aria-label="Map with walls outlined"></canvas><div id="labels"></div></div>
     <div><p class="unp" style="margin:0 0 12px">Sun at <span class="tS nb"></span> = share of the wall in direct sun then. Tap a wall on the map or in the list for its face view, day curve and year calendar.</p>
     <table class="wt"><thead><tr><th>Wall</th><th>Faces</th><th class="n">Sun at<br><span class="tS nb"></span></th><th class="n">All of<br><span class="dS nb"></span></th></tr></thead><tbody id="wbody"></tbody></table></div></div>
-  <div class="fig wallonly" id="faceFig"><canvas id="face"></canvas></div>
+  <div class="fig wallonly d3" id="faceFig"><canvas id="face"></canvas><div class="seg" id="d3seg" role="group" aria-label="Show the wall as"><button id="d3flat" aria-pressed="false">Flat</button><button id="d3b" aria-pressed="true">3D<small>beta</small></button></div></div>
   <div class="key wallonly" id="key"></div>
   <p class="vnote wallonly" id="vnote">&nbsp;</p>
   <table class="rt wallonly" id="rtab"><thead><tr><th>Route start<span class="tip star" tabindex="0" role="button" aria-label="About route positions">*<span class="tipbox" role="tooltip">Route positions are approximate: expect them to be off by 30&nbsp;ft or so.</span></span></th><th class="n"><span class="nb">Sun at <span class="tS"></span></span><br><span class="nb" id="thWhat">first ~100 ft</span></th><th class="n">Sun on <span class="dS"></span></th></tr></thead><tbody id="rbody"></tbody></table>
@@ -400,7 +409,25 @@ let raf=0;function update(){syncUrl();dateWords();cancelAnimationFrame(raf);raf=
     :st.mode==='energy'?`<span>${grad(PAL.dlo,PAL.dmid,PAL.dhi)}0 to ${EMAX/1000}+ kWh/m² on ${dLong()} (direct, sky and reflected light, clear sky)</span>`
     :`<span>${grad(PAL.shadeLo,PAL.shade)}shade, 0–250 W/m² (sky and reflected light)</span><span>${grad(PAL.graze,PAL.direct)}direct sun, 150–900+ W/m²</span>`;
   $('unplaced').textContent=W.unplaced?' Not placed yet: '+W.unplaced:'';$('rbody').innerHTML=ROUTES.map((r,j)=>`<tr class="${r.n==='Peyote Power'?'me':''}"><td><span class="dot">${j+1}</span>${esc(r.n)} <span class="sm">${esc(r.g)}</span></td><td class="n">${a.alt>0?Math.round(routeLit(a,r)*100)+'%<br><span class="sm">'+Math.round(routeAvg(r,irr))+' W/m²</span>':'night'}</td><td class="n">${rHours[j].toFixed(1)} h<br><span class="sm">${(rEnergy[j]/1000).toFixed(1)} kWh/m²</span></td></tr>`).join('');
-  drawFace();drawDay();drawSlider();drawPlan(a);drawYear()})}
+  const in3=d3on&&window.Wall3D&&Wall3D.ready===cur&&cols3&&cols3.length===W.n*3;if(in3){cellCols(cols3);Wall3D.update(a,cols3)}else drawFace();/* the flat picture is hidden behind the 3D one: not drawn then */
+  drawDay();drawSlider();drawPlan(a);drawYear()})}
+// --- 3D view (beta), the picture a wall page opens with (owner, 2026-12-10); "Flat" on the switch, or 3d=0 in the address,
+// gives the flat one. A wall page fetches /wall3d.js, once, and the wall's own .3d.json; the front page and the maps fetch neither.
+// Until they arrive, and on a device that cannot draw it, the flat picture shows. The wall's colours are worked out here, per cell, exactly as for the
+// flat picture, and handed over; wall3d.js draws them on the terrain and adds the other rock's shadows for context.
+let d3on=true,d3lib=null,cols3=null;
+const d3load=()=>d3lib||(d3lib=new Promise((ok,no)=>{const s=document.createElement('script');s.src='/wall3d.js';s.onload=ok;s.onerror=()=>{d3lib=null;no(new Error('wall3d.js'))};document.head.appendChild(s)}));
+function cellCols(o){let mx=0;if(st.mode==='day')for(let i=0;i<W.n;i++)if(hours[i]>mx)mx=hours[i];
+  for(let i=0;i<W.n;i++){let c;if(st.mode==='day'){const t=Math.min(1,hours[i]/Math.max(6,mx));c=t<.5?mix(PAL.dlo,PAL.dmid,t*2):mix(PAL.dmid,PAL.dhi,t*2-1)}
+    else if(st.mode==='energy'){const t=Math.min(1,energy[i]/EMAX);c=t<.5?mix(PAL.dlo,PAL.dmid,t*2):mix(PAL.dmid,PAL.dhi,t*2-1)}
+    else{const e=irr[i];c=lit[i]>0?mix(PAL.graze,PAL.direct,Math.min(1,Math.max(0,(e-150)/750))):mix(PAL.shadeLo,PAL.shade,Math.min(1,e/250))}
+    o[i*3]=c[0]/255;o[i*3+1]=c[1]/255;o[i*3+2]=c[2]/255}}
+function d3ui(){const v=$('vnote');$('faceFig').classList.toggle('d3',d3on);$('d3b').setAttribute('aria-pressed',d3on);$('d3flat').setAttribute('aria-pressed',!d3on);
+  if(!d3on&&window.Wall3D)Wall3D.close();if(v.dataset.flat)v.textContent=d3on?'3D view, still being tried out. Drag to turn it; pinch or use + and − to zoom; two fingers move it. The coloured rock is the part the numbers cover; the rock around it is shaded only to show what casts the shadows.':v.dataset.flat}
+async function d3open(){const id=cur;if(!W||W.key!==id)return;$('d3b').classList.add('busy');
+  try{await d3load();if(cur!==id||!d3on||!W)return;await Wall3D.open($('faceFig'),W,P,id);if(cur!==id||!d3on){Wall3D.close();return}cols3=new Float32Array(W.n*3);update()}
+  catch(err){console.error(err);d3on=false;d3ui();$('vnote').textContent='The 3D view could not be loaded on this device.'}finally{$('d3b').classList.remove('busy')}}
+const d3set=on=>{if(on===d3on)return;d3on=on;d3ui();if(on)d3open();update()};$('d3b').addEventListener('click',()=>d3set(true));$('d3flat').addEventListener('click',()=>d3set(false));
 function setTime(m){st.min=Math.max(240,Math.min(1230,m));$('time').value=st.min;update()}
 $('time').addEventListener('input',e=>setTime(+e.target.value));
 // tooltips: hover or focus on desktop; tap toggles on touch screens, tapping elsewhere closes
@@ -425,9 +452,9 @@ let INDEX=[];
 function frame(id){const e=INDEX.find(w=>w.key===id)||{},v=e.view,n=e.routes||0,c=id.split('/')[0];$('h1').innerHTML=`${esc(e.name||'')}: sun and shade${e.detailed?DET:''}`;$('wall').value=id;BACK(c,(CANYONS.find(x=>x.id===c)||{}).name||'All walls');
   $('rough').hidden=!e.rough;$('faceFig').classList.toggle('view',!!v);if(v)$('faceFig').style.setProperty('--va',v[0]+'/'+v[1]);
   $('vnote').textContent=v?'Seen from in front. The coloured rock is the part the numbers cover; a solid line is placed closely, a soft band is a rough line, faint dots are out of sight.':'Wall seen from the creek; left and right as you face it.';
-  $('thWhat').textContent=v?'whole line':'first ~100 ft';$('rtab').style.display=$('unp').style.display=n?'':'none'}
+  $('vnote').dataset.flat=$('vnote').textContent;d3ui();$('thWhat').textContent=v?'whole line':'first ~100 ft';$('rtab').style.display=$('unp').style.display=n?'':'none'}
 // a different wall is on its way: empty the numbers and pictures of the last one, keeping every box its size
-function blank(n){W=null;P=null;ROUTES=[];day=null;yImg=null;$('pct').textContent='–';for(const k of['r0','r1','r2','r3','key'])$(k).textContent='';$('sunline').innerHTML=$('dayNote').innerHTML='&nbsp;';
+function blank(n){if(window.Wall3D)Wall3D.close();W=null;P=null;ROUTES=[];day=null;yImg=null;$('pct').textContent='–';for(const k of['r0','r1','r2','r3','key'])$(k).textContent='';$('sunline').innerHTML=$('dayNote').innerHTML='&nbsp;';
   $('rbody').innerHTML='<tr><td>&nbsp;</td><td class="n">&nbsp;<br><span class="sm">&nbsp;</span></td><td class="n">&nbsp;<br><span class="sm">&nbsp;</span></td></tr>'.repeat(n);
   $('time').style.removeProperty('--trk');$('ticks').innerHTML='';for(const c of[fc,dc,pc,yc])c.getContext('2d').clearRect(0,0,c.width,c.height)}
 async function loadWall(id){$('status').textContent='Loading terrain…';
@@ -436,7 +463,7 @@ async function loadWall(id){$('status').textContent='Loading terrain…';
   w.hz=b64(w.hz,Uint8Array);w.nh=360/w.hzStep;w.face=b64(w.face,Int16Array);w.year=b64(w.year,Uint8Array);w.year80=b64(w.year80,Uint8Array);w.year90=b64(w.year90,Uint8Array);for(const k of['svf','svf80','svf90'])w[k]=Float32Array.from(b64(w[k],Uint8Array),v=>v/250);w.n0=[w.nx,w.ny,w.nz];if(w.view){w.view.idx=b64(w.view.idx,Int16Array);w.view.tone=b64(w.view.tone,Uint8Array)}if(cur!==id)return;W=w;applySteep();
   p.z=b64(p.z,Uint16Array);p.hzc=b64(p.hzc,Uint8Array);P=p;ROUTES=W.routes||[];dayKey='';
   lit=new Float32Array(W.n);irr=new Float32Array(W.n);relief=new Float32Array(W.n);for(let i=0;i<W.n;i++){const k=(W.nx[i]*-.5+W.ny[i]*.35+W.nz[i]*.55)/127;relief[i]=.62+.38*Math.max(0,k+.35)}
-  prepRoutes();prepPlan();prepYear();wallStatus();update()}
+  prepRoutes();prepPlan();prepYear();wallStatus();update();if(d3on)d3open()}
  catch(err){$('status').textContent='Could not load the terrain data.';console.error(err)}}
 const pad=n=>String(n).padStart(2,'0');
 // "now" in Las Vegas time, whatever the visitor's own time zone
@@ -459,10 +486,10 @@ function readQuery(){const q=new URLSearchParams(location.search),dt=/^(\d{4})-(
   if(dt&&!isNaN(Date.UTC(+dt[1],+dt[2]-1,+dt[3]))){st.y=+dt[1];st.m=+dt[2]-1;st.d=+dt[3];setDateInput()}
   if(tm){st.min=Math.max(240,Math.min(1230,(+tm[1])*60+(+tm[2])));$('time').value=st.min}
   const th=STEEP_UI?+q.get('steep'):0;st.th=th===80||th===90?th:0;document.querySelectorAll('[data-th]').forEach(o=>o.setAttribute('aria-pressed',+o.dataset.th===st.th));
-  st.mode={hours:'day',energy:'energy'}[q.get('view')]||'now';pressMode()}
+  st.mode={hours:'day',energy:'energy'}[q.get('view')]||'now';pressMode();d3on=q.get('3d')!=='0';d3ui()}
 // query values are plain (dates, times, numbers), so they are written unencoded to keep 10:30 readable
 function addr(id){const q=new URLSearchParams();if(st.y){q.set('date',`${st.y}-${pad(st.m+1)}-${pad(st.d)}`);q.set('time',`${pad(Math.floor(st.min/60))}:${pad(st.min%60)}`)}
-  if(st.th)q.set('steep',st.th);if(id.includes('/')&&st.mode!=='now')q.set('view',st.mode==='day'?'hours':'energy');const qs=[...q].map(([k,v])=>k+'='+v).join('&');return '/'+id+(qs?'?'+qs:'')}
+  if(st.th)q.set('steep',st.th);if(id.includes('/')&&st.mode!=='now')q.set('view',st.mode==='day'?'hours':'energy');if(id.includes('/')&&!d3on)q.set('3d',0);const qs=[...q].map(([k,v])=>k+'='+v).join('&');return '/'+id+(qs?'?'+qs:'')}
 // keep the address in step with the controls; throttled because browsers limit how often it may change
 let urlT=0;function syncUrl(){if(!WALLS.length)return;clearTimeout(urlT);urlT=setTimeout(()=>{const u=addr(cur);if(u!==location.pathname+location.search)history.replaceState(null,'',u)},300)}
 function go(id){history.pushState(null,'',addr(id));route()}
