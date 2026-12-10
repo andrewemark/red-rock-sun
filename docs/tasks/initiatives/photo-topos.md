@@ -122,4 +122,10 @@ Out of scope: per-pitch sun numbers (a follow-up once lines have pitch breaks), 
   edges; new tools `farfit.py`, `proof.py`; cameras may stand outside the 1 m square). The fifth wall the detailed
   way and the first on new terrain. Proof pictures (lidar on the photo with the cast line drawn back) are now the
   final step before every check, at the owner's request. Resolution Arete is not placed: its overlays are approximate.
+- Merged [resolution-arete](../resolution-arete.md) (`27d2fde`, 2026-12-10): Resolution Arete on a page of its own, one line
+  from a topo taken 3.1 km away, kept on the features in front with three hidden stretches joined over the high ground
+  (the owner's calls), no pitch marks. The second Mt. Wilson photo's camera was 30 m off at the wall's foot and is
+  refitted; the earlier note that the two photos' drawings of Inti Watana differed was wrong, they agree to 1.5 m.
+  New: `cast.py --steps`, `farfit.py --each`, `localshift.py`, `linefit.py`. Overlays for Woman of Mountain Dreams
+  and Dogma are fetched and not placed.
 
