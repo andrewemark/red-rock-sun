@@ -10,7 +10,7 @@ created: 2026-12-10
 done: 2026-12-10
 waiting:            # for parked tasks: what the user needs to decide or do
 user: hands-on      # check (runs alone, ends with a staged check) | hands-on (needs the user throughout)
-checked:            # date the user approved the finished work
+checked: 2026-12-10
 ---
 # Narrow Dark Shadows Wall's extent: it spills onto Mescalito on the left and a bit on the right
 
@@ -126,3 +126,4 @@ Time: 06:49 to 07:00 by the machine's clock; the owner answered one set of four 
 - Makes unnecessary: the `outline` half of `face-outline-control`.
 - Worth doing next: the same look at the other six automatic walls in 3D; the north side of Mescalito between the
   rib and the toe (Y2K's rock) is now on no wall.
+- 07:0x the owner: "Yes, merge it". `checked` set; merged and deployed from main.
