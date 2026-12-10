@@ -415,7 +415,9 @@ let raf=0;function update(){syncUrl();dateWords();cancelAnimationFrame(raf);raf=
 // gives the flat one. A wall page fetches /wall3d.js, once, and the wall's own .3d.json; the front page and the maps fetch neither.
 // Until they arrive, and on a device that cannot draw it, the flat picture shows. The wall's colours are worked out here, per cell, exactly as for the
 // flat picture, and handed over; wall3d.js draws them on the terrain and adds the other rock's shadows for context.
-let d3on=true,d3lib=null,cols3=null;
+// cam3 is where the 3D view was left ("cam" in the address: looking-from bearing, tilt, distance, and the point looked at, east,north,up in metres),
+// written when a drag or zoom ends so the address shows the same view to whoever opens it; null while the view is where it starts.
+let d3on=true,d3lib=null,cols3=null,cam3=null;const camV=()=>cam3&&cam3.split(',').map(Number);
 const d3load=()=>d3lib||(d3lib=new Promise((ok,no)=>{const s=document.createElement('script');s.src='/wall3d.js';s.onload=ok;s.onerror=()=>{d3lib=null;no(new Error('wall3d.js'))};document.head.appendChild(s)}));
 function cellCols(o){let mx=0;if(st.mode==='day')for(let i=0;i<W.n;i++)if(hours[i]>mx)mx=hours[i];
   for(let i=0;i<W.n;i++){let c;if(st.mode==='day'){const t=Math.min(1,hours[i]/Math.max(6,mx));c=t<.5?mix(PAL.dlo,PAL.dmid,t*2):mix(PAL.dmid,PAL.dhi,t*2-1)}
@@ -425,7 +427,7 @@ function cellCols(o){let mx=0;if(st.mode==='day')for(let i=0;i<W.n;i++)if(hours[
 function d3ui(){const v=$('vnote');$('faceFig').classList.toggle('d3',d3on);$('d3b').setAttribute('aria-pressed',d3on);$('d3flat').setAttribute('aria-pressed',!d3on);
   if(!d3on&&window.Wall3D)Wall3D.close();if(v.dataset.flat)v.textContent=d3on?'3D view, still being tried out. Drag to turn it; pinch or use + and − to zoom; two fingers move it. The coloured rock is the part the numbers cover; the rock around it is shaded only to show what casts the shadows.':v.dataset.flat}
 async function d3open(){const id=cur;if(!W||W.key!==id)return;$('d3b').classList.add('busy');
-  try{await d3load();if(cur!==id||!d3on||!W)return;await Wall3D.open($('faceFig'),W,P,id);if(cur!==id||!d3on){Wall3D.close();return}cols3=new Float32Array(W.n*3);update()}
+  try{await d3load();if(cur!==id||!d3on||!W)return;Wall3D.onview=v=>{cam3=v||null;syncUrl()};await Wall3D.open($('faceFig'),W,P,id,camV());if(cur!==id||!d3on){Wall3D.close();return}cols3=new Float32Array(W.n*3);update()}
   catch(err){console.error(err);d3on=false;d3ui();$('vnote').textContent='The 3D view could not be loaded on this device.'}finally{$('d3b').classList.remove('busy')}}
 const d3set=on=>{if(on===d3on)return;d3on=on;d3ui();if(on)d3open();update()};$('d3b').addEventListener('click',()=>d3set(true));$('d3flat').addEventListener('click',()=>d3set(false));
 function setTime(m){st.min=Math.max(240,Math.min(1230,m));$('time').value=st.min;update()}
@@ -486,13 +488,13 @@ function readQuery(){const q=new URLSearchParams(location.search),dt=/^(\d{4})-(
   if(dt&&!isNaN(Date.UTC(+dt[1],+dt[2]-1,+dt[3]))){st.y=+dt[1];st.m=+dt[2]-1;st.d=+dt[3];setDateInput()}
   if(tm){st.min=Math.max(240,Math.min(1230,(+tm[1])*60+(+tm[2])));$('time').value=st.min}
   const th=STEEP_UI?+q.get('steep'):0;st.th=th===80||th===90?th:0;document.querySelectorAll('[data-th]').forEach(o=>o.setAttribute('aria-pressed',+o.dataset.th===st.th));
-  st.mode={hours:'day',energy:'energy'}[q.get('view')]||'now';pressMode();d3on=q.get('3d')!=='0';d3ui()}
+  st.mode={hours:'day',energy:'energy'}[q.get('view')]||'now';pressMode();d3on=q.get('3d')!=='0';cam3=/^-?\d{1,5}(,-?\d{1,5}){5}$/.test(q.get('cam')||'')?q.get('cam'):null;d3ui()}
 // query values are plain (dates, times, numbers), so they are written unencoded to keep 10:30 readable
 function addr(id){const q=new URLSearchParams();if(st.y){q.set('date',`${st.y}-${pad(st.m+1)}-${pad(st.d)}`);q.set('time',`${pad(Math.floor(st.min/60))}:${pad(st.min%60)}`)}
-  if(st.th)q.set('steep',st.th);if(id.includes('/')&&st.mode!=='now')q.set('view',st.mode==='day'?'hours':'energy');if(id.includes('/')&&!d3on)q.set('3d',0);const qs=[...q].map(([k,v])=>k+'='+v).join('&');return '/'+id+(qs?'?'+qs:'')}
+  if(st.th)q.set('steep',st.th);if(id.includes('/')&&st.mode!=='now')q.set('view',st.mode==='day'?'hours':'energy');if(id.includes('/')&&!d3on)q.set('3d',0);if(id===cur&&id.includes('/')&&cam3)q.set('cam',cam3);const qs=[...q].map(([k,v])=>k+'='+v).join('&');return '/'+id+(qs?'?'+qs:'')}
 // keep the address in step with the controls; throttled because browsers limit how often it may change
 let urlT=0;function syncUrl(){if(!WALLS.length)return;clearTimeout(urlT);urlT=setTimeout(()=>{const u=addr(cur);if(u!==location.pathname+location.search)history.replaceState(null,'',u)},300)}
-function go(id){history.pushState(null,'',addr(id));route()}
+function go(id){cam3=null;history.pushState(null,'',addr(id));route()}
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-wall]');if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();go(a.dataset.wall)});
 const BACK=(href,txt)=>{const b=$('back');b.href=addr(href);b.dataset.wall=href;b.textContent='← '+txt};
 function showHome(){view='home';curC='';const c=document.body.classList;c.remove('map');c.add('home');$('wall').value='map';$('h1').textContent='Red Rock: sun and shade, wall by wall';$('status').textContent='';initDate();update()}
@@ -501,7 +503,7 @@ async function showMap(c){view='map';curC=c;const cl=document.body.classList;cl.
   if(O!==(OVR[c]||null)){O=OVR[c]||null;setLabels()}if(!O){$('pct').textContent='–';$('r0').innerHTML='&nbsp;';mc.getContext('2d').clearRect(0,0,mc.width,mc.height);listRows()}
   try{const o=await getOv(c);if(view!=='map'||curC!==c)return;if(!o.zf)prepGrid(o);if(O!==o){O=o;setLabels()}$('status').textContent='Tap a wall to drill in.';update()}catch(err){$('status').textContent='Could not load the map.';console.error(err)}}
 const route=()=>{const id=placeFromPath();cur=id;
-  if(id.includes('/')){view='wall';document.body.classList.remove('map','home');initDate();$('tlabel').textContent=tLabel();frame(id);if(!W||W.key!==id){blank((INDEX.find(w=>w.key===id)||{}).routes||0);loadWall(id)}else{wallStatus();update()}scrollTo(0,0)}else if(id)showMap(id);else showHome();
+  if(id.includes('/')){view='wall';document.body.classList.remove('map','home');initDate();$('tlabel').textContent=tLabel();frame(id);if(!W||W.key!==id){blank((INDEX.find(w=>w.key===id)||{}).routes||0);loadWall(id)}else{wallStatus();update();if(window.Wall3D&&Wall3D.ready===id)Wall3D.setView(camV())}scrollTo(0,0)}else if(id)showMap(id);else showHome();
   document.body.classList.remove('boot')};
 $('wall').addEventListener('change',e=>go(e.target.value==='map'?'':e.target.value));
 addEventListener('popstate',()=>{readQuery();if(W){applySteep();prepYear()}dayKey='';route()});

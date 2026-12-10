@@ -4,12 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>How It Works · Red Rock Wall Sun</title>
-<meta name="description" content="How Red Rock Wall Sun works out sun and shade on Red Rock climbing walls from lidar and astronomy, what the numbers leave out, and why they are still good for choosing when to climb.">
+<meta name="description" content="How Red Rock Wall Sun calculates sun and shade on Red Rock climbing walls from lidar and the sun’s position, and the limits of the method.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<!-- KEEP IN SYNC: this page describes the method in pipeline/build_walls.py, pipeline/fetch_dem.py, web/sun.js and
-     web/index.html. When a calculation, parameter, data source or check changes, update the matching section here
-     (see CLAUDE.md "Keep in sync"). -->
+<!-- A short, conceptual page: the physics, the basic computation, the limits. Not a specification: no parameters,
+     per-wall numbers or feature notes. Edit it only when a change makes a sentence here wrong (CLAUDE.md "Keep in sync"). -->
 <style>
 :root{color-scheme:light dark;--font-ui:Barlow,system-ui,sans-serif;--font-head:"Barlow Condensed",Barlow,sans-serif;
   --bg:light-dark(#f6efe6,#16100c);--ink:light-dark(#2a1d15,#efe4d8);--mut:light-dark(#7a6455,#a8968a);--line:light-dark(#e2d4c4,#34271f);
@@ -31,12 +30,6 @@ a{color:var(--accent)}
 section.step{border-top:1px solid var(--line);padding:30px 0}section.step:first-of-type{border-top:0;padding-top:0}
 .k{font-family:var(--font-head);color:var(--accent);font-size:17px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:2px}
 ul{padding-left:1.2em;margin:8px 0}li{margin:6px 0}li::marker{color:var(--accent)}
-details{margin-top:10px}
-summary{display:inline-block;cursor:pointer;color:var(--mut);font-size:15px;border-bottom:1px dotted currentColor;list-style:none;padding:4px 0}
-summary::-webkit-details-marker{display:none}summary:hover{color:var(--ink)}
-details[open] summary{color:var(--ink)}
-.eng{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 18px;margin-top:8px;font-size:15.5px}
-.eng li{margin:7px 0}
 code,.m{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em}
 figure{margin:18px 0 6px}figure svg{width:100%;height:auto;display:block}
 figcaption{color:var(--mut);font-size:15px;margin-top:8px}
@@ -57,13 +50,12 @@ figcaption{color:var(--mut);font-size:15px;margin-top:8px}
 <header class="band" id="top"><div class="wrap">
   <a class="back" href="/">← Back to the walls</a>
   <h1>How it works</h1>
-  <p class="lede">This site predicts when each part of a Red Rock climbing wall is in sun, and how strong that sun is, using
-    public elevation data and some astronomy. Here is how it does that, what the numbers leave out, and why they are still good
-    for deciding when to climb.</p>
+  <p class="lede">The site calculates when each part of a Red Rock wall is in direct sun and how strong that sun is,
+    from public elevation data and the sun’s position. This page covers the method and its limits.</p>
   <ul class="toc">
     <li><a href="#idea">The idea</a></li><li><a href="#terrain">Terrain</a></li><li><a href="#wall">The wall</a></li>
     <li><a href="#skyline">Skylines</a></li><li><a href="#sun">The sun</a></li><li><a href="#strength">Sun strength</a></li>
-    <li><a href="#charts">The charts</a></li><li><a href="#limits">Limits</a></li><li><a href="#checks">Checks</a></li><li><a href="#data">Data</a></li>
+    <li><a href="#limits">Limits</a></li><li><a href="#data">Checks and data</a></li>
   </ul>
 </div></header>
 
@@ -88,192 +80,107 @@ figcaption{color:var(--mut);font-size:15px;margin-top:8px}
       <circle cx="486" cy="140" r="7" fill="var(--ink)"/>
       <text x="500" y="146" font-size="20" font-weight="600" fill="var(--ink)" font-family="Barlow,sans-serif">P</text>
     </svg>
-    <figcaption>P is a spot on the wall. The dashed line is P’s skyline toward the left. Sun A is above it, so P is lit; sun B is below it, so the ridge shades P.</figcaption>
+    <figcaption>P is a point on the wall. The dashed line is P’s skyline to the left. Sun A is above it and lights P. Sun B is below it and is blocked by the ridge.</figcaption>
   </figure>
   <ul>
-    <li>A spot on the rock is in direct sun when two things are true: the sun is higher in the sky than the terrain around that
-      spot in the sun’s direction (the spot’s <b>skyline</b>), and the rock <b>faces toward the sun</b>.</li>
-    <li>So the work splits in two. Ahead of time, measure every spot’s skyline and which way it faces; that is the slow part.
-      Then for any moment, work out where the sun is and compare. That part is quick enough for your phone to do live as you
-      drag the time slider.</li>
+    <li>A point on the rock is in direct sun when the sun is above the terrain in that direction (the point’s <b>skyline</b>)
+      and the rock <b>faces the sun</b>.</li>
+    <li>The skyline and facing direction of every point are computed once, in advance. The sun’s position is computed in your
+      browser for the time you pick and compared against them.</li>
   </ul>
 </section>
 
 <section class="step" id="terrain">
   <span class="k">1 · Terrain</span>
-  <h2>A laser survey of the ground</h2>
+  <h2>Elevation data</h2>
   <ul>
-    <li>The shape of the canyon comes from <b>airborne lidar</b>: a plane fires laser pulses at the ground and times the echoes.
-      The USGS survey used here (2023) gives one ground height for every square metre (about 3 ft) of a square of ground around each group of walls: a 4.6 km (2.9 mile) square around Pine Creek, which also takes in Juniper Canyon to its south, and a 2.6 km (1.6 mile) square that covers Calico Basin and the near end of the Calico Hills.</li>
-    <li>Shadows can come from far away, so a coarser USGS elevation model covers a 46 km (29 mile) square around each of them,
-      enough to see every ridge within 21 km (13 miles).</li>
-    <li>Both are free public data. Only the parts needed are downloaded.</li>
+    <li>The terrain is USGS <b>airborne lidar</b>: one ground elevation per square metre (about 3 ft) around the walls.</li>
+    <li>A coarser elevation model covers the surrounding ridges out to 21 km (13 miles), since they can also block the sun.</li>
   </ul>
-  <details><summary>* The details</summary><ul class="eng">
-    <li>Lidar: USGS 3DEP 1 m bare-earth DEM, project <span class="m">NV_Southern_D23</span>. Distant terrain: 3DEP 1/3 arc-second (~10 m) DEM, resampled to 30 m.</li>
-    <li>Tiles are found through the USGS TNM API and read as cloud-optimised GeoTIFFs over HTTP, so only the needed window is fetched (~70 MB for the Pine Creek square).</li>
-    <li>Each canyon names the square it lies in, and canyons can share one (Pine Creek and Juniper do). The year calendar’s sun positions are worked out once per square, at its centre; across a square that changes the sun’s position by less than 0.05°.</li>
-    <li>Everything is reprojected (bilinear) to NAD83 / UTM zone 11N in metres. Where surveys overlap, the newest survey year wins; the USGS publication date doesn’t track the survey year, so it is read from the project name.</li>
-  </ul></details>
 </section>
 
 <section class="step" id="wall">
   <span class="k">2 · The wall</span>
-  <h2>Finding the rock that counts</h2>
+  <h2>Which rock is counted</h2>
   <ul>
-    <li>Each wall starts as a single map point and a name (from OpenBeta, the open climbing database).</li>
-    <li>The two faces of Ginger Buttress (Juniper Canyon) are made a newer way, <b>from their routes</b>: the wall is the steep rock around the routes’ lines, so its numbers are about rock people climb. They are drawn from in front, with each route as a line.</li>
-    <li>The wall is the rock <b>steeper than 50°</b> that faces roughly the same way as the cliff at that point, from its base
-      up to where the steep rock ends, kept as one connected piece.</li>
-    <li>It is sampled every 2 m (about 7 ft): from about 650 spots on a small crag to about 6,400 on Dark Shadows Wall.</li>
-    <li>Where that would spill onto rock climbers call something else, the wall is given <b>a set outline</b> and only rock inside it counts. Dark Shadows Wall has one: it stops at the rib left of the route Dark Shadows, so the side of Mescalito that faces the open canyon is not part of its numbers.</li>
-    <li>Which way each spot faces comes from how the ground height changes around it, the same way water would choose a direction to run off.</li>
+    <li>A wall is the connected rock <b>steeper than 50°</b> around a named location or around its routes, facing roughly one direction.</li>
+    <li>It is sampled at a point every 2 m (about 7 ft): hundreds of points on a small crag, thousands on a big wall.</li>
+    <li>The direction each point faces is taken from the slope of the terrain around it.</li>
   </ul>
-  <details><summary>* The details</summary><ul class="eng">
-    <li>The wall’s main direction is the steepness-weighted average of the aspect of steep cells within 40 m of the map point; cells within ±75° of it are kept.</li>
-    <li>Search area: a 120 m circle in front of the map point that continues 300 m back into the wall as a strip, so a tall face, whose top lies far behind its base, is kept without the wall spreading sideways. Height cap 450 m above the base (Challenger Wall: 180 m, the top of its routes). Largest connected patch touching the point.</li>
-    <li>A set outline is a closed line on the map; cells outside it are dropped before the connected patch is taken. Dark Shadows Wall: left end on the crest of the rib about 45 m left of the route Dark Shadows, right end 130 m right of it, top unchanged (6,382 spots; it was 10,610 with a 170 m circle, and its June 21 average went from 9.3 to 10.1 hours).</li>
-    <li>Rock direction (surface normal) is the gradient of the 1 m DEM after Gaussian smoothing with σ = 1 m: <span class="m">n ∝ (−∂z/∂x, −∂z/∂y, 1)</span>, stored as three signed bytes.</li>
-    <li>For the face view each spot is painted into a 1 m grid laid out along the wall (left to right as you face it) and by elevation.</li>
-    <li>The second way to choose a wall, used for Ginger Buttress: the wall is made from its routes. Take the routes’ lines on the ground, the outline round them plus 20 m, and keep the rock inside that is steeper than 50° and faces within 60° of the rock the routes are on. Rock within 9 m of a route always counts, so a route on an arête has both sides. The result is kept as one solid piece.</li>
-    <li>Those walls are drawn from in front: a camera 650 m out (300 m for the small crags), square to the face, with the surrounding rock shown dim. A crag much wider than it is tall gets a wider picture, up to twice as wide as high, so no route is cut off at the sides. Each picture point remembers which spot on the wall it shows, so the sun test is the same one. A route’s numbers there average the spots within 6 m of its line (12 m where the line is only roughly known), over the whole route.</li>
-  </ul></details>
 </section>
 
 <section class="step" id="skyline">
   <span class="k">3 · Skylines</span>
-  <h2>What every spot sees around it</h2>
+  <h2>The skyline at each point</h2>
   <ul>
-    <li>From each spot, the computer walks outward across the terrain in <b>180 compass directions</b> (every 2°), out to 21 km,
-      and records the highest angle of terrain it meets in each. Those 180 angles are the spot’s skyline.</li>
-    <li>Distant ridges sit a little lower than their height suggests, because the Earth curves away; light bending in the air
-      gives some of that back. Both are included.</li>
-    <li>This is the heavy step: hundreds of millions of terrain lookups per wall, done once when the wall is built.</li>
+    <li>For each point, the highest terrain angle is found in <b>180 compass directions</b> (every 2°). Those 180 angles are its skyline.</li>
+    <li>The curve of the Earth, which lowers distant ridges slightly, is included.</li>
   </ul>
-  <details><summary>* The details</summary><ul class="eng">
-    <li>The ray starts 1.2 m out from the face and 0.6 m up, so the rock doesn’t shade itself through its own smoothing.</li>
-    <li>Steps of 1 m out to 60 m, then 260 logarithmically spaced steps to 21 km: about 320 samples per direction, 57,000 per spot, 360 million for Dark Shadows. Heights come from the 1 m lidar inside the survey box and the 30 m model beyond it (bilinear).</li>
-    <li>Curvature drop <span class="m">d² / 2R × (1 − k)</span> with refraction coefficient k = 0.13. At 20 km that is about 27 m, or 0.08°.</li>
-    <li>Numba-compiled, parallel; about 3 s for Dark Shadows on a two-core laptop. Stored in 0.4° steps.</li>
-  </ul></details>
 </section>
 
 <section class="step" id="sun">
   <span class="k">4 · The sun</span>
-  <h2>Where the sun is, and whether it reaches the rock</h2>
+  <h2>Sun position and the lit test</h2>
   <ul>
-    <li>Standard astronomy gives the sun’s compass direction and height above the horizon for any date and time. The site uses
-      the formulas behind NOAA’s solar calculator, in Las Vegas time with daylight saving.</li>
-    <li>A spot is <b>lit</b> when the sun is above the spot’s skyline in the sun’s direction and in front of the rock rather than behind it.</li>
+    <li>The sun’s compass direction and elevation for any date and time come from standard astronomical formulas. Times are Las Vegas time.</li>
+    <li>A point is <b>lit</b> when the sun is above its skyline in that direction and in front of the rock face.</li>
+    <li>“Hours of sun” and “% in sun” are that test counted over the day and over the wall’s points.</li>
   </ul>
-  <details><summary>* The details</summary><ul class="eng">
-    <li>Sun position agrees with pvlib, the standard solar-energy library, to within 0.02°, including the bending of light near the horizon.</li>
-    <li>The page applies the US daylight-saving rules itself, so the times are Pacific whatever time zone your phone is in.</li>
-    <li>The skyline is interpolated between the two nearest 2° directions. “In front of the rock” means <span class="m">n · s &gt; 0</span> for the rock normal n and the direction to the sun s.</li>
-  </ul></details>
 </section>
 
 <section class="step" id="strength">
   <span class="k">5 · Sun strength</span>
-  <h2>How hard the sun is hitting the rock</h2>
+  <h2>Sun strength on the rock</h2>
   <ul>
-    <li>Being in sun isn’t the whole story: low sun is weak and slanting sun is spread out. So the site also works out the
-      <b>sun strength on the rock in W/m²</b> (watts per square metre), for a clear sky. It adds three kinds of light:
+    <li>Sun strength is given in <b>W/m²</b> (watts per square metre of rock) for a clear sky. It is the sum of:
       <ul>
-        <li><b>Direct sun</b>, counted fully when it hits the rock square-on and less when it hits at a slant, because the same beam is spread over more rock.</li>
-        <li><b>Skylight</b>: the blue sky shines too, and each spot gets light from the part of the sky it can see. A spot deep in a corner sees less sky.</li>
-        <li><b>Reflected light</b> from the canyon floor and walls in view.</li>
+        <li><b>Direct sun</b>, reduced by the angle at which it strikes the rock. Square-on is full strength; a glancing angle is much less.</li>
+        <li><b>Light from the sky</b>, in proportion to how much sky the point can see.</li>
+        <li><b>Reflected light</b> from the surrounding ground and rock.</li>
       </ul></li>
-    <li>Low sun is weak because its light crosses far more air. Just after sunrise its light passes through 10 to 20 times
-      more air than when the sun is high.</li>
-    <li>For scale, rock facing a high summer sun gets about 1,000 W/m², and shaded rock gets roughly 50 to 250.
-      The <b>daily energy</b> in kWh/m² is the strength added up over the day; a full day at 1,000 W/m² would be 8.</li>
+    <li>Low sun is weaker because its light passes through 10 to 20 times more atmosphere than at midday.</li>
+    <li>For scale: rock facing a high summer sun gets about 1,000 W/m²; shaded rock gets 50 to 250.
+      <b>Daily energy</b> in kWh/m² is the strength summed over the day; eight hours at 1,000 W/m² is 8.</li>
   </ul>
-  <details><summary>* The details</summary><ul class="eng">
-    <li>Clear-sky beam (DNI), diffuse (DHI) and global horizontal (GHI) light from the Ineichen–Perez model, implemented as in pvlib: Kasten–Young air mass, pressure from the wall’s base elevation, Spencer extraterrestrial radiation, and the month-by-month Linke turbidity (haze) for the site, interpolated by day. The page’s copy agrees with pvlib to within 1.5 W/m².</li>
-    <li>Direct: <span class="m">DNI · cos θ</span> when the spot is lit, θ the angle between the sun and the rock normal.</li>
-    <li>Sky: <span class="m">DHI · F</span>, with the tilted sky-view factor <span class="m">F = (1/π) ∫ max(0, n·d) dΩ</span> over the sky above the spot’s own skyline, integrated over the 180 directions and 1° elevation bands. F is 1 for open flat ground and ½ for a vertical wall with a flat horizon; Pine Creek walls average 0.40–0.64.</li>
-    <li>Reflected: <span class="m">0.25 · GHI · (1 − F)</span>, i.e. everything a spot sees that isn’t sky is treated as ground with albedo 0.25.</li>
-    <li>Daily energy sums 10-minute steps from 4:00 to 21:00.</li>
-  </ul></details>
-</section>
-
-<section class="step" id="charts">
-  <span class="k">6 · The charts</span>
-  <h2>What each view is built from</h2>
-  <ul>
-    <li><b>The face view</b> and the <b>day chart</b> are worked out live in your browser for the date you pick, every 10 minutes.</li>
-    <li><b>The small sun beside each wall on the front page</b> is a dial: it has eight rays, and one lights up for each eighth of that date’s daylight the wall spends in direct sun. No rays lit means under 5%. The number beside it is the wall’s hours of direct sun on that date, averaged over the wall, for a clear sky. Daylight is the time the sun is above a flat horizon, so a wall deep in a canyon never lights all eight.</li>
-    <li><b>The time slider</b> is coloured by how much of the wall is in direct sun through the day: slate blue for shade, orange to yellow as more of the wall is lit, darkest at night. The ticks on it, and the sentence under it, mark when <b>at least a quarter of the wall</b> is in direct sun, ignoring gaps under 20 minutes, so you can tell at a glance whether a wall gets sun at all that day.</li>
-    <li><b>The year calendar</b> is worked out ahead of time for a typical year (every 10 minutes of all 365 days), so it opens instantly.</li>
-    <li><b>Route numbers</b> average a strip about 7 m (23 ft) wide over the first 30 m (100 ft) of the climb above each route’s start.</li>
-    <li><b>The view from above</b> traces shadows across a 1.6 km (1 mile) square of terrain at 4 m resolution, plus the distant skyline.</li>
-    <li><b>The 3D view</b> is the picture a wall page opens with: the wall as a model you can turn, zoom and move. “Flat” on the switch at its corner gives the flat picture instead. The 3D view is still being tried out. The coloured rock is the wall, and its colours are the same numbers as the flat picture. The grey rock around it is there to show what casts the shadows: its shading is a rougher estimate and is not used for any number on the page. If your device cannot draw it, you get the flat picture.</li>
-  </ul>
-  <details><summary>* The details</summary><ul class="eng">
-    <li>3D view: the 1.6 km square at 4 m with a 1 m patch set into it, reaching 120 m past the wall on every side (about 0.1 to 0.4 MB per wall, fetched when a wall page opens in 3D). The wall’s points take their colour from the per-spot sun test described above. Other rock is lit by the sun’s direction and shaded with a shadow map of the square (4096 pixels across, 2048 on phones, cast from every second point: 2 m near the wall, 8 m beyond) plus one far-skyline test for the whole square, so its shadows can differ from the wall’s by a metre or two at the wall’s edge.</li>
-    <li>A height grid holds one elevation per spot, so overhangs and truly vertical rock appear as steep, stretched slopes in the 3D view.</li>
-    <li>Route lines in the 3D view follow the line on the ground where the wall has one; other routes show the first 30 m above their start. A part of a line with rock between it and you is drawn faint.</li>
-  </ul></details>
 </section>
 
 <section class="step" id="limits">
   <span class="k">Limits</span>
-  <h2>What it gets wrong, and why it is still useful</h2>
-  <p>The site is built to answer a climber’s question: will this wall, or this route, be in sun or shade when I’m on it, and how
-    strong will the sun be? Every model leaves things out. These are the main ones, what they do to the numbers, and why the
-    answer is still sound for that question.</p>
+  <h2>What the model leaves out</h2>
+  <p>The site answers one question: will this wall or route be in sun or shade at a given time, and how strong is the sun?
+    These are the main simplifications and what each does to the answer.</p>
   <div class="limits">
-    <div class="lim"><h3>Lidar sees cliffs from above</h3><dl>
-      <dt>Effect</dt><dd>The laser looks down, so vertical faces come out less steep than they are (Dark Shadows measures a median 66°). High summer sun then reaches steep faces too easily. On north-facing walls in summer this matters: treating the rock as vertical roughly halves their hours of sun (Dark Shadows on June 21: 10.1 hours as measured, 5.1 if vertical). In winter, and on walls facing the sun, it changes little (under half an hour).</dd>
-      <dt>Why it’s fine</dt><dd>When sun arrives and leaves depends mostly on the skyline and the wall’s compass direction, and the lidar measures both well: it sees ridge tops and the overall run of a cliff clearly. Steepness mostly changes how much high midday sun counts, so on a north face in summer read the midday sun as an upper limit. The site shows the rock as measured rather than guessing a correction.</dd></dl></div>
+    <div class="lim"><h3>Lidar measures cliffs from above</h3><dl>
+      <dt>Effect</dt><dd>Vertical faces are recorded as less steep than they are, so high summer sun reaches them too easily. On a north-facing wall in summer, the real hours of sun can be about half the figure shown. In winter, and on walls that face the sun, the effect is small.</dd>
+      <dt>In practice</dt><dd>The times sun arrives and leaves depend mostly on the skyline and the wall’s compass direction, which lidar measures well. On a north face in summer, treat midday sun as an upper limit.</dd></dl></div>
     <div class="lim"><h3>No overhangs, roofs, trees or boulders</h3><dl>
-      <dt>Effect</dt><dd>The terrain is one ground height per square metre, bare earth. Shade under a roof, behind a flake or from a tree at the base is missing.</dd>
-      <dt>Why it’s fine</dt><dd>Whether a wall or a pitch is in sun is decided by terrain tens to thousands of metres across, which is all there. Small shade patches change how one belay feels, not when the wall goes into sun.</dd></dl></div>
-    <div class="lim"><h3>Spots every 2 m, directions every 2°</h3><dl>
-      <dt>Effect</dt><dd>Shadow edges are a little soft, and sun arrival times can be off by a few minutes, more where a thin pinnacle sits on the skyline.</dd>
-      <dt>Why it’s fine</dt><dd>Climbing days are planned in quarter-hours, and a route is tens of metres of rock, not one spot.</dd></dl></div>
+      <dt>Effect</dt><dd>The terrain is bare ground, one elevation per square metre. Shade under a roof, behind a flake or from a tree is not modelled.</dd>
+      <dt>In practice</dt><dd>Whether a wall or pitch is in sun is set by terrain tens to thousands of metres across, which is modelled.</dd></dl></div>
+    <div class="lim"><h3>Points every 2 m, directions every 2°</h3><dl>
+      <dt>Effect</dt><dd>Shadow edges are slightly blurred. Sun arrival times can be off by a few minutes.</dd>
+      <dt>In practice</dt><dd>That is finer than the quarter-hour precision a climbing day is planned to.</dd></dl></div>
     <div class="lim"><h3>Clear sky only</h3><dl>
-      <dt>Effect</dt><dd>Clouds aren’t included, and haze is a monthly average. On a cloudy day the real strength is lower.</dd>
-      <dt>Why it’s fine</dt><dd>Red Rock is clear on most days, and clear sky is the upper limit, which is the number that matters for “will it be too hot” or “will the sun warm it up”.</dd></dl></div>
-    <div class="lim"><h3>Simple sky and reflected light</h3><dl>
-      <dt>Effect</dt><dd>The sky is treated as equally bright everywhere, and everything a spot sees that isn’t sky as sunlit ground. So shaded rock in a deep canyon gets too much light: on Dark Shadows at midday in June, perhaps a third of its ~200 W/m² of sky and reflected light is too much.</dd>
-      <dt>Why it’s fine</dt><dd>Even overestimated, shade stays far below direct sun, so the difference between a sunny and a shady wall, and the shape of the day, come out right.</dd></dl></div>
+      <dt>Effect</dt><dd>Clouds are not included. Under cloud the real strength is lower.</dd>
+      <dt>In practice</dt><dd>Red Rock is clear most days, and the clear-sky figure is the maximum.</dd></dl></div>
+    <div class="lim"><h3>Simplified sky and reflected light</h3><dl>
+      <dt>Effect</dt><dd>The sky is treated as uniformly bright, and everything a point sees other than sky as sunlit ground. Shaded rock in a deep canyon is therefore shown brighter than it is.</dd>
+      <dt>In practice</dt><dd>Shade is still far below direct sun, so the contrast between sunny and shaded rock, and the pattern through the day, hold.</dd></dl></div>
     <div class="lim"><h3>Light, not temperature</h3><dl>
-      <dt>Effect</dt><dd>The site measures light reaching the rock, not how warm the rock or the air is. Rock heats and cools slowly, so a wall that had sun all morning stays warm for a while after shade arrives. Air temperature and wind aren’t included yet.</dd>
-      <dt>Why it’s fine</dt><dd>On a desert wall, sun on the rock is the biggest single driver of how hot or cold it feels; it is the part the terrain decides, and the part a weather forecast can’t tell you.</dd></dl></div>
-    <div class="lim"><h3>Approximate route starts and wall outlines</h3><dl>
-      <dt>Effect</dt><dd>Route starts are placed from photos and descriptions, typically within 30 ft. Wall outlines are drawn automatically and only checked by eye. A route’s numbers can describe the rock beside it.</dd>
-      <dt>Why it’s fine</dt><dd>Sun changes gradually across neighbouring rock except right at a shadow edge, and the face view shows where those edges are.</dd></dl></div>
-    <div class="lim"><h3>The year calendar uses a typical year</h3><dl>
-      <dt>Effect</dt><dd>The sun’s path on a given date shifts very slightly from year to year (well under half a degree), so the calendar can differ from the day view by a minute or so.</dd>
-      <dt>Why it’s fine</dt><dd>The face view, day chart and route numbers use your actual date.</dd></dl></div>
+      <dt>Effect</dt><dd>The site calculates light reaching the rock, not rock or air temperature. Rock stays warm for a while after it goes into shade. Air temperature and wind are not included.</dd>
+      <dt>In practice</dt><dd>Sun on the rock is the largest single factor in how hot or cold a desert wall feels, and a weather forecast does not give it.</dd></dl></div>
+    <div class="lim"><h3>Approximate routes and wall outlines</h3><dl>
+      <dt>Effect</dt><dd>Route positions and wall outlines are approximate, more so on walls labelled “Rough draft”. A route’s figures may describe the rock beside it.</dd>
+      <dt>In practice</dt><dd>Sun varies little between adjacent rock except at a shadow edge, and the wall picture shows where those edges are.</dd></dl></div>
   </div>
 </section>
 
-<section class="step" id="checks">
-  <span class="k">Checks</span>
-  <h2>How we know it works</h2>
-  <ul>
-    <li><b>Sun position</b> against pvlib, the reference solar library: within 0.02°.</li>
-    <li><b>Sun strength</b> against pvlib’s clear-sky model: within 1.5 W/m².</li>
-    <li><b>Two independent calculations agree</b>: the browser’s daily energy for Dark Shadows on June 21 (4.8 kWh/m²) matches the build pipeline’s, which uses pvlib directly.</li>
-    <li><b>Against what climbers know</b>: Dark Shadows Wall, which faces north-northeast, gets 0.1 hours of sun on December 21 in the model; guidebooks call it shady all day in winter. Challenger Wall, facing 355°, gets none.</li>
-    <li><b>Every wall outline</b> is checked by eye on a map, and route starts and lines are checked against renderings of the terrain.</li>
-    <li><b>Walls marked “Detailed”</b> in the lists have a front view of the wall with routes drawn as lines up the rock and their pitches marked, so a route’s numbers cover the whole climb, not just its start. Unmarked walls show only where their routes start.</li>
-    <li><b>Except walls marked “Rough draft”.</b> Their outline and route positions were placed quickly from the shape of the terrain and have not been checked yet. They carry a dashed “Rough draft” label on their page and in the wall list. The sun calculation is the same; what may be off is which rock the numbers cover, and route starts may be off by 50&nbsp;ft or more along the wall. On a wall that faces one way throughout, that changes little.</li>
-  </ul>
-</section>
-
 <section class="step" id="data">
-  <span class="k">Data</span>
-  <h2>Where it comes from</h2>
+  <span class="k">Checks and data</span>
+  <h2>Checks and data sources</h2>
   <ul>
-    <li><b>Terrain:</b> USGS 3DEP 1 m lidar (project NV_Southern_D23) and the 1/3 arc-second elevation model. Public domain.</li>
-    <li><b>Wall names and map points:</b> OpenBeta (CC0).</li>
-    <li><b>Route starts and lines:</b> placed by us on the terrain model. Treat them as approximate.</li>
-    <li><b>Solar reference and haze climatology:</b> pvlib, an open-source solar-energy library, and the Linke turbidity maps it distributes.</li>
-    <li>Times are Pacific, with daylight saving.</li>
+    <li>Sun position and strength are checked against pvlib, a standard open-source solar-energy library.</li>
+    <li>Results are checked against known conditions: walls that guidebooks describe as shaded all winter show no sun in December.</li>
+    <li><b>Terrain:</b> USGS 3DEP lidar and elevation models, public domain. <b>Wall names and map points:</b> OpenBeta (CC0).</li>
   </ul>
   <p class="foot"><a href="/">← Back to the walls</a></p>
 </section>

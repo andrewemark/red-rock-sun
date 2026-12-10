@@ -189,8 +189,18 @@ void main(){if(u_cut>.5&&v_p.x>u_rect.x&&v_p.x<u_rect.z&&v_p.y>u_rect.y&&v_p.y<u
 
   // ---- camera: one finger or the mouse turns, two fingers pinch to zoom and move, shift-drag moves, ctrl/cmd + wheel
   // zooms (a plain wheel is left to scroll the page), and the + − buttons zoom for everyone
+  // ---- the camera as six whole numbers, for the address: which way it looks from (degrees from north), how far it is tipped,
+  // how far away it is, and the point it looks at (metres east, north and up, as the wall's own cells are). '' when it is where it started.
+  const camStr = c => [((Math.round(c.yaw) % 360) + 360) % 360, c.pitch, c.d, ...c.t].map(v => Math.round(v) || 0).join();
+  api.view = () => { const v = camStr(cam); return v === camStr(home) ? '' : v; };
+  api.setView = function (v) {
+    if (!home.t) return; const c = v && v.length === 6 && v.every(Number.isFinite) ? { t: v.slice(3), yaw: v[0], pitch: v[1], d: v[2] } : home;
+    Object.assign(cam, { t: [...c.t], yaw: c.yaw, pitch: Math.max(-20, Math.min(89, c.pitch)), d: Math.max(20, Math.min(4000, c.d)) }); redraw();
+  };
+  // told when a drag, pinch or zoom ends (not while it moves), so the page can put the view in the address
+  const told = () => { if (api.onview && api.ready) api.onview(api.view()); };
   function controls() {
-    const pts = new Map(), zoom = k => { cam.d = Math.max(20, Math.min(4000, cam.d * k)); redraw(); };
+    const pts = new Map(), zoom = k => { cam.d = Math.max(20, Math.min(4000, cam.d * k)); redraw(); told(); };
     const pan = (dx, dy) => { const e = eye(), f = norm(sub(cam.t, e)), r = norm(cross(f, [0, 0, 1])), u = cross(r, f), k = 2 * cam.d * Math.tan(cam.fov / 2) / cv.clientHeight; for (let i = 0; i < 3; i++) cam.t[i] += (-r[i] * dx + u[i] * dy) * k; };
     cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey }); cv.style.cursor = 'grabbing'; });
     cv.addEventListener('pointermove', e => {
@@ -199,13 +209,13 @@ void main(){if(u_cut>.5&&v_p.x>u_rect.x&&v_p.x<u_rect.z&&v_p.y>u_rect.y&&v_p.y<u
       else if (pts.size === 2) { const o = [...pts.entries()].find(([k]) => k !== e.pointerId)[1], d0 = Math.hypot(p.x - o.x, p.y - o.y), d1 = Math.hypot(e.clientX - o.x, e.clientY - o.y); if (d0 > 0 && d1 > 0) cam.d = Math.max(20, Math.min(4000, cam.d * d0 / d1)); pan(dx / 2, dy / 2); }
       p.x = e.clientX; p.y = e.clientY; redraw();
     });
-    for (const t of ['pointerup', 'pointercancel']) cv.addEventListener(t, e => { pts.delete(e.pointerId); cv.style.cursor = 'grab'; });
+    for (const t of ['pointerup', 'pointercancel']) cv.addEventListener(t, e => { pts.delete(e.pointerId); cv.style.cursor = 'grab'; if (!pts.size) told(); });
     cv.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); zoom(Math.exp(e.deltaY * (e.ctrlKey && Math.abs(e.deltaY) < 20 ? .012 : .0015))); }, { passive: false });
     cv.addEventListener('contextmenu', e => e.preventDefault());
-    box.querySelector('.w3z').addEventListener('click', e => { const z = e.target.dataset.z; if (z === 'in') zoom(1 / 1.3); else if (z === 'out') zoom(1.3); else if (z === 'home') { Object.assign(cam, { t: [...home.t], yaw: home.yaw, pitch: home.pitch, d: home.d }); redraw(); } });
+    box.querySelector('.w3z').addEventListener('click', e => { const z = e.target.dataset.z; if (z === 'in') zoom(1 / 1.3); else if (z === 'out') zoom(1.3); else if (z === 'home') { api.setView(); told(); } });
   }
 
-  api.open = async function (fig, w, p, place) {
+  api.open = async function (fig, w, p, place, view) {
     api.ready = ''; const tk = ++seq, r = await fetch(`/walls/${place}.3d.json`); if (!r.ok) throw new Error('3d ' + r.status); const f = await r.json();
     if (tk !== seq) return;                                                   // another wall was asked for meanwhile
     if (!box) setup(); if (lost) throw new Error('context lost');
@@ -239,6 +249,7 @@ void main(){if(u_cut>.5&&v_p.x>u_rect.x&&v_p.x<u_rect.z&&v_p.y>u_rect.y&&v_p.y<u
     const smp = []; for (let i = 0; i < W.n; i += Math.max(1, Math.floor(W.n / 60))) smp.push([W.px[i] + W.nx[i] / 127 * 1.5, W.py[i] + W.ny[i] / 127 * 1.5, W.pz3[i] - zRef + W.nz[i] / 127 * 1.5]);
     for (; cam.pitch < 70; cam.pitch += 5) { const e = eye(); if (e[2] > hAt(e[0], e[1]) + 25 && smp.filter(q => seen(q, e)).length >= smp.length * .85) break; }
     Object.assign(home, { t: [...cam.t], yaw: cam.yaw, pitch: cam.pitch, d: cam.d });
+    if (view) api.setView(view);                                              // a shared address: the view it was sent with
     api.ready = place; sunDirty = true; redraw();
   };
   api.update = function (s, cols) {

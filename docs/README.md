@@ -10,7 +10,7 @@ Coming back to the project? Read this page, then run `python3 scripts/tasks.py` 
 | [tasks/initiatives/](tasks/README.md#initiatives-a-large-feature-made-of-several-tasks) | **Large features** that group several tasks: goal, outcomes, order, cross-task decisions | on main, at each merge |
 | [implementation-log/](implementation-log/README.md) | **What landed on main, day by day:** merges, deploys, decisions, procedures worth repeating | on main |
 | [ideas/](ideas/) | Longer design notes that tasks link to; [prior-art.md](ideas/prior-art.md) lists similar tools | when thinking ahead |
-| [../web/how-it-works.html](../web/how-it-works.html) | The public method page (`/how-it-works`): method, limits, checks, data | whenever a calculation changes |
+| [../web/how-it-works.html](../web/how-it-works.html) | The public method page (`/how-it-works`): the physics, the basic computation, the limits; kept short | only when a change makes it wrong |
 | [HOW_IT_WORKS.md](HOW_IT_WORKS.md) | Engineer tour, held uncommitted (see task `how-it-works-md`) | |
 
 ## Working on it

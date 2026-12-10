@@ -49,8 +49,8 @@ the photo topos"), pick from `next -i <slug>` and follow the order in its Plan.
   decisions and why, numbers before/after, commands worth repeating, and what is not verified. Same style as the
   implementation-log skill. This is the record a reviewer and a later session read.
 - Tick `## Done when` boxes as they become true. If the scope changes, edit the boxes and say why in the log.
-- Follow CLAUDE.md: keep `web/sun.js` and the inline copy in sync, update `web/how-it-works.html` when a calculation
-  changes, run "Validating changes".
+- Follow CLAUDE.md: keep `web/sun.js` and the inline copy in sync, keep `web/how-it-works.html` true but conceptual (edit it only
+  when a change makes it wrong; details go in README and the log), run "Validating changes".
 - Touch only this task's file in `docs/tasks/`. Follow-ups you discover become new task files
   (`tasks.py new <slug> "Title"`), which don't conflict. Don't edit `BOARD.md` or `docs/implementation-log/` on a branch.
 - If you rebuild generated data (`web/walls/*.json`, `data/build_stats.json`, overview), commit it, and say so in the

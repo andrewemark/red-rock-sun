@@ -24,21 +24,25 @@ skip it if the file is missing). What it is: `/Users/andrewmark/local-projects/r
   and the path of its data under `web/walls/`.
 
 ## Keep in sync
-- `web/how-it-works.html` (public page at `/how-it-works`) explains the method, its limits and why they are fine for
-  choosing when to climb, plus the checks and data sources. Whenever you change a calculation, a parameter (spacing,
-  thresholds, albedo, steps), a data source, a check or its numbers, update the matching section of that page in the
-  same change: plain bullets for a non-engineer, specifics under its "* The details". Say so in the day's log.
+- `web/how-it-works.html` (public page at `/how-it-works`) is a short, conceptual page for a climber: the physics, the
+  basic computation, and the limits and why they are fine for choosing when to climb. It is not a specification or a
+  record of changes (user, 2026-12-10: it had gathered far too much detail). Touch it only when a change makes a
+  sentence on it wrong, or changes the idea of the method or a limit a climber should know about; then change that
+  sentence, replacing rather than adding. Do not add parameters, per-wall numbers, how a control or view behaves, file
+  formats or notes on new features: those go in README, the task file and the log. If a change needed no edit there,
+  that is the normal case; nothing to say in the log.
+  Its wording is direct statements for an adult who is not an engineer: no analogies, asides or reassurance (user, 2026-12-10).
 - `web/sun.js` is the readable sun code (`sunPos`, `clearSky`); `web/index.html` inlines a minified copy. Change both,
   then run `python tests/check_sun.py` (position < 0.05°, clear-sky < 10 W/m²; it tests sun.js only, so also diff
   the inline copy's output, see docs/implementation-log/2026-12-08.md).
 - The front page's sun dial (`sunDial`/`drawHome` in index.html: `sun` hours from `index.json` over the day's daylight, one ray per
-  eighth, none under 5 %) is described in `web/how-it-works.html` ("The small sun beside each wall") and README (`index.json`); change the three together.
+  eighth, none under 5 %) is described in README (`index.json`); change the two together.
 - The W/m² formula (direct + DHI × svf + albedo × GHI × (1 − svf)) exists in `day_energy()` in build_walls.py and
   `eRock` in index.html; keep them the same.
 - The 3D view (beta): `web/wall3d.js` draws it, `d3open`/`cellCols` in index.html load it on demand and hand it the wall's colours
   (`cellCols` repeats the colour rules of `drawFace`/`drawView`: change the three together), and `build_walls.py` writes its
-  `<id>.3d.json`. Its file format is in README; what it shows and how rough the surrounding rock's shadows are is in
-  `web/how-it-works.html` ("What each view is built from"). A wall page opens in 3D (owner, 2026-12-10); `3d=0` or "Flat" gives the flat
+  `<id>.3d.json`. Its file format, what it shows and how rough the surrounding rock's shadows are, are in
+  README. A wall page opens in 3D (owner, 2026-12-10); `3d=0` or "Flat" gives the flat
   picture. Only wall pages load it: never the front page or a map.
 - Data format in README "web/walls/<canyon>/<id>.json" must match `build_walls.py` output and `loadWall()` in index.html;
   `index.json` and `<canyon>/overview.json` there must match `build_walls.py`, `build_overview.py` and the viewer's start-up and `getOv()`.

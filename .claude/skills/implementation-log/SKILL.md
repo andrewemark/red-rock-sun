@@ -48,8 +48,9 @@ their accuracy.
 - What is not done, not verified, or waiting on the user.
 ```
 
-If the work changed how something is calculated, a parameter, a data source or a check, the public method page
-`web/how-it-works.html` must change with it (CLAUDE.md, "Keep in sync"); note in the log that it was updated.
+The public method page `web/how-it-works.html` is kept conceptual and short (CLAUDE.md, "Keep in sync"): edit it only
+when the work made a sentence on it wrong or changed the idea of the method or one of its limits, and say so in the
+log then. Parameters, numbers and feature details belong here in the log and in README, not on that page.
 
 ## Style
 

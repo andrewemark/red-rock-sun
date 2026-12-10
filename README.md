@@ -54,7 +54,7 @@ First time on a machine: `nix develop -c npx --yes vercel@68.7.0 login`, then
 `/` is the front page (every wall under its canyon, a name filter, and a sun dial per wall for the chosen date), `/<canyon>` a canyon's map with
 its own walls (`/pine-creek`, `/juniper`, `/calico-basin`, `/calico-hills`), `/<canyon>/<wall-id>` a wall,
 and `/how-it-works` the method page (`web/vercel.json` rewrites one- and two-word paths to `index.html`; locally `scripts/serve.py` does the same). The query holds the moment and settings, and updates as you use the page:
-`date=YYYY-MM-DD`, `time=HH:MM` (Las Vegas time), `3d=0` (a wall page opens with the flat picture instead of the 3D view), `view=hours|energy` (wall
+`date=YYYY-MM-DD`, `time=HH:MM` (Las Vegas time), `3d=0` (a wall page opens with the flat picture instead of the 3D view), `cam=<bearing>,<tilt>,<distance>,<east>,<north>,<up>` (where the 3D view was left, written when a drag or zoom ends and absent while the view is where it starts: the side it is seen from in degrees from north, degrees above level, metres away, and the point looked at in the wall's own metres; kept while the flat picture shows, dropped on going to another wall), `view=hours|energy` (wall
 colouring by hours of sun or by daily sun energy). Example: `/pine-creek/brass-wall?date=2026-12-21&time=10:30`. Addresses from before the canyons (`/<wall-id>`, `#<wall-id>`) are looked up
 across the canyons and rewritten in the browser, keeping the query; `/<canyon>/<area>` opens the area's first face.
 
@@ -96,7 +96,7 @@ web/index.html             viewer (single file; maps at / and /<canyon>, wall pa
 web/wall3d.js              the wall page's 3D view (beta), the picture a wall page opens with. index.html loads it, and
                            walls/<canyon>/<id>.3d.json, on a wall page unless the address says 3d=0 (then when the switch is set to 3D)
 web/sun.js                 readable copy of the sun code that index.html inlines
-web/how-it-works.html      public method page (/how-it-works): method, limits, checks, data; update it when the calcs change
+web/how-it-works.html      public method page (/how-it-works): the physics, the basic computation, the limits; kept short and conceptual
 data/                      downloaded DEMs (not packaged), build_stats.json, overview.png
 ```
 
@@ -171,6 +171,13 @@ before the face's first cell to 120 m past its last, row 0 north; sample (r, c) 
 anchor, the origin of `px`/`py`. `routes`: one entry per route of the face, in the wall file's order, for faces made from their
 routes (empty otherwise): `l` = the line on the ground as flat [east, north, elevation] metres (east and north from the anchor),
 `t` = the pitch marks in the same form.
+What the 3D view shows (`web/wall3d.js`): the canyon's plan square at 4 m with this 1 m patch set into it. The wall's points take
+their colour from the per-cell sun test, the same numbers as the flat picture. Other rock is lit by the sun's direction and shaded
+with a shadow map of the square (4096 pixels across, 2048 on phones, cast from every second point: 2 m near the wall, 8 m beyond)
+plus one far-skyline test for the whole square, so its shadows can differ from the wall's by a metre or two at the wall's edge and
+are used for no number on the page. One elevation per point means overhangs and truly vertical rock appear as steep, stretched
+slopes. Route lines follow the line on the ground where the wall has one; other routes show the first 30 m above their start; a
+part of a line with rock between it and the viewer is drawn faint.
 
 ## Data sources
 
