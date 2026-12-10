@@ -233,7 +233,7 @@ were sized for a 1,500 px photo at 200 m, and edge fitting at this range is untr
 015's lines are marked approximate by their author, so Resolution Arete would be `approx` at best unless another
 photo turns up.
 
-**Stage 2, on the owner's go** (08:44 to 09:00).
+**Stage 2, on the owner's go** (08:44 to 08:56).
 - **Trace** (08:44 to 08:46). `autotrace.py ... "Inti Watana=green" --bridge 40` on the copy with the title painted out
   kept the shaded lower third only (green on sunlit orange rock is not its "green"); the rest by hand from 3x crops,
   within 3 px of the automatic part where they overlap. 40 points, starting 12 px above the line's lowest point.
@@ -255,11 +255,11 @@ photo turns up.
   into the other photo shows the dark chimney between the two in both: the registrations agree, the drawings differ.
   014's top in 015 is 10 px from Resolution Arete's belay 15. 014 is used. Resolution Arete is left out for the same
   reason: its only line is 015's.
-- **Face and page** (08:53 to 08:56). As Brass Wall: the route's rock, margin 20. `pipeline/canyons/mt-wilson.json`
+- **Face and page** (08:52 to 08:54). As Brass Wall: the route's rock, margin 20. `pipeline/canyons/mt-wilson.json`
   (area `aeolian-wall`, `"made": "detailed"`, view from the photo's standpoint: bearing 33, 1977 m), `mt-wilson` added
   to `canyons`. `pitches` are the published lengths times 0.91 (25, 27, 31, 34, 26, 31, 35, 29, 14, 31, 16, 19).
   Built in 5 s; map 792 m square.
-- **Docs** (08:56 to 09:00). README (current state, the third fetch line, `farfit.py`), CLAUDE.md (validation line,
+- **Docs** (08:54 to 08:56). README (current state, the third fetch line, `farfit.py`), CLAUDE.md (validation line,
   shared-square note, the `--terrain` trap), `docs/adding-an-area.md` (section "From far away", timing table),
   the add-area skill. `web/how-it-works.html` not edited: nothing on it became wrong.
 - Files: the above, `pipeline/photos/mw-014*.json`, `mw-015*.json` (second camera, used by no wall),

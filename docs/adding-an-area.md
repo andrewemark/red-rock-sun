@@ -9,7 +9,7 @@ Two ways, decided by the owner on 2026-12-08 ([initiative](tasks/initiatives/pho
   Brownstone Wall (Juniper, 2026-12-09, 41 minutes to a built page, three routes from two photos, 6 of the owner's pairs).
   Birdland on Brass Wall (Pine Creek, 2026-12-10, 26 minutes to a built page, one route, no pairs at all).
   Inti Watana on Mt. Wilson's Aeolian Wall (2026-12-10, on a new terrain square, 26 minutes for the terrain and the view check and
-  25 more to a built page, one route, no pairs, a photo taken 2 km away).
+  10 more to a built page, one route, no pairs, a photo taken 2 km away).
   Tried and stopped on Dark Shadows Wall (2026-12-09): its topos look up from the creek bed and cannot be registered.
 - **Quick**, for sport crags, single-pitch areas and "I need an answer today": starts by eye, fall lines, published as a
   rough draft. Done on Funk Rock (Calico Basin, 2026-12-08, about eleven minutes), Running Man Wall (Calico Hills,
