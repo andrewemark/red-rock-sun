@@ -4,11 +4,12 @@ Predicts when each part of a climbing wall is in direct sun, for any date and ti
 Shadows from surrounding cliffs and ridges up to ~21 km away are included. A static web viewer shows the
 wall's outline lit and shaded, a day curve, a plan-view shadow map and a year-round sun calendar.
 
-Current state: four groups of walls ("canyons") in Red Rock, NV, each with its own map: 8 walls in Pine Creek Canyon (Magic Mountain's north face made
+Current state: five groups of walls ("canyons") in Red Rock, NV, each with its own map: 8 walls in Pine Creek Canyon (Magic Mountain's north face made
 from its routes and drawn from in front, like Ginger Buttress), the two faces of Ginger
 Buttress and Brownstone Wall in Juniper Canyon (made from their routes and drawn from in front, with route lines placed from registered photos),
 Funk Rock in Calico Basin, and Running Man Wall and the Great Red Book area in the Calico Hills (rough drafts, placed the quick way; the two groups share
-one terrain square). The data is organised as region → canyon → area → face → route.
+one terrain square), and on a third terrain square the pillar of the Aeolian Wall on Mt. Wilson that Inti Watana climbs (its line placed from a photo
+taken 2 km away). The data is organised as region → canyon → area → face → route.
 
 ## Quick start
 
@@ -17,6 +18,7 @@ pip install -r requirements.txt                       # numpy scipy pandas raste
 # 1. terrain: per terrain square in pipeline/region.json, a 1 m lidar box + 10 m DEM for the distant skyline (~70 MB, ~20 s)
 python pipeline/fetch_dem.py 36.1240 -115.4930 2300 data/pc_local.tif data/pc_far.tif      # Pine Creek and Juniper
 python pipeline/fetch_dem.py 36.1572 -115.4326 1300 data/cb_local.tif data/cb_far.tif      # Calico Basin and Calico Hills
+python pipeline/fetch_dem.py 36.0935 -115.4800 2300 data/mw_local.tif data/mw_far.tif      # Mt. Wilson (also holds Oak Creek and First Creek)
 # 2. build every face in pipeline/canyons/*.json (~1 min), or name a canyon, canyon/face or face:
 #    build_walls.py juniper | build_walls.py pine-creek/brass-wall | build_walls.py brass-wall   (the rest is left as built)
 python pipeline/build_walls.py
@@ -89,6 +91,9 @@ tests/check_sun.py         web/sun.js vs pvlib
 tools/route_match/pick.py  picking page: match a photo to the lidar by clicking pairs, solve its camera -> pipeline/photos/<id>.json
 tools/quick_area.py        the quick way's helper: an area's routes and map point, pictures to find the crag, starts on the cliff foot,
                            and the picture of the selected rock for the owner's check (docs/adding-an-area.md)
+tools/route_match/farfit.py  a photo's camera from a kilometre or more away, no pairs: lidar skyline and occluding rock edges on the photo's edges
+                           (standpoint.py gives it a rough camera; a camera may stand outside the 1 m square, on the far grid)
+tools/route_match/proof.py  the pictures for the owner's check of a placed route: photo, lidar laid on it with the cast lines drawn back, lidar alone
 tools/route_match/         also persp.py/drape.py (lidar renders), fetch_naip*.py (aerial flights), register.py (skyline-only solver, superseded)
 pipeline/photos/           solved cameras, control points and lines cast from photos (no photo data; photos stay in data/photos/)
 web/index.html             viewer (single file; maps at / and /<canyon>, wall pages at /<canyon>/<id>, see "Addresses"; reads walls/index.json,

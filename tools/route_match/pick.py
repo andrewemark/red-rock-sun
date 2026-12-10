@@ -40,7 +40,11 @@ EDGE_MIN = 150.0                                                          # no e
 MARGIN = 1.25                                                             # the lidar picture shows this much more than the photo's frame
 
 def ground(x, y):
-    r = min(max(int(Y0 - y), 1), z.shape[0] - 2); c = min(max(int(x - X0), 1), z.shape[1] - 2); return z[r, c]
+    """Ground height at x, y: the 1 m square, or the far grid for a camera that stands outside it (a photo of a big wall
+    from kilometres away, Mt. Wilson 2026-12-10)."""
+    r = int(Y0 - y); c = int(x - X0)
+    if 1 <= r < z.shape[0] - 1 and 1 <= c < z.shape[1] - 1: return z[r, c]
+    fr = min(max(int((FY0 - y) / FRES), 0), ZF.shape[0] - 1); fc = min(max(int((x - FX0) / FRES), 0), ZF.shape[1] - 1); return ZF[fr, fc]
 
 def basis(p):
     """p = x, y, yaw, pitch, roll, vfov, cx, cy, height above ground. Returns camera position, forward, right, up, focal length (image heights)."""
@@ -68,11 +72,28 @@ def far_hit(C, d, t):
     return -1.0
 
 @njit
+def enters(z, x0, y0, C, d, t):
+    """Distance along the ray, beyond t, at which it comes into the 1 m square (2 cells inside its edge); -1 if it never does."""
+    lo = t; hi = 1e12
+    for k in range(2):
+        a = x0 + 2.0 if k == 0 else y0 - z.shape[0] + 2.0; b = x0 + z.shape[1] - 2.0 if k == 0 else y0 - 2.0
+        if abs(d[k]) < 1e-12:
+            if C[k] < a or C[k] > b: return -1.0
+        else:
+            t1 = (a - C[k]) / d[k]; t2 = (b - C[k]) / d[k]; lo = max(lo, min(t1, t2)); hi = min(hi, max(t1, t2))
+    return lo + 0.5 if hi > lo + 1.0 and lo > t else -1.0
+
+@njit
 def hits(z, x0, y0, C, d, tmax):
     t = 2.0; tp = t
     while t < tmax:
         x = C[0] + d[0] * t; y = C[1] + d[1] * t; cc = int(x - x0); rr = int(y0 - y)
-        if rr < 1 or cc < 1 or rr >= z.shape[0] - 1 or cc >= z.shape[1] - 1: return far_hit(C, d, t)
+        if rr < 1 or cc < 1 or rr >= z.shape[0] - 1 or cc >= z.shape[1] - 1:
+            te = enters(z, x0, y0, C, d, t)                              # a camera outside the square: does the ray come into it further on?
+            if te < 0: return far_hit(C, d, t)
+            tf = far_hit(C, d, t)                                        # over the far grid until then
+            if 0 < tf < te: return tf
+            t = te; tp = t; tmax = te + tmax; continue
         if z[rr, cc] >= C[2] + d[2] * t:
             lo = tp; hi = t
             for _ in range(7):

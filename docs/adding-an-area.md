@@ -8,6 +8,8 @@ Two ways, decided by the owner on 2026-12-08 ([initiative](tasks/initiatives/pho
   Done on Ginger Buttress (Juniper, 2026-12-08, hours), Magic Mountain's north face (Pine Creek, 2026-12-09, 53 minutes) and
   Brownstone Wall (Juniper, 2026-12-09, 41 minutes to a built page, three routes from two photos, 6 of the owner's pairs).
   Birdland on Brass Wall (Pine Creek, 2026-12-10, 26 minutes to a built page, one route, no pairs at all).
+  Inti Watana on Mt. Wilson's Aeolian Wall (2026-12-10, on a new terrain square, 26 minutes for the terrain and the view check and
+  10 more to a built page, one route, no pairs, a photo taken 2 km away).
   Tried and stopped on Dark Shadows Wall (2026-12-09): its topos look up from the creek bed and cannot be registered.
 - **Quick**, for sport crags, single-pitch areas and "I need an answer today": starts by eye, fall lines, published as a
   rough draft. Done on Funk Rock (Calico Basin, 2026-12-08, about eleven minutes), Running Man Wall (Calico Hills,
@@ -244,6 +246,16 @@ note; one face with `"from_routes": {"margin": 20, "near": 9}` and a `view`. The
   moment when it is part in sun and part in shade, and at phone width (375 px: no sideways scrolling).
 
 ### 7. Numbers, checks and the owner's check (Claude)
+**Proof pictures first, every time** (owner, 2026-12-10: "i really need more proof with lidar/photo overlay or lines co
+drawn for each of these kinds of tasks to feel confident. it needs to be part of the prep in the last step").
+`tools/route_match/proof.py <photo> <id> data/quick/<wall>-<id>-proof [--terrain <square>] [--lines <other id>]` for every
+registered photo a line was cast from: the photo, the photo with the lidar's skyline and rock edges and the cast lines
+drawn back on it, and the lidar alone with the same lines; whole frame and cut to the routes. Look at them yourself
+before the owner does (on Mt. Wilson the first one showed a mistake of mine), then put them in the conversation with
+the check. **Only the lines that are on the page**, one colour: a second photo's line drawn beside it (`--lines`) read
+to the owner as a second route ("so confused by what the green line and yellow line is"). A comparison of two
+drawings is its own picture, shown separately with a sentence saying what each line is. The owner on the single-line
+pictures: "this is a great validation"; they approved on them. This is the final step of every detailed wall. They show the photo, so they stay in `data/quick/` and out of git; "How to check" says they were shown.
 Before and after for the wall (hours and energy on Jun 21 and Dec 21) and per route; `git status` must show only this
 wall's files, `index.json`, the canyon's `overview.json` and `data/build_stats.json` changed; "Validating changes" in
 `CLAUDE.md`; then finish as the worklist skill says (How to check, pictures, staged check, the owner's approval).
@@ -327,6 +339,58 @@ time, none of the owner's.
 | Face decision put to the owner, canyon file, build, map, page | Claude, owner one choice | 5 min |
 | Proof picture, tools written from the scratch scripts, second fit, checks | Claude, owner looks | 15 min |
 With `standpoint.py` and `gullyfit.py` as they are now, a wall with a topo from in front should take about 15 minutes.
+
+### From far away: skyline and rock edges (Mt. Wilson, 2026-12-10)
+For a telephoto of a big wall from a kilometre or more: the best view there is. At 2 to 3 km a 120 mm lens puts a pixel
+at 0.25 to 0.4 m on the rock, the camera looks up only 10 to 18 degrees, and towers and ribs stand in front of one another
+all over the frame. No pairs, none of the owner's time. Every tool below needs `--terrain <square>` off Pine Creek's square.
+1. **Terrain first if the wall is outside every square** (50 s): `fetch_dem.py`, a `terrain` entry in `region.json`. Check
+   the square against the route database's map points for the neighbouring canyons before fixing its centre: sun positions
+   are taken there, and moving it later changes every number.
+2. **Paint labels out of the sky** on a copy, as for any skyline fit.
+3. `standpoint.py ... --fov <lo>,<lens data's largest> --pitch 9,14 --near x,y,150`, on a 300 m grid along the bearing the
+   photo suggests, then 150 and 100 m round the best. About 1.6 s a position (six times Birdland's: the rays are long).
+   The camera may stand outside the 1 m square, on the far grid. If the best is on the box's edge, move the box.
+   Expect a line of equally good positions towards the wall: a telephoto cannot tell distance from zoom, and for casting
+   it hardly matters. Hold the zoom inside what the lens data allows (120 mm equivalent, upright frame: 16.4 degrees).
+4. **Draw the lidar's edges on the photo from the rough camera** before going on (the view check). Rough cameras put a
+   marked point 10 to 30 m apart: they are a start, not a registration.
+5. `farfit.py <photo> <id> <out> <rough camera> <box> 25 --sky <copy> --fov lo,hi`: skyline plus the lidar's occluding
+   edges against the photo's edges, two rounds. Mt. Wilson: skyline 2.3 px, edges 2.8 px (a camera 1 degree off: 6.0),
+   55 s for 45 positions. Look at `<out>-proof.jpg` beside the route: the rims near the line should sit on the photo's.
+6. `spread.py ... --terrain <square>`: Inti Watana 0.5 to 2.8 m between the six best cameras.
+- **A cast line shorter than published: look before explaining it.** Inti Watana cast 298 m against 347 m. The lidar
+  showed the wall going on 32 m below the cast foot to a gully floor, and I took the foot to be hidden behind rock in
+  front and carried the line down. The proof picture (below) showed that rock in plain view under the topo's line: the
+  author had drawn the start where she meant it, level with the head of the gully. The extension was taken out. Both
+  ends had support (the gully head's height; the second photo's top), so the published lengths were taken to run long,
+  and the record says the 14 to 18 % is not explained. Never add to a line what no photo shows.
+- **Look for belay marks before promising them.** Pitch numbers and lengths written beside a line are laid out to be
+  read, not placed: on Inti Watana's topo their spacing has nothing to do with the pitch lengths printed next to them
+  (a 50 ft pitch gets more of the line than a 125 ft one). With no marks on the line, `pitches` are the published
+  lengths scaled to the drawn line, and the record says the dots are not seen.
+- **A second photo from another place is the best check there is, and it checks the drawing too.** Fit it the same
+  way, cast the same route, and project each cast line into the other photo. On Mt. Wilson the two registrations agreed
+  (each line lands on the same rock in both photos, and the top of one lands 3.5 m from where the other marks the
+  junction with Resolution Arete) while the two drawings were 15 to 37 m apart, either side of a chimney: one overlay
+  was marked approximate by its author and it was. Use the route's own overlay; never average two drawings.
+- **Autotrace loses a thin green line on sunlit orange rock** (it kept the shaded third). Trace the rest by hand from
+  3x crops; the two agreed to 3 px where they overlapped. `--bridge 40` where labels sit on the line.
+- **Size.** A whole face 460 m tall is about 21,000 points and a 6.7 MB file at the usual 2 m (twice the largest so
+  far; builds in 34 s, draws without trouble on a desktop; a phone was not tried). A face made from one route is
+  small whatever the wall's height (1,011 points here). An anchor-made face this tall needs its own `height`.
+
+| Step, Inti Watana on Mt. Wilson | Who | Time |
+|---|---|---|
+| Terrain square fetched and checked; where the wall sits in the data | Claude | 3 min |
+| Size trial (whole wall built, viewer, phone width) | Claude | 4 min |
+| View check of four photos: three standpoint searches each for two of them, edges drawn on both | Claude | 20 min |
+| Trace (auto, then by hand), `farfit.py` written and run twice, spread | Claude | 7 min |
+| Cast; the short line looked into; second photo fitted and cast; the two drawings compared | Claude | 6 min |
+| Canyon file, build, map, page flat and 3D, phone width, full rebuild and checks | Claude | 6 min |
+| Proof pictures (`proof.py` written), a wrong extension of the foot found in them and taken out, rebuilt | Claude, owner asked for them | 12 min |
+With the tools as they are now, a wall seen from a kilometre or more should take about 20 minutes, half of it
+standpoint searches.
 
 **A closer photo from the same standpoint** (a telephoto of part of the wall): `photo2photo.py` finds it inside the
 registered photo and solves its aim and zoom from matched patches (Brownstone's Hourglass strip: 61 patches, 5 px).

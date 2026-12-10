@@ -1,6 +1,6 @@
 """Is a registered photo's route line where the rock says it should be? Two checks that need no clicked pairs, for a route
 that follows a feature the lidar shows. Run from the repo root:
-  python tools/route_match/control.py <photo> <id> "<route>" [--from <belay n>] [--to <belay n>] [--turn <px>]
+  python tools/route_match/control.py <photo> <id> "<route>" [--from <belay n>] [--to <belay n>] [--turn <px>] [--terrain pine-creek]
 Reads the camera and the route's trace (and its belays) from pipeline/photos/<id>.json; --from/--to limit the stretch
 (belay numbers from the photo; 0 = the foot).
 - **Corner or chimney:** across the line, every 15 px along it, the rock's distance from the camera is read from 60 px left
@@ -15,7 +15,7 @@ Brownstone Wall, 2026-12-09: The Nightcrawler's corner was a steady 70 px (4.5 m
 wanted 15 px (2.6 m) left. Both were inside the fit's 2 to 6 m spread, and both were visible to the owner on the page."""
 import sys, json, numpy as np
 a = sys.argv[1:]; photo, pid, route = a[0], a[1], a[2]; opt = lambda k, d=None: a[a.index(k) + 1] if k in a else d
-sys.argv = ["pick", photo, pid, "--no-skyline"]; sys.path.insert(0, "tools/route_match"); import pick as K
+sys.argv = ["pick", photo, pid, "--no-skyline"] + (["--terrain", opt("--terrain")] if "--terrain" in a else []); sys.path.insert(0, "tools/route_match"); import pick as K
 d = json.load(open(K.OUT)); p = d["p"]; C, f, rt, up, fl = K.basis(p); ifov = p[5] / K.PH
 if opt("--turn") is not None:
     px = float(opt("--turn")); p[2] += px * ifov; e = d.get("error") if isinstance(d.get("error"), dict) else {}; e.setdefault("turned", []).append(f"aim turned {px * ifov:+.2f} degrees ({px:+.0f} px) after control.py on {route}")

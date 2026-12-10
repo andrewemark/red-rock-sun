@@ -1,10 +1,11 @@
 """How far do a photo's route lines move between equally good cameras? Run from the repo root:
-  python tools/route_match/spread.py <photo> <id> <edgefit's out.json | x,y,yaw,pitch,roll,fov,height> ...
+  python tools/route_match/spread.py <photo> <id> <edgefit's out.json | x,y,yaw,pitch,roll,fov,height> ... [--terrain pine-creek]
 Casts every trace in pipeline/photos/<id>.json from each camera and prints, per camera, the mean and largest distance of
 its line from the average line, and the largest along the line. That spread is the error bar of a camera fitted by edgefit.py."""
 import sys, json, numpy as np
-photo, pid = sys.argv[1:3]; files = sys.argv[3:]
-sys.argv = ["pick.py", photo, pid, "8099", "--no-skyline"]; sys.path.insert(0, "tools/route_match")
+photo, pid = sys.argv[1:3]; files = sys.argv[3:]; ter = []
+if "--terrain" in files: i = files.index("--terrain"); ter = files[i:i + 2]; files = files[:i] + files[i + 2:]
+sys.argv = ["pick.py", photo, pid, "8099", "--no-skyline"] + ter; sys.path.insert(0, "tools/route_match")
 import pick as K
 d = json.load(open(K.OUT)); cams = []
 for f in files:
