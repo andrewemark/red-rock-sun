@@ -12,7 +12,6 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-10). Don'
 
 ## Awaiting review
 - [route-base-coordinates](route-base-coordinates.md) (explore) How to get good coordinates for route bases when GPS near the wall is bad — branch task/route-base-coordinates, 2 commits ahead of main, 6/6 done-when ticked, last log 2026-12-09; waiting for the user's check
-- [wall-3d-view](wall-3d-view.md) (hands-on) A 3D view of a wall you can turn, with its sun and shade — branch task/wall-3d-view, 1 commits ahead of main, 8/8 done-when ticked, last log 2026-12-10; waiting for the user's check
 
 ## Ready
 - P1 [red-rock-index](red-rock-index.md) One compact index of every wall and route, for sorting and filtering across canyons [red-rock-wide](initiatives/red-rock-wide.md)
@@ -27,6 +26,7 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-10). Don'
 - P2 [photo-trace-tool](photo-trace-tool.md) Local tool to match a photo to the lidar and draw outlines and topo lines on it [photo-topos](initiatives/photo-topos.md)
 - P2 [rough-draft-routes](rough-draft-routes.md) (hands-on) Rough-draft areas: what to show for routes, so the page earns trust [red-rock-wide](initiatives/red-rock-wide.md)
 - P2 [dark-shadows-extent](dark-shadows-extent.md) (hands-on) Narrow Dark Shadows Wall's extent: it spills onto Mescalito on the left and a bit on the right [red-rock-wide](initiatives/red-rock-wide.md)
+- P2 [slider-speed-on-phone](slider-speed-on-phone.md) Make the time slider fast on a phone
 - P3 [clouds-forecast](clouds-forecast.md) Use the weather forecast for sun strength
 - P3 [energy-year-calendar](energy-year-calendar.md) Year calendar can show energy, not just share lit
 - P3 [offline-pwa](offline-pwa.md) Use the site offline at the crag
@@ -34,6 +34,7 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-10). Don'
 - P3 [rrb-sun-check](rrb-sun-check.md) Check our sun model against Red Rock Beta's exposure notes
 - P3 [verification-standard](verification-standard.md) Write the evidence standard for walls and route starts, and carry it in the data [red-rock-wide](initiatives/red-rock-wide.md)
 - P3 [wall-sun-pattern-icons](wall-sun-pattern-icons.md) Sun-pattern icons in the canyon map's wall list (all day, morning, afternoon, none) [red-rock-wide](initiatives/red-rock-wide.md)
+- P3 [wall-3d-out-of-beta](wall-3d-out-of-beta.md) Take the 3D view out of beta
 - P4 [calibrate-with-climbers](calibrate-with-climbers.md) Check the model against what climbers report
 - P5 [region-skyline-sweep](region-skyline-sweep.md) Compute skylines for the whole region in one pass [red-rock-wide](initiatives/red-rock-wide.md)
 - P5 [trees-surface-model](trees-surface-model.md) Include trees in shade
@@ -60,6 +61,7 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-10). Don'
 - [topo-photo-permission](topo-photo-permission.md) Ask the trip-report site's author before showing anything traced from their topos [photo-topos](initiatives/photo-topos.md) — User to say whether the permission also covers showing the photos themselves, and how the author wants to be credited (lines traced from the topos are cleared, 2026-12-08).
 
 ## Done
+- [wall-3d-view](wall-3d-view.md) (hands-on) A 3D view of a wall you can turn, with its sun and shade (2026-12-10)
 - [photo-registration](photo-registration.md) (hands-on) Register a photo of a wall to the lidar, so anything drawn on it lands on the rock [photo-topos](initiatives/photo-topos.md) (2026-12-09)
 - [brownstone-wall](brownstone-wall.md) (hands-on) Brownstone Wall, the detailed way [photo-topos](initiatives/photo-topos.md) (2026-12-09)
 - [dark-shadows-routes](dark-shadows-routes.md) (hands-on) Dark Shadows Wall's routes, the detailed way [photo-topos](initiatives/photo-topos.md) (2026-12-09)
