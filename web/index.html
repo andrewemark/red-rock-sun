@@ -407,8 +407,8 @@ let raf=0;function update(){syncUrl();dateWords();cancelAnimationFrame(raf);raf=
     :st.mode==='energy'?`<span>${grad(PAL.dlo,PAL.dmid,PAL.dhi)}0 to ${EMAX/1000}+ kWh/m² on ${dLong()} (direct, sky and reflected light, clear sky)</span>`
     :`<span>${grad(PAL.shadeLo,PAL.shade)}shade, 0–250 W/m² (sky and reflected light)</span><span>${grad(PAL.graze,PAL.direct)}direct sun, 150–900+ W/m²</span>`;
   $('unplaced').textContent=W.unplaced?' Not placed yet: '+W.unplaced:'';$('rbody').innerHTML=ROUTES.map((r,j)=>`<tr class="${r.n==='Peyote Power'?'me':''}"><td><span class="dot">${j+1}</span>${esc(r.n)} <span class="sm">${esc(r.g)}</span></td><td class="n">${a.alt>0?Math.round(routeLit(a,r)*100)+'%<br><span class="sm">'+Math.round(routeAvg(r,irr))+' W/m²</span>':'night'}</td><td class="n">${rHours[j].toFixed(1)} h<br><span class="sm">${(rEnergy[j]/1000).toFixed(1)} kWh/m²</span></td></tr>`).join('');
-  drawFace();drawDay();drawSlider();drawPlan(a);drawYear();
-  if(d3on&&window.Wall3D&&Wall3D.ready===cur&&cols3&&cols3.length===W.n*3){cellCols(cols3);Wall3D.update(a,cols3)}})}
+  const in3=d3on&&window.Wall3D&&Wall3D.ready===cur&&cols3&&cols3.length===W.n*3;if(in3){cellCols(cols3);Wall3D.update(a,cols3)}else drawFace();/* the flat picture is hidden behind the 3D one: not drawn then */
+  drawDay();drawSlider();drawPlan(a);drawYear()})}
 // --- 3D view (beta). Nothing of it is fetched until the switch on the wall picture is used (or the address says 3d=1):
 // then /wall3d.js, once, and the wall's own .3d.json. The wall's colours are worked out here, per cell, exactly as for the
 // flat picture, and handed over; wall3d.js draws them on the terrain and adds the other rock's shadows for context.

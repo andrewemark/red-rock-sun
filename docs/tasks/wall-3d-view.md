@@ -192,3 +192,17 @@ awesome"); the Safari freeze fixed ("Works now"); the plan to ship it as a beta 
   nothing dropped, but checking a wall's extent no longer needs a separate tool, which shrinks `area-check-tool`.
   Makes worth doing next: `face-outline-control` (the holes are now visible to everyone) and
   `world-anchored-routes` (lines for routes that have only a start).
+- **Owner on a phone** (over the local network, `http://192.168.0.179:8002`): "the phone 3d controls are AWESOME. but
+  the slider is sooooo slow when you change it". So one finger turning the model is accepted on a phone; the slider is not.
+- **Slider speed in 3D.** What a change of time cost in 3D beyond the flat page: a 3.3 MB upload (three numbers for
+  each of the patch's 280,000 points), a shadow map drawn from 875,000 triangles (Dark Shadows), the hidden flat
+  picture redrawn, and every route point's in-sight test repeated. Changed:
+  - the wall's colours go up as a texture with one texel per cell (about 40 KB for Dark Shadows), looked up in the
+    vertex shader; the per-step work in `Wall3D.update` fell from 1.3 ms to 0.11 ms on the desktop;
+  - the shadow map is cast from every second point each way (about 220,000 triangles) and redrawn only when the sun
+    has moved, not when only the colouring changed;
+  - the routes layer is redrawn only when the camera or the figure's size changes;
+  - `index.html` does not draw the flat picture while the 3D one covers it.
+  Checked on the desktop: same pictures, 46 % and 9.3 h as before, modes and "Flat view" still work, no console
+  errors. **Not measured on the phone**: the owner to retry. If it is still slow, what is left per step is the page's
+  own work, the same as in the flat view (the view from above traces 160,000 cells), and the two draws of the model.

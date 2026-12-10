@@ -26,9 +26,9 @@
 
   // ---- shaders. a_wall is 1 on the wall's own points; between 0.05 and 0.95 is its edge, drawn as a dark line.
   const VS = `#version 300 es
-in vec3 a_pos;in vec3 a_nrm;in float a_wall;in vec3 a_col;uniform mat4 u_vp,u_light;
+in vec3 a_pos;in vec3 a_nrm;in float a_wall;in float a_cell;uniform mat4 u_vp,u_light;uniform sampler2D u_ct;
 out vec3 v_p,v_n;out float v_wall;out vec3 v_col;out vec4 v_lp;
-void main(){gl_Position=u_vp*vec4(a_pos,1.);v_p=a_pos;v_n=a_nrm;v_wall=a_wall;v_col=a_col;v_lp=u_light*vec4(a_pos+a_nrm*.7,1.);}`;
+void main(){gl_Position=u_vp*vec4(a_pos,1.);v_p=a_pos;v_n=a_nrm;v_wall=a_wall;int k=int(max(a_cell,0.));v_col=texelFetch(u_ct,ivec2(k%256,k/256),0).rgb;v_lp=u_light*vec4(a_pos+a_nrm*.7,1.);}`;
   const FS = `#version 300 es
 precision highp float;precision highp sampler2DShadow;
 in vec3 v_p,v_n;in float v_wall;in vec3 v_col;in vec4 v_lp;out vec4 o;
@@ -52,14 +52,14 @@ void main(){if(u_cut>.5&&v_p.x>u_rect.x&&v_p.x<u_rect.z&&v_p.y>u_rect.y&&v_p.y<u
 
   let box, cv, oc, gl, MAIN, SHAD, smTex, smFb, SM = 4096, ro;
   let W, P, F, coarse, fine, vcell, zc, zfine, zRef = 0, bounds, R3 = [], sun = { az: 180, alt: 45, v: [0, 0, 1] }, day = 1, lightM, lightRange = 1;
-  let dirty = false, sunDirty = false, raf = 0, lost = false, seq = 0;
+  let dirty = false, sunDirty = false, raf = 0, lost = false, seq = 0, ctTex = null, ctPix = null, ctH = 1, ovKey = '';
   const cam = { t: [0, 0, 0], yaw: 0, pitch: 20, d: 500, fov: 40 * D2R }, home = {};
   const api = { ready: '' };
 
   function prog(vs, fs) {
     const p = gl.createProgram();
     for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh); if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh)); gl.attachShader(p, sh); }
-    ['a_pos', 'a_nrm', 'a_wall', 'a_col'].forEach((n, i) => gl.bindAttribLocation(p, i, n));
+    ['a_pos', 'a_nrm', 'a_wall', 'a_cell'].forEach((n, i) => gl.bindAttribLocation(p, i, n));
     gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
     const u = {}; for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) { const a = gl.getActiveUniform(p, i); u[a.name] = gl.getUniformLocation(p, a.name); }
     return { p, u };
@@ -85,7 +85,7 @@ void main(){if(u_cut>.5&&v_p.x>u_rect.x&&v_p.x<u_rect.z&&v_p.y>u_rect.y&&v_p.y<u
     ro = new ResizeObserver(redraw); ro.observe(box);
   }
   // a height grid as a mesh: z row 0 is the north edge, (x0, y0) its first point, s the spacing in metres
-  function gridMesh(w, h, z, x0, y0, s) {
+  function gridMesh(w, h, z, x0, y0, s, sk) {
     const pos = new Float32Array(w * h * 3), nrm = new Float32Array(w * h * 3);
     for (let i = 0; i < h; i++) for (let j = 0; j < w; j++) {
       const p = i * w + j, k = p * 3; pos[k] = x0 + j * s; pos[k + 1] = y0 - i * s; pos[k + 2] = z[p];
@@ -97,11 +97,20 @@ void main(){if(u_cut>.5&&v_p.x>u_rect.x&&v_p.x<u_rect.z&&v_p.y>u_rect.y&&v_p.y<u
     for (let i = 0; i < h - 1; i++) for (let j = 0; j < w - 1; j++) { const a = i * w + j, b = a + 1, c = a + w, d = c + 1; idx[t++] = a; idx[t++] = c; idx[t++] = b; idx[t++] = b; idx[t++] = c; idx[t++] = d; }
     const vao = gl.createVertexArray(), bufs = []; gl.bindVertexArray(vao);
     const buf = (loc, data, n, usage) => { const b = gl.createBuffer(); bufs.push(b); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, usage || gl.STATIC_DRAW); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, n, gl.FLOAT, false, 0, 0); return b; };
-    buf(0, pos, 3); buf(1, nrm, 3); const wall = new Float32Array(w * h), col = new Float32Array(w * h * 3), wallB = buf(2, wall, 1), colB = buf(3, col, 3, gl.DYNAMIC_DRAW);
+    const posB = buf(0, pos, 3); buf(1, nrm, 3); const wall = new Float32Array(w * h), cell = new Float32Array(w * h).fill(-1), wallB = buf(2, wall, 1), cellB = buf(3, cell, 1);
     const ib = gl.createBuffer(); bufs.push(ib); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW); gl.bindVertexArray(null);
-    return { vao, bufs, count: idx.length, wall, col, wallB, colB };
+    // for the shadow map: the same points, every `sk`-th one each way, so a quarter of the triangles for the 1 m patch
+    let svao = vao, scount = idx.length;
+    if (sk > 1) {
+      const cols = [], rows = []; for (let j = 0; j < w - 1; j += sk) cols.push(j); cols.push(w - 1); for (let i = 0; i < h - 1; i += sk) rows.push(i); rows.push(h - 1);
+      const lo = new Uint32Array((cols.length - 1) * (rows.length - 1) * 6); t = 0;
+      for (let i = 0; i < rows.length - 1; i++) for (let j = 0; j < cols.length - 1; j++) { const a = rows[i] * w + cols[j], b = rows[i] * w + cols[j + 1], c = rows[i + 1] * w + cols[j], d = rows[i + 1] * w + cols[j + 1]; lo[t++] = a; lo[t++] = c; lo[t++] = b; lo[t++] = b; lo[t++] = c; lo[t++] = d; }
+      svao = gl.createVertexArray(); gl.bindVertexArray(svao); gl.bindBuffer(gl.ARRAY_BUFFER, posB); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+      const ib2 = gl.createBuffer(); bufs.push(ib2); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib2); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, lo, gl.STATIC_DRAW); gl.bindVertexArray(null); scount = lo.length;
+    }
+    return { vao, svao, bufs, count: idx.length, scount, wall, cell, wallB, cellB };
   }
-  const drop = m => { if (!m) return; m.bufs.forEach(b => gl.deleteBuffer(b)); gl.deleteVertexArray(m.vao); };
+  const drop = m => { if (!m) return; m.bufs.forEach(b => gl.deleteBuffer(b)); gl.deleteVertexArray(m.vao); if (m.svao !== m.vao) gl.deleteVertexArray(m.svao); };
   const hAt = (x, y) => { const n = P.size, j = Math.max(0, Math.min(n - 1, Math.round(x / P.res + n / 2 - .5))), i = Math.max(0, Math.min(n - 1, Math.round(n / 2 - .5 - y / P.res))); return zc[i * n + j]; };
   const hSurf = (x, y) => { const c = Math.round(x - F.x0), r = Math.round(F.y0 - y); return c >= 0 && r >= 0 && c < F.w && r < F.h ? zfine[r * F.w + c] : hAt(x, y); };
   const eye = () => { const c = Math.cos(cam.pitch * D2R); return [cam.t[0] + cam.d * Math.sin(cam.yaw * D2R) * c, cam.t[1] + cam.d * Math.cos(cam.yaw * D2R) * c, cam.t[2] + cam.d * Math.sin(cam.pitch * D2R)]; };
@@ -161,16 +170,17 @@ void main(){if(u_cut>.5&&v_p.x>u_rect.x&&v_p.x<u_rect.z&&v_p.y>u_rect.y&&v_p.y<u
     if (sunDirty) {
       sunDirty = false; setLight(); gl.bindFramebuffer(gl.FRAMEBUFFER, smFb); gl.viewport(0, 0, SM, SM); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(SHAD.p); gl.uniformMatrix4fv(SHAD.u.u_light, false, lightM);
       gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(2, 4);
-      for (const [m, cut] of [[coarse, 1], [fine, 0]]) { rect(SHAD.u, cut); gl.bindVertexArray(m.vao); gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_INT, 0); }
+      for (const [m, cut] of [[coarse, 1], [fine, 0]]) { rect(SHAD.u, cut); gl.bindVertexArray(m.svao); gl.drawElements(gl.TRIANGLES, m.scount, gl.UNSIGNED_INT, 0); }
       gl.disable(gl.POLYGON_OFFSET_FILL); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     }
     gl.viewport(0, 0, w, h); gl.clearColor(.07, .05, .04, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     const e = eye(), vp = mul(persp(cam.fov, w / h, Math.max(2, cam.d * .02), cam.d + 5000), lookAt(e, cam.t, [0, 0, 1])), u = MAIN.u;
     gl.useProgram(MAIN.p); gl.uniformMatrix4fv(u.u_vp, false, vp); gl.uniformMatrix4fv(u.u_light, false, lightM); gl.uniform3fv(u.u_sun, sun.v); gl.uniform1f(u.u_day, day);
     gl.uniform1f(u.u_bias, 1.2 / lightRange); gl.uniform1f(u.u_tex, 1 / SM); gl.uniform3f(u.u_tlit, .91, .667, .463); gl.uniform3f(u.u_tsh, .49, .553, .741);
-    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, smTex); gl.uniform1i(u.u_sm, 0);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, smTex); gl.uniform1i(u.u_sm, 0); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, ctTex); gl.uniform1i(u.u_ct, 1);
     for (const [m, cut] of [[coarse, 1], [fine, 0]]) { rect(u, cut); gl.bindVertexArray(m.vao); gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_INT, 0); }
-    drawRoutes(vp, e);
+    const key = [cam.t, cam.yaw, cam.pitch, cam.d, w, h].join();
+    if (key !== ovKey) { ovKey = key; drawRoutes(vp, e); }
     box.querySelector('.w3n svg').style.transform = `rotate(${-(cam.yaw + 180)}deg)`;
   }
   // drawing happens only when something changed; an error in one frame is reported and does not stop later ones
@@ -201,7 +211,7 @@ void main(){if(u_cut>.5&&v_p.x>u_rect.x&&v_p.x<u_rect.z&&v_p.y>u_rect.y&&v_p.y<u
     W = w; P = p; F = f; if (!W.pz3) W.pz3 = typeof W.pz === 'string' ? b64(W.pz, Float32Array) : W.pz; F.z = b64(F.z, Uint16Array); zRef = W.base;
     const n = P.size; zc = new Float32Array(n * n); let zlo = 1e9, zhi = -1e9; for (let i = 0; i < n * n; i++) { const v = P.z[i] / 10 + P.zmin - zRef; zc[i] = v; if (v < zlo) zlo = v; if (v > zhi) zhi = v; }
     zfine = new Float32Array(F.w * F.h); for (let i = 0; i < zfine.length; i++) { const v = F.z[i] / 10 + F.zmin - zRef; zfine[i] = v; if (v > zhi) zhi = v; if (v < zlo) zlo = v; }
-    drop(coarse); drop(fine); coarse = gridMesh(n, n, zc, (-n / 2 + .5) * P.res, (n / 2 - .5) * P.res, P.res); fine = gridMesh(F.w, F.h, zfine, F.x0, F.y0, 1);
+    drop(coarse); drop(fine); coarse = gridMesh(n, n, zc, (-n / 2 + .5) * P.res, (n / 2 - .5) * P.res, P.res, 2); fine = gridMesh(F.w, F.h, zfine, F.x0, F.y0, 1, 2);
     const half = n * P.res / 2; bounds = [[-half, -half, zlo], [half, half, zhi]];
     // which of the wall's cells each point of the 1 m patch belongs to (cells are 2 m apart)
     vcell = new Int32Array(F.w * F.h).fill(-1); let cx = 0, cy = 0, z0 = 1e9, z1 = -1e9, x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
@@ -211,7 +221,11 @@ void main(){if(u_cut>.5&&v_p.x>u_rect.x&&v_p.x<u_rect.z&&v_p.y>u_rect.y&&v_p.y<u
       for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const rr = r + a, cc = c + b; if (rr >= 0 && rr < F.h && cc >= 0 && cc < F.w && vcell[rr * F.w + cc] < 0) vcell[rr * F.w + cc] = i; }
     }
     for (let i = 0; i < W.n; i++) { const x = W.px[i], y = W.py[i], z = W.pz3[i] - zRef; cx += x; cy += y; if (z < z0) z0 = z; if (z > z1) z1 = z; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
-    for (let i = 0; i < vcell.length; i++) fine.wall[i] = vcell[i] >= 0 ? 1 : 0; gl.bindBuffer(gl.ARRAY_BUFFER, fine.wallB); gl.bufferData(gl.ARRAY_BUFFER, fine.wall, gl.STATIC_DRAW);
+    for (let i = 0; i < vcell.length; i++) { fine.wall[i] = vcell[i] >= 0 ? 1 : 0; fine.cell[i] = vcell[i]; }
+    gl.bindBuffer(gl.ARRAY_BUFFER, fine.wallB); gl.bufferData(gl.ARRAY_BUFFER, fine.wall, gl.STATIC_DRAW); gl.bindBuffer(gl.ARRAY_BUFFER, fine.cellB); gl.bufferData(gl.ARRAY_BUFFER, fine.cell, gl.STATIC_DRAW);
+    // the wall's colours live in a small texture, one texel per cell, 256 across: a change of time uploads a few KB
+    ctH = Math.ceil(W.n / 256); ctPix = new Uint8Array(256 * ctH * 4); if (ctTex) gl.deleteTexture(ctTex); ctTex = gl.createTexture(); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, ctTex);
+    gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, 256, ctH); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST); gl.activeTexture(gl.TEXTURE0); ovKey = '';
     routes3d();
     // start in front of the wall, lifted until the camera clears the ground behind it
     if (box.parentNode !== fig) fig.appendChild(box);
@@ -227,9 +241,10 @@ void main(){if(u_cut>.5&&v_p.x>u_rect.x&&v_p.x<u_rect.z&&v_p.y>u_rect.y&&v_p.y<u
     api.ready = place; sunDirty = true; redraw();
   };
   api.update = function (s, cols) {
-    if (!api.ready) return; sun.az = s.az; sun.alt = s.alt; const c = fine.col;
-    for (let i = 0; i < vcell.length; i++) { const k = vcell[i]; if (k >= 0) { c[i * 3] = cols[k * 3]; c[i * 3 + 1] = cols[k * 3 + 1]; c[i * 3 + 2] = cols[k * 3 + 2]; } }
-    gl.bindBuffer(gl.ARRAY_BUFFER, fine.colB); gl.bufferSubData(gl.ARRAY_BUFFER, 0, c); sunDirty = true; redraw();
+    if (!api.ready) return; const moved = sun.az !== s.az || sun.alt !== s.alt; sun.az = s.az; sun.alt = s.alt;
+    for (let i = 0, n = W.n; i < n; i++) { ctPix[i * 4] = cols[i * 3] * 255; ctPix[i * 4 + 1] = cols[i * 3 + 1] * 255; ctPix[i * 4 + 2] = cols[i * 3 + 2] * 255; }
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, ctTex); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 256, ctH, gl.RGBA, gl.UNSIGNED_BYTE, ctPix); gl.activeTexture(gl.TEXTURE0);
+    if (moved) sunDirty = true; redraw();                                       // the shadow map is redrawn only when the sun has moved
   };
   api.close = function () { api.ready = ''; seq++; if (box && box.parentNode) box.parentNode.removeChild(box); };
   api.cam = cam; api.redraw = redraw;
