@@ -10,7 +10,7 @@ created: 2026-12-10
 done: 2026-12-10
 waiting:            # for parked tasks: what the user needs to decide or do
 user: hands-on      # check (runs alone, ends with a staged check) | hands-on (needs the user throughout)
-checked:            # date the user approved the finished work
+checked: 2026-12-10            # date the user approved the finished work
 ---
 # A 3D view of a wall you can turn, with its sun and shade
 
@@ -211,3 +211,4 @@ awesome"); the Safari freeze fixed ("Works now"); the plan to ship it as a beta 
 - Owner: "i want the flat vs 3d beta to be a kind of toggle. right now its not obvious". The single button (which read
   "3D beta" or "Flat view" depending on the state) is now a two-way switch, "Flat | 3D beta", on the picture's top
   left corner, both choices always shown and the one in use filled in the mark colour.
+- Owner: "Yes, merge and deploy" (2026-12-10), after trying it on the phone and asking for the two-way switch.
