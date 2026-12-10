@@ -6,8 +6,10 @@ rock far behind (more than 10 m beyond the distance the line was running at; --s
 pixel within 40 whose ray hits it; failing that, their own ray at that distance) and counted, and a line that steps more than
 30 m at once (the route goes out of sight) is ended there. --steps <n> is for an arete or a ridge of towers seen from
 below, where the route itself keeps stepping onto rock further back: a run of n or more points (try 8: 24 px) that stays
-behind, each a small move from the last, is taken as the route and not as a slip, and steps over 30 m are kept and
-printed (Resolution Arete: without it 569 of 600 points were "put back" up to 190 m in front of the rock). A trace named "<route> belays"
+behind, each a small move from the last, is taken as the route and not as a slip; shorter runs are slips and go back on
+the edge in front. Steps over 12 m are kept, printed, and joined over the ground straight in plan (that stretch is out of
+the camera's sight: the join is not from the photo). n = 8 follows every step; n = 60 keeps the line on the features in
+front through runs that graze an edge (the owner's call on Resolution Arete, where 8 sent it 79 m back "in almost a line") (Resolution Arete: without it 569 of 600 points were "put back" up to 190 m in front of the rock). A trace named "<route> belays"
 gives one click per belay: the route's pitch lengths are then measured along the rock between them.
 Writes pipeline/photos/<id>-lines.json: `lines` (x, y, elevation, bottom first), `pitches` (metres, where belays were
 marked) and `belays` (x, y, elevation). Prints each line's length along the rock, where its foot and top are, and how far
@@ -32,7 +34,7 @@ for name, T in d.get("traces", {}).items():
     if name.endswith(" belays"): continue
     T = np.array(T, float); s = np.r_[0, np.cumsum(np.hypot(*np.diff(T, axis=0).T))]; q = np.arange(0, s[-1], 3.0); P = np.stack([np.interp(q, s, T[:, 0]), np.interp(q, s, T[:, 1])], 1)
     W = [ray(*xy) for xy in P]; ok = np.array([w is not None for w in W]); W = np.array([w for w in W if w is not None]); P = P[ok]
-    slip = np.zeros(len(W), bool); base = W[0, 3]; RAW = W[:, 3].copy(); RING = sorted(((dx, dy) for dx in range(-40, 41, 2) for dy in range(-40, 41, 2) if dx or dy), key=lambda o: o[0] ** 2 + o[1] ** 2)
+    slip = np.zeros(len(W), bool); air = slip.copy(); base = W[0, 3]; RAW = W[:, 3].copy(); RING = sorted(((dx, dy) for dx in range(-40, 41, 2) for dy in range(-40, 41, 2) if dx or dy), key=lambda o: o[0] ** 2 + o[1] ** 2)
     for i in range(1, len(W)):                                            # a ray that slips past a rim lands on rock far behind, all at once. The route is on
         if STEPS and W[i, 3] - base > SLIP:                               # --steps: the line stays on the rock behind for STEPS points or more,
             j = i                                                         # each a small move from the last: the route has stepped back, not slipped
@@ -43,13 +45,21 @@ for name, T in d.get("traces", {}).items():
             for dx, dy in RING:                                           # distance the line was running at (in the air just past the rim)
                 w2 = ray(P[i, 0] + dx, P[i, 1] + dy)
                 if w2 is not None and abs(w2[3] - base) <= SLIP / 2: W[i] = w2; break
-            else: W[i, :3] = C + (W[i, :3] - C) / W[i, 3] * base; W[i, 3] = base
+            else: W[i, :3] = C + (W[i, :3] - C) / W[i, 3] * base; W[i, 3] = base; air[i] = True
         else: base = W[i, 3]                                              # a line that moves away gradually (3 px at a time) is followed
+    if STEPS: W, P, slip = W[~air], P[~air], slip[~air]                  # --steps: a slipped point with no rock in front near it is past the end of that rock: left out, the gap joined below
     keep = [0]
     for i in range(1, len(W)):
         if np.linalg.norm(W[i, :3] - W[keep[-1], :3]) >= 1.5: keep.append(i)
-    L = W[keep, :3]; Lp = P[keep]; big = np.nonzero(np.linalg.norm(np.diff(L, axis=0), axis=1) > 30)[0]
-    if len(big) and STEPS: print(f"{name}: steps onto rock behind kept (--steps):", [f"{np.linalg.norm(L[k + 1] - L[k]):.0f} m at {L[k, 2]:.0f} m" for k in big])
+    L = W[keep, :3]; Lp = P[keep]; big = np.nonzero(np.linalg.norm(np.diff(L, axis=0), axis=1) > (12 if STEPS else 30))[0]
+    if len(big) and STEPS:                                                 # a kept step is out of the camera's sight: join it over the ground, straight in plan
+        parts = []; pp = []; prev = 0
+        for k in big:
+            n = int(np.linalg.norm(L[k + 1, :2] - L[k, :2]) // 2); t = np.linspace(0, 1, n + 2)[1:-1]; xy = L[k, :2] + t[:, None] * (L[k + 1, :2] - L[k, :2])
+            g = np.array([K.ground(x, y) for x, y in xy]); parts += [L[prev:k + 1], np.c_[xy, g]]; pp += [Lp[prev:k + 1], Lp[k] + t[:, None] * (Lp[k + 1] - Lp[k])]; prev = k + 1
+        steps_txt = [f"{np.linalg.norm(L[k + 1] - L[k]):.0f} m at {L[k, 2]:.0f} m" for k in big]; L = np.vstack(parts + [L[prev:]]); Lp = np.vstack(pp + [Lp[prev:]]); big = big[:0]
+        print(f"{name}: steps onto rock behind kept and joined over the ground (--steps):", steps_txt)
+    if False: print(f"{name}: steps onto rock behind kept (--steps):", [f"{np.linalg.norm(L[k + 1] - L[k]):.0f} m at {L[k, 2]:.0f} m" for k in big])
     elif len(big):                                                        # the photo's line steps onto rock far behind (a hidden stretch): the line ends there
         print(f"{name}: a {np.linalg.norm(L[big[0] + 1] - L[big[0]]):.0f} m step at elevation {L[big[0], 2]:.0f} m: line ended there, {len(L) - big[0] - 1} points above it dropped"); L, Lp = L[:big[0] + 1], Lp[:big[0] + 1]
     seg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(L, axis=0), axis=1))]; out["lines"][name] = L.round(1).tolist()

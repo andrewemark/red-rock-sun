@@ -776,7 +776,7 @@
   "skyline_px": 2.5,
   "edges_px": 2.8,
   "independent": "Inti Watana's line cast from photo mw-014 and projected into this photo lies on this photo's drawing of it: 5 px (1.5 m) median, 4 px at the top (was 64 px median with the first camera). localshift.py: best shift 0, -4 px in the lower wall (5.6 against 10.1 over all shifts). Neither was used in the fit.",
-  "spread_m": "Resolution Arete's line moves 1.3 to 3 m between the six best cameras, except on the edge of the arete near 1775, 1900 and 2090 m, where it lands either on the edge or 30 to 80 m behind it",
+  "spread_m": "Resolution Arete's line moves 1.3 to 3 m between the six best cameras, except on the edge of the arete near 1775, 1900 and 2090 m, where it lands either on the edge or 30 to 100 m behind it (cast with --steps 60: kept on the rock in front, joined over the ground where that rock ends)",
   "not_checked": "the three stepped stretches; any belay; the walk to the summit (not placed)"
  },
  "top": [

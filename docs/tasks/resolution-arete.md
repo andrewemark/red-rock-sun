@@ -39,7 +39,7 @@ all-day route.
 ## How to check
 1. `python3 scripts/serve.py 8001`, then open `/mt-wilson/resolution-arete?date=2027-04-15&time=09:30&3d=0`.
    You should see one line from the foot of the red-banded tower, across to the left behind the tower's top (pitch 7),
-   up the arete past where Inti Watana joins, to the skyline; 89 % in sun; "Wall faces 78°". No pitch dots.
+   up the arete past where Inti Watana joins, to the skyline; "Wall faces 82°". No pitch dots.
 2. Open the proof picture `data/quick/resolution-arete-015-proof-route.jpg` (private; not in git). Left: the topo.
    Middle: the same photo with the lidar's skyline (magenta) and rock edges (cyan) and the cast line drawn back (yellow,
    on the red line). Right: the lidar alone with the line. The question is whether the yellow line in the right-hand
@@ -120,3 +120,18 @@ proof pictures, check.
   or round the corner the line sits on the flank facing the camera (east-north-east), and at the three stepped
   stretches it is 30 to 80 m behind the edge. Not merged. Waiting on the owner's reading of a guidebook: which side of
   the crest each section climbs. With that the line can be held to the crest or the right flank, or cut back to what is sure.
+- **The owner on the line, and the change** (11:30 to 11:50): "the resolution arete overlay matches where the photo was
+  taken but from the left side goes too far off the arete", then "there's specifically a segment where it goes \"back\"
+  off the arete in almost a line. this feels very wrong. the climbing shouldl be closer to the features in front".
+  Drawn from the left (private picture `data/quick/resolution-arete-left-and-front.jpg`) that was the stretch from 1916
+  to 1950 m: a run of 30 points that passed the edge onto rock 79 m behind and came back. `cast.py --steps 60` treats
+  runs that short as slips and keeps them on the rock in front. Two more changes to `--steps`: a slipped point with no
+  rock in front near it is left out (it was put in the air and made 65 m spikes), and the steps that remain (31 m at
+  1775 m, 85 m at 1901 m, 101 m at 2074 m) are joined over the ground, straight in plan, not through the air. Those
+  joins are out of the camera's sight and are not from the photo; from the topo's direction they show as short tails
+  below the line where the ground dips into the notch behind. The published pitch list has 4th and 3rd class pitches
+  (6 and 7, 16, 18) about where they are.
+- Rebuilt: 367 points on the line, 915 m; page 5,043 points, 159 x 566 m, facing 82, 8.0 h on Jun 21, 2.9 h on Dec 21.
+  Aeolian Wall unchanged (945, 51, 7.3 / 0.8). Proof picture remade; yellow lies on the red line from foot to top.
+  The 60 is a choice, not a measurement: 8 follows every step, 60 holds the front. Still for the guidebook: which side
+  of the crest each section climbs.
