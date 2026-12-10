@@ -126,4 +126,4 @@ Time: 06:49 to 07:00 by the machine's clock; the owner answered one set of four 
 - Makes unnecessary: the `outline` half of `face-outline-control`.
 - Worth doing next: the same look at the other six automatic walls in 3D; the north side of Mescalito between the
   rib and the toe (Y2K's rock) is now on no wall.
-- 07:0x the owner: "Yes, merge it". `checked` set; merged and deployed from main.
+- 06:59 the owner: "Yes, merge it". `checked` set; merged and deployed from main.
