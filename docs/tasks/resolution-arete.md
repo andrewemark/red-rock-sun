@@ -1,15 +1,16 @@
 ---
 title: Resolution Arete on Mt. Wilson, from the two-route photo topo
-status: todo        # todo | parked | done
+status: done        # todo | parked | done
 priority: 1         # 1 = first; the board orders Ready tasks by this, then by created
 depends: []   # task slugs that must be done first
 area: routes
 kind: build         # build | explore (questions answered and findings written; ships no site changes)
 initiative: photo-topos       # optional: the docs/tasks/initiatives/<slug>.md this task belongs to
 created: 2026-12-10
-done:
+done: 2026-12-10
 waiting:            # for parked tasks: what the user needs to decide or do
 user: hands-on      # check (runs alone, ends with a staged check) | hands-on (needs the user throughout)
+checked: 2026-12-10
 ---
 
 # Resolution Arete on Mt. Wilson, from the two-route photo topo
@@ -28,7 +29,7 @@ all-day route.
 - [x] Proof pictures with the one line; the record says what is not checked.
 - [x] The site is combed for other Mt. Wilson overlays and the log says what is there.
 - [x] Lessons are in `docs/adding-an-area.md`, the add-area skill, CLAUDE.md and README.
-- [ ] The owner has checked it.
+- [x] The owner has checked it.
 
 ## Notes
 - Photo: `data/photos/trip-reports/pine-creek/red-rocks-2018/015_overlay-resolution-arete-plus-scaled.jpg` (not in git,
@@ -37,6 +38,7 @@ all-day route.
 - Published: 24 pitches, 2500 ft (762 m) with 600 ft of 4th class at the top; 5.11d or 5.10c C1.
 
 ## How to check
+About 2 minutes.
 1. `python3 scripts/serve.py 8001`, then open `/mt-wilson/resolution-arete?date=2027-04-15&time=09:30&3d=0`.
    You should see one line from the foot of the red-banded tower, across to the left behind the tower's top (pitch 7),
    up the arete past where Inti Watana joins, to the skyline; "Wall faces 81°". No pitch dots.
@@ -141,3 +143,20 @@ proof pictures, check.
   times its length): dips of 6 m at most, line 871 m. Rebuilt: 5,163 points, 158 x 566 m, facing 81, 8.0 / 2.9 h.
   Aeolian Wall unchanged. Opened in the preview pane, 3D, no console errors. The joins are still a guess at a scramble
   line the photo does not show.
+- Full rebuild after the last recast: `check_sun.py` passes (1.53 W/m2), all 16 walls and five maps rebuilt, no file
+  outside `web/walls/mt-wilson/` and `index.json` changed.
+- **Approved by the owner in the conversation, 11:25:** "Merge and deploy". Accepted along the way: "much better but
+  there are a couple weird dips. maybe fine and real. not sure" (before the joins were moved to the high ground).
+  The guidebook look (which side of the crest each section climbs) was not done before the approval and stays open.
+
+**Review notes.** Resolution Arete has a page (`/mt-wilson/resolution-arete`): one line from a photo topo 3.1 km away,
+kept on the features in front, three hidden stretches joined over the high ground, no pitch marks. Photo 015's camera
+was refitted (it was 30 m off at the wall's foot); Inti Watana's record corrected, its page unchanged. Tools:
+`cast.py --steps`, `farfit.py --each --jump`, `localshift.py`, `linefit.py`. Left as new work: Woman of Mountain Dreams
+(same photograph, camera ready), Dogma (its own photo), centring in `autotrace.py`.
+
+**What this changes**
+- Answered: can an arete route be placed from one far photo? Yes along the sight lines (1.3 to 3 m), not in depth where
+  it runs on the edge: three joins of 31, 85 and 101 m are guesses.
+- Makes unnecessary: nothing.
+- Worth doing next: Woman of Mountain Dreams from the same fitted photo; a second viewpoint for Resolution Arete.
