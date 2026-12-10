@@ -10,7 +10,7 @@ created: 2026-12-10
 done: 2026-12-10
 waiting:            # for parked tasks: what the user needs to decide or do
 user: hands-on      # check (runs alone, ends with a staged check) | hands-on (needs the user throughout)
-checked:            # date the user approved the finished work
+checked: 2026-12-10
 ---
 # Birdland on Brass Wall, the detailed way
 
@@ -208,3 +208,4 @@ i think."
 - Owner, 08:10: the captions under the wall picture go, 3D and flat. `web/index.html` `d3ui()` and `drawFace`'s
   caller no longer write to `vnote`. Checked: Brass Wall in 3D and flat, Dark Shadows in 3D and flat, no caption, no
   console errors. `web/how-it-works.html` and README do not quote them.
+- Approved by the owner in the conversation, 08:15: "Yes, merge and deploy".
