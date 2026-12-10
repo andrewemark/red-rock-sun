@@ -21,19 +21,20 @@ after every wall; this file only says how to use it and how to leave it better. 
    pixels above the topo's lowest point.
 2. Try it with no pairs first. `standpoint.py` (skyline from every ground position, the route's foot held near the
    wall's map point) for a rough camera; then `gullyfit.py` if chimneys, corners or gullies run down the wall, or
-   `edgefit.py` if the wall is seen from rock across a valley and shows rims against what is behind, or `farfit.py`
-   for a telephoto from a kilometre or more. Off Pine Creek's square every tool needs `--terrain <square>`.
+   `edgefit.py` if the wall is seen from rock across a valley and shows rims against what is behind, or `farfit.py --each`
+   for a telephoto from a kilometre or more. Then `localshift.py` low, middle and high on the wall: a camera can fit
+   the skyline and be 30 m off at the foot (Mt. Wilson's second photo). Off Pine Creek's square every tool needs `--terrain <square>`.
 3. Only if that leaves look-alikes: the owner clicks two or three sure pairs on `pick.py --colour`, then
    `posgrid.py --cliffs`. No more than three: pairs on steep rock are good to 5 m at best.
 4. `spread.py` for how far the lines move between equally good cameras. Look at the fit's proof picture yourself,
    and show it to the owner: they will ask for it.
 5. A closer photo from the same standpoint: `photo2photo.py`, no registration of its own.
-6. `cast.py`; compare pitch lengths and the total with the published ones. A line much shorter than published is a
+6. `cast.py` (`--steps 8` for an arete or a ridge of towers, where the route keeps stepping onto rock behind); compare pitch lengths and the total with the published ones. A line much shorter than published is a
    question, not a licence to extend it: never add to a line what no photo shows (Inti Watana, 32 m added and taken
    out again). If the topo marks no belays on the line, say so: pitch numbers written beside it are not positions.
 6b. If a second photo from another place draws the same route, fit it too and project each cast line into the other
-   photo. It tells a registration error from a drawing error (Mt. Wilson: registrations agreed, drawings 15 to 37 m
-   apart).
+   photo, and compare along the whole line. A gap that grows down the wall is a camera, not a drawing (Mt. Wilson:
+   first read as two drawings 15 to 37 m apart; it was the second camera, and refitted the lines agree to 1.5 m).
 7. `control.py` on every route that follows a corner, chimney or arete; `--turn` what it finds; cast again.
 8. Canyon file, build, map; look at the page: every line on coloured rock, every line ending in a dot.
 9. **Proof pictures, always, before the check is staged:** `proof.py` for each registered photo (the photo, the lidar

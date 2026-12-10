@@ -64,6 +64,8 @@ skip it if the file is missing). What it is: `/Users/andrewmark/local-projects/r
 ## Traps
 - The tools in `tools/route_match/` load Pine Creek's terrain unless given `--terrain <square>`. On another square a tool without it
   still runs, over the coarse far grid, and prints plausible numbers that are wrong (Mt. Wilson: a spread of 5 to 17 m that was really 0.5 to 2.8).
+- A camera fitted from far away can fit the skyline and still be 30 m off at the wall's foot (Mt. Wilson's second photo: 300 m out of place
+  sideways). Fit with `farfit.py --each` and check with `localshift.py` low, middle and high before casting anything.
 - Do not name a script `inspect.py` (shadows the stdlib module and breaks numpy/attrs imports).
 - `np.max(...)` / `Math.max(...arr)` on a 160k-element array overflows the JS stack: use a loop (see `prepPlan`).
 - `aspect-ratio` + `min-height` on the face figure forces width wider than a phone: don't add min-height back.
@@ -94,7 +96,8 @@ skip it if the file is missing). What it is: `/Users/andrewmark/local-projects/r
    view wider than the usual shape) should print sun_h_jun21 ≈ 8.9 and sun_h_dec21 ≈ 7.1, 1907 cells, facing 218°; and for the
    Great Red Book area (a slab, rough draft; Great Red Book's own line follows its corner) 9.0 and 6.7, 1669 cells, facing 237°.
    `python pipeline/build_walls.py mt-wilson` (the pillar of the Aeolian Wall that Inti Watana climbs, on Mt. Wilson's own terrain square, one
-   route from a photo taken 2 km away, front view from there) should print sun_h_jun21 ≈ 7.3 and sun_h_dec21 ≈ 0.8, 945 cells, facing 51°.
+   route from a photo taken 2 km away, front view from there) should print sun_h_jun21 ≈ 7.3 and sun_h_dec21 ≈ 0.8, 945 cells, facing 51°;
+   and for Resolution Arete beside it (a page of its own, one route from a photo 3 km away, no pitch marks) 8.0 and 2.8, 5139 cells, facing 78°.
    A restructuring that should not change numbers: every `web/walls/<canyon>/<id>.json` and `.plan.json` must come out byte-identical (`git status` clean after a rebuild).
 3. `python pipeline/overview_map.py` (Pine Creek's terrain square; `overview_map.py calico-basin 400` for another canyon's), then look at
    data/overview.png: each colour must sit on the named face.

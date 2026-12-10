@@ -4,7 +4,10 @@ Reads the camera and `traces` from pipeline/photos/<id>.json (made on the pickin
 walked every 3 photo pixels and each pixel's ray is cast into the 1 m lidar. Points where the ray slips past an edge onto
 rock far behind (more than 10 m beyond the distance the line was running at; --slip) are put back on the near rock (the nearest
 pixel within 40 whose ray hits it; failing that, their own ray at that distance) and counted, and a line that steps more than
-30 m at once (the route goes out of sight) is ended there. A trace named "<route> belays"
+30 m at once (the route goes out of sight) is ended there. --steps <n> is for an arete or a ridge of towers seen from
+below, where the route itself keeps stepping onto rock further back: a run of n or more points (try 8: 24 px) that stays
+behind, each a small move from the last, is taken as the route and not as a slip, and steps over 30 m are kept and
+printed (Resolution Arete: without it 569 of 600 points were "put back" up to 190 m in front of the rock). A trace named "<route> belays"
 gives one click per belay: the route's pitch lengths are then measured along the rock between them.
 Writes pipeline/photos/<id>-lines.json: `lines` (x, y, elevation, bottom first), `pitches` (metres, where belays were
 marked) and `belays` (x, y, elevation). Prints each line's length along the rock, where its foot and top are, and how far
@@ -16,6 +19,7 @@ sys.argv = ["pick", photo, pid] + (["--terrain", a[a.index("--terrain") + 1]] if
 sys.path.insert(0, "tools/route_match"); import pick as K
 from scipy import ndimage
 d = json.load(open(K.OUT)); p = d["p"]; C, f, rt, up, fl = K.basis(p)
+STEPS = int(a[a.index("--steps") + 1]) if "--steps" in a else 0           # see the docstring
 SLIP = float(a[a.index("--slip") + 1]) if "--slip" in a else 10.0       # metres beyond the line's running distance that count as a slip
 def ray(px, py):
     dd = f * fl + rt * ((px + 0.5) / K.PH - 0.5 * K.ASP - p[6]) + up * (0.5 + p[7] - (py + 0.5) / K.PH); dd /= np.linalg.norm(dd)
@@ -28,8 +32,12 @@ for name, T in d.get("traces", {}).items():
     if name.endswith(" belays"): continue
     T = np.array(T, float); s = np.r_[0, np.cumsum(np.hypot(*np.diff(T, axis=0).T))]; q = np.arange(0, s[-1], 3.0); P = np.stack([np.interp(q, s, T[:, 0]), np.interp(q, s, T[:, 1])], 1)
     W = [ray(*xy) for xy in P]; ok = np.array([w is not None for w in W]); W = np.array([w for w in W if w is not None]); P = P[ok]
-    slip = np.zeros(len(W), bool); base = W[0, 3]; RING = sorted(((dx, dy) for dx in range(-40, 41, 2) for dy in range(-40, 41, 2) if dx or dy), key=lambda o: o[0] ** 2 + o[1] ** 2)
+    slip = np.zeros(len(W), bool); base = W[0, 3]; RAW = W[:, 3].copy(); RING = sorted(((dx, dy) for dx in range(-40, 41, 2) for dy in range(-40, 41, 2) if dx or dy), key=lambda o: o[0] ** 2 + o[1] ** 2)
     for i in range(1, len(W)):                                            # a ray that slips past a rim lands on rock far behind, all at once. The route is on
+        if STEPS and W[i, 3] - base > SLIP:                               # --steps: the line stays on the rock behind for STEPS points or more,
+            j = i                                                         # each a small move from the last: the route has stepped back, not slipped
+            while j + 1 < len(W) and abs(RAW[j + 1] - RAW[j]) <= SLIP and RAW[j + 1] - base > SLIP: j += 1
+            if j - i + 1 >= STEPS or j + 1 == len(W): base = W[i, 3]; continue
         if W[i, 3] - base > SLIP:                                         # the near rock: take the nearest photo pixel (within 40) whose ray does hit the near
             slip[i] = True                                                # rock, so the point stays on the rim; failing that, the ray's own point at the
             for dx, dy in RING:                                           # distance the line was running at (in the air just past the rim)
@@ -41,7 +49,8 @@ for name, T in d.get("traces", {}).items():
     for i in range(1, len(W)):
         if np.linalg.norm(W[i, :3] - W[keep[-1], :3]) >= 1.5: keep.append(i)
     L = W[keep, :3]; Lp = P[keep]; big = np.nonzero(np.linalg.norm(np.diff(L, axis=0), axis=1) > 30)[0]
-    if len(big):                                                          # the photo's line steps onto rock far behind (a hidden stretch): the line ends there
+    if len(big) and STEPS: print(f"{name}: steps onto rock behind kept (--steps):", [f"{np.linalg.norm(L[k + 1] - L[k]):.0f} m at {L[k, 2]:.0f} m" for k in big])
+    elif len(big):                                                        # the photo's line steps onto rock far behind (a hidden stretch): the line ends there
         print(f"{name}: a {np.linalg.norm(L[big[0] + 1] - L[big[0]]):.0f} m step at elevation {L[big[0], 2]:.0f} m: line ended there, {len(L) - big[0] - 1} points above it dropped"); L, Lp = L[:big[0] + 1], Lp[:big[0] + 1]
     seg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(L, axis=0), axis=1))]; out["lines"][name] = L.round(1).tolist()
     print(f"{name}: {len(L)} points, {seg[-1]:.0f} m along the rock, foot {L[0].round(0).tolist()}, top {L[-1].round(0).tolist()}, {int((~ok).sum())} missed, {int(slip.sum())} slipped past an edge and put back on the near rock")
