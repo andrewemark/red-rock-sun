@@ -53,14 +53,14 @@ About 2 minutes. Both servers run on this Mac; the links work from the phone too
 4. [Flat picture](http://192.168.0.179:8043/pine-creek/dark-shadows?date=2026-06-21&time=16:00&3d=0): the five routes
    are on the wall in the same order, four together at the left foot and Peyote Power to the right.
 
-- Before and proposal, as shown at 07:15: ![before](checks/dark-shadows-extent/before-3d.jpg)
+- Before and proposal, as shown about 06:55: ![before](checks/dark-shadows-extent/before-3d.jpg)
   ![after](checks/dark-shadows-extent/proposal-a-3d.jpg)
 - From above, the outline in red: ![outline](checks/dark-shadows-extent/terrain-proposal-a.jpg)
   ![cells before and after](checks/dark-shadows-extent/plan-before-proposal-a.jpg)
 - Map and flat picture after: ![map](checks/dark-shadows-extent/map-after.jpg) ![flat](checks/dark-shadows-extent/flat-after.jpg)
 - Numbers, before to after: cells 10610 to 6382; Jun 21 9.3 to 10.1 h and 4.73 to 4.79 kWh/m2; Dec 21 0.1 h and
   0.60 to 0.59 kWh/m2. Facing 16.3 degrees, unchanged.
-- Accepted along the way (owner, 2026-12-10 about 07:20, by choosing among options after seeing the pictures): left
+- Accepted along the way (owner, 2026-12-10 about 06:56, by choosing among options after seeing the pictures): left
   end "At the rib crest", right end "130 m", upper face "Keep to the top", routes area "Just follows the crop".
 - Not checked: the outline against a photo or on the ground; where Y2K starts (no position for it anywhere we
   have: it is taken to be left of the rib because it is listed on Mescalito's east face, not on this wall); a phone.
@@ -88,7 +88,7 @@ About 2 minutes. Both servers run on this Mac; the links work from the phone too
   Shadows' start (Peyote Power is at 91 m), top unchanged. 6382 cells instead of 10610; Jun 21 10.1 h / 4.79 kWh,
   Dec 21 0.1 h / 0.59 kWh (before: 9.3 / 0.1 h, 4.73 / 0.60 kWh). Pictures: `before-3d.jpg`, `proposal-a-3d.jpg`,
   `plan-before-proposal-a.jpg`. Not accepted yet: questions put to the owner (ends, top, what "routes area" means).
-- About 07:20 the owner chose, from the pictures and four questions: left end at the rib crest, right end 130 m,
+- About 06:56 the owner chose, from the pictures and four questions: left end at the rib crest, right end 130 m,
   keep the upper face to the top, and "narrow the routes area" means only that it follows the crop (no change to
   the strip each route's numbers come from, nor to the list). Proposal A is therefore the build.
 - Built: `outline` (12 points) on the face in `pipeline/canyons/pine-creek.json`; four lines in `select()`
@@ -118,7 +118,7 @@ How it was checked: as above. Look at: the left end on the 3D page. Left as poss
 `face-outline-control` is now partly done (`outline` exists; `aspect`, the cut-off warning and drawing outlines on
 `overview_map.py` do not); the holes and ragged top; whether Mescalito East Face should now be re-anchored to
 cover the rock this wall gave up (it does not cover the north side between the rib and the toe).
-Time: 06:49 to about 07:45 by the machine's clock; the owner answered one set of four questions.
+Time: 06:49 to 07:00 by the machine's clock; the owner answered one set of four questions.
 
 **What this changes**
 - Does a set outline fix a wall whose automatic extent spills? Yes: one polygon, 4 lines of code, 6382 of 10610
