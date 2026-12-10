@@ -25,7 +25,8 @@ def score(p):
 out = []; print(int(K.SKYOK.sum()), "skyline columns", flush=True)
 for x in np.arange(box[0], box[2] + 1, step):
     for y in np.arange(box[1], box[3] + 1, step):
-        if not (K.X0 + 30 < x < K.X0 + K.z.shape[1] - 30 and K.Y0 - K.z.shape[0] + 30 < y < K.Y0 - 30) or K.B.slope[int(K.Y0 - y), int(x - K.X0)] > 45: continue
+        ins = K.X0 + 30 < x < K.X0 + K.z.shape[1] - 30 and K.Y0 - K.z.shape[0] + 30 < y < K.Y0 - 30    # outside the 1 m square the camera stands on the far grid
+        if ins and K.B.slope[int(K.Y0 - y), int(x - K.X0)] > 45: continue
         best = None; yaw0 = np.degrees(np.arctan2(PIN[0] - x, PIN[1] - y)) % 360
         for fov in np.linspace(flo + 6, fhi - 9, 4):
             for pit in PITS:

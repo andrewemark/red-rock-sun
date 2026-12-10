@@ -3,7 +3,8 @@
  "defaults": {"radius": 120, "depth": 300, "below": 15, "height": 450, "min_slope": 50, "aspect_tol": 75, "cell": 2},
  "terrain": {
   "pine-creek": {"lat": 36.124, "lon": -115.493, "local_half_m": 2300, "local_dem": "data/pc_local.tif", "far_dem": "data/pc_far.tif"},
-  "calico-basin": {"lat": 36.1572, "lon": -115.4326, "local_half_m": 1300, "local_dem": "data/cb_local.tif", "far_dem": "data/cb_far.tif"}
+  "calico-basin": {"lat": 36.1572, "lon": -115.4326, "local_half_m": 1300, "local_dem": "data/cb_local.tif", "far_dem": "data/cb_far.tif"},
+  "mt-wilson": {"lat": 36.0935, "lon": -115.48, "local_half_m": 2300, "local_dem": "data/mw_local.tif", "far_dem": "data/mw_far.tif"}
  },
  "canyons": ["pine-creek", "juniper", "calico-basin", "calico-hills"]
 }
