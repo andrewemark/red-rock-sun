@@ -38,7 +38,8 @@ after every wall; this file only says how to use it and how to leave it better. 
 8. Canyon file, build, map; look at the page: every line on coloured rock, every line ending in a dot.
 9. **Proof pictures, always, before the check is staged:** `proof.py` for each registered photo (the photo, the lidar
    laid on it with the cast lines drawn back, the lidar alone with the lines; `--lines` a second photo's). Look at
-   them yourself first, then show them with the check. The owner will not approve a placement on numbers alone.
+   them yourself first, then show them with the check: only the lines that are on the page (a second photo's line
+   beside it reads as a second route; show that comparison separately and say what each line is). The owner will not approve a placement on numbers alone.
 10. The owner's check, with the topo beside the page. They know the wall: what looks "a hair off" to them has been
    right every time so far.
 

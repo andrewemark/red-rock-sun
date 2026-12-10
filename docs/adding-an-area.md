@@ -252,7 +252,10 @@ drawn for each of these kinds of tasks to feel confident. it needs to be part of
 registered photo a line was cast from: the photo, the photo with the lidar's skyline and rock edges and the cast lines
 drawn back on it, and the lidar alone with the same lines; whole frame and cut to the routes. Look at them yourself
 before the owner does (on Mt. Wilson the first one showed a mistake of mine), then put them in the conversation with
-the check. They show the photo, so they stay in `data/quick/` and out of git; "How to check" says they were shown.
+the check. **Only the lines that are on the page**, one colour: a second photo's line drawn beside it (`--lines`) read
+to the owner as a second route ("so confused by what the green line and yellow line is"). A comparison of two
+drawings is its own picture, shown separately with a sentence saying what each line is. The owner on the single-line
+pictures: "this is a great validation"; they approved on them. This is the final step of every detailed wall. They show the photo, so they stay in `data/quick/` and out of git; "How to check" says they were shown.
 Before and after for the wall (hours and energy on Jun 21 and Dec 21) and per route; `git status` must show only this
 wall's files, `index.json`, the canyon's `overview.json` and `data/build_stats.json` changed; "Validating changes" in
 `CLAUDE.md`; then finish as the worklist skill says (How to check, pictures, staged check, the owner's approval).

@@ -13,7 +13,8 @@ What to look for: in 2 the cyan and magenta sit on the photo's rims and skyline 
 line lies on the author's line (it must: it is that line cast and drawn back; a gap means rays slipped). In 3 the line
 runs up the same rock features as in 1.
 --lines <other id>: also draw another registered photo's cast lines (green), to compare two photos of one route: where
-the two differ on the same rock, the drawings differ, not the cameras.
+the two differ on the same rock, the drawings differ, not the cameras. Not for the owner's proof: there, draw only the
+lines that are on the page (a second line read as a second route, Mt. Wilson 2026-12-10); show a comparison separately.
 The pictures show the photo, so they go to data/quick/ (not in git) and into the conversation, never under docs/."""
 import sys, json, numpy as np
 a = sys.argv[1:]; opt = lambda k, d=None: a[a.index(k) + 1] if k in a else d

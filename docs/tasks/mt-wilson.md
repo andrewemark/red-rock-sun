@@ -10,7 +10,7 @@ created: 2026-12-10
 done: 2026-12-10
 waiting:            # for parked tasks: what the user needs to decide or do
 user: hands-on      # check (runs alone, ends with a staged check) | hands-on (needs the user throughout)
-checked:            # date the user approved the finished work
+checked: 2026-12-10
 ---
 # Mt. Wilson (Inti Watana, then Resolution Arete), the detailed way, on new terrain
 
@@ -67,9 +67,9 @@ Branch `task/mt-wilson`; the page is served from the worktree on port 8001.
    the view is from where the topo was taken. Inti Watana (1) should run up the pillar right of the lower towers of
    Resolution Arete and left of the dark chimney, and end at the notch where the pillar meets the arete. Is the line
    where the topo draws it, and is the coloured rock the pillar?
-2. The proof pictures in the conversation (four, private, not in git): the topo, the topo with the lidar's skyline
+2. The proof pictures in the conversation (two, private, not in git; one line only, yellow): the topo, the topo with the lidar's skyline
    (magenta) and rock edges (cyan) laid on it and the cast line drawn back in yellow, and the lidar alone with the same
-   line; once for the whole frame and once cut to the route, for each of the two photos. Do the cyan rims beside the
+   line; once for the whole frame and once cut to the route. Do the cyan rims beside the
    route sit on the photo's rock, and does the yellow line in the lidar panel run up the rock you expect?
 3. Same page, the twelve dots: the topo marks no belays on its line, so these are the published pitch lengths, shrunk
    to the line's length and laid along it, not places anyone saw. Keep them, or should a route without marked belays show none?
@@ -305,4 +305,9 @@ and lines drawn together, as a standing part of the last step.
 - Resolution Arete (the owner asked): no good line in hand. The index holds only 015 and 013 for it, both marked
   approximate, and 015 misdrew Inti Watana by 15 to 37 m. The route database links the route's own trip-report page,
   which was never fetched and is where a proper overlay would be if there is one.
+- The first proof pictures drew photo 015's version of the route in green beside the yellow. The owner: "honestly so
+  confused by what the green line and yellow line is in the lidar. i thought we only have one route in". Remade with
+  the one line; the rule (only the page's lines in the owner's proof) is in the procedure, the skill and the tool.
+- **Approved by the owner in the conversation, 09:20:** "really awesome work. this is a great validation and im super
+  happy with the result. put it in your process for these things as a final step and then merge and deploy!"
 
