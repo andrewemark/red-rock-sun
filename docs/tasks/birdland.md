@@ -99,6 +99,9 @@ Accepted along the way (owner, 2026-12-10):
   the wall is placed.
 - "lets not print this on the page. too much inf for the user": the caption under a front view ("Seen from in front.
   The coloured rock is ...") is removed, for every wall with a front view.
+- "the language about '3D view, still being tried out. Drag to turn it; ...' and the similar for flat should go...
+  too detailed.": no caption under the wall picture now, in 3D or flat, on any wall (the old flat walls' "Wall seen
+  from the creek; left and right as you face it." went with it). Only the "3D view could not be loaded" message is left.
 - "once we're done with all this, if the fit is excellent, we should update any of our notes and skills based on what
   we learned. but only if it goes well per my word (and yours!)", then, on the proof picture: "skyline fit is not
   perfect, which you can probably tell, so the camera is probably just barely off. but this is totally good enough i
@@ -202,3 +205,6 @@ i think."
   dots crept up the line and the fifth fell off the end. Pitch lengths are now measured along the smoothed line
   between the topo's belays (32, 37, 29, 24, 37, 14), which puts each dot at its belay, and the total comes out 1 m
   from the published 174 m. Other detailed walls take their pitch lengths from the raw cast: worth a look (follow-up).
+- Owner, 08:10: the captions under the wall picture go, 3D and flat. `web/index.html` `d3ui()` and `drawFace`'s
+  caller no longer write to `vnote`. Checked: Brass Wall in 3D and flat, Dark Shadows in 3D and flat, no caption, no
+  console errors. `web/how-it-works.html` and README do not quote them.
