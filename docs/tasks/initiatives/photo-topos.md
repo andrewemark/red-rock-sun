@@ -113,3 +113,7 @@ Out of scope: per-pitch sun numbers (a follow-up once lines have pitch breaks), 
 - Plan: the three picking-page changes listed on 12-09 are overtaken (the clicking mostly goes away). Next: calibrate
   the edge fit's spread on Magic Mountain and Ginger Buttress, which have pair-based cameras; then shortlist walls whose
   topos pass the view check.
+- Merged [birdland](../birdland.md) (`ab67de4`, 2026-12-10): Birdland on Brass Wall as a traced line with six belays,
+  from a topo taken from the approach and registered with no clicked pairs (skyline and two gullies; new tools
+  `standpoint.py`, `gullyfit.py`). The fourth wall the detailed way, and the first with none of the owner's clicks.
+  Brass Wall's page is the Birdland buttress until its right end is placed.

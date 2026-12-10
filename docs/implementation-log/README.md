@@ -2,7 +2,7 @@
 
 One file per day, newest first. How to keep it: [.claude/skills/implementation-log/SKILL.md](../../.claude/skills/implementation-log/SKILL.md).
 
-- [2026-12-10](2026-12-10.md): wall pages open as a 3D model you can turn (beta, `wall-3d-view`), with a switch to the flat picture; tasks for slider speed on phones and taking 3D out of beta.
+- [2026-12-10](2026-12-10.md): wall pages open as a 3D model you can turn (beta, `wall-3d-view`), with a switch to the flat picture; tasks for slider speed on phones and taking 3D out of beta. Birdland traced on Brass Wall with no clicked pairs (`standpoint.py`, `gullyfit.py`); captions under the wall picture removed.
 - [2026-12-09](2026-12-09.md): Magic Mountain's north face the detailed way (Community Pillar, Honeycomb Chimney,
   Chocolate Flakes from one registered photo); picking tools; docs/adding-an-area.md.
   Running Man Wall the quick way as a rough draft in a new Calico Hills group; the quick way written down.
