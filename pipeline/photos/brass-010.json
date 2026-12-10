@@ -3,7 +3,7 @@
   "Birdland": [
    [
     328.0,
-    1047.7
+    1033.7
    ],
    [
     328.0,
@@ -188,28 +188,29 @@
  ],
  "fields": "camera p = x, y, yaw, pitch, roll, vfov, cx, cy, height above ground (UTM 11N, degrees, cx/cy as a share of image height)",
  "p": [
-  635950.0,
-  3998780.0,
-  313.7972289109996,
-  28.992878282431395,
-  1.3418530209569604,
-  38.73027651875934,
+  635955.0,
+  3998775.0,
+  313.90347649728733,
+  28.31798474858479,
+  1.1318005360429275,
+  38.75867062089431,
   0.0,
   0.0,
   1.6
  ],
  "pairs": [],
  "error": {
-  "note": "no clicked pairs. Standpoint found by fitting the skyline from every ground position on a 20 m then 10 m grid with the route's foot held within 60 m of the wall's map point; then aim, tilt, roll and zoom fitted at each position of a 5 m grid to the skyline and to two gullies the lidar and the photo both show (the chimney left of the Birdland buttress, the corner right of it). The title was painted out of a scratch copy for the skyline.",
-  "skyline_px": "2 px median over 67 columns",
-  "gullies": "left chimney: photo's dark line minus lidar's gully bottom +0.5 px median (quartiles -3.5 to +4.5; 49 rows, 0.14 m per px at 298 m); right corner +10.5 px (quartiles -1 to +15; 79 rows, 0.12 m per px at 263 m; the photo's shadow lies on that side of the corner)",
-  "spread_m": "Birdland's line moves 1.1 to 3.2 m (mean) between the six best cameras; at most 3.6 m above the first 15 m; up to 13 m at the foot, along the line of sight, where the ray meets the talus",
-  "pitches": "cast 34, 37, 32, 24, 38, 15 m (181 m) against the published 33.5, 33.5, 26, 29, 29, 23 m (174 m)",
+  "note": "no clicked pairs. Rough camera from tools/route_match/standpoint.py (skyline from every ground position, the route's foot held within 60 m of the wall's map point); camera from tools/route_match/gullyfit.py on a 5 m grid: skyline plus two gullies the lidar and the photo both show (the chimney left of the Birdland buttress, the corner right of it), three rounds. The skyline is read from a scratch copy with the title painted out.",
+  "skyline_px": "2 px median over 67 columns, 80 % within 4 px. Ten columns are more than 8 px off: the left corner of the summit block (photo x 330 to 375, lidar 11 to 40 px high: an overhung block the 1 m lidar rounds off), the slot between the right-hand towers (x 821, 88 px: narrower than the lidar resolves), and single columns at the frame's edge and at x 475, 605, 662, 835",
+  "gullies": "photo's dark line minus lidar's gully bottom, median: left chimney -0.7 px, right corner +0.4 px (0.12 to 0.14 m per px). Both were used in the fit, so they are not an independent check",
+  "spread_m": "Birdland's line moves 0.9 to 3.5 m (mean) between the six best cameras, at most 4 m above the first 15 m and up to 10 m at the foot along the line of sight. A second fit made a different way (gullies read once from a hand-set camera; 635950, 3998780, roll 1.34) gave a line 0.5 m from this one on average, 1.9 m at most",
+  "trace": "the trace starts 14 px above the lowest point of the topo's line: the lowest pixels are on the boulder at the base, and a ray that meets the talus first breaks the cast (90 m line, 304 points 'slipped')",
+  "pitches": "between the topo's belays along the smoothed line the page draws: 32, 37, 29, 24, 37, 14 m (173 m); along the raw cast line 33, 42, 32, 26, 37, 15 m (185 m); published 33.5, 33.5, 26, 29, 29, 23 m (174 m)",
   "not_checked": "the lens: no lens data in the file, and a crop off the centre of the frame would be shared by every camera tried. Nothing on the route's own line is checked sideways (a face route); the two gullies are 15 to 40 m either side of it."
  },
  "camera_xyz": [
-  635950.0,
-  3998780.0,
-  1259.1
+  635955.0,
+  3998775.0,
+  1258.4
  ]
 }

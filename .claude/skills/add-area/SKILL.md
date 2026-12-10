@@ -12,20 +12,29 @@ after every wall; this file only says how to use it and how to leave it better. 
 ## Before anything else
 1. Which way: detailed for big, popular multi-pitch trad walls, quick for sport crags. Unsure: ask the owner.
 2. Detailed way: **check the view** (two minutes). Draw the lidar from where the photo was taken and put it beside
-   the photo. From across a valley it works; from the foot of a steep wall looking up it does not, however good the
-   topo is. Stop there and say so (Dark Shadows Wall, 2026-12-09).
+   the photo. From across a valley it works; from the approach, 200 m out and looking up 30 degrees, it works too
+   (Brass Wall, 2026-12-10); from the foot of a steep wall looking up it does not, however good the topo is. Stop
+   there and say so (Dark Shadows Wall, 2026-12-09).
 
-## The detailed way, as it stands after three walls
-1. Trace the lines (`autotrace.py`, then by hand what it misses; belays by hand).
-2. The owner clicks two or three sure pairs on `pick.py --colour`. No more: pairs on steep rock are good to 5 m at best.
-3. `posgrid.py --cliffs` for the standpoint; `edgefit.py` for the camera (edges, far skyline, bushes; no pairs);
-   `spread.py` for how far the lines move between equally good cameras.
-4. A closer photo from the same standpoint: `photo2photo.py`, no registration of its own.
-5. `cast.py`; compare pitch lengths and the total with the published ones.
-6. `control.py` on every route that follows a corner, chimney or arete; `--turn` what it finds; cast again.
-7. Canyon file, build, map; look at the page: every line on coloured rock, every line ending in a dot.
-8. The owner's check, with the topo beside the page. They know the wall: what looks "a hair off" to them has been
+## The detailed way, as it stands after four walls
+1. Trace the lines (`autotrace.py`, then by hand what it misses; belays by hand). Start each trace on the rock, a few
+   pixels above the topo's lowest point.
+2. Try it with no pairs first. `standpoint.py` (skyline from every ground position, the route's foot held near the
+   wall's map point) for a rough camera; then `gullyfit.py` if chimneys, corners or gullies run down the wall, or
+   `edgefit.py` if the wall is seen from rock across a valley and shows rims against what is behind.
+3. Only if that leaves look-alikes: the owner clicks two or three sure pairs on `pick.py --colour`, then
+   `posgrid.py --cliffs`. No more than three: pairs on steep rock are good to 5 m at best.
+4. `spread.py` for how far the lines move between equally good cameras. Look at the fit's proof picture yourself,
+   and show it to the owner: they will ask for it.
+5. A closer photo from the same standpoint: `photo2photo.py`, no registration of its own.
+6. `cast.py`; compare pitch lengths and the total with the published ones.
+7. `control.py` on every route that follows a corner, chimney or arete; `--turn` what it finds; cast again.
+8. Canyon file, build, map; look at the page: every line on coloured rock, every line ending in a dot.
+9. The owner's check, with the topo beside the page. They know the wall: what looks "a hair off" to them has been
    right every time so far.
+
+If a wall has only one or two routes placed, a face made from them is a strip of the wall. Put that to the owner with
+the numbers (points, width, hours against the old selection) before building it (Brass Wall: 46 m of 240 m).
 
 ## Accuracy
 The owner's standard is accuracy before coverage: show only lines you would stand behind, leave out what cannot be

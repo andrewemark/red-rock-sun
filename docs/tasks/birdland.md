@@ -28,12 +28,11 @@ placed by eye "±50 ft" with no line and no belays. The owner asked for Birdland
 - [x] Birdland is a traced line with its belays in `pipeline/canyons/pine-creek.json`; cast pitch lengths are compared
       with the published ones.
 - [x] Decided with evidence: whether Brass Wall's face is now made from its routes with a front view, or stays as it is.
+- [x] Timings and lessons added to `docs/adding-an-area.md` and the add-area skill (after the owner's word on the fit).
 - [x] `/pine-creek/brass-wall` and Pine Creek's map rebuilt; CLAUDE.md "Validating changes" passes with no other
       wall's files changed.
 
 ## Notes
-- Removed from Done when (owner, 2026-12-10): adding timings and lessons to `docs/adding-an-area.md` and the add-area
-  skill waits for their word that the fit is good; the lessons are in the work log.
 - Photos (under `data/photos/trip-reports/pine-creek/`, not in git, never on the site): `red-rocks-2018/010` the left
   end of the wall from the approach with Birdland and six belays; `community-pillar/029` the whole hillside from high
   on Magic Mountain, no lines; `brass-wall/004` the wall from the approach, no lines; `brass-wall/003` the right end
@@ -62,16 +61,21 @@ worktree on port 8001.
 ![The page at 1:30 pm](checks/birdland/page-nov15-130pm.jpg)
 
 Evidence:
-- **The fit** (no clicked pairs): skyline 2 px over 67 columns; the chimney left of the buttress, lidar against photo,
-  +0.5 px (under 0.1 m; quartiles -3.5 to +4.5 px over 49 rows); the corner right of it +10.5 px (1.3 m, on the side
-  the photo's shadow falls). The private picture of this is in the conversation, not in git.
-- **Error bar:** the line moves 1.1 to 3.2 m (mean) between the six best cameras, at most 3.6 m above the first 15 m.
-  The foot is looser: up to 13 m along the line of sight, where the ray meets the talus.
-- **Pitch lengths,** cast against published: 34, 37, 32, 24, 38, 15 m (181 m) against 33.5, 33.5, 26, 29, 29, 23 m
-  (174 m; the route database says 183 m). In pairs: 71 against 67, 56 against 55, 53 against 52.
+- **The fit** (no clicked pairs; `gullyfit.py`): skyline 2 px median over 67 columns, 80 % within 4 px; the chimney
+  left of the buttress and the corner right of it, lidar against photo, both under 1 px (0.1 m). The private picture
+  of this is in the conversation, not in git.
+- **Where the skyline misses** (the owner saw it): ten columns more than 8 px off. The left corner of the summit block
+  (11 to 40 px: an overhung block the 1 m lidar rounds off), the slot between the right-hand towers (88 px: too
+  narrow for the lidar), single columns elsewhere. The error does not lean one way across the frame.
+- **Error bar:** the line moves 0.9 to 3.5 m (mean) between the six best cameras, at most 4 m above the first 15 m.
+  Two fits made differently (7 m apart, 0.2 degrees of roll) give the same line to 0.5 m on average, 1.9 m at most.
+  The foot is looser: up to 10 m along the line of sight, where the ray meets the talus.
+- **Pitch lengths** between her belays, along the line as drawn, against published: 32, 37, 29, 24, 37, 14 m (173 m)
+  against 33.5, 33.5, 26, 29, 29, 23 m (174 m; the route database says 183 m). The total agrees to 1 m. Her fifth
+  belay mark is about 8 m higher than the published lengths put it, so pitch 5 reads long and pitch 6 short.
 - **Before and after.** Birdland's start: 56 m right of the 2026-12-07 placement (u -38 on the old selection, now
   u +18 there); 14 m from the route database's point. The wall: 5,814 points, 241 x 318 m, facing 132, 8.4 h Jun 21 and
-  6.5 h Dec 21 -> 696 points, 46 x 207 m, facing 140, 9.4 h and 5.75 kWh/m2 on Jun 21, 7.4 h and 5.33 kWh/m2 on
+  6.5 h Dec 21 -> 703 points, 47 x 207 m, facing 140, 9.4 h and 5.76 kWh/m2 on Jun 21, 7.4 h and 5.32 kWh/m2 on
   Dec 21. Birdland's whole line on Nov 15: 7.8 h, 5.8 kWh/m2.
 - Checks: `tests/check_sun.py` passes (1.53 W/m2); Dark Shadows (10.1 / 0.1 h, 6382 points) and Magic Mountain north
   (6.9 / 0.1 h, 1614 points) rebuilt byte-identical; `git status` shows only Brass Wall's three files, `index.json`,
@@ -81,6 +85,8 @@ Evidence:
 Not checked:
 - **The lens.** The photo carries no lens data. A crop off the centre of the frame would shift every camera tried the
   same way; the two gullies bound that to a metre or two sideways, nothing bounds it up and down except pitch lengths.
+- **Nothing independent sideways.** Both gullies are now used in the fit; before that, with the skyline-only camera,
+  they were 0.1 m and 1.3 m off.
 - **The line itself, sideways.** Birdland is a face route: the lidar shows no corner or arete along it. The nearest
   checked features are the two gullies, 15 to 40 m either side.
 - **The first pitch's foot** (see the error bar), and belays 3 and 5 against the rock.
@@ -94,8 +100,9 @@ Accepted along the way (owner, 2026-12-10):
 - "lets not print this on the page. too much inf for the user": the caption under a front view ("Seen from in front.
   The coloured rock is ...") is removed, for every wall with a front view.
 - "once we're done with all this, if the fit is excellent, we should update any of our notes and skills based on what
-  we learned. but only if it goes well per my word (and yours!)": the skill and `docs/adding-an-area.md` are not
-  touched yet; the lessons are in the log below.
+  we learned. but only if it goes well per my word (and yours!)", then, on the proof picture: "skyline fit is not
+  perfect, which you can probably tell, so the camera is probably just barely off. but this is totally good enough i
+  think". The skill and `docs/adding-an-area.md` were updated after that.
 
 ## Work log
 ### 2026-12-10
@@ -153,8 +160,7 @@ Files: `pipeline/canyons/pine-creek.json` (Brass Wall), `pipeline/photos/brass-0
 running at all). `data/naip/brass-wall.jpg` fetched (not in git; it is in the main checkout's `data/`).
 README and `web/how-it-works.html`: nothing they describe changed.
 
-**Lessons, held until the owner says the fit is good** (then they go into the add-area skill and
-`docs/adding-an-area.md`, with the scratch tools made into real ones):
+**Lessons** (held until the owner's word on the fit, then moved into the skill and the procedure, see below):
 - A photo from the approach, 200 m out and looking up 30 degrees, registers. The stop sign is the foot of the wall.
 - A wall between two gullies needs no pairs: skyline plus gully bottoms fixed the camera in ten minutes of machine
   time. Scratch scripts `skygrid2.py`, `gully.py`, `fit3.py`, `relief.py` (in this session's scratch folder; to become
@@ -175,3 +181,24 @@ wall from `brass-wall/003` (then the face can span the wall); the scratch fittin
 - Makes unnecessary: the "Birdland disagreement" in `redrockbeta-explore` (the old start was 56 m off; the database's
   point is 14 m off).
 - Worth doing next: the same gully fit on the other 2018 topos taken from approaches; Brass Wall's right end.
+
+**After the owner's word on the fit** (07:53 to 08:05). "skyline fit is not perfect ... but this is totally good enough
+i think."
+- Measured where the skyline misses: see "How to check". Lidar shape at an overhung block and a narrow slot, not a
+  lean across the frame.
+- The scratch scripts became `tools/route_match/standpoint.py` and `gullyfit.py` (the scratch copies are removed).
+  Run from the rough skyline camera, the first version of `gullyfit.py` landed 15 m away with 4 degrees of roll: it
+  read the lidar's gullies once, from a camera that was not yet good. It now reads them again after each of three
+  rounds, and from the same rough start gives 635955, 3998775, yaw 313.90, pitch 28.32, roll 1.13, field of view
+  38.76: skyline 80 % within 4 px (the hand-run fit: 10 px). That camera is the one saved.
+- Casting from it broke: the trace's lowest pixels met the talus in front of the wall and `cast.py` then took the
+  wall for rock "behind an edge" (90 m line, 304 points put back). The trace now starts 14 px above the topo's lowest
+  point. The line is 0.5 m from the first fit's on average, 1.9 m at most. Pitches 33, 42, 32, 26, 37, 15.
+- Rebuilt: 703 points (696), 47 x 207 m, 9.4 / 7.4 h unchanged, 5.76 / 5.32 kWh/m2. Checks run again.
+- `.claude/skills/add-area/SKILL.md` (four walls; no pairs first; show the proof picture; ask about a one-route face)
+  and `docs/adding-an-area.md` (a section "With no pairs at all: skyline and gullies", the timing table).
+- Fault in my own page, caught on the second look: five belay dots, not six. The page draws a smoothed line (173 m)
+  and places dots by pitch lengths; the cast measures the raw line (185 m: the 1 m lidar's steps add length), so the
+  dots crept up the line and the fifth fell off the end. Pitch lengths are now measured along the smoothed line
+  between the topo's belays (32, 37, 29, 24, 37, 14), which puts each dot at its belay, and the total comes out 1 m
+  from the published 174 m. Other detailed walls take their pitch lengths from the raw cast: worth a look (follow-up).

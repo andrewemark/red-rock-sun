@@ -21,10 +21,10 @@
   "canyon": "pine-creek",
   "id": "brass-wall",
   "name": "Brass Wall",
-  "cells": 696,
-  "face_m": "46x207",
+  "cells": 703,
+  "face_m": "47x207",
   "aspect": 140,
-  "t_select": 0.1,
+  "t_select": 0.0,
   "t_horizon": 0.4,
   "t_year": 0.4,
   "mb": 1.32,
@@ -32,8 +32,8 @@
   "sun_h_jun21": 9.4,
   "sun_h_dec21": 7.4,
   "svf": 0.59,
-  "kwh_jun21": 5.75,
-  "kwh_dec21": 5.33
+  "kwh_jun21": 5.76,
+  "kwh_dec21": 5.32
  },
  {
   "canyon": "pine-creek",
