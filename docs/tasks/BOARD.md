@@ -4,7 +4,7 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-10). Don'
 
 ## Initiatives
 - [one-area-well](initiatives/one-area-well.md) One area done well: Ginger Buttress as a topo with live sun — 3/3 done
-- [photo-topos](initiatives/photo-topos.md) Walls and routes placed from photos — 5/16 done, 4 ready, 4 blocked, 3 waiting on the user; next: world-anchored-routes
+- [photo-topos](initiatives/photo-topos.md) Walls and routes placed from photos — 6/17 done, 4 ready, 4 blocked, 3 waiting on the user; next: world-anchored-routes
 - [red-rock-wide](initiatives/red-rock-wide.md) All of Red Rock: canyons, verified walls, and finding a wall or route by its sun — 6/21 done, 8 ready, 6 blocked, 1 waiting on the user; next: red-rock-index
 
 ## In progress
@@ -61,6 +61,7 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-10). Don'
 
 ## Done
 - [birdland](birdland.md) (hands-on) Birdland on Brass Wall, the detailed way [photo-topos](initiatives/photo-topos.md) (2026-12-10)
+- [mt-wilson](mt-wilson.md) (hands-on) Mt. Wilson (Inti Watana, then Resolution Arete), the detailed way, on new terrain [photo-topos](initiatives/photo-topos.md) (2026-12-10)
 - [dark-shadows-extent](dark-shadows-extent.md) (hands-on) Narrow Dark Shadows Wall's extent: it spills onto Mescalito on the left and a bit on the right [red-rock-wide](initiatives/red-rock-wide.md) (2026-12-10)
 - [wall-3d-view](wall-3d-view.md) (hands-on) A 3D view of a wall you can turn, with its sun and shade (2026-12-10)
 - [photo-registration](photo-registration.md) (hands-on) Register a photo of a wall to the lidar, so anything drawn on it lands on the rock [photo-topos](initiatives/photo-topos.md) (2026-12-09)

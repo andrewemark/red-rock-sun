@@ -117,3 +117,9 @@ Out of scope: per-pitch sun numbers (a follow-up once lines have pitch breaks), 
   from a topo taken from the approach and registered with no clicked pairs (skyline and two gullies; new tools
   `standpoint.py`, `gullyfit.py`). The fourth wall the detailed way, and the first with none of the owner's clicks.
   Brass Wall's page is the Birdland buttress until its right end is placed.
+- Merged [mt-wilson](../mt-wilson.md) (`3f48b34`, 2026-12-10): Inti Watana on Mt. Wilson's Aeolian Wall as a traced
+  line, on a third terrain square, from a topo taken 2 km away and registered with no clicked pairs (skyline and rock
+  edges; new tools `farfit.py`, `proof.py`; cameras may stand outside the 1 m square). The fifth wall the detailed
+  way and the first on new terrain. Proof pictures (lidar on the photo with the cast line drawn back) are now the
+  final step before every check, at the owner's request. Resolution Arete is not placed: its overlays are approximate.
+
