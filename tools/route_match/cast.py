@@ -7,8 +7,8 @@ pixel within 40 whose ray hits it; failing that, their own ray at that distance)
 30 m at once (the route goes out of sight) is ended there. --steps <n> is for an arete or a ridge of towers seen from
 below, where the route itself keeps stepping onto rock further back: a run of n or more points (try 8: 24 px) that stays
 behind, each a small move from the last, is taken as the route and not as a slip; shorter runs are slips and go back on
-the edge in front. Steps over 12 m are kept, printed, and joined over the ground straight in plan (that stretch is out of
-the camera's sight: the join is not from the photo). n = 8 follows every step; n = 60 keeps the line on the features in
+the edge in front. Steps over 12 m are kept, printed, and joined over the ground by the way that loses the least height, over a
+notch's high point and not through its bottom (that stretch is out of the camera's sight: the join is not from the photo). n = 8 follows every step; n = 60 keeps the line on the features in
 front through runs that graze an edge (the owner's call on Resolution Arete, where 8 sent it 79 m back "in almost a line") (Resolution Arete: without it 569 of 600 points were "put back" up to 190 m in front of the rock). A trace named "<route> belays"
 gives one click per belay: the route's pitch lengths are then measured along the rock between them.
 Writes pipeline/photos/<id>-lines.json: `lines` (x, y, elevation, bottom first), `pitches` (metres, where belays were
@@ -27,6 +27,24 @@ def ray(px, py):
     dd = f * fl + rt * ((px + 0.5) / K.PH - 0.5 * K.ASP - p[6]) + up * (0.5 + p[7] - (py + 0.5) / K.PH); dd /= np.linalg.norm(dd)
     t = K.hits(K.z, K.X0, K.Y0, C + dd * K.NEAR, dd, 5000.0)
     return None if t < 0 else np.r_[C + dd * (t + K.NEAR), t + K.NEAR]
+def high_way(A, B, pad=25):
+    """Between two points of the lidar, the way over the ground that loses the least height (going down costs five times
+    its length), inside a box around them: over the high point of a notch, not through its bottom. Points every ~2 m."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import dijkstra
+    c0, c1 = int(min(A[0], B[0]) - K.X0) - pad, int(max(A[0], B[0]) - K.X0) + pad; r0, r1 = int(K.Y0 - max(A[1], B[1])) - pad, int(K.Y0 - min(A[1], B[1])) + pad
+    Z = K.z[r0:r1, c0:c1].astype(float); h, w = Z.shape; idx = np.arange(h * w).reshape(h, w); ii, jj, ww = [], [], []
+    for dy, dx in ((0, 1), (1, 0), (1, 1), (1, -1), (0, -1), (-1, 0), (-1, -1), (-1, 1)):
+        ys, xs = np.mgrid[max(0, -dy):h - max(0, dy), max(0, -dx):w - max(0, dx)]; dz = Z[ys + dy, xs + dx] - Z[ys, xs]
+        ii.append(idx[ys, xs].ravel()); jj.append(idx[ys + dy, xs + dx].ravel()); ww.append((np.hypot(dy, dx) + 5.0 * np.maximum(-dz, 0) + 0.3 * np.maximum(dz, 0)).ravel())
+    G = coo_matrix((np.concatenate(ww), (np.concatenate(ii), np.concatenate(jj))), shape=(h * w, h * w)).tocsr()
+    a_, b_ = idx[int(K.Y0 - A[1]) - r0, int(A[0] - K.X0) - c0], idx[int(K.Y0 - B[1]) - r0, int(B[0] - K.X0) - c0]
+    _, pred = dijkstra(G, indices=a_, return_predecessors=True); path = [b_]
+    while path[-1] != a_ and pred[path[-1]] >= 0: path.append(pred[path[-1]])
+    path = np.array(path[::-1][1:-1]); 
+    if len(path) < 2: return np.zeros((0, 2))
+    xy = np.c_[path % w + c0 + K.X0 + 0.5, K.Y0 - (path // w + r0) - 0.5]; xy = ndimage.uniform_filter1d(xy, 5, axis=0, mode="nearest")
+    return xy[::2]
 out = dict(source=f"photo {pid} (camera in {pid}.json); lines traced on the photo and cast into the 1 m lidar by tools/route_match/cast.py",
            fields="lines: x, y, elevation (UTM 11N, m), bottom first; pitches: metres along the rock between the belays marked on the photo; belays: x, y, elevation",
            camera_error=d.get("error"), lines={}, pitches={}, belays={})
@@ -55,7 +73,7 @@ for name, T in d.get("traces", {}).items():
     if len(big) and STEPS:                                                 # a kept step is out of the camera's sight: join it over the ground, straight in plan
         parts = []; pp = []; prev = 0
         for k in big:
-            n = int(np.linalg.norm(L[k + 1, :2] - L[k, :2]) // 2); t = np.linspace(0, 1, n + 2)[1:-1]; xy = L[k, :2] + t[:, None] * (L[k + 1, :2] - L[k, :2])
+            xy = high_way(L[k, :2], L[k + 1, :2]); t = np.linspace(0, 1, len(xy) + 2)[1:-1]
             g = np.array([K.ground(x, y) for x, y in xy]); parts += [L[prev:k + 1], np.c_[xy, g]]; pp += [Lp[prev:k + 1], Lp[k] + t[:, None] * (Lp[k + 1] - Lp[k])]; prev = k + 1
         steps_txt = [f"{np.linalg.norm(L[k + 1] - L[k]):.0f} m at {L[k, 2]:.0f} m" for k in big]; L = np.vstack(parts + [L[prev:]]); Lp = np.vstack(pp + [Lp[prev:]]); big = big[:0]
         print(f"{name}: steps onto rock behind kept and joined over the ground (--steps):", steps_txt)

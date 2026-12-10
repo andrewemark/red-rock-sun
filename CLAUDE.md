@@ -97,7 +97,7 @@ skip it if the file is missing). What it is: `/Users/andrewmark/local-projects/r
    Great Red Book area (a slab, rough draft; Great Red Book's own line follows its corner) 9.0 and 6.7, 1669 cells, facing 237°.
    `python pipeline/build_walls.py mt-wilson` (the pillar of the Aeolian Wall that Inti Watana climbs, on Mt. Wilson's own terrain square, one
    route from a photo taken 2 km away, front view from there) should print sun_h_jun21 ≈ 7.3 and sun_h_dec21 ≈ 0.8, 945 cells, facing 51°;
-   and for Resolution Arete beside it (a page of its own, one route from a photo 3 km away, no pitch marks) 8.0 and 2.9, 5043 cells, facing 82°.
+   and for Resolution Arete beside it (a page of its own, one route from a photo 3 km away, no pitch marks) 8.0 and 2.9, 5163 cells, facing 81°.
    A restructuring that should not change numbers: every `web/walls/<canyon>/<id>.json` and `.plan.json` must come out byte-identical (`git status` clean after a rebuild).
 3. `python pipeline/overview_map.py` (Pine Creek's terrain square; `overview_map.py calico-basin 400` for another canyon's), then look at
    data/overview.png: each colour must sit on the named face.

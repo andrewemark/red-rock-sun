@@ -39,7 +39,7 @@ all-day route.
 ## How to check
 1. `python3 scripts/serve.py 8001`, then open `/mt-wilson/resolution-arete?date=2027-04-15&time=09:30&3d=0`.
    You should see one line from the foot of the red-banded tower, across to the left behind the tower's top (pitch 7),
-   up the arete past where Inti Watana joins, to the skyline; "Wall faces 82°". No pitch dots.
+   up the arete past where Inti Watana joins, to the skyline; "Wall faces 81°". No pitch dots.
 2. Open the proof picture `data/quick/resolution-arete-015-proof-route.jpg` (private; not in git). Left: the topo.
    Middle: the same photo with the lidar's skyline (magenta) and rock edges (cyan) and the cast line drawn back (yellow,
    on the red line). Right: the lidar alone with the line. The question is whether the yellow line in the right-hand
@@ -135,3 +135,9 @@ proof pictures, check.
   Aeolian Wall unchanged (945, 51, 7.3 / 0.8). Proof picture remade; yellow lies on the red line from foot to top.
   The 60 is a choice, not a measurement: 8 follows every step, 60 holds the front. Still for the guidebook: which side
   of the crest each section climbs.
+- **Dips** (the owner: "much better but there are a couple weird dips. maybe fine and real. not sure", then "render
+  into site for preview"). The straight joins dropped 14, 11 and 14 m into the notches behind the front features. The
+  joins now take the way over the ground that loses the least height (`high_way` in `cast.py`: going down costs five
+  times its length): dips of 6 m at most, line 871 m. Rebuilt: 5,163 points, 158 x 566 m, facing 81, 8.0 / 2.9 h.
+  Aeolian Wall unchanged. Opened in the preview pane, 3D, no console errors. The joins are still a guess at a scramble
+  line the photo does not show.
