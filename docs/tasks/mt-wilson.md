@@ -1,13 +1,13 @@
 ---
 title: Mt. Wilson (Inti Watana, then Resolution Arete), the detailed way, on new terrain
-status: todo        # todo | parked | done
+status: done        # todo | parked | done
 priority: 1         # 1 = first; the board orders Ready tasks by this, then by created
 depends: []   # task slugs that must be done first
 area: routes
 kind: build         # build | explore (questions answered and findings written; ships no site changes)
 initiative: photo-topos       # optional: the docs/tasks/initiatives/<slug>.md this task belongs to
 created: 2026-12-10
-done:
+done: 2026-12-10
 waiting:            # for parked tasks: what the user needs to decide or do
 user: hands-on      # check (runs alone, ends with a staged check) | hands-on (needs the user throughout)
 checked:            # date the user approved the finished work
@@ -35,16 +35,17 @@ Stage 1
 - [x] The log says what the size does: cells, file size, build time, the front view, the 3D view, phone width, and how
       far a pixel of each photo is on the rock high on the wall, against the 3 m standard.
 - [x] The log says whether this does what `more-canyons` asks, and proposes the change to that task.
-- [ ] The owner has the report and has said go or no-go.
+- [x] The owner has the report and has said go or no-go.
 
 Stage 2 (on the owner's go)
-- [ ] Inti Watana is a traced line with its belays; cast pitch lengths are compared with the published ones; the fit
+- [x] Inti Watana is a traced line with its belays; cast pitch lengths are compared with the published ones; the fit
       has an error bar and independent checks; the log says what is not checked.
-- [ ] The face is made from the route, with a front view; `/mt-wilson/...` and the canyon's map are built.
-- [ ] CLAUDE.md "Validating changes" passes; no other wall's files change. README, CLAUDE.md's validation list and
+- [x] The face is made from the route, with a front view; `/mt-wilson/...` and the canyon's map are built.
+- [x] CLAUDE.md "Validating changes" passes; no other wall's files change. README, CLAUDE.md's validation list and
       `web/how-it-works.html` say what changed (a third terrain square at least).
-- [ ] Timings and lessons are in `docs/adding-an-area.md` and the add-area skill.
-- [ ] Resolution Arete: done, or left out with the reason, as the owner decides after Inti Watana.
+- [x] Timings and lessons are in `docs/adding-an-area.md` and the add-area skill.
+- [x] Resolution Arete: left out. Its only overlay (015) is marked approximate by its author and drew Inti Watana 15 to
+      37 m from the route's own overlay; for the owner to decide after this check (a follow-up task if wanted).
 
 ## Notes
 - Photos (under `data/photos/trip-reports/pine-creek/red-rocks-2018/`, not in git, never on the site): `012` the
@@ -60,7 +61,59 @@ Stage 2 (on the owner's go)
 - `src` in the canyon file is our record; the site names no source.
 
 ## How to check
-Filled in when the work is finished: see the worklist skill, "Finish".
+About 4 minutes, on a phone. Have the Inti Watana topo (the sunrise one with the twelve pitch labels) open beside it.
+Branch `task/mt-wilson`; the page is served from the worktree on port 8001.
+1. [Aeolian Wall, Apr 15 at 9:30 am, flat view](http://localhost:8001/mt-wilson/aeolian-wall?date=2027-04-15&time=09:30&3d=0):
+   the view is from where the topo was taken. Inti Watana (1) should run up the pillar right of the lower towers of
+   Resolution Arete and left of the dark chimney, and end at the notch where the pillar meets the arete. Is the line
+   where the topo draws it, and is the coloured rock the pillar?
+2. Same page, the foot: the line starts lower than the topo's, in the shaded slot behind the rock in front. The topo's
+   line begins at the lowest rock the camera could see; the lidar shows the wall going on down 32 m to the slot's
+   floor, and the published lengths need those metres. Does the route start down in that slot?
+3. Same page, the twelve dots: the topo marks no belays on its line, so these are the published pitch lengths laid along
+   the line, not places anyone saw. Keep them, or should a route without marked belays show none?
+4. [1 pm the same day](http://localhost:8001/mt-wilson/aeolian-wall?date=2027-04-15&time=13:00&3d=0): the pillar is in
+   shade; "sun on at least a quarter of the wall" 6:15 am to 12:40 pm. Does shade from about 12:40 in mid April match
+   what you know of the route?
+5. [Mt. Wilson's map](http://localhost:8001/mt-wilson?date=2027-04-15&time=09:30) and the [front page](http://localhost:8001/):
+   a new group "Mt. Wilson" with one wall, "Aeolian Wall". The page covers the route's pillar only, as Brass Wall's
+   covers the Birdland buttress. Is "Aeolian Wall" the right name for a page that is one pillar of it?
+
+Evidence:
+- **The fit** (no clicked pairs; `farfit.py`; camera 1.98 km out, looking up 17 degrees): skyline 2.3 px median over
+  72 columns, 80 % within 5 px; 2,771 lidar rock-edge points a median 2.8 px from a photo edge (0.23 m a pixel at the
+  route; a camera 1 degree off scores 6.0). The rim of the lower Resolution Arete towers beside the route sits on the
+  photo's and ends at the route's top anchor in both. The private proof picture is in the conversation, not in git.
+- **Error bar:** the line moves 0.5 to 2.8 m (mean) between the six best cameras, 3.2 m at most.
+- **A second, independent camera** (photo 015, 2.9 km out on the other side, fitted the same way): each photo's cast
+  line, projected into the other photo, lands on the same rock it sits on in its own, and this line's top lands 3.5 m
+  from where 015 marks the junction with Resolution Arete. Both tops are at 1957 m.
+- **Length:** 298 m from the topo's lowest point to the top anchor; 330 m with the hidden 32 m (318 m as the page draws
+  it), against 347 m (the topo's own pitch lengths) and 349 m (route database): 5 to 9 % short.
+- **The wall:** 1,011 points, 46 x 329 m, facing 50 degrees; 7.1 h of sun and 4.71 kWh/m2 on Jun 21, 0.8 h and
+  0.69 kWh/m2 on Dec 21. Inti Watana's whole line on Apr 15: 4.7 h, 3.3 kWh/m2.
+- Checks: `tests/check_sun.py` passes (1.53 W/m2). Every wall rebuilt: no other wall's file changed (`git status` shows
+  only the new `web/walls/mt-wilson/`, `index.json` and `data/build_stats.json`), and the validation numbers hold (Dark
+  Shadows 10.1 / 0.1 h, 4.79 / 0.59 kWh, 6382; Challenger 355 degrees, 0.0 h; Ginger 7.8 / 2.7 and 6.8 / 0.6; Brownstone
+  8.8 / 4.3, 4407, 131; Magic Mountain 6.9 / 0.1, 1614; Funk Rock 10.7 / 0.1; Running Man 8.9 / 7.1, 1907, 218; Great
+  Red Book 9.0 / 6.7, 1669, 237). Front page (Dark Shadows 0.1 h today, Aeolian Wall listed as Detailed), Mt. Wilson's
+  map, the wall page flat and in 3D (twelve dots, the line on coloured rock), `/dark-shadows` and `#dark-shadows`
+  redirecting, 375 px wide with no sideways scroll, no console errors; the front page, the map and the wall with
+  `3d=0` load no `wall3d.js` or `.3d.json`.
+
+Not checked:
+- **Which drawing is right.** Photo 015 draws Inti Watana 15 to 37 m further right, on the far side of the dark chimney.
+  It says its lines are approximate and 014 is the route's own overlay, so 014 is used; only someone who has climbed
+  it can confirm the route is on the pillar left of the chimney.
+- **The lowest 32 m**, which no photo shows: taken straight down the wall to the slot's floor. Where along the slot
+  the first bolts are is not known (perhaps 10 m either way).
+- **Every belay.** None is marked on the topo.
+- **The lens.** A crop off the frame's centre would be shared by every camera tried.
+- Nothing of the rest of the Aeolian Wall, and not Resolution Arete: its only overlay is the approximate one.
+- A real phone; not deployed. No pictures are committed under `docs/tasks/checks/`: the useful ones show the private photo.
+- `web/how-it-works.html`: read, nothing on it became wrong (it does not count terrain squares), so not edited.
+
+Accepted along the way (owner, 2026-12-10): "Go: Inti Watana" on the stage 1 report (photo 014, with 015 as the cross-check).
 
 ## Work log
 
@@ -179,4 +232,53 @@ the fine fit has to take 10 to 30 m down to 3 m (gullies and tower edges are ple
 were sized for a 1,500 px photo at 200 m, and edge fitting at this range is untried); the last belay's tower top;
 015's lines are marked approximate by their author, so Resolution Arete would be `approx` at best unless another
 photo turns up.
+
+**Stage 2, on the owner's go** (08:44 to 09:00).
+- **Trace** (08:44 to 08:46). `autotrace.py ... "Inti Watana=green" --bridge 40` on the copy with the title painted out
+  kept the shaded lower third only (green on sunlit orange rock is not its "green"); the rest by hand from 3x crops,
+  within 3 px of the automatic part where they overlap. 40 points, starting 12 px above the line's lowest point.
+  **The topo marks no belays on the line**: its pitch numbers and lengths are laid out beside it, and their spacing
+  does not follow the printed lengths (pitch 9, 50 ft, gets 88 px; pitch 7, 125 ft, gets 70).
+- **Fit** (08:46 to 08:49). New tool `tools/route_match/farfit.py` (skyline plus the lidar's occluding edges against
+  the photo's edges; `gullyfit.py`'s windows are sized for a near camera and `edgefit.py` carries Brownstone's
+  numbers). 50 m grid, then 25 m with sparser photo edges: 637775, 3997100, yaw 215.62, pitch 17.01, roll -0.40, field
+  of view 15.88; skyline 2.3 px, edges 2.8 px. Six best within 150 m along the line of sight.
+- **Fault found:** `spread.py` and `control.py` ignored the terrain square and ran over Pine Creek's far grid without
+  complaint (a "spread" of 5 to 17 m). Both take `--terrain` now; real spread 0.5 to 2.8 m. Noted as a trap in CLAUDE.md.
+- **Cast** (08:49 to 08:52). 298 m against 347 m published. Not a short trace: below the cast foot (636697, 3995442,
+  1686 m) the lidar's wall carries on at 70 degrees to a slot floor at 1655 m, with rock 1690 to 1697 m high 25 to
+  40 m out in front, which is what hides it; the route database says the route starts behind a chockstone at the head
+  of the gully. `cast.py --foot-down` (new, general) carries the line down the fall line: 32 m, foot 636705, 3995448,
+  1655 m; 330 m raw, 318 m as drawn. `control.py`: on rock all the way, pillar's rim 3 to 8 m left, nothing to turn.
+- **Second photo** (08:50 to 08:53). 015 fitted with `farfit.py` (639300, 3996950, field of view 14.67; skyline 2.7 px;
+  edges weakly held) and Inti Watana cast from it: 15 to 37 m from 014's line at the same heights. Each line projected
+  into the other photo shows the dark chimney between the two in both: the registrations agree, the drawings differ.
+  014's top in 015 is 10 px from Resolution Arete's belay 15. 014 is used. Resolution Arete is left out for the same
+  reason: its only line is 015's.
+- **Face and page** (08:53 to 08:56). As Brass Wall: the route's rock, margin 20. `pipeline/canyons/mt-wilson.json`
+  (area `aeolian-wall`, `"made": "detailed"`, view from the photo's standpoint: bearing 33, 1977 m), `mt-wilson` added
+  to `canyons`. `pitches` are the published lengths times 0.91 (25, 27, 31, 34, 26, 31, 35, 29, 14, 31, 16, 19).
+  Built in 5 s; map 792 m square.
+- **Docs** (08:56 to 09:00). README (current state, the third fetch line, `farfit.py`), CLAUDE.md (validation line,
+  shared-square note, the `--terrain` trap), `docs/adding-an-area.md` (section "From far away", timing table),
+  the add-area skill. `web/how-it-works.html` not edited: nothing on it became wrong.
+- Files: the above, `pipeline/photos/mw-014*.json`, `mw-015*.json` (second camera, used by no wall),
+  `tools/route_match/{farfit,cast,control,spread,pick,standpoint}.py`, `web/walls/mt-wilson/*`, `web/walls/index.json`,
+  `data/build_stats.json` (generated data is committed: rebuild rather than hand-merge). `data/mw_local.tif` and
+  `mw_far.tif` exist only in the main checkout's `data/` (gitignored): a fresh clone needs the README's fetch line.
+
+**Review notes.** What changed: a third terrain square and a fifth group, Mt. Wilson, with one wall page: the pillar
+Inti Watana climbs, the route as a traced line. Tools can now work from a camera kilometres away and outside the
+square. How it was checked: see "How to check". Look at: the line against the topo, the foot in the slot, whether to
+keep belay dots nobody marked. Left as follow-ups: Resolution Arete (needs a better overlay or the owner's word on
+`approx`); the rest of the Aeolian Wall; `--terrain` on the tools that still lack it (`edgefit.py`, `posgrid.py`,
+`holdout.py`, `photo2photo.py` not checked); `more-canyons` (proposal above).
+**What this changes**
+- Answered: does the detailed way hold on new terrain, at three times the height, from a photo 2 km away? Yes: 0.5 to
+  2.8 m between cameras, 0.23 m a pixel, and a second camera agreeing on the rock. What limits accuracy here is the
+  drawing, not the registration: two overlays by the same author differ by 15 to 37 m.
+- Makes unnecessary: `more-canyons` as written (terrain for a new place is one fetch and one entry); the worry that a
+  tall wall is heavy (a face made from routes is small).
+- Worth doing next: Black Velvet (Frogland, Refried Brains) the same way; a rule for routes whose topo marks no
+  belays; asking the topos' author which Inti Watana line is right, if the owner cannot say.
 

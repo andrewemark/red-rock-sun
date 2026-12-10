@@ -18,7 +18,7 @@ skip it if the file is missing). What it is: `/Users/andrewmark/local-projects/r
 - Year maps use a fixed typical year (2027) and are indexed by day-of-year 0..364; Dec 31 of leap years maps to 364.
 - The data is region (Red Rock) → canyon → area → face → route (`pipeline/model.py` explains the files). A canyon is a group of
   areas with a map of its own (Calico Basin is one, though not a canyon) and names its terrain square in `pipeline/region.json`;
-  canyons can share a square (Juniper uses Pine Creek's, the Calico Hills use Calico Basin's). An area is what climbers call the place; a face is one stretch of rock,
+  canyons can share a square (Juniper uses Pine Creek's, the Calico Hills use Calico Basin's; Mt. Wilson's square also holds Oak Creek and First Creek). An area is what climbers call the place; a face is one stretch of rock,
   the thing that is built and has a page ("wall" on the site). Routes belong to the area. A face's id is its area's id, plus
   `-<face>` when the area has several (`ginger-buttress-east`), unique within its canyon; `<canyon>/<face id>` is its address
   and the path of its data under `web/walls/`.
@@ -62,6 +62,8 @@ skip it if the file is missing). What it is: `/Users/andrewmark/local-projects/r
   Steps: docs/adding-an-area.md (both ways are written: Magic Mountain is the detailed way's second example, Running Man Wall the quick way's; `tools/quick_area.py` is the quick way's helper).
 
 ## Traps
+- The tools in `tools/route_match/` load Pine Creek's terrain unless given `--terrain <square>`. On another square a tool without it
+  still runs, over the coarse far grid, and prints plausible numbers that are wrong (Mt. Wilson: a spread of 5 to 17 m that was really 0.5 to 2.8).
 - Do not name a script `inspect.py` (shadows the stdlib module and breaks numpy/attrs imports).
 - `np.max(...)` / `Math.max(...arr)` on a 160k-element array overflows the JS stack: use a loop (see `prepPlan`).
 - `aspect-ratio` + `min-height` on the face figure forces width wider than a phone: don't add min-height back.
@@ -91,6 +93,8 @@ skip it if the file is missing). What it is: `/Users/andrewmark/local-projects/r
    `python pipeline/build_walls.py calico-hills` (Running Man Wall, a rough draft on Calico Basin's square, 414 m from its edge, with a front
    view wider than the usual shape) should print sun_h_jun21 ≈ 8.9 and sun_h_dec21 ≈ 7.1, 1907 cells, facing 218°; and for the
    Great Red Book area (a slab, rough draft; Great Red Book's own line follows its corner) 9.0 and 6.7, 1669 cells, facing 237°.
+   `python pipeline/build_walls.py mt-wilson` (the pillar of the Aeolian Wall that Inti Watana climbs, on Mt. Wilson's own terrain square, one
+   route from a photo taken 2 km away, front view from there) should print sun_h_jun21 ≈ 7.1 and sun_h_dec21 ≈ 0.8, 1011 cells, facing 50°.
    A restructuring that should not change numbers: every `web/walls/<canyon>/<id>.json` and `.plan.json` must come out byte-identical (`git status` clean after a rebuild).
 3. `python pipeline/overview_map.py` (Pine Creek's terrain square; `overview_map.py calico-basin 400` for another canyon's), then look at
    data/overview.png: each colour must sit on the named face.

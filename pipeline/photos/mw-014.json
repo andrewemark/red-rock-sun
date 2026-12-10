@@ -1,0 +1,195 @@
+{
+ "traces": {
+  "Inti Watana": [
+   [
+    560.0,
+    1813.0
+   ],
+   [
+    561.3,
+    1792.0
+   ],
+   [
+    565.0,
+    1768.0
+   ],
+   [
+    566.0,
+    1744.0
+   ],
+   [
+    573.0,
+    1720.0
+   ],
+   [
+    576.3,
+    1694.0
+   ],
+   [
+    580.0,
+    1669.0
+   ],
+   [
+    583.0,
+    1645.0
+   ],
+   [
+    590.0,
+    1621.0
+   ],
+   [
+    592.7,
+    1597.0
+   ],
+   [
+    595.0,
+    1573.0
+   ],
+   [
+    600.0,
+    1549.0
+   ],
+   [
+    614.0,
+    1528.0
+   ],
+   [
+    616.7,
+    1501.0
+   ],
+   [
+    619.0,
+    1477.0
+   ],
+   [
+    618.3,
+    1430
+   ],
+   [
+    621.7,
+    1396.7
+   ],
+   [
+    625,
+    1370
+   ],
+   [
+    633.3,
+    1343.3
+   ],
+   [
+    640,
+    1316.7
+   ],
+   [
+    645,
+    1290
+   ],
+   [
+    646.7,
+    1266.7
+   ],
+   [
+    655,
+    1243.3
+   ],
+   [
+    660.7,
+    1220
+   ],
+   [
+    661.7,
+    1190
+   ],
+   [
+    660.7,
+    1156.7
+   ],
+   [
+    661.7,
+    1130
+   ],
+   [
+    664,
+    1112
+   ],
+   [
+    668.3,
+    1080
+   ],
+   [
+    669.3,
+    1053.3
+   ],
+   [
+    666.7,
+    1026.7
+   ],
+   [
+    663.3,
+    993.3
+   ],
+   [
+    662.7,
+    960
+   ],
+   [
+    660.7,
+    933.3
+   ],
+   [
+    656.7,
+    910
+   ],
+   [
+    652.7,
+    886.7
+   ],
+   [
+    651.7,
+    860
+   ],
+   [
+    651,
+    826.7
+   ],
+   [
+    646.7,
+    803.3
+   ],
+   [
+    641.7,
+    786.7
+   ]
+  ]
+ },
+ "photo": "data/photos/trip-reports/pine-creek/red-rocks-2018/014_route-overlay-inti-watana-scaled.jpg",
+ "p": [
+  637775.0,
+  3997100.0,
+  215.619693159419,
+  17.01279734832434,
+  -0.39997355114516264,
+  15.882600925702151,
+  0.0,
+  0.0,
+  1.6
+ ],
+ "size": [
+  1920,
+  2560
+ ],
+ "pairs": [],
+ "fields": "camera p = x, y, yaw, pitch, roll, vfov, cx, cy, height above ground (UTM 11N, degrees, cx/cy as a share of image height)",
+ "error": {
+  "note": "no clicked pairs. Rough camera from tools/route_match/standpoint.py (three grids, 300 to 100 m; the route's foot held within 150 m of the wall's map point); camera from tools/route_match/farfit.py on a 25 m grid: the skyline plus the lidar's occluding rock edges against the photo's edges, two rounds, zoom held within the lens data (120 mm equivalent: 16.4 degrees at most). The skyline is read from a scratch copy with the title painted out. The camera stands 1.98 km from the route, looking up 17 degrees, terrain square mt-wilson.",
+  "skyline_px": "2.3 px median over 72 columns, 80 % within 5 px; eight columns 8 to 22 px off (photo x 0, 486, 621, 945, 1054, 1108, 1621, 1919)",
+  "edges_px": "2,771 lidar edge points: median 2.8 px from a photo edge (0.23 m a pixel at the route), 60 % within 4 px; a camera turned 1 degree scores 6.0. The rim of the lower Resolution Arete towers, 10 to 40 m left of the route, is among them, and ends at the route's top anchor in both. Used in the fit, so not an independent check",
+  "spread_m": "Inti Watana's line moves 0.5 to 2.8 m (mean) between the six best cameras, 3.2 m at most; the six lie along 150 m of the line of sight (a telephoto cannot tell distance from zoom)",
+  "second_photo": "photo 015 (mw-015.json), fitted the same way from 2.9 km on the other side (skyline 2.7 px, its line moving 1.7 to 7 m between cameras), draws Inti Watana 15 to 37 m right of this line at the same heights: on the far side of the dark chimney that both photos show right of the pillar. Each cast line projected into the other photo lands on the same rock it sits on in its own photo, so the registrations agree and the two drawings differ. 015 says its lines are approximate; this photo is the route's own overlay. This line's top, cast into 015, lands about 10 px (3.5 m) from where 015 marks Resolution Arete's belay 15, where the two routes meet. Both tops are at 1957 m",
+  "length": "298 m along the rock from the photo's lowest point to the top anchor, against 347 m (the topo's pitch lengths) and 349 m (route database). The route starts in a slot behind rock that hides the foot of the wall from this camera: the wall goes on down at 70 degrees for 32 m below the line's lowest point to the slot's floor at 1655 m. With that stretch added (cast.py --foot-down) the line is 330 m raw, 318 m as the page draws it: 5 to 9 % short of published",
+  "belays": "the topo marks no belays on the line, only pitch numbers and lengths beside it. `pitches` in the canyon file are the published lengths (27, 30, 34, 37, 29, 34, 38, 32, 15, 34, 18, 21 m) scaled by 0.91 to the drawn line's 318 m, so belay dots are where the published lengths put them, not where anyone saw them: good to perhaps 10 m along the line",
+  "control": "control.py: no sight line of 348 passes a rim; the pillar's left rim is 3 to 8 m left of the line; no corner along it (the chimney is 33 m right). Not turned",
+  "not_checked": "which of the two drawings is right (see second_photo); the lowest 32 m, which no photo shows; every belay's position; a crop off the frame's centre would be shared by every camera tried."
+ }
+}

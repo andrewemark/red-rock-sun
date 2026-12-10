@@ -13,21 +13,27 @@ after every wall; this file only says how to use it and how to leave it better. 
 1. Which way: detailed for big, popular multi-pitch trad walls, quick for sport crags. Unsure: ask the owner.
 2. Detailed way: **check the view** (two minutes). Draw the lidar from where the photo was taken and put it beside
    the photo. From across a valley it works; from the approach, 200 m out and looking up 30 degrees, it works too
-   (Brass Wall, 2026-12-10); from the foot of a steep wall looking up it does not, however good the topo is. Stop
+   (Brass Wall, 2026-12-10); from 2 km out with a telephoto it works best of all (Mt. Wilson, 2026-12-10); from the foot of a steep wall looking up it does not, however good the topo is. Stop
    there and say so (Dark Shadows Wall, 2026-12-09).
 
-## The detailed way, as it stands after four walls
+## The detailed way, as it stands after five walls
 1. Trace the lines (`autotrace.py`, then by hand what it misses; belays by hand). Start each trace on the rock, a few
    pixels above the topo's lowest point.
 2. Try it with no pairs first. `standpoint.py` (skyline from every ground position, the route's foot held near the
    wall's map point) for a rough camera; then `gullyfit.py` if chimneys, corners or gullies run down the wall, or
-   `edgefit.py` if the wall is seen from rock across a valley and shows rims against what is behind.
+   `edgefit.py` if the wall is seen from rock across a valley and shows rims against what is behind, or `farfit.py`
+   for a telephoto from a kilometre or more. Off Pine Creek's square every tool needs `--terrain <square>`.
 3. Only if that leaves look-alikes: the owner clicks two or three sure pairs on `pick.py --colour`, then
    `posgrid.py --cliffs`. No more than three: pairs on steep rock are good to 5 m at best.
 4. `spread.py` for how far the lines move between equally good cameras. Look at the fit's proof picture yourself,
    and show it to the owner: they will ask for it.
 5. A closer photo from the same standpoint: `photo2photo.py`, no registration of its own.
-6. `cast.py`; compare pitch lengths and the total with the published ones.
+6. `cast.py`; compare pitch lengths and the total with the published ones. A line much shorter than published may
+   start above a foot the photo cannot see (Inti Watana: 32 m in a slot; `--foot-down`). If the topo marks no belays
+   on the line, say so: pitch numbers written beside it are not positions.
+6b. If a second photo from another place draws the same route, fit it too and project each cast line into the other
+   photo. It tells a registration error from a drawing error (Mt. Wilson: registrations agreed, drawings 15 to 37 m
+   apart).
 7. `control.py` on every route that follows a corner, chimney or arete; `--turn` what it finds; cast again.
 8. Canyon file, build, map; look at the page: every line on coloured rock, every line ending in a dot.
 9. The owner's check, with the topo beside the page. They know the wall: what looks "a hair off" to them has been

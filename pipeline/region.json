@@ -6,5 +6,5 @@
   "calico-basin": {"lat": 36.1572, "lon": -115.4326, "local_half_m": 1300, "local_dem": "data/cb_local.tif", "far_dem": "data/cb_far.tif"},
   "mt-wilson": {"lat": 36.0935, "lon": -115.48, "local_half_m": 2300, "local_dem": "data/mw_local.tif", "far_dem": "data/mw_far.tif"}
  },
- "canyons": ["pine-creek", "juniper", "calico-basin", "calico-hills"]
+ "canyons": ["pine-creek", "juniper", "calico-basin", "calico-hills", "mt-wilson"]
 }
