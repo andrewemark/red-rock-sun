@@ -91,15 +91,15 @@ the toggle is hit", then "Yes, start it" to a beta toggle). What is left for lat
 ## How to check
 About 3 minutes, best on your phone. The branch's site runs at http://localhost:8002 (started from this task's worktree).
 1. [Ginger Buttress east, flat](http://localhost:8002/juniper/ginger-buttress-east?date=2026-06-21&time=11:30): the usual
-   picture, with a small "3D beta" button in its top right corner. Nothing else has changed.
-2. Press "3D beta": the wall becomes a model, 98 % in sun as before, with its three routes and pitch marks. Drag to
+   picture, with a "Flat | 3D beta" switch on its top left corner, "Flat" filled in. Nothing else has changed.
+2. Press "3D": the wall becomes a model, 98 % in sun as before, with its three routes and pitch marks. Drag to
    turn it, use + and − (or pinch) to zoom, ⟲ to go back. Move the time slider: the shade moves on the wall and the rock.
 3. [Dark Shadows at 4 pm, opened in 3D](http://localhost:8002/pine-creek/dark-shadows?date=2026-06-21&time=16:00&3d=1):
    46 % in sun, the shade line across the wall obvious. Try "Hours of sun" and "Sun energy": the wall recolours.
 4. [Brownstone Wall in 3D](http://localhost:8002/juniper/brownstone-wall?date=2026-10-15&time=13:30&3d=1) on the phone:
    the whole wall is in the picture, it turns smoothly under one finger, and you can still scroll the page by
    dragging above or below the picture.
-5. Press "Flat view": back to the usual picture.
+5. Press "Flat": back to the usual picture.
 
 Evidence
 - ![Ginger Buttress east in 3D](checks/wall-3d-view/ginger-buttress-east.jpg)
@@ -208,3 +208,6 @@ awesome"); the Safari freeze fixed ("Works now"); the plan to ship it as a beta 
   own work, the same as in the flat view (the view from above traces 160,000 cells), and the two draws of the model.
 - Owner, after reloading on the phone: "fast enough for now. even the \"2d\" version is slow on the phone though." So
   the 3D slider is accepted for the beta, and the page's own slider cost is a task of its own: `slider-speed-on-phone`.
+- Owner: "i want the flat vs 3d beta to be a kind of toggle. right now its not obvious". The single button (which read
+  "3D beta" or "Flat view" depending on the state) is now a two-way switch, "Flat | 3D beta", on the picture's top
+  left corner, both choices always shown and the one in use filled in the mark colour.

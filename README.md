@@ -94,7 +94,7 @@ pipeline/photos/           solved cameras, control points and lines cast from ph
 web/index.html             viewer (single file; maps at / and /<canyon>, wall pages at /<canyon>/<id>, see "Addresses"; reads walls/index.json,
                            walls/<canyon>/overview.json, walls/<canyon>/<id>.json, walls/<canyon>/<id>.plan.json)
 web/wall3d.js              the wall page's 3D view (beta). index.html loads it, and walls/<canyon>/<id>.3d.json, only when the
-                           "3D beta" switch on the wall picture is used or the address says 3d=1
+                           "Flat | 3D" switch on the wall picture is set to 3D or the address says 3d=1
 web/sun.js                 readable copy of the sun code that index.html inlines
 web/how-it-works.html      public method page (/how-it-works): method, limits, checks, data; update it when the calcs change
 data/                      downloaded DEMs (not packaged), build_stats.json, overview.png

@@ -93,6 +93,6 @@ skip it if the file is missing). What it is: `/Users/andrewmark/local-projects/r
    and 0.1 h on Dec 21), a canyon's map (`/calico-basin`),
    `/pine-creek/dark-shadows` and one other wall, and the old addresses `/dark-shadows` and `#dark-shadows` (both must end up at
    `/pine-creek/dark-shadows` with the query kept); no console errors, and the address keeps up as you move the slider.
-   On a wall page, the network list must show no `wall3d.js` or `.3d.json` until the "3D beta" switch on the picture is used; with it on
+   On a wall page, the network list must show no `wall3d.js` or `.3d.json` until the "Flat | 3D" switch on the picture is set to 3D; with it on
    (`/juniper/ginger-buttress-east?date=2026-06-21&time=11:30&3d=1`) the wall turns under a drag, shows the same 98 % in sun and its three routes.
    After changing any wall, rerun `python pipeline/build_overview.py <canyon>` so that canyon's map outlines and sun numbers match.

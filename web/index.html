@@ -76,8 +76,10 @@ body.map :is(#r1,#r2,#r3){display:none}
 #faceFig.view{aspect-ratio:var(--va,5/4);max-height:86vh}
 /* the 3D view (beta): its own shape, never taller than 70 % of the screen so there is always page to scroll by beside it */
 #faceFig.d3{aspect-ratio:16/10;max-height:70vh}@media(max-width:600px){#faceFig.d3{aspect-ratio:4/5}}#faceFig.d3>#face{visibility:hidden}
-#d3b{position:absolute;top:8px;right:8px;z-index:3;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--label-edge);background:var(--label-bg);color:var(--label-ink);font-size:14px;cursor:pointer}#d3b small{opacity:.7;margin-left:3px}#d3b.busy{opacity:.6}
-#faceFig.d3 #d3b{right:auto;left:8px}
+/* Flat | 3D: a two-way switch on the picture's top left corner, both choices always in sight, the one in use filled */
+#d3seg{position:absolute;top:8px;left:8px;z-index:3;background:var(--label-bg);border-color:var(--label-edge)}
+#d3seg button{min-height:36px;padding:0 13px;font-size:14px;color:var(--label-ink)}#d3seg button[aria-pressed=true]{background:var(--c-mark);color:var(--c-mark-ink);font-weight:600}
+#d3b small{opacity:.75;margin-left:4px;font-weight:400}#d3b.busy{opacity:.6}
 .w3{position:absolute;inset:0}.w3 canvas{position:absolute;inset:0;width:100%;height:100%}.w3 .gl{touch-action:none;cursor:grab}.w3 .ov{pointer-events:none}
 .w3n{position:absolute;right:8px;top:8px;width:40px;height:40px;border-radius:50%;background:var(--label-bg);border:1px solid var(--label-edge);pointer-events:none}
 .w3z{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px}.w3z button{width:40px;height:40px;padding:0;border-radius:8px;border:1px solid var(--label-edge);background:var(--label-bg);color:var(--label-ink);font-size:20px;line-height:1;cursor:pointer}
@@ -134,7 +136,7 @@ body.map .wallonly,body:not(.map) .maponly{display:none!important}
   <div class="mapgrid maponly"><div id="mapFig"><canvas id="map" aria-label="Map with walls outlined"></canvas><div id="labels"></div></div>
     <div><p class="unp" style="margin:0 0 12px">Sun at <span class="tS nb"></span> = share of the wall in direct sun then. Tap a wall on the map or in the list for its face view, day curve and year calendar.</p>
     <table class="wt"><thead><tr><th>Wall</th><th>Faces</th><th class="n">Sun at<br><span class="tS nb"></span></th><th class="n">All of<br><span class="dS nb"></span></th></tr></thead><tbody id="wbody"></tbody></table></div></div>
-  <div class="fig wallonly" id="faceFig"><canvas id="face"></canvas><button id="d3b" aria-pressed="false">3D<small>beta</small></button></div>
+  <div class="fig wallonly" id="faceFig"><canvas id="face"></canvas><div class="seg" id="d3seg" role="group" aria-label="Show the wall as"><button id="d3flat" aria-pressed="true">Flat</button><button id="d3b" aria-pressed="false">3D<small>beta</small></button></div></div>
   <div class="key wallonly" id="key"></div>
   <p class="vnote wallonly" id="vnote">&nbsp;</p>
   <table class="rt wallonly" id="rtab"><thead><tr><th>Route start<span class="tip star" tabindex="0" role="button" aria-label="About route positions">*<span class="tipbox" role="tooltip">Route positions are approximate: expect them to be off by 30&nbsp;ft or so.</span></span></th><th class="n"><span class="nb">Sun at <span class="tS"></span></span><br><span class="nb" id="thWhat">first ~100 ft</span></th><th class="n">Sun on <span class="dS"></span></th></tr></thead><tbody id="rbody"></tbody></table>
@@ -419,12 +421,12 @@ function cellCols(o){let mx=0;if(st.mode==='day')for(let i=0;i<W.n;i++)if(hours[
     else if(st.mode==='energy'){const t=Math.min(1,energy[i]/EMAX);c=t<.5?mix(PAL.dlo,PAL.dmid,t*2):mix(PAL.dmid,PAL.dhi,t*2-1)}
     else{const e=irr[i];c=lit[i]>0?mix(PAL.graze,PAL.direct,Math.min(1,Math.max(0,(e-150)/750))):mix(PAL.shadeLo,PAL.shade,Math.min(1,e/250))}
     o[i*3]=c[0]/255;o[i*3+1]=c[1]/255;o[i*3+2]=c[2]/255}}
-function d3ui(){const b=$('d3b'),v=$('vnote');$('faceFig').classList.toggle('d3',d3on);b.setAttribute('aria-pressed',d3on);b.innerHTML=d3on?'Flat view':'3D<small>beta</small>';
+function d3ui(){const v=$('vnote');$('faceFig').classList.toggle('d3',d3on);$('d3b').setAttribute('aria-pressed',d3on);$('d3flat').setAttribute('aria-pressed',!d3on);
   if(!d3on&&window.Wall3D)Wall3D.close();if(v.dataset.flat)v.textContent=d3on?'3D view, still being tried out. Drag to turn it; pinch or use + and − to zoom; two fingers move it. The coloured rock is the part the numbers cover; the rock around it is shaded only to show what casts the shadows.':v.dataset.flat}
 async function d3open(){const id=cur;if(!W||W.key!==id)return;$('d3b').classList.add('busy');
   try{await d3load();if(cur!==id||!d3on||!W)return;await Wall3D.open($('faceFig'),W,P,id);if(cur!==id||!d3on){Wall3D.close();return}cols3=new Float32Array(W.n*3);update()}
   catch(err){console.error(err);d3on=false;d3ui();$('vnote').textContent='The 3D view could not be loaded on this device.'}finally{$('d3b').classList.remove('busy')}}
-$('d3b').addEventListener('click',()=>{d3on=!d3on;d3ui();if(d3on)d3open();update()});
+const d3set=on=>{if(on===d3on)return;d3on=on;d3ui();if(on)d3open();update()};$('d3b').addEventListener('click',()=>d3set(true));$('d3flat').addEventListener('click',()=>d3set(false));
 function setTime(m){st.min=Math.max(240,Math.min(1230,m));$('time').value=st.min;update()}
 $('time').addEventListener('input',e=>setTime(+e.target.value));
 // tooltips: hover or focus on desktop; tap toggles on touch screens, tapping elsewhere closes
