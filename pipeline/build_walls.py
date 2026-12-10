@@ -149,6 +149,10 @@ def select(w):
     back = -(de * np.sin(np.radians(asp0)) + dn * np.cos(np.radians(asp0)))  # metres behind the anchor
     side = de * np.cos(np.radians(asp0)) - dn * np.sin(np.radians(asp0))
     inside = np.where(back > 0, (np.abs(side) < w["radius"]) & (back < w["depth"]), dist < w["radius"])
+    if w.get("outline"):                                                     # a set outline (closed list of [lat, lon]): only rock inside it counts
+        from PIL import Image, ImageDraw
+        im = Image.new("L", (2 * hw, 2 * hw), 0); pts = [~T * TO_UTM.transform(lo, la) for la, lo in w["outline"]]
+        ImageDraw.Draw(im).polygon([(float(c - c0), float(r - r0)) for c, r in pts], fill=1); inside = inside & np.asarray(im).astype(bool)
     mask = inside & (S > w["min_slope"]) & (dang < w["aspect_tol"]) & (Z > base - w["below"]) & (Z < base + w["height"])
     mask = ndimage.binary_closing(mask, iterations=2) & (S > 35)
     lab, _ = ndimage.label(mask)

@@ -109,6 +109,8 @@ That sees the tops of cliffs and ridges well and vertical faces poorly.
    direction of steep rock within 40 m of the anchor, no more than `height` m (450) above its base, inside the search
    area: a circle of `radius` m in front of the anchor that continues `depth` m (300) back into the wall as a strip
    `2 × radius` wide, so a tall face's top, which lies far behind its base, is kept without widening the wall.
+   A face may carry `outline`, a closed list of `[lat, lon]` points: only rock inside it counts (Dark Shadows Wall:
+   left end on the rib 45 m left of the route Dark Shadows, right end 130 m right of it).
    Largest connected patch touching the anchor; thinned to one point per `cell` m (2 m).
 2. **Rock normal.** From the gradient of the lightly smoothed (σ = 1 m) DEM.
 3. **Face layout.** `u` = metres along the wall, increasing to the right of a viewer facing the wall; `v` = elevation.
@@ -199,7 +201,7 @@ to 450 m and the strip-shaped search area was added (faces now run to the top of
 
 ## Known limits
 
-- **Top-down lidar softens vertical rock** (Dark Shadows measures a median 69°), so high summer sun reaches faces
+- **Top-down lidar softens vertical rock** (Dark Shadows measures a median 66°), so high summer sun reaches faces
   too much. The viewer shows rock as measured; its steepness control (at least 80° / vertical, which brackets this) is
   hidden since 2026-12-08 but still built, and the year/svf maps for it are still made. Real fix: photogrammetry meshes.
 - No overhangs or roofs (one height per grid cell), no trees (bare-earth DEM).

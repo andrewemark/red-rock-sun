@@ -125,12 +125,14 @@ figcaption{color:var(--mut);font-size:15px;margin-top:8px}
     <li>The two faces of Ginger Buttress (Juniper Canyon) are made a newer way, <b>from their routes</b>: the wall is the steep rock around the routes’ lines, so its numbers are about rock people climb. They are drawn from in front, with each route as a line.</li>
     <li>The wall is the rock <b>steeper than 50°</b> that faces roughly the same way as the cliff at that point, from its base
       up to where the steep rock ends, kept as one connected piece.</li>
-    <li>It is sampled every 2 m (about 7 ft): from about 650 spots on a small crag to about 10,600 on Dark Shadows Wall.</li>
+    <li>It is sampled every 2 m (about 7 ft): from about 650 spots on a small crag to about 6,400 on Dark Shadows Wall.</li>
+    <li>Where that would spill onto rock climbers call something else, the wall is given <b>a set outline</b> and only rock inside it counts. Dark Shadows Wall has one: it stops at the rib left of the route Dark Shadows, so the side of Mescalito that faces the open canyon is not part of its numbers.</li>
     <li>Which way each spot faces comes from how the ground height changes around it, the same way water would choose a direction to run off.</li>
   </ul>
   <details><summary>* The details</summary><ul class="eng">
     <li>The wall’s main direction is the steepness-weighted average of the aspect of steep cells within 40 m of the map point; cells within ±75° of it are kept.</li>
     <li>Search area: a 120 m circle in front of the map point that continues 300 m back into the wall as a strip, so a tall face, whose top lies far behind its base, is kept without the wall spreading sideways. Height cap 450 m above the base (Challenger Wall: 180 m, the top of its routes). Largest connected patch touching the point.</li>
+    <li>A set outline is a closed line on the map; cells outside it are dropped before the connected patch is taken. Dark Shadows Wall: left end on the crest of the rib about 45 m left of the route Dark Shadows, right end 130 m right of it, top unchanged (6,382 spots; it was 10,610 with a 170 m circle, and its June 21 average went from 9.3 to 10.1 hours).</li>
     <li>Rock direction (surface normal) is the gradient of the 1 m DEM after Gaussian smoothing with σ = 1 m: <span class="m">n ∝ (−∂z/∂x, −∂z/∂y, 1)</span>, stored as three signed bytes.</li>
     <li>For the face view each spot is painted into a 1 m grid laid out along the wall (left to right as you face it) and by elevation.</li>
     <li>The second way to choose a wall, used for Ginger Buttress: the wall is made from its routes. Take the routes’ lines on the ground, the outline round them plus 20 m, and keep the rock inside that is steeper than 50° and faces within 60° of the rock the routes are on. Rock within 9 m of a route always counts, so a route on an arête has both sides. The result is kept as one solid piece.</li>
@@ -150,9 +152,9 @@ figcaption{color:var(--mut);font-size:15px;margin-top:8px}
   </ul>
   <details><summary>* The details</summary><ul class="eng">
     <li>The ray starts 1.2 m out from the face and 0.6 m up, so the rock doesn’t shade itself through its own smoothing.</li>
-    <li>Steps of 1 m out to 60 m, then 260 logarithmically spaced steps to 21 km: about 320 samples per direction, 57,000 per spot, 600 million for Dark Shadows. Heights come from the 1 m lidar inside the survey box and the 30 m model beyond it (bilinear).</li>
+    <li>Steps of 1 m out to 60 m, then 260 logarithmically spaced steps to 21 km: about 320 samples per direction, 57,000 per spot, 360 million for Dark Shadows. Heights come from the 1 m lidar inside the survey box and the 30 m model beyond it (bilinear).</li>
     <li>Curvature drop <span class="m">d² / 2R × (1 − k)</span> with refraction coefficient k = 0.13. At 20 km that is about 27 m, or 0.08°.</li>
-    <li>Numba-compiled, parallel; about 5 s for Dark Shadows on a two-core laptop. Stored in 0.4° steps.</li>
+    <li>Numba-compiled, parallel; about 3 s for Dark Shadows on a two-core laptop. Stored in 0.4° steps.</li>
   </ul></details>
 </section>
 
@@ -223,7 +225,7 @@ figcaption{color:var(--mut);font-size:15px;margin-top:8px}
     answer is still sound for that question.</p>
   <div class="limits">
     <div class="lim"><h3>Lidar sees cliffs from above</h3><dl>
-      <dt>Effect</dt><dd>The laser looks down, so vertical faces come out less steep than they are (Dark Shadows measures a median 69°). High summer sun then reaches steep faces too easily. On north-facing walls in summer this matters: treating the rock as vertical roughly halves their hours of sun (Dark Shadows on June 21: 9.3 hours as measured, 5.0 if vertical). In winter, and on walls facing the sun, it changes little (under half an hour).</dd>
+      <dt>Effect</dt><dd>The laser looks down, so vertical faces come out less steep than they are (Dark Shadows measures a median 66°). High summer sun then reaches steep faces too easily. On north-facing walls in summer this matters: treating the rock as vertical roughly halves their hours of sun (Dark Shadows on June 21: 10.1 hours as measured, 5.1 if vertical). In winter, and on walls facing the sun, it changes little (under half an hour).</dd>
       <dt>Why it’s fine</dt><dd>When sun arrives and leaves depends mostly on the skyline and the wall’s compass direction, and the lidar measures both well: it sees ridge tops and the overall run of a cliff clearly. Steepness mostly changes how much high midday sun counts, so on a north face in summer read the midday sun as an upper limit. The site shows the rock as measured rather than guessing a correction.</dd></dl></div>
     <div class="lim"><h3>No overhangs, roofs, trees or boulders</h3><dl>
       <dt>Effect</dt><dd>The terrain is one ground height per square metre, bare earth. Shade under a roof, behind a flake or from a tree at the base is missing.</dd>
@@ -255,7 +257,7 @@ figcaption{color:var(--mut);font-size:15px;margin-top:8px}
   <ul>
     <li><b>Sun position</b> against pvlib, the reference solar library: within 0.02°.</li>
     <li><b>Sun strength</b> against pvlib’s clear-sky model: within 1.5 W/m².</li>
-    <li><b>Two independent calculations agree</b>: the browser’s daily energy for Dark Shadows on June 21 (4.7 kWh/m²) matches the build pipeline’s, which uses pvlib directly.</li>
+    <li><b>Two independent calculations agree</b>: the browser’s daily energy for Dark Shadows on June 21 (4.8 kWh/m²) matches the build pipeline’s, which uses pvlib directly.</li>
     <li><b>Against what climbers know</b>: Dark Shadows Wall, which faces north-northeast, gets 0.1 hours of sun on December 21 in the model; guidebooks call it shady all day in winter. Challenger Wall, facing 355°, gets none.</li>
     <li><b>Every wall outline</b> is checked by eye on a map, and route starts and lines are checked against renderings of the terrain.</li>
     <li><b>Walls marked “Detailed”</b> in the lists have a front view of the wall with routes drawn as lines up the rock and their pitches marked, so a route’s numbers cover the whole climb, not just its start. Unmarked walls show only where their routes start.</li>

@@ -10,7 +10,7 @@
     {"n": "Peyote Power", "g": "5.9", "u": 91, "up": 9, "src": "~100 yd right of Dark Shadows (local knowledge), on a terrace ~30 ft up"}
    ],
    "faces": [
-    {"lat": 36.1242, "lon": -115.495, "radius": 170, "src": "Climber-shared GPS point for the route Dark Shadows (wall-level OpenBeta point is 36.12399, -115.49506)"}
+    {"lat": 36.1242, "lon": -115.495, "radius": 170, "outline": [[36.124891, -115.496141], [36.124491, -115.494837], [36.124137, -115.494441], [36.124015, -115.494582], [36.123937, -115.494687], [36.123655, -115.494653], [36.123384, -115.494581], [36.123203, -115.494523], [36.123021, -115.494415], [36.122748, -115.494232], [36.122523, -115.494236], [36.122558, -115.496985]], "src": "Climber-shared GPS point for the route Dark Shadows (wall-level OpenBeta point is 36.12399, -115.49506)"}
    ]},
   {"id": "brass-wall", "name": "Brass Wall", "unplaced": "Most of the wall's ~40 routes are not placed yet. Spectrum starts just right of Birdland, at the corner with a roof 60 ft up.",
    "routes": [

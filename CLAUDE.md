@@ -74,9 +74,9 @@ skip it if the file is missing). What it is: `/Users/andrewmark/local-projects/r
 
 ## Validating changes
 1. `python tests/check_sun.py`
-2. `python pipeline/build_walls.py dark-shadows` (a bare face id, `pine-creek/dark-shadows`, or `pine-creek` for the whole canyon) should print sun_h_jun21 ≈ 9.3 and sun_h_dec21 ≈ 0.1,
-   kwh_jun21 ≈ 4.7 and kwh_dec21 ≈ 0.6 (the viewer's "Sun energy" for Jun 21 should show the same 4.7)
-   (north face, now including the upper face to the top of Mescalito; guidebooks call it shady all day in winter). Challenger Wall should face ~355° with 0 h on Dec 21.
+2. `python pipeline/build_walls.py dark-shadows` (a bare face id, `pine-creek/dark-shadows`, or `pine-creek` for the whole canyon) should print sun_h_jun21 ≈ 10.1 and sun_h_dec21 ≈ 0.1,
+   kwh_jun21 ≈ 4.8 and kwh_dec21 ≈ 0.6, 6382 cells (the viewer's "Sun energy" for Jun 21 should show the same 4.8)
+   (north face inside a set outline, `outline` in the canyon file: from the rib left of the route to 130 m right of it, to the top of Mescalito; guidebooks call it shady all day in winter). Challenger Wall should face ~355° with 0 h on Dec 21.
    `python pipeline/build_walls.py juniper` (Ginger Buttress's two faces, made from their routes, with a front view:
    `/juniper/ginger-buttress-east`) should print sun_h_dec21 ≈ 2.7 / sun_h_jun21 ≈ 7.8 and 0.6 / 6.8.
    The same command builds Brownstone Wall (three routes from two photos taken from Cloud Tower, with a front view): sun_h_jun21 ≈ 8.8 and
@@ -90,7 +90,7 @@ skip it if the file is missing). What it is: `/Users/andrewmark/local-projects/r
    A restructuring that should not change numbers: every `web/walls/<canyon>/<id>.json` and `.plan.json` must come out byte-identical (`git status` clean after a rebuild).
 3. `python pipeline/overview_map.py` (Pine Creek's terrain square; `overview_map.py calico-basin 400` for another canyon's), then look at
    data/overview.png: each colour must sit on the named face.
-4. `python3 scripts/serve.py`, load the front page (`/`: every wall by canyon, with a sun dial each; Dark Shadows should show 9.3 h on Jun 21
+4. `python3 scripts/serve.py`, load the front page (`/`: every wall by canyon, with a sun dial each; Dark Shadows should show 10.1 h on Jun 21
    and 0.1 h on Dec 21), a canyon's map (`/calico-basin`),
    `/pine-creek/dark-shadows` and one other wall, and the old addresses `/dark-shadows` and `#dark-shadows` (both must end up at
    `/pine-creek/dark-shadows` with the query kept); no console errors, and the address keeps up as you move the slider.
