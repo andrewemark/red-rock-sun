@@ -31,4 +31,13 @@ Buttress), and, if the user wants them, Jet Stream Wall's 4-star routes. A route
 - 2026-12-08 (user): these are big trad walls, so each is added the detailed way (registered photos, traced lines,
   front view), not the quick way used for Funk Rock. Steps: [area-procedure](area-procedure.md).
 
+- **A page to work through (owner, 2026-12-10: "this page has AMAZING route topos we can use"):**
+  https://stephabegg.com/trip-reports/nevada/red-rocks-2018/ . Already fetched and indexed on 2026-12-08
+  (`pipeline/photos/trip-reports.json`, folder `pine-creek/red-rocks-2018`, 12 topos). Used so far: Ginger Cracks and
+  Blade Runner (Ginger Buttress), Armatron (Brownstone Wall), Dark Shadows. Not yet used: Birdland (Brass Wall),
+  Myster Z (Jackrabbit Buttress), and outside our terrain Frogland (Whiskey Peak) and Refried Brains (Black Velvet
+  Wall) in Black Velvet Canyon, Inti Watana and Resolution Arete on Mt. Wilson. Our index holds 17 images from the
+  page; if the owner sees more there than that, the fetch missed some and should be rerun. Permission to extract
+  routes and co-register is given (2026-12-09); the photos themselves stay private.
+
 ## Work log

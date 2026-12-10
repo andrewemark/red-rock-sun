@@ -25,4 +25,13 @@ Juniper, the second canyon, lies inside Pine Creek's lidar square, so it doesn't
 - Checkable starts in Red Rock Beta's data: Black Velvet 5 precise (1 set by hand), Oak Creek 4 (1). Linked trip-report pages with photo topos: Black Velvet 24 routes on 14 pages, Oak Creek 12 on 8 ([topo-photos-from-trip-reports](topo-photos-from-trip-reports.md)). On that count Black Velvet is the better third canyon.
 - See the code walkthrough session's modularity notes when they exist.
 
+- **A page to work through (owner, 2026-12-10: "this page has AMAZING route topos we can use"):**
+  https://stephabegg.com/trip-reports/nevada/red-rocks-2018/ . Already fetched and indexed on 2026-12-08
+  (`pipeline/photos/trip-reports.json`, folder `pine-creek/red-rocks-2018`, 12 topos). Used so far: Ginger Cracks and
+  Blade Runner (Ginger Buttress), Armatron (Brownstone Wall), Dark Shadows. Not yet used: Birdland (Brass Wall),
+  Myster Z (Jackrabbit Buttress), and outside our terrain Frogland (Whiskey Peak) and Refried Brains (Black Velvet
+  Wall) in Black Velvet Canyon, Inti Watana and Resolution Arete on Mt. Wilson. Our index holds 17 images from the
+  page; if the owner sees more there than that, the fetch missed some and should be rerun. Permission to extract
+  routes and co-register is given (2026-12-09); the photos themselves stay private.
+
 ## Work log
