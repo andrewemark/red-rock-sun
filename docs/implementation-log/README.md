@@ -2,6 +2,7 @@
 
 One file per day, newest first. How to keep it: [.claude/skills/implementation-log/SKILL.md](../../.claude/skills/implementation-log/SKILL.md).
 
+- [2026-12-10](2026-12-10.md): a throwaway 3D view of a wall (`/proto3d`, not deployed) and its task, `wall-3d-view`.
 - [2026-12-09](2026-12-09.md): Magic Mountain's north face the detailed way (Community Pillar, Honeycomb Chimney,
   Chocolate Flakes from one registered photo); picking tools; docs/adding-an-area.md.
   Running Man Wall the quick way as a rough draft in a new Calico Hills group; the quick way written down.

@@ -1,6 +1,6 @@
 # Board
 
-Generated on main by `python3 scripts/tasks.py board --write` (2026-12-09). Don't edit by hand: edit the task files. How this works: [README.md](README.md).
+Generated on main by `python3 scripts/tasks.py board --write` (2026-12-10). Don't edit by hand: edit the task files. How this works: [README.md](README.md).
 
 ## Initiatives
 - [one-area-well](initiatives/one-area-well.md) One area done well: Ginger Buttress as a topo with live sun — 3/3 done
@@ -32,6 +32,7 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-09). Don'
 - P3 [rrb-sun-check](rrb-sun-check.md) Check our sun model against Red Rock Beta's exposure notes
 - P3 [verification-standard](verification-standard.md) Write the evidence standard for walls and route starts, and carry it in the data [red-rock-wide](initiatives/red-rock-wide.md)
 - P3 [wall-sun-pattern-icons](wall-sun-pattern-icons.md) Sun-pattern icons in the canyon map's wall list (all day, morning, afternoon, none) [red-rock-wide](initiatives/red-rock-wide.md)
+- P3 [wall-3d-view](wall-3d-view.md) (hands-on) A 3D view of a wall you can turn, with its sun and shade
 - P4 [calibrate-with-climbers](calibrate-with-climbers.md) Check the model against what climbers report
 - P5 [region-skyline-sweep](region-skyline-sweep.md) Compute skylines for the whole region in one pass [red-rock-wide](initiatives/red-rock-wide.md)
 - P5 [trees-surface-model](trees-surface-model.md) Include trees in shade
