@@ -180,5 +180,36 @@
     214.3
    ]
   ]
- }
+ },
+ "photo": "data/photos/trip-reports/pine-creek/red-rocks-2018/010_red-rocks-birdland.jpg",
+ "size": [
+  1024,
+  1536
+ ],
+ "fields": "camera p = x, y, yaw, pitch, roll, vfov, cx, cy, height above ground (UTM 11N, degrees, cx/cy as a share of image height)",
+ "p": [
+  635950.0,
+  3998780.0,
+  313.7972289109996,
+  28.992878282431395,
+  1.3418530209569604,
+  38.73027651875934,
+  0.0,
+  0.0,
+  1.6
+ ],
+ "pairs": [],
+ "error": {
+  "note": "no clicked pairs. Standpoint found by fitting the skyline from every ground position on a 20 m then 10 m grid with the route's foot held within 60 m of the wall's map point; then aim, tilt, roll and zoom fitted at each position of a 5 m grid to the skyline and to two gullies the lidar and the photo both show (the chimney left of the Birdland buttress, the corner right of it). The title was painted out of a scratch copy for the skyline.",
+  "skyline_px": "2 px median over 67 columns",
+  "gullies": "left chimney: photo's dark line minus lidar's gully bottom +0.5 px median (quartiles -3.5 to +4.5; 49 rows, 0.14 m per px at 298 m); right corner +10.5 px (quartiles -1 to +15; 79 rows, 0.12 m per px at 263 m; the photo's shadow lies on that side of the corner)",
+  "spread_m": "Birdland's line moves 1.1 to 3.2 m (mean) between the six best cameras; at most 3.6 m above the first 15 m; up to 13 m at the foot, along the line of sight, where the ray meets the talus",
+  "pitches": "cast 34, 37, 32, 24, 38, 15 m (181 m) against the published 33.5, 33.5, 26, 29, 29, 23 m (174 m)",
+  "not_checked": "the lens: no lens data in the file, and a crop off the centre of the frame would be shared by every camera tried. Nothing on the route's own line is checked sideways (a face route); the two gullies are 15 to 40 m either side of it."
+ },
+ "camera_xyz": [
+  635950.0,
+  3998780.0,
+  1259.1
+ ]
 }

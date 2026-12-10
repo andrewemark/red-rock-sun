@@ -453,7 +453,7 @@ const wallStatus=()=>{$('status').textContent=''};
 let INDEX=[];
 function frame(id){const e=INDEX.find(w=>w.key===id)||{},v=e.view,n=e.routes||0,c=id.split('/')[0];$('h1').innerHTML=`${esc(e.name||'')}: sun and shade${e.detailed?DET:''}`;$('wall').value=id;BACK(c,(CANYONS.find(x=>x.id===c)||{}).name||'All walls');
   $('rough').hidden=!e.rough;$('faceFig').classList.toggle('view',!!v);if(v)$('faceFig').style.setProperty('--va',v[0]+'/'+v[1]);
-  $('vnote').textContent=v?'Seen from in front. The coloured rock is the part the numbers cover; a solid line is placed closely, a soft band is a rough line, faint dots are out of sight.':'Wall seen from the creek; left and right as you face it.';
+  $('vnote').textContent=v?'':'Wall seen from the creek; left and right as you face it.';
   $('vnote').dataset.flat=$('vnote').textContent;d3ui();$('thWhat').textContent=v?'whole line':'first ~100 ft';$('rtab').style.display=$('unp').style.display=n?'':'none'}
 // a different wall is on its way: empty the numbers and pictures of the last one, keeping every box its size
 function blank(n){if(window.Wall3D)Wall3D.close();W=null;P=null;ROUTES=[];day=null;yImg=null;$('pct').textContent='–';for(const k of['r0','r1','r2','r3','key'])$(k).textContent='';$('sunline').innerHTML=$('dayNote').innerHTML='&nbsp;';
