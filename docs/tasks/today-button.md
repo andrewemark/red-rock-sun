@@ -85,3 +85,4 @@ the label reads well. Not checked: Safari, a real phone, midnight rollover.
   keeps its place (`visibility:hidden`), so the row does not move: the controls block measured 154.8 px before and after
   a press. Checked in the browser: wall page before and after a press; at 375 px on a canyon map it sits on the date
   box's row with no sideways scrolling; no console errors. Not checked: Safari, a real phone.
+- Owner: "why not use white on the text". Text now the page's main text colour (`--vink`), not muted; the hover rule dropped.
