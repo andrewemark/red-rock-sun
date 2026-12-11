@@ -1,16 +1,16 @@
 ---
 title: The Original Route on the Rainbow Wall: register its topo with two or three clicked pairs
-status: todo        # todo | parked | done
+status: done        # todo | parked | done
 priority: 2         # 1 = first; the board orders Ready tasks by this, then by created
 depends: []   # task slugs that must be done first
 area: walls
 kind: build         # build | explore (questions answered and findings written; ships no site changes)
 initiative: photo-topos       # optional: the docs/tasks/initiatives/<slug>.md this task belongs to
 created: 2026-12-11
-done:
+done: 2026-12-11
 waiting:            # for parked tasks: what the user needs to decide or do
 user: hands-on         # check (runs alone, ends with a staged check) | hands-on (needs the user throughout)
-checked:            # date the user approved the finished work
+checked: 2026-12-11           # date the user approved the finished work
 ---
 # The Original Route on the Rainbow Wall: register its topo with two or three clicked pairs
 
@@ -23,7 +23,7 @@ is the wall's classic and would bring the main wall onto the page.
 - [x] The photo `rw-004` registered so that the traced foot lands on the base bench (about 1797 m) and the top at the rim
       (about 2095 m). (Was also: the corner of pitches 2 to 6 on the line. `control.py` finds no steady corner from this
       camera; taken out as a condition, said in the route's `src`.)
-- [ ] The line cast foot to top with its thirteen belays, pitch lengths compared with the published ones, drawn into
+- [x] The line cast foot to top with its thirteen belays, pitch lengths compared with the published ones, drawn into
       `rw-010` as a cross-check, proof pictures shown, the owner's check.
 - [x] The Rainbow Wall's page rebuilt with both routes; `unplaced` and CLAUDE.md's validation line updated.
 
@@ -45,7 +45,23 @@ is the wall's classic and would bring the main wall onto the page.
   --mask 2600,58,3492,536 --mask 1200,5350,2500,5472`.
 
 ## How to check
-Filled in when the work is finished: see the worklist skill, "Finish".
+About 2 minutes. Checked by the owner on 2026-12-11.
+1. [The Rainbow Wall on Jun 21 at 9:00](http://localhost:8004/juniper/rainbow-wall?date=2026-06-21&time=09:00): two routes;
+   route 2, The Original Route, runs from the wall's base up the middle to the rim, with a jog right along the ledges
+   two thirds of the way up, and thirteen dots.
+2. [The same, flat](http://localhost:8004/juniper/rainbow-wall?date=2026-06-21&time=09:00&3d=0): both lines on coloured rock;
+   the table gives The Original Route 7.0 h and Bird Hunter Buttress 9.2 h on Jun 21.
+
+- Proof pictures shown in the conversation (they show the photo, so they are in `data/quick/`, not in git): the topo
+  photo with the lidar and the cast line on it, and the line drawn into the whole-wall photo.
+- Foot at 1800 m (base bench about 1797 m), top at 2090 m (rim about 2095 m). Pitches 1 to 6: 39, 23, 28, 27, 16, 21 m
+  against 43, 24, 21, 40 for two, 21 published; 10 to 13: 27, 15, 20, 19 against 21, 18, 24, 27.
+- The line moves 1.1 to 2.1 m on average between the six best cameras, 5 to 10 m at most.
+- The wall: 4518 cells, facing 63 degrees, 8.1 h on Jun 21, 0.2 h on Dec 21 (the buttress alone: 1348, 74, 8.8, 0.5).
+- Not checked: the ledges of pitches 7 to 9 (no published lengths, the rock lies back from the camera); the corner of
+  pitches 2 to 6 (`control.py` finds no steady corner); phone width.
+- Accepted along the way, in the owner's words: "the last one i dropped wasnt confident in" (pair 4, held out, 13:2x);
+  "Passes, merge it" (the line and the page, with the proof pictures).
 
 ## Work log
 
@@ -106,3 +122,19 @@ Filled in when the work is finished: see the worklist skill, "Finish".
 - Proof pictures: `data/quick/rainbow-wall-rw-004-proof-whole.jpg` and `-route.jpg`. Shown to the owner with the check.
 - Not checked: the ledges of pitches 7 to 9 (no published lengths; the rock lies back from this camera); the corner.
 - Procedure updated (docs/adding-an-area.md, "A topo from below a big wall"); CLAUDE.md's validation line.
+- The owner's check: "Passes, merge it".
+
+**Review notes.** The Original Route is on the Rainbow Wall's page, placed from the topo taken below the wall with three
+of the owner's four pairs and the field of view held; the face now runs from it to Bird Hunter Buttress. Checked by the
+foot and top heights, pitch lengths, the spread between the six best cameras, and the line drawn into `rw-010`. Changed:
+`pipeline/canyons/juniper.json`, `pipeline/photos/rw-004.json` and `rw-004-lines.json`, the wall's files under
+`web/walls/juniper/`, `index.json`, `overview.json`, `data/build_stats.json` (generated data is committed: rebuild on a
+conflict); `pick.py` (a written note in `error`), `posgrid.py --fov`, two scratch scripts; CLAUDE.md, the procedure.
+Left open: the ledges of pitches 7 to 9; the grid search is still a scratch script, not a tool.
+
+**What this changes**
+- Answered: can a topo from below a big wall be registered with a few pairs? Yes, with three spread over 100 m of
+  height, clicked on a lidar view from another standpoint: 1 to 2 m between the six best cameras.
+- Makes unnecessary: nothing.
+- Makes worth doing next: turning `scratch/rw004_pairs_grid.py` into a tool (pairs plus skyline with the field of view
+  held, each pair left out in turn); the picking page's lidar view chosen apart from the photo's camera.
