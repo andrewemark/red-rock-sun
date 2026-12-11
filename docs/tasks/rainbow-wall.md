@@ -20,7 +20,7 @@ Canyon and was the best unused material among the photo topos on disk: The Origi
 slabs below, Bird Hunter Buttress on a whole-wall topo and on a closer one with its twelve belays.
 
 ## Done when
-- [x] Bird Hunter Buttress placed from a registered photo, with pitch marks, proof pictures and independent checks.
+- [x] Bird Hunter Buttress placed from a registered photo, foot to summit as the topo draws it, with pitch marks, proof pictures and independent checks.
 - [ ] The Original Route placed to the same standard, or left out with the reason on record. (Not placed yet: its photo
       is not registered; see the log.)
 - [ ] The owner has decided what the page covers while only one route is placed (a 73 m strip on the right-end buttress).
@@ -78,3 +78,24 @@ Not finished: see the open boxes.
 - Tools changed: `farfit.py` (a photo with no readable sky), `standpoint.py` (narrow `--fov`), new `line2line.py`.
 - Not verified: the page itself (not looked at in a browser), phone width, `control.py` on Bird Hunter Buttress (it
   follows cracks and a chimney the lidar shows only in places), `tests/check_skyline_table.py` after the two tool edits.
+- **Owner, on the first proof picture (13:00):** "not super happy with the birdhunter line not going to the top and not
+  matching stephs photo that well"; "we seem to be off her line quite a lot in many spots? we did better other places".
+  Both were mine, not the registration: the trace had a click every 25 px joined by straight pieces (it cut the bends,
+  worst at the 9a to 9b step) and ran along the left edge of the red band, and I had cut the line at belay 12 and 6 m
+  below belay 1.
+- **New `pathcast.py`.** `--retrace red <box>` takes the centre of the drawn line pixel by pixel. The line is then put
+  on the rock as one continuous path: at each 2 px step every pixel across the line within `--width` is a candidate,
+  and one is chosen per step so the whole path is shortest on the rock, with the sideways offset changing slowly.
+  Enlargements of the lidar's depth under the line showed why single sight lines failed at the foot: the line runs
+  along the left edge of a pillar leaning on the wall, 55 m of depth apart at the bottom. Shifting the whole lower line
+  sideways: 0 px gives pieces (35 m jump); 16 to 20 px left gives one pitch on the wall, 40 m (published 40). With
+  `--width 20` (5 m here, the registration's spread) the path does that by itself: 331 m, 1781 to 2034 m, no jump but
+  11 m under the summit; pitches 26, 10, 43, 24, 19, 20, 11, 27, 30, (36), 18, 26, 3 and 38 m to the summit against
+  40, 15, 34, 24, 27, 21, 9, 37, 37, 27, 27, 27. `--width 5` to 12 kept the 35 m jump.
+- The path leaves the drawn line in one place: up to 15 px (4 m) left of it below belay 2. The proof picture shows it.
+  Belay 12 sits 3 m above belay 11 because the topo marks it there, though it writes 90 ft: dots follow the marks.
+- Rebuilt: 1341 points, 92 x 294 m, facing 72 degrees, 8.8 h on Jun 21, 0.5 h on Dec 21. Page looked at on the branch
+  (`viewer-rainbow-wall`, port 8003, flat view, Jun 21 9:00): line on coloured rock from the foot to the summit, 13 dots,
+  no console errors; a small hook shows where the path rejoins the drawn line at belay 2.
+  `tests/check_skyline_table.py` and `check_sun.py` pass.
+- Not verified: 3D view, phone width, the map page, a full "Validating changes" run.
