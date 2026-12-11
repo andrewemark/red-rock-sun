@@ -23,7 +23,9 @@ numbers one tap away for those who want them.
 - [x] No kWh/m² anywhere in the viewer; the "Sun energy" colour view is gone and an old `view=energy` address opens "Hours of sun".
 - [x] Sun strength shows as a whole number 0 to 10 (10 = 1,000 W/m² or more) in the readout, the route table, the colour key and the day chart.
 - [x] A switch under the route table shows W/m² instead, and the choice is remembered in the browser.
-- [x] The pipeline and the wall data are untouched.
+- [x] The year calendar shows strength in the wall picture's colours, with one key bar (0, 2, 10) under both. This needed one new
+      map per wall from the pipeline (`yearE`); nothing else in the wall data changed. (Scope grew on 2026-12-11: first written as
+      "the pipeline and the wall data are untouched".)
 - [x] web/how-it-works.html, README and CLAUDE.md say what the site now shows.
 
 ## Notes
@@ -34,7 +36,8 @@ numbers one tap away for those who want them.
 - Affects two open tasks: `energy-on-canyon-map` and `energy-year-calendar` both propose showing daily energy. Not edited here.
 
 ## How to check
-About 2 minutes. The branch runs at http://localhost:8002 (launch entry `viewer-sun-strength`).
+About 2 minutes. Written for the first merge; the owner then checked each later change in a local preview before it shipped
+(work log, "after the merge"). All of it is live: use https://red-rock-sun.vercel.app in place of localhost:8002 below.
 
 1. [Ginger Buttress East, Jun 21, 11:30, flat](http://localhost:8002/juniper/ginger-buttress-east?date=2026-06-21&time=11:30&3d=0): the readout says "Sun strength 7 of 10"; the colour switch has two choices, no "Sun energy".
 2. Scroll to the route table: each route shows "strength 6", "7", "8" under its % and only hours in the last column. The chart below has a 0 to 10 scale and no kWh/m².
@@ -54,7 +57,7 @@ About 2 minutes. The branch runs at http://localhost:8002 (launch entry `viewer-
 - `web/how-it-works.html`: the strength sentence now says 0 to 10 (W/m² divided by 100); the daily-energy sentence is gone.
 - README (address query, browser step) and CLAUDE.md (the "Sun energy" check line) reworded.
 - Decision: the units choice is in localStorage, not the address, so a shared link opens in the reader's own setting.
-- The main checkout's `.claude/launch.json` has a new uncommitted entry `viewer-sun-strength` (port 8002) that serves this worktree.
+- Previews ran from this worktree through a temporary launch entry (`viewer-sun-strength`, port 8002), removed after each deploy.
 - Also here, at the owner's word in the same conversation: the front page's paragraph explaining the sun dial and what to tap is
   removed (`web/index.html`), and CLAUDE.md gains "Words on the site": explanatory text cannot excuse bad UX. The dial itself is
   unchanged, with its hours beside it and "Sun on <date>" as the column heading.
@@ -95,4 +98,7 @@ Worth doing next: nothing.
 - Numbers under the key bar (owner's question): 0, 2, 10 (or 0, 200, 1,000+ W/m²). To make the bar the scale itself the two ramps
   were moved to round numbers: shade over 0 to 200 W/m² (was 0 to 250), direct sun over 200 to 1,000 (was 150 to 900), `SHTOP` and
   `STR10`; the shade stretch is the first fifth of the bar. Wall colours shift slightly from before.
+- Shipped in four merges on 2026-12-11, each deployed and checked live: `8187b36` (scale, switch, kWh removed, one chart curve, front page
+  paragraph, CLAUDE.md rule), `1500659` (fixed chart axis), `3539608` (readout), `21d8b1c` (strength calendar, colours, key bar).
+- Not checked at any point: the flat picture after the colour change, a phone width after the first merge, a real phone, `tests/check_sun.py`.
 
