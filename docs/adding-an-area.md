@@ -478,6 +478,19 @@ The Rainbow Wall from the slabs below, looking up 45 to 50 degrees; 22 skyline c
   200 m out, the top four pitches measured 89 m against 90, and the cast still changed wildly between positions 3 m
   apart: from that close the upper wall lies back out of the lidar's sight. Not registered; the reason is in
   `pipeline/photos/rw-004.json`. Next: the owner's two or three pairs.
+- **Three pairs then placed it (same day, 25 minutes).** What worked: the owner's pairs clicked on a lidar view drawn from
+  somewhere else. A pair is a photo pixel and a point on the ground, so the lidar side need not be the photo's view: from
+  the photo's own standpoint the near ground hid the lower wall ("lower down was obstructed on the lidar"); from the
+  whole-wall photo's standpoint, 440 m out, the wall showed from rim to base (set `p` in `<id>.json` to that camera
+  before starting `pick.py`; the page's "farther" and "closer" buttons move the saved camera itself). Then a grid of
+  positions with the field of view held, aim, tilt and roll fitted to the pairs, ranked by pairs plus skyline in pixels
+  (`scratch/rw004_pairs_grid.py`; `posgrid.py --fov` holds the field of view too): one cluster 15 m across, foot on the
+  bench at 1800 m, line moving 1 to 2 m between the six best cameras.
+- **Pairs must be spread in height.** Two pairs 26 m apart at the top fitted 389 of 600 positions; the third, 80 m lower
+  and 30 m nearer, picked the cluster. Fit each subset and look at the left-out pair: one of the owner's four was 200 px
+  or more off from every position (they had said they were not sure of it) and was held out.
+- **Know the pixel's size before judging a fit.** This photo is 5472 px tall: a pixel is 4 cm on the wall, so 30 px on a
+  pair is 1 m and a 100 px skyline is 4 m.
 
 **A closer photo from the same standpoint** (a telephoto of part of the wall): `photo2photo.py` finds it inside the
 registered photo and solves its aim and zoom from matched patches (Brownstone's Hourglass strip: 61 patches, 5 px).
