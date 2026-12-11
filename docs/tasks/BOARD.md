@@ -5,7 +5,7 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-10). Don'
 ## Initiatives
 - [one-area-well](initiatives/one-area-well.md) One area done well: Ginger Buttress as a topo with live sun — 3/3 done
 - [photo-topos](initiatives/photo-topos.md) Walls and routes placed from photos — 7/18 done, 4 ready, 4 blocked, 3 waiting on the user; next: world-anchored-routes
-- [red-rock-wide](initiatives/red-rock-wide.md) All of Red Rock: canyons, verified walls, and finding a wall or route by its sun — 6/21 done, 8 ready, 6 blocked, 1 waiting on the user; next: red-rock-index
+- [red-rock-wide](initiatives/red-rock-wide.md) All of Red Rock: canyons, verified walls, and finding a wall or route by its sun — 7/22 done, 8 ready, 6 blocked, 1 waiting on the user; next: red-rock-index
 
 ## In progress
 - [true-rock-steepness](true-rock-steepness.md) Get rock steepness right (lidar makes cliffs look too gentle) — branch task/true-rock-steepness, 5 commits ahead of main, 1/5 done-when ticked, last log 2026-12-08
@@ -24,7 +24,6 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-10). Don'
 - P2 [juniper-photo-verify](juniper-photo-verify.md) Settle the two Juniper starts that matching by eye could not [red-rock-wide](initiatives/red-rock-wide.md)
 - P2 [lit-terrain-reflection](lit-terrain-reflection.md) Reflected light only from terrain in view that is lit
 - P2 [photo-trace-tool](photo-trace-tool.md) Local tool to match a photo to the lidar and draw outlines and topo lines on it [photo-topos](initiatives/photo-topos.md)
-- P2 [rough-draft-routes](rough-draft-routes.md) (hands-on) Rough-draft areas: what to show for routes, so the page earns trust [red-rock-wide](initiatives/red-rock-wide.md)
 - P2 [slider-speed-on-phone](slider-speed-on-phone.md) Make the time slider fast on a phone
 - P3 [clouds-forecast](clouds-forecast.md) Use the weather forecast for sun strength
 - P3 [energy-year-calendar](energy-year-calendar.md) Year calendar can show energy, not just share lit
@@ -35,6 +34,7 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-10). Don'
 - P3 [wall-sun-pattern-icons](wall-sun-pattern-icons.md) Sun-pattern icons in the canyon map's wall list (all day, morning, afternoon, none) [red-rock-wide](initiatives/red-rock-wide.md)
 - P3 [wall-3d-out-of-beta](wall-3d-out-of-beta.md) Take the 3D view out of beta
 - P4 [calibrate-with-climbers](calibrate-with-climbers.md) Check the model against what climbers report
+- P4 [sport-crag-out-of-draft](sport-crag-out-of-draft.md) (hands-on) (explore) What takes a sport crag out of rough draft [red-rock-wide](initiatives/red-rock-wide.md)
 - P5 [region-skyline-sweep](region-skyline-sweep.md) Compute skylines for the whole region in one pass [red-rock-wide](initiatives/red-rock-wide.md)
 - P5 [trees-surface-model](trees-surface-model.md) Include trees in shade
 
@@ -63,6 +63,7 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-10). Don'
 - [birdland](birdland.md) (hands-on) Birdland on Brass Wall, the detailed way [photo-topos](initiatives/photo-topos.md) (2026-12-10)
 - [mt-wilson](mt-wilson.md) (hands-on) Mt. Wilson (Inti Watana, then Resolution Arete), the detailed way, on new terrain [photo-topos](initiatives/photo-topos.md) (2026-12-10)
 - [resolution-arete](resolution-arete.md) (hands-on) Resolution Arete on Mt. Wilson, from the two-route photo topo [photo-topos](initiatives/photo-topos.md) (2026-12-10)
+- [rough-draft-routes](rough-draft-routes.md) (hands-on) Rough-draft areas: what to show for routes, so the page earns trust [red-rock-wide](initiatives/red-rock-wide.md) (2026-12-10)
 - [dark-shadows-extent](dark-shadows-extent.md) (hands-on) Narrow Dark Shadows Wall's extent: it spills onto Mescalito on the left and a bit on the right [red-rock-wide](initiatives/red-rock-wide.md) (2026-12-10)
 - [wall-3d-view](wall-3d-view.md) (hands-on) A 3D view of a wall you can turn, with its sun and shade (2026-12-10)
 - [photo-registration](photo-registration.md) (hands-on) Register a photo of a wall to the lidar, so anything drawn on it lands on the rock [photo-topos](initiatives/photo-topos.md) (2026-12-09)

@@ -29,6 +29,9 @@ lines, and its numbers; how that is checked; and how long it takes. A sport crag
 - Owner, 2026-12-10: Funk Rock is "totally good enough"; the other walls "have overlaps"; Great Red Book's own line is
   good, "the other ones we haven't cross-checked with anything". "I still like keeping these marked as rough draft."
 - A cross-check of starts (a photo, a topo, a second source) is the likely gate; `route-base-coordinates` is related.
+- Open question (owner, 2026-12-10, after the starts-only change): "We'll have to decide, when we're quickly and roughly
+  annotating sport crags, whether we want dashed lines or just the start locations, approximately." Today the quick way
+  gives starts only unless the area has `show_lines` (Funk Rock). Decide this before the next quick crag.
 
 ## How to check
 Filled in when the work is finished: see the worklist skill, "Finish".

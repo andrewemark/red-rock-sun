@@ -145,3 +145,7 @@ Out of scope: boulders and the short sport crags of Calico (1 m lidar is margina
 - Merged [dark-shadows-extent](../dark-shadows-extent.md) (`4b9e1fe`): Dark Shadows Wall inside a set outline, the first
   face to have one (`outline` in `select()`; 10610 to 6382 cells, Jun 21 9.3 to 10.1 h). This is the `outline` half
   of face-outline-control; its `aspect`, cut-off warning and map drawing are still open.
+- Merged [rough-draft-routes](../rough-draft-routes.md) (`a2d7254`): rough drafts show route starts only where nobody has
+  cross-checked the line (all of Running Man Wall, 18 of the Great Red Book area's 19). Funk Rock's lines and Great Red
+  Book's corner line stay, and all three keep the Rough draft label (owner). Outlines and sun are unchanged. Follow-up:
+  [sport-crag-out-of-draft](../sport-crag-out-of-draft.md).
