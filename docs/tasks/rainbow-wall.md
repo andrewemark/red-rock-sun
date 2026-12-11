@@ -1,16 +1,16 @@
 ---
 title: The Rainbow Wall (Original Route and Bird Hunter Buttress), the detailed way
-status: todo        # todo | parked | done
+status: done        # todo | parked | done
 priority: 3         # 1 = first; the board orders Ready tasks by this, then by created
 depends: []   # task slugs that must be done first
 area: walls
 kind: build         # build | explore (questions answered and findings written; ships no site changes)
 initiative: photo-topos       # optional: the docs/tasks/initiatives/<slug>.md this task belongs to
 created: 2026-12-11
-done:
+done: 2026-12-11
 waiting:            # for parked tasks: what the user needs to decide or do
 user: hands-on         # check (runs alone, ends with a staged check) | hands-on (needs the user throughout)
-checked:            # date the user approved the finished work
+checked: 2026-12-11 # date the user approved the finished work
 ---
 # The Rainbow Wall (Original Route and Bird Hunter Buttress), the detailed way
 
@@ -21,9 +21,10 @@ slabs below, Bird Hunter Buttress on a whole-wall topo and on a closer one with 
 
 ## Done when
 - [x] Bird Hunter Buttress placed from a registered photo, foot to summit as the topo draws it, with pitch marks, proof pictures and independent checks.
-- [ ] The Original Route placed to the same standard, or left out with the reason on record. (Not placed yet: its photo
-      is not registered; see the log.)
-- [ ] The owner has decided what the page covers while only one route is placed (a 73 m strip on the right-end buttress).
+- [x] The Original Route placed to the same standard, or left out with the reason on record. (Left out: its photo is
+      not registered; the reason is in the log and in `rw-004.json`; follow-up task `rainbow-wall-original-route`.)
+- [x] The owner has decided what the page covers while only one route is placed: publish the buttress with Bird Hunter
+      Buttress now ("bird hunter looks great. we can depoy and revisit rainbow original route").
 - [x] The page looked at: the line on coloured rock from its numbered foot to the summit with thirteen dots; flat and 3D; phone width; map updated.
 - [x] Checks from CLAUDE.md "Validating changes" pass; the procedure in docs/adding-an-area.md updated with what this wall taught.
 
@@ -33,7 +34,7 @@ slabs below, Bird Hunter Buttress on a whole-wall topo and on a closer one with 
 - Wall point in the route database: 635386, 3997189 (UTM 11N), 740 m inside the south edge of Pine Creek's terrain square.
 
 ## How to check
-Not finished: two boxes are open (The Original Route; what the page covers with one route). What is ready:
+About 2 minutes. The owner looked at the branch's page and approved it for deploying on 2026-12-11.
 1. [The Rainbow Wall, Jun 21 at 9:00, flat](http://localhost:8003/juniper/rainbow-wall?date=2026-06-21&time=09:00&3d=0)
    (branch server `viewer-rainbow-wall`): one line from the numbered foot to the summit, on coloured rock, thirteen dots.
 2. The proof picture `data/quick/rainbow-wall-rw-010-proof-route.jpg` (not in git; shown to the owner three times):
@@ -126,3 +127,18 @@ Not finished: two boxes are open (The Original Route; what the page covers with 
   second topo; a topo from below a big wall), the add-area skill's steps 1 and 6a, README's tool list, CLAUDE.md's
   validation line. A launch entry `viewer-rainbow-wall` (port 8003) is in main's `.claude/launch.json`, uncommitted.
 - Open: The Original Route (needs the owner's pairs), and whether to publish the page with one route.
+- **Owner, after previewing the branch's page (14:05):** "bird hunter looks great. we can depoy and revisit rainbow
+  original route". Follow-up task written: [rainbow-wall-original-route.md](rainbow-wall-original-route.md).
+
+**Review notes.** Changed: `pipeline/canyons/juniper.json` (the Rainbow Wall, one route), `pipeline/photos/rw-004.json`,
+`rw-009.json`, `rw-010.json`, `rw-010-lines.json`, the wall's three files under `web/walls/juniper/`, `index.json`,
+Juniper's `overview.json`; tools `pathcast.py` and `line2line.py` (new), `farfit.py`, `standpoint.py`; the procedure, the
+add-area skill, README, CLAUDE.md. Checked as in How to check and the log. Look at: the first pitch (the camera was
+chosen among six equally good ones by it) and the top (belay 12 at the topo's mark, a 21 m step under the summit).
+
+**What this changes.**
+- Answered: can a route beside a pillar's edge and up a crest be placed with no pairs, on the drawn line? Yes: 0.7 px
+  from its centre, pitches 1 to 3 at 39, 14, 35 m against 40, 15, 34.
+- Makes unnecessary: nothing dropped; `cast.py` stays for lines on open faces.
+- Worth doing next: The Original Route with the owner's pairs; `pathcast.py --retrace` on the older detailed walls,
+  whose traces have a click every 25 px.
