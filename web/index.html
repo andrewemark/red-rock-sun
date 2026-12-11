@@ -39,8 +39,8 @@ button,input,select{font:inherit;font-size:16px}
    Every readout has a reserved box: fixed widths for controls, fixed grid cells for the readout lines, fixed table columns,
    .nb boxes for numbers whose digit count changes, min-heights for lines that come and go. Check with docs/tasks/checks/viewer-layout-shift/measure.js. */
 .ctl select{width:17.5em;max-width:calc(100vw - 2*max(5vw,16px) - 3.4em)}.ctl input[type=date]{width:10.5em}
-/* Today: sets the date to today in Las Vegas, keeping the time; greyed out (not hidden, so nothing moves) when the date already is today */
-.dpair{display:flex;gap:8px;align-items:center}.today{background:transparent;color:var(--vink);border:1px solid var(--edge);border-radius:8px;padding:0 12px;min-height:44px;cursor:pointer}.today:disabled{color:var(--vmut);opacity:.5;cursor:default}
+/* Today: sets the date to today in Las Vegas, keeping the time. Filled like a pressed switch when the date is today; an outline with a return arrow when it is not. Same width in both, so nothing moves */
+.dpair{display:flex;gap:8px;align-items:center}.today{background:transparent;color:var(--vink);border:1px solid var(--edge);border-radius:8px;padding:0 10px;min-height:44px;min-width:5.6em;text-align:center;white-space:nowrap;cursor:pointer}.today[aria-pressed=true]{background:var(--pressed);cursor:default}.today[aria-pressed=true] .ret{display:none}.today .ret{margin-right:5px}
 .nb{white-space:nowrap}.z{visibility:hidden;user-select:none}
 body.boot #top .wrap{visibility:hidden}
 .seg{display:inline-flex;border:1px solid var(--edge);border-radius:10px;overflow:hidden}
@@ -124,7 +124,7 @@ body.map .wallonly,body:not(.map) .maponly{display:none!important}
   <p class="sub"><a href="/how-it-works">How it works</a> <span id="status">Loading terrain…</span></p>
   <div class="ctl">
     <label>Wall <select id="wall"></select></label>
-    <span class="dpair"><label>Date <input type="date" id="date"></label><button type="button" class="today" id="today">Today</button></span>
+    <span class="dpair"><label>Date <input type="date" id="date"></label><button type="button" class="today" id="today" aria-pressed="false"><span class="ret" aria-hidden="true">↩︎</span>Today</button></span>
     <div class="seg wallonly" role="group" aria-label="Colour the wall by">
       <button id="mNow" aria-pressed="true">At this time</button><button id="mDay" aria-pressed="false">Hours of sun</button>
     </div>
@@ -455,7 +455,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('.tip');document.
 ['mouseover','focusin'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target.closest&&e.target.closest('.tip');if(t)fitTip(t)}));
 $('date').addEventListener('change',e=>{const[y,m,d]=e.target.value.split('-').map(Number);if(!y)return;st.y=y;st.m=m-1;st.d=d;update()});
 // Today: the same as picking today's date (Las Vegas) in the date box; the time of day stays
-function todayBtn(){const t=nowPacific();$('today').disabled=st.y===t.y&&st.m===t.m&&st.d===t.d}
+function todayBtn(){const t=nowPacific();$('today').setAttribute('aria-pressed',st.y===t.y&&st.m===t.m&&st.d===t.d)}
 $('today').addEventListener('click',()=>{const t=nowPacific();st.y=t.y;st.m=t.m;st.d=t.d;setDateInput();update()});
 function applySteep(){const[a,b,c]=W.n0,n=W.n;W.nx=new Float32Array(n);W.ny=new Float32Array(n);W.nz=new Float32Array(n);
   for(let i=0;i<n;i++){let x=a[i]/127,y=b[i]/127,z=c[i]/127;const L=Math.hypot(x,y,z);x/=L;y/=L;z/=L;const sl=Math.acos(z)*R2D;

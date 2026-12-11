@@ -70,3 +70,11 @@ the label reads well. Not checked: Safari, a real phone, midnight rollover.
 - Answered: nothing measured; a small control the owner asked for.
 - Makes unnecessary: nothing.
 - Makes worth doing next: nothing.
+- Owner, after trying it: "its pretty good; is there better ux to imply the button goes back to today". Changed to show
+  state as the page's switches do: filled (`aria-pressed=true`, no arrow) when the date is today, an outline with a
+  return arrow ("↩ Today") when it is not. No longer disabled or greyed; a press on today changes nothing. Same width in
+  both states (89.6 px, `min-width:5.6em`), so the row does not move. Checked in the browser: wall page before and after
+  a press (date to 2026-12-11, time kept, address updated); at 375 px on a wall page and the front page the button is
+  on the date box's row and the page does not scroll sideways; no console errors. The screenshots under
+  `checks/today-button/` show the earlier greyed look. Not checked: a canyon map with the new look, a real phone, how
+  the arrow draws in Safari (it carries the text-style selector so it should not become an emoji).
