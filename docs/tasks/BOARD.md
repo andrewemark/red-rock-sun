@@ -1,6 +1,6 @@
 # Board
 
-Generated on main by `python3 scripts/tasks.py board --write` (2026-12-10). Don't edit by hand: edit the task files. How this works: [README.md](README.md).
+Generated on main by `python3 scripts/tasks.py board --write` (2026-12-11). Don't edit by hand: edit the task files. How this works: [README.md](README.md).
 
 ## Initiatives
 - [one-area-well](initiatives/one-area-well.md) One area done well: Ginger Buttress as a topo with live sun — 3/3 done
@@ -60,6 +60,7 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-10). Don'
 - [topo-photo-permission](topo-photo-permission.md) Ask the trip-report site's author before showing anything traced from their topos [photo-topos](initiatives/photo-topos.md) — User to say whether the permission also covers showing the photos themselves, and how the author wants to be credited (lines traced from the topos are cleared, 2026-12-08).
 
 ## Done
+- [sun-strength-scale](sun-strength-scale.md) Sun strength as 0 to 10, with W/m² behind a switch; drop kWh/m² (2026-12-11)
 - [birdland](birdland.md) (hands-on) Birdland on Brass Wall, the detailed way [photo-topos](initiatives/photo-topos.md) (2026-12-10)
 - [mt-wilson](mt-wilson.md) (hands-on) Mt. Wilson (Inti Watana, then Resolution Arete), the detailed way, on new terrain [photo-topos](initiatives/photo-topos.md) (2026-12-10)
 - [resolution-arete](resolution-arete.md) (hands-on) Resolution Arete on Mt. Wilson, from the two-route photo topo [photo-topos](initiatives/photo-topos.md) (2026-12-10)
