@@ -407,8 +407,9 @@ let raf=0;function update(){syncUrl();dateWords();cancelAnimationFrame(raf);raf=
   const cs=clearSky(u,a.alt,W.base,W.tl),S=svfA(),f=litCells(a,lit);let es=0;for(let i=0;i<W.n;i++){irr[i]=eRock(cs,lit[i],S[i]);es+=irr[i]}computeDay();$('tlabel').textContent=tLabel();
   // each line has its own cell (see .read), and what varies in a line comes last or sits in a number box, so nothing slides
   if(st.mode==='day'){let s=0;for(let i=0;i<W.n;i++)s+=hours[i];$('pct').textContent=(s/W.n).toFixed(1)+' h';$('r0').innerHTML='<b>average hours of direct sun</b>';$('r1').textContent='across the wall on '+dLong();$('r2').textContent='';$('r3').textContent=''}
-  else{$('pct').innerHTML=nb(Math.round(f*100),3,'%')+' in sun';$('r0').innerHTML=a.alt<=0?'<b>Sun below the horizon</b>':UW?`<b>${nb(Math.round(es/W.n),3,' W/m²')}</b> on the rock (wall average, clear sky)`:`<b>Sun strength ${nb(s10(es/W.n),2)}</b> of 10 (wall average, clear sky)`;$('r1').innerHTML=a.alt>0?sunTxt(a):'';
-    const facing=((a.az-W.aspect+540)%360)-180;$('r2').innerHTML=a.alt>0?`Wall faces ${W.aspect.toFixed(0)}°, sun <b>${Math.abs(facing)<90?'in front of it':'behind it'}</b>`:'';
+  else{$('pct').innerHTML=nb(Math.round(f*100),3,'%')+' in sun';$('r0').innerHTML=a.alt<=0?'<b>Sun below the horizon</b>':UW?`<b>${nb(Math.round(es/W.n),3,' W/m²')}</b> on the rock (wall average, clear sky)`:`<b>Sun strength ${nb(s10(es/W.n),2)}</b> of 10 (wall average, clear sky)`;
+    const facing=((a.az-W.aspect+540)%360)-180;/* the sun's bearing and height, and the wall's in degrees, are numbers for the W/m² setting only */
+    $('r1').innerHTML=a.alt>0?`Wall faces <b>${compass(W.aspect)}</b>${UW?' '+W.aspect.toFixed(0)+'°':''}, sun <b>${Math.abs(facing)<90?'in front of it':'behind it'}</b>`:'';$('r2').innerHTML=a.alt>0&&UW?sunTxt(a):'';
     $('r3').innerHTML=a.alt>0&&f===0&&Math.abs(facing)<90?'<b>blocked by terrain</b>':''}
   const grad=(...c)=>`<i style="background:linear-gradient(90deg,${c.map(hx).join(',')})"></i>`;
   $('key').innerHTML=st.mode==='day'?'<span><i style="background:'+hx(PAL.dlo)+'"></i>no direct sun</span><span><i style="background:'+hx(PAL.dmid)+'"></i>some</span><span><i style="background:'+hx(PAL.dhi)+'"></i>most (scale tops out at the day\'s max)</span>'

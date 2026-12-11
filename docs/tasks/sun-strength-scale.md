@@ -71,3 +71,6 @@ Worth doing next: nothing.
 - Day chart axis fixed (owner's question): 0 to 10 on every wall and day, the curve flat at 10 as the numbers are; in W/m² 0 to 1,000,
   growing in steps of 200 only when the wall-average peak passes 1,000. Before, the axis followed each wall's peak, so a weak wall
   filled the chart like a strong one. Staged for the owner's look before merging.
+- Wall page readout (owner's question): "Wall faces SE, sun in front of it" with the compass word the front page uses, and
+  no sun bearing or height. With the switch on W/m² the degrees come back: "Wall faces SE 140°" and "Sun 123° azimuth, 70° up".
+  The canyon map's readout still shows the sun's bearing and height. Staged for the owner's look before merging.
