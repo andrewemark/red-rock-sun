@@ -56,8 +56,8 @@ First time on a machine: `nix develop -c npx --yes vercel@68.7.0 login`, then
 `/` is the front page (every wall under its canyon, a name filter, and a sun dial per wall for the chosen date), `/<canyon>` a canyon's map with
 its own walls (`/pine-creek`, `/juniper`, `/calico-basin`, `/calico-hills`), `/<canyon>/<wall-id>` a wall,
 and `/how-it-works` the method page (`web/vercel.json` rewrites one- and two-word paths to `index.html`; locally `scripts/serve.py` does the same). The query holds the moment and settings, and updates as you use the page:
-`date=YYYY-MM-DD`, `time=HH:MM` (Las Vegas time), `3d=0` (a wall page opens with the flat picture instead of the 3D view), `cam=<bearing>,<tilt>,<distance>,<east>,<north>,<up>` (where the 3D view was left, written when a drag or zoom ends and absent while the view is where it starts: the side it is seen from in degrees from north, degrees above level, metres away, and the point looked at in the wall's own metres; kept while the flat picture shows, dropped on going to another wall), `view=hours|energy` (wall
-colouring by hours of sun or by daily sun energy). Example: `/pine-creek/brass-wall?date=2026-12-21&time=10:30`. Addresses from before the canyons (`/<wall-id>`, `#<wall-id>`) are looked up
+`date=YYYY-MM-DD`, `time=HH:MM` (Las Vegas time), `3d=0` (a wall page opens with the flat picture instead of the 3D view), `cam=<bearing>,<tilt>,<distance>,<east>,<north>,<up>` (where the 3D view was left, written when a drag or zoom ends and absent while the view is where it starts: the side it is seen from in degrees from north, degrees above level, metres away, and the point looked at in the wall's own metres; kept while the flat picture shows, dropped on going to another wall), `view=hours` (wall
+colouring by hours of sun; the old `view=energy` opens the same). Sun strength shows as a whole number from 0 to 10, the W/m² divided by 100 and capped at 10 (`STR10` and `s10` in index.html), or as the W/m² itself: the switch under the route table, kept in the browser's `localStorage` (`units`), not in the address. The viewer shows no daily energy (kWh/m²); the pipeline still computes it. Example: `/pine-creek/brass-wall?date=2026-12-21&time=10:30`. Addresses from before the canyons (`/<wall-id>`, `#<wall-id>`) are looked up
 across the canyons and rewritten in the browser, keeping the query; `/<canyon>/<area>` opens the area's first face.
 
 ## Docs and work tracking
@@ -138,7 +138,7 @@ That sees the tops of cliffs and ridges well and vertical faces poorly.
    sunlit, so it runs high in deep shade. DNI/DHI/GHI from the Ineichen model with monthly Linke turbidity
    (pvlib's climatology, stored per wall as `tl`) at the wall's base elevation. No clouds yet.
 7. **Browser.** Sun position (NOAA algorithm, < 0.02° vs pvlib, US Pacific DST rules), clear-sky irradiance (< 2 W/m²
-   vs pvlib), lit test and W/m² run live for the chosen moment; the day chart, hours and daily energy (kWh/m²) per point
+   vs pvlib), lit test and W/m² run live for the chosen moment; the day chart and the hours per point
    and per route come from one live pass over the day in 10-minute steps; the year calendar comes from the precomputed
    maps; plan view ray-marches a 4 m DEM.
 
