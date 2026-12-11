@@ -1,13 +1,13 @@
 ---
 title: Cloud Tower (Crimson Chrysalis, then the route Cloud Tower), the detailed way
-status: todo        # todo | parked | done
+status: done        # todo | parked | done
 priority: 1         # 1 = first; the board orders Ready tasks by this, then by created
 depends: []   # task slugs that must be done first
 area: routes
 kind: build         # build | explore (questions answered and findings written; ships no site changes)
 initiative: photo-topos       # optional: the docs/tasks/initiatives/<slug>.md this task belongs to
 created: 2026-12-11
-done:
+done: 2026-12-11
 waiting:            # for parked tasks: what the user needs to decide or do
 user: hands-on      # check (runs alone, ends with a staged check) | hands-on (needs the user throughout)
 checked:            # date the user approved the finished work
@@ -113,6 +113,6 @@ route Cloud Tower is not on the page: its photo cannot be registered.
   45 to 57 degrees; `standpoint.py` gives 15 to 17 px at positions 130 m apart, no winner. Its last two pitches are
   drawn dotted (out of sight). Left out; `unplaced` on the page says so.
 - Proof pictures: `data/quick/cloud-tower-cc-003-proof-route.jpg` and `-whole.jpg` (not in git), shown to the owner.
-- Times: 07:26 start; 07:53 first cast (wrong); 08:12 the camera that works; 08:20 page built; 08:37 written up.
-  71 minutes, of which about 45 went on the camera.
+- Times: 07:26 start; 07:53 first cast (wrong); 08:12 the camera that works; 08:20 page built; 08:22 written up.
+  56 minutes, of which about 40 went on the camera.
 - A launch entry `viewer-cloud-tower` (port 8031) was added to `.claude/launch.json` in the main checkout, uncommitted.

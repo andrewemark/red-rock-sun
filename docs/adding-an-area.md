@@ -10,7 +10,7 @@ Two ways, decided by the owner on 2026-12-08 ([initiative](tasks/initiatives/pho
   Birdland on Brass Wall (Pine Creek, 2026-12-10, 26 minutes to a built page, one route, no pairs at all).
   Inti Watana on Mt. Wilson's Aeolian Wall (2026-12-10, on a new terrain square, 26 minutes for the terrain and the view check and
   10 more to a built page, one route, no pairs, a photo taken 2 km away).
-  Crimson Chrysalis on Cloud Tower (Juniper, 2026-12-11, 71 minutes, one route, no pairs, a cropped photo taken from rock).
+  Crimson Chrysalis on Cloud Tower (Juniper, 2026-12-11, 56 minutes, one route, no pairs, a cropped photo taken from rock).
   Tried and stopped on Dark Shadows Wall (2026-12-09): its topos look up from the creek bed and cannot be registered.
 - **Quick**, for sport crags, single-pitch areas and "I need an answer today": starts by eye, fall lines, published as a
   rough draft. Done on Funk Rock (Calico Basin, 2026-12-08, about eleven minutes), Running Man Wall (Calico Hills,
@@ -419,7 +419,7 @@ With the tools as they are now, a wall seen from a kilometre or more should take
 standpoint searches.
 
 ### A cropped photo, taken from rock across a canyon (Crimson Chrysalis, 2026-12-11)
-Cloud Tower's north side from 380 m, looking up 21 degrees. 71 minutes, 45 of them on the camera; no pairs.
+Cloud Tower's north side from 380 m, looking up 21 degrees. 56 minutes, 40 of them on the camera; no pairs.
 - **Cast early.** The skyline fitted (12 px) and the edges fitted (3 px) from ground positions that were wrong: the
   wall's foot was 10 m low. `cast.py` showed it at once (180 m against 287 m published, the line held on a bench in
   front of the wall and running towards the camera in the air). A cast takes 10 seconds: do it after the first fit,
