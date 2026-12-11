@@ -58,7 +58,19 @@ Stage 2, Epinephrine's upper pitches only (the task is not finished: three photo
 - Accepted by the owner along the way: three pairs clicked, "the last one was really good!" (14:25); "Build upper pitches" (14:30).
 - Not checked: each belay; why pitches 9 to 12 measure 13 to 21 % short of the lengths printed on the topo; the page on a
   phone; the name and id of the page ("Epinephrine, upper pitches", `black-velvet/epinephrine`) are my choice.
-- Not placed: pitch 1 and the chimney pitches 2 to 6; Sour Mash, Refried Brains (photos not registered); Frogland (in progress).
+- Not placed: pitch 1 and the chimney pitches 2 to 6; Sour Mash, Refried Brains (photos not registered).
+- Epinephrine is merged and live (the owner, 14:50: "we could even deploy epi first"): https://red-rock-sun.vercel.app/black-velvet/epinephrine
+
+Frogland (on the branch, not merged). About 3 minutes.
+1. [The page, flat, Jun 21 10:30](http://localhost:8005/black-velvet/frogland-buttress?date=2026-06-21&time=10:30&3d=0): a
+   strip up the left side of Frogland Buttress, the line on it with six dots, 96 % in sun.
+2. [The same in 3D](http://localhost:8005/black-velvet/frogland-buttress?date=2026-06-21&time=10:30): the line from the
+   foot of the buttress to the summit block; compare with the topo.
+3. [The canyon's map](http://localhost:8005/black-velvet?date=2026-06-21&time=10:30): two walls.
+- Proof pictures shown in the conversation: `data/quick/wp-frog-011-proof-whole.jpg` and `-route.jpg`.
+- Numbers: 846 cells, facing 30 degrees; 8.7 h of sun on Jun 21, 0.3 h on Dec 21.
+- Not checked: each belay (the topo prints no pitch lengths); a phone; the page's name and id ("Frogland Buttress",
+  `black-velvet/frogland-buttress`) are my choice.
 
 ## Work log
 
@@ -138,3 +150,12 @@ Plan: terrain square; view check and first fit of the four photos, three of them
   changed; every other wall byte-identical (Dark Shadows 10.1 / 0.1 h, 6382 cells; the rest as in CLAUDE.md).
   `tasks.py check` OK. Committed on the branch; `bv-rb-016-lines.json` (a cast from a camera that is not registered)
   is left out of git on purpose.
+- 14:50 the owner: "i def want to commit epi. and then yes build frogland. we could even deploy epi first". Branch merged
+  into main (`890d22a`), board and daily log, deployed from main, live files byte-identical to main, the live page
+  loads in 3D with no console errors. The task stays open on the branch (fast-forwarded to main).
+- Frogland built: area `frogland-buttress`, "Frogland Buttress", in `pipeline/canyons/black-velvet.json`; `pitches`
+  along the smoothed line between the six belay marks (34.4, 47.9, 33.9, 31.7, 21.6, 41.6), `top_belay`. 846 cells,
+  59 x 204 m, facing 30, 8.7 h Jun 21, 0.3 h Dec 21, kWh 4.63 and 0.58. Epinephrine's files did not change. Page
+  looked at flat and 3D: line on coloured rock, foot to top, six dots, no console errors. No full rebuild after this
+  (no code changed since the last one).
+
