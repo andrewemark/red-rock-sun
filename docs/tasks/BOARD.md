@@ -4,7 +4,7 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-11). Don'
 
 ## Initiatives
 - [one-area-well](initiatives/one-area-well.md) One area done well: Ginger Buttress as a topo with live sun — 3/3 done
-- [photo-topos](initiatives/photo-topos.md) Walls and routes placed from photos — 9/20 done, 4 ready, 4 blocked, 3 waiting on the user; next: world-anchored-routes
+- [photo-topos](initiatives/photo-topos.md) Walls and routes placed from photos — 10/22 done, 5 ready, 4 blocked, 3 waiting on the user; next: world-anchored-routes
 - [red-rock-wide](initiatives/red-rock-wide.md) All of Red Rock: canyons, verified walls, and finding a wall or route by its sun — 7/22 done, 8 ready, 6 blocked, 1 waiting on the user; next: red-rock-index
 
 ## In progress
@@ -25,6 +25,7 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-11). Don'
 - P2 [lit-terrain-reflection](lit-terrain-reflection.md) Reflected light only from terrain in view that is lit
 - P2 [photo-trace-tool](photo-trace-tool.md) Local tool to match a photo to the lidar and draw outlines and topo lines on it [photo-topos](initiatives/photo-topos.md)
 - P2 [slider-speed-on-phone](slider-speed-on-phone.md) Make the time slider fast on a phone
+- P2 [rainbow-wall-original-route](rainbow-wall-original-route.md) (hands-on) The Original Route on the Rainbow Wall: register its topo with two or three clicked pairs [photo-topos](initiatives/photo-topos.md)
 - P3 [clouds-forecast](clouds-forecast.md) Use the weather forecast for sun strength
 - P3 [offline-pwa](offline-pwa.md) Use the site offline at the crag
 - P3 [rrb-route-import](rrb-route-import.md) Import Red Rock Beta route lists for our walls [photo-topos](initiatives/photo-topos.md)
@@ -65,6 +66,7 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-11). Don'
 - [today-button](today-button.md) A Today button that resets the date (2026-12-11)
 - [energy-year-calendar](energy-year-calendar.md) Year calendar can show energy, not just share lit (2026-12-11)
 - [fast-fit](fast-fit.md) Fit tools read the lidar once per ground position (about 20 times faster) (2026-12-11)
+- [rainbow-wall](rainbow-wall.md) (hands-on) The Rainbow Wall (Original Route and Bird Hunter Buttress), the detailed way [photo-topos](initiatives/photo-topos.md) (2026-12-11)
 - [birdland](birdland.md) (hands-on) Birdland on Brass Wall, the detailed way [photo-topos](initiatives/photo-topos.md) (2026-12-10)
 - [mt-wilson](mt-wilson.md) (hands-on) Mt. Wilson (Inti Watana, then Resolution Arete), the detailed way, on new terrain [photo-topos](initiatives/photo-topos.md) (2026-12-10)
 - [resolution-arete](resolution-arete.md) (hands-on) Resolution Arete on Mt. Wilson, from the two-route photo topo [photo-topos](initiatives/photo-topos.md) (2026-12-10)

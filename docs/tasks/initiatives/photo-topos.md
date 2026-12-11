@@ -137,3 +137,9 @@ Out of scope: per-pitch sun numbers (a follow-up once lines have pitch breaks), 
   morning: the lens data fixed its field of view, `cast.py --steps 8` handled the traverse onto a higher tier, and the
   owner's eye on the proof picture moved the line 2 to 3.4 m right (a camera 10 m west). Pitches 6 and 7 are out of
   sight on the topo and not placed.
+- Merged [rainbow-wall](../rainbow-wall.md) (`383a6cd`), approved by the owner in the conversation ("bird hunter looks
+  great. we can depoy and revisit rainbow original route"). Bird Hunter Buttress on a new Rainbow Wall page (Juniper),
+  foot to summit with thirteen belays, no pairs; the eighth detailed wall. The owner sent the line back twice: the
+  trace had cut the drawn line's bends and stopped short of its ends, and then the first two pitches sat beside it.
+  The Original Route's topo, taken from below, would not register: new task
+  [rainbow-wall-original-route](../rainbow-wall-original-route.md).
