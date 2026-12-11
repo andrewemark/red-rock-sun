@@ -66,3 +66,8 @@ and the place of the switch.
 **What this changes.** Question answered: strongest clear-sky sun on rock here is about 1,200 W/m² square-on, about 950 on a vertical wall.
 Makes unnecessary: the daily-energy halves of `energy-on-canyon-map` and `energy-year-calendar`, if the owner keeps kWh off the site.
 Worth doing next: nothing.
+
+### 2026-12-11, after the merge
+- Day chart axis fixed (owner's question): 0 to 10 on every wall and day, the curve flat at 10 as the numbers are; in W/m² 0 to 1,000,
+  growing in steps of 200 only when the wall-average peak passes 1,000. Before, the axis followed each wall's peak, so a weak wall
+  filled the chart like a strong one. Staged for the owner's look before merging.

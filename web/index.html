@@ -289,7 +289,8 @@ const tLabel=()=>fmtT(st.min)+(offH(st.y,st.m,st.d,st.min)===-7?' PDT':' PST');
 const DL=44,DR=40;
 function drawDay(){if(!W||!day)return;const dpr=devicePixelRatio||1,Wd=dc.clientWidth,Hd=dc.clientHeight;dc.width=Wd*dpr;dc.height=Hd*dpr;const g=dc.getContext('2d');g.scale(dpr,dpr);
   const ink=col('ink'),mut=col('mut'),line=col('line');let pk=0;for(let s=24;s<126;s++)pk=Math.max(pk,day.dir[s]+day.sky[s]);
-  const top=Math.max(400,Math.ceil(pk/200)*200),stp=top>800?200:100,l=DL,r=DR,t=22,b=26,X=m=>l+(m-240)/(1230-240)*(Wd-l-r),Y=v=>t+(1-v/top)*(Hd-t-b),Yp=p=>t+(1-p)*(Hd-t-b);
+  /* the scale is the same on every wall and day, so a weak wall's curve sits low: 0 to 10, flat at 10 like the numbers; in W/m² it grows past STR10 only when the peak does */
+  const top=UW?Math.max(STR10,Math.ceil(pk/200)*200):STR10,stp=200,l=DL,r=DR,t=22,b=26,X=m=>l+(m-240)/(1230-240)*(Wd-l-r),Y=v=>t+(1-Math.min(v,top)/top)*(Hd-t-b),Yp=p=>t+(1-p)*(Hd-t-b);
   g.font='12px '+PAL.font;g.lineWidth=1;g.strokeStyle=line;g.fillStyle=mut;g.textBaseline='middle';
   for(let v=0;v<=top;v+=stp){g.beginPath();g.moveTo(l,Y(v));g.lineTo(Wd-r,Y(v));g.stroke();g.textAlign='right';g.fillText(UW?v:v*10/STR10,l-6,Y(v))}
   g.textBaseline='alphabetic';if(UW)g.fillText('W/m²',l-6,11);g.textAlign='left';if(!UW)g.fillText('strength',2,11);g.textBaseline='middle';for(const p of[0,.5,1])g.fillText(Math.round(p*100)+'%',Wd-r+6,Yp(p));
