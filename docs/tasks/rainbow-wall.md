@@ -24,8 +24,8 @@ slabs below, Bird Hunter Buttress on a whole-wall topo and on a closer one with 
 - [ ] The Original Route placed to the same standard, or left out with the reason on record. (Not placed yet: its photo
       is not registered; see the log.)
 - [ ] The owner has decided what the page covers while only one route is placed (a 73 m strip on the right-end buttress).
-- [ ] The page looked at: every line on coloured rock and ending in a dot; phone width; map updated.
-- [ ] Checks from CLAUDE.md "Validating changes" pass; the procedure in docs/adding-an-area.md updated with what this wall taught.
+- [x] The page looked at: the line on coloured rock from its numbered foot to the summit with thirteen dots; flat and 3D; phone width; map updated.
+- [x] Checks from CLAUDE.md "Validating changes" pass; the procedure in docs/adding-an-area.md updated with what this wall taught.
 
 ## Notes
 - Photos (private, not in git): whole wall from below Brownstone Wall (`rw-010`), the closer topo from about the same
@@ -33,7 +33,15 @@ slabs below, Bird Hunter Buttress on a whole-wall topo and on a closer one with 
 - Wall point in the route database: 635386, 3997189 (UTM 11N), 740 m inside the south edge of Pine Creek's terrain square.
 
 ## How to check
-Not finished: see the open boxes.
+Not finished: two boxes are open (The Original Route; what the page covers with one route). What is ready:
+1. [The Rainbow Wall, Jun 21 at 9:00, flat](http://localhost:8003/juniper/rainbow-wall?date=2026-06-21&time=09:00&3d=0)
+   (branch server `viewer-rainbow-wall`): one line from the numbered foot to the summit, on coloured rock, thirteen dots.
+2. The proof picture `data/quick/rainbow-wall-rw-010-proof-route.jpg` (not in git; shown to the owner three times):
+   the cast line lies on the topo's line from foot to summit.
+- The owner on the line, 2026-12-11: first "not super happy with the birdhunter line not going to the top and not
+  matching stephs photo that well"; then "looks great except for the first pitch or two"; then "Yes, it passes".
+- Pitches 1 to 9: 39, 14, 35, 21, 19, 20, 11, 28, 30 m against 40, 15, 34, 24, 27, 21, 9, 37, 37 published.
+- Not checked: a real phone; `control.py` on this route.
 
 ## Work log
 
@@ -109,3 +117,12 @@ Not finished: see the open boxes.
   most; one 21 m step under the summit. Lesson for the procedure: when a line breaks at an edge, try the other
   equally good cameras before moving the line.
 - Rebuilt and the proof redrawn: the cast line lies on the drawn line from foot to summit.
+- **Owner: "Yes, it passes" (the line, 13:40).** Then: page looked at in 3D (line and dots drawn, turns) and at 375 px
+  (no sideways scrolling), Juniper's map shows five walls with the Rainbow Wall as number 5, no console errors.
+  `build_walls.py juniper` and `dark-shadows`: every other wall's files unchanged, numbers as in CLAUDE.md (7.8/2.7,
+  6.8/0.6, Brownstone 8.8/4.3 facing 131, Dark Shadows 10.1/0.1 with 6382 cells). The Rainbow Wall: 1348 points,
+  103 x 301 m, facing 74 degrees, 8.8 h on Jun 21, 0.5 h on Dec 21.
+- Procedure updated: two new sections in `docs/adding-an-area.md` (a line beside a pillar's edge with belays from a
+  second topo; a topo from below a big wall), the add-area skill's steps 1 and 6a, README's tool list, CLAUDE.md's
+  validation line. A launch entry `viewer-rainbow-wall` (port 8003) is in main's `.claude/launch.json`, uncommitted.
+- Open: The Original Route (needs the owner's pairs), and whether to publish the page with one route.

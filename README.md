@@ -99,6 +99,10 @@ tools/route_match/localshift.py  is a fitted camera right in one part of the fra
                            (a camera can fit the skyline and be 30 m off at the wall's foot: run it on the lower, middle and upper wall)
 tools/route_match/linefit.py  ties a second photo's camera to a first through a route both draw (a test more than a fit: if no camera holds
                            both the skyline and the line, the cameras or the drawings disagree)
+tools/route_match/pathcast.py  one route line as a continuous path on the rock, for a line beside a pillar's edge or along a crest; --retrace takes the
+                           centre of the topo's drawn line pixel by pixel
+tools/route_match/line2line.py  carries belay marks from one topo's drawing of a route onto another topo's drawing of it
+tools/route_match/sweep.py  the lidar's occluding edges read once from one place (for farfit.py)
 tools/route_match/proof.py  the pictures for the owner's check of a placed route: photo, lidar laid on it with the cast lines drawn back, lidar alone
 tools/route_match/         also persp.py/drape.py (lidar renders), fetch_naip*.py (aerial flights), register.py (skyline-only solver, superseded)
 pipeline/photos/           solved cameras, control points and lines cast from photos (no photo data; photos stay in data/photos/)
