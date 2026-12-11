@@ -10,7 +10,7 @@ created: 2026-12-11
 done: 2026-12-11
 waiting:            # for parked tasks: what the user needs to decide or do
 user: hands-on      # check (runs alone, ends with a staged check) | hands-on (needs the user throughout)
-checked:            # date the user approved the finished work
+checked: 2026-12-11 # date the user approved the finished work
 ---
 # The route Cloud Tower (5.12a) on its tower: place it from more photos and descriptions
 
@@ -26,7 +26,7 @@ We can look at more Internet photos to refine and read descriptions".
 - [x] The route is on the Cloud Tower page as far as a photo shows it, with the evidence for the line in its `src`, or
       the reason it cannot be placed is written here.
 - [x] Proof pictures shown to the owner; "Validating changes" passes.
-- [ ] The owner has checked the line.
+- [x] The owner has checked the line.
 
 ## Notes
 - Photo `juniper/red-rocks-2024/003`, id `ct-003`. Mountain Project's "Route Overlay Cloud Tower" is the same picture.
@@ -91,3 +91,4 @@ afternoon sun). The lowest 20 m or so is hidden by trees and not drawn. The came
 - Tried and dropped: `gullyfit.py` on the pitch 1 and pitch 3 corners and a chimney (it lost the pitch 1 corner in
   its later rounds and put pitch 3 5.5 m off).
 - Smoothed pitches now 13, 29, 43, 36, 35; face 943 points, facing 356 degrees, 6.3 h and 0.1 h. Proofs redrawn.
+- Owner, on the corrected proof picture: "Looks right".
