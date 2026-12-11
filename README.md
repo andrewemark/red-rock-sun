@@ -75,7 +75,7 @@ pipeline/region.json       the region: `defaults` for face selection, `terrain` 
 pipeline/canyons/<id>.json one canyon: `id`, `name`, `terrain` (the square it lies in; canyons can share one) and `areas`. An area
                            (what climbers call the place) has `id`, `name`, optional `rough` (and `show_lines`), `unplaced`, `rrb`, its `routes` and
                            its `faces`. A face is what is built and has a page: an anchor (`lat`/`lon`, selection params) or
-                           `from_routes` {margin, near} (made from the routes it lists by name in `routes`), optional `view`
+                           `from_routes` {margin, near, below: optional, metres under the lowest route point that still count} (made from the routes it lists by name in `routes`), optional `view`
                            {bearing, dist, frame, aerial} for the front view, and `src`. With one face, the face has no id or
                            name and takes all the area's routes. A route has `n`, `g` and a position: `line`
                            ("pipeline/photos/<file>#<name>", cast from a registered photo) or `lat`/`lon` (fall line from the
