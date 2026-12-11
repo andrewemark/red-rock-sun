@@ -12,7 +12,6 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-11). Don'
 
 ## Awaiting review
 - [route-base-coordinates](route-base-coordinates.md) (explore) How to get good coordinates for route bases when GPS near the wall is bad — branch task/route-base-coordinates, 2 commits ahead of main, 6/6 done-when ticked, last log 2026-12-09; waiting for the user's check
-- [today-button](today-button.md) A Today button that resets the date — branch task/today-button, 1 commits ahead of main, 4/4 done-when ticked, last log 2026-12-11; waiting for the user's check
 
 ## Ready
 - P1 [red-rock-index](red-rock-index.md) One compact index of every wall and route, for sorting and filtering across canyons [red-rock-wide](initiatives/red-rock-wide.md)
@@ -63,6 +62,7 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-11). Don'
 - [cloud-tower](cloud-tower.md) (hands-on) Cloud Tower (Crimson Chrysalis, then the route Cloud Tower), the detailed way [photo-topos](initiatives/photo-topos.md) (2026-12-11)
 - [cloud-tower-route](cloud-tower-route.md) (hands-on) The route Cloud Tower (5.12a) on its tower: place it from more photos and descriptions [photo-topos](initiatives/photo-topos.md) (2026-12-11)
 - [sun-strength-scale](sun-strength-scale.md) Sun strength as 0 to 10, with W/m² behind a switch; drop kWh/m² (2026-12-11)
+- [today-button](today-button.md) A Today button that resets the date (2026-12-11)
 - [energy-year-calendar](energy-year-calendar.md) Year calendar can show energy, not just share lit (2026-12-11)
 - [birdland](birdland.md) (hands-on) Birdland on Brass Wall, the detailed way [photo-topos](initiatives/photo-topos.md) (2026-12-10)
 - [mt-wilson](mt-wilson.md) (hands-on) Mt. Wilson (Inti Watana, then Resolution Arete), the detailed way, on new terrain [photo-topos](initiatives/photo-topos.md) (2026-12-10)
