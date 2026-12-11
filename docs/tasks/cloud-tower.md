@@ -25,14 +25,14 @@ Two stages. Stage 1: Crimson Chrysalis from the photo taken from in front. Stage
 looks up from the boulders below, only if it passes the view check.
 
 ## Done when
-- [ ] Crimson Chrysalis's photo is registered to the lidar with no clicked pairs, or with at most three, and the
+- [x] Crimson Chrysalis's photo is registered to the lidar with no clicked pairs, or with at most three, and the
       error bar (`spread.py`) and proof pictures are in the log and shown to the owner.
-- [ ] Crimson Chrysalis is on a Cloud Tower page in Juniper Canyon as a traced line with pitch marks, its cast pitch
+- [x] Crimson Chrysalis is on a Cloud Tower page in Juniper Canyon as a traced line with pitch marks, its cast pitch
       lengths compared with the published ones.
-- [ ] The route Cloud Tower: either on the site the same way (its own face if its rock faces another way), or the
+- [x] The route Cloud Tower: either on the site the same way (its own face if its rock faces another way), or the
       view check's result written down with the reason it was left out.
 - [ ] The owner has checked the page against the topo.
-- [ ] Checks from CLAUDE.md "Validating changes" pass; `docs/adding-an-area.md` has this wall's times and surprises.
+- [x] Checks from CLAUDE.md "Validating changes" pass; `docs/adding-an-area.md` has this wall's times and surprises.
 
 ## Notes
 - Photos: `juniper/crimson-chrysalis/003` (the same file as `pine-creek/red-rocks-2015-2/005`), id `cc-003`;
@@ -40,7 +40,23 @@ looks up from the boulders below, only if it passes the view check.
 - Juniper Canyon is on Pine Creek's terrain square: the tools' default.
 
 ## How to check
-Filled in when the work is finished: see the worklist skill, "Finish".
+About 4 minutes. Branch `task/cloud-tower`; the page is served from the worktree on port 8031.
+1. [Cloud Tower, Jun 21, 7:30 am, flat](http://localhost:8031/juniper/cloud-tower?date=2026-06-21&time=07:30&3d=0):
+   Crimson Chrysalis runs up the middle of the coloured buttress with nine belay dots, moving right at the seventh
+   and back left to the top. Put the photo topo beside it.
+2. [The same in 3D](http://localhost:8031/juniper/cloud-tower?date=2026-06-21&time=07:30): the line stays on the
+   buttress front as you turn it.
+3. [Dec 21, noon](http://localhost:8031/juniper/cloud-tower?date=2026-12-21&time=12:00&3d=0): in shade (0.2 h of sun that day).
+4. [Juniper Canyon's map](http://localhost:8031/juniper): Cloud Tower's outline sits on the tower north of Rainbow Mountain's east peak.
+
+- Proof pictures (the photo, the lidar laid on it, the lidar alone, with the cast line) were shown in the
+  conversation; they hold the photo and are not in git.
+- Fit: skyline 7 px, rock edges 2.2 px. Line moves 2 to 3 m near the top and 5 to 8 m in the lower half between
+  equally good cameras. Pitches 2 to 9 cast 256 m against 244 m published.
+
+Not checked: the lowest 15 to 20 m of the route, which the photo does not show (the line starts where the topo's
+line meets the boulders); phone width; the line sideways against a feature (the corner found is not steady). The
+route Cloud Tower is not on the page: its photo cannot be registered.
 
 ## Work log
 
@@ -72,3 +88,31 @@ Filled in when the work is finished: see the worklist skill, "Finish".
 - The route Cloud Tower's photo (`ct-003`, taken 2015-09-09 from the boulders below, looking up): `autotrace.py
   --bridge 40` takes the line from the foot to belay 5 and wrongly bridges the dotted pitches 6 and 7, which the
   topo draws as hidden (through the tower and up its west face). Not yet fitted.
+- `farfit.py --each --crop --cliffs`, 10 m then 5 m: best 636060, 3997820 (looking 198 degrees, up 21, field of view
+  38, image centre 1.7 % right and 1.6 % down), skyline 7 px, edges 2.2 px median (a camera 1 degree off: 6.4). 10 min
+  for the 10 m grid with the centre fitted (six numbers per position). From there the cast has no slipped points.
+  The camera that works is 30 to 40 m from the earlier ones and lower, not on the high rock: what changed the answer
+  was the image centre together with positions the ground-only search had skipped. My "50 m higher" reading of the
+  geometry was wrong; the cast failing was the real evidence.
+- `spread.py` over the six best: 2 to 3 m in the top third, 5 to 8 m in the lower half; two of the six put the foot
+  on the bench (31 m), so the foot is the least certain part.
+- `cast.py`: 282 m, foot 635963, 3997491 at 1561 m, top 635931, 3997443 at 1800 m. Raw pitches 26, 29, 27, 37, 26,
+  39, 40, 29, 29 against published 43, 27, 30, 37, 34, 30, 40, 23, 23 (287 m). Pitches 2 to 9: 256 against 244.
+  Pitch 1 is 17 m short: the bench and boulders hide the lowest part of the wall; nothing added. Along the smoothed
+  line the page draws: 25, 26, 25, 36, 25, 25, 38, 26, 27 (253 m), used for `pitches` so the dots sit on the belays.
+  The route database's point is 24 m east of the foot.
+- `control.py` pitches 1 to 4: a corner 3.3 m right of the line, quartiles 2 to 5 m. Not turned.
+- `localshift.py` at the end: top -8, 20 px; foot 48, -28 px at a clear minimum; middle 24, 100 px, where the edges
+  are all vertical and a vertical shift is not held by them. Not resolved by a tool: the proof picture is the check.
+- Canyon file: area `cloud-tower`, one face made from the one route (545 points, 68 x 273 m, facing 8 degrees),
+  view from the photo's standpoint (bearing 17, 372 m). Sun: Jun 21 6.5 h, Dec 21 0.2 h; Crimson Chrysalis 7.4 h on
+  Jun 21. Full `juniper` rebuild: the other three walls unchanged (7.8/2.7, 6.8/0.6, 8.8/4.3, 4407 cells);
+  `check_sun.py` 1.53 W/m². Only this wall's files, `index.json`, Juniper's `overview.json` and `build_stats.json` changed.
+- Page looked at flat and 3D at 900 px: line on coloured rock, nine dots, no console errors. Phone width not looked at.
+- **The route Cloud Tower (`ct-003`): view check failed.** 20 skyline columns (clouds cover the rest), looking up
+  45 to 57 degrees; `standpoint.py` gives 15 to 17 px at positions 130 m apart, no winner. Its last two pitches are
+  drawn dotted (out of sight). Left out; `unplaced` on the page says so.
+- Proof pictures: `data/quick/cloud-tower-cc-003-proof-route.jpg` and `-whole.jpg` (not in git), shown to the owner.
+- Times: 07:26 start; 07:53 first cast (wrong); 08:12 the camera that works; 08:20 page built; 08:37 written up.
+  71 minutes, of which about 45 went on the camera.
+- A launch entry `viewer-cloud-tower` (port 8031) was added to `.claude/launch.json` in the main checkout, uncommitted.
