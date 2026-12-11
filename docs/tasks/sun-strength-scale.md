@@ -87,3 +87,9 @@ Worth doing next: nothing.
   `drawFace`, `drawView`, `cellCols` and the calendar. The key under the wall and under the calendar is one gradient,
   "sun strength 0 to 10" (or 0 to 1,000+ W/m²); the calendar's adds "night". The calendar no longer uses the share lit.
   `data/build_stats.json` changed with the rebuild (timings and file sizes). Staged for the owner's look before merging.
+- The single ramp was tried and dropped the same hour: weakly lit rock turned blue among the shade (Dark Shadows, Jun 21 11:30: 92 % in
+  sun, picture heavily blue), and a climber on grazing-lit rock is still in the sun. Now the colour family says sun or shade and the
+  strength grades it (`sCol(e, lit)`, the wall picture's colours as they were before today); the calendar blends from the shade colours
+  to the sun colours as the share of the wall in direct sun goes from 0 to a quarter. The key is one bar: "shade", then "direct sun,
+  weak to strong". Owner: "ya we can try it". Staged for the owner's look before merging.
+

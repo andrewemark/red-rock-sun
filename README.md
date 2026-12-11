@@ -241,7 +241,7 @@ to 450 m and the strip-shaped search area was added (faces now run to the top of
 3. One skyline pass for the whole region (horizon-sweep algorithm) instead of per wall.
 4. Trees: first-return surface model from the lidar point cloud (PDAL, USGS EPT on AWS).
 5. Radiation: clear-sky W/m² is in (see "How it works" 6). Still to do: clouds (Open-Meteo), reflected light from
-   only the terrain in view that is actually lit. The wall picture and the year calendar colour strength with one ramp (`sCol` in index.html).
+   only the terrain in view that is actually lit. The wall picture and the year calendar use the same strength colours (`sCol`, `shCol`, `suCol` in index.html): blue for rock with no direct sun, orange to pale yellow for rock in direct sun, each graded by strength, with one key bar.
 6. Route starts: community-contributed positions, ideally fed back to OpenBeta.
 7. Comfort estimate: add the weather (temperature, wind, cloud) and combine it with the sun and radiation model into a
    crude "is it comfortable to climb this now" band per route. Notes: [docs/ideas/climbing-comfort.md](docs/ideas/climbing-comfort.md).
