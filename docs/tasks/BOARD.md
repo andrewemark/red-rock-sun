@@ -18,7 +18,7 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-11). Don'
 - P1 [world-anchored-routes](world-anchored-routes.md) Store route positions on the ground, not as distance from the wall anchor [photo-topos](initiatives/photo-topos.md)
 - P2 [area-check-tool](area-check-tool.md) One command that draws an area's maps and measures its sources [red-rock-wide](initiatives/red-rock-wide.md)
 - P2 [area-procedure](area-procedure.md) Write down the two ways to add an area: quick, and detailed for big trad walls [photo-topos](initiatives/photo-topos.md)
-- P2 [energy-on-canyon-map](energy-on-canyon-map.md) Show sun strength and daily energy on the canyon map
+- P2 [energy-on-canyon-map](energy-on-canyon-map.md) Show sun strength on the canyon map
 - P2 [face-outline-control](face-outline-control.md) Let an area hold several faces, each with a set facing direction and outline [red-rock-wide](initiatives/red-rock-wide.md)
 - P2 [inline-sun-check](inline-sun-check.md) Test the inline sun code in index.html, not just sun.js
 - P2 [juniper-photo-verify](juniper-photo-verify.md) Settle the two Juniper starts that matching by eye could not [red-rock-wide](initiatives/red-rock-wide.md)
@@ -26,7 +26,6 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-11). Don'
 - P2 [photo-trace-tool](photo-trace-tool.md) Local tool to match a photo to the lidar and draw outlines and topo lines on it [photo-topos](initiatives/photo-topos.md)
 - P2 [slider-speed-on-phone](slider-speed-on-phone.md) Make the time slider fast on a phone
 - P3 [clouds-forecast](clouds-forecast.md) Use the weather forecast for sun strength
-- P3 [energy-year-calendar](energy-year-calendar.md) Year calendar can show energy, not just share lit
 - P3 [offline-pwa](offline-pwa.md) Use the site offline at the crag
 - P3 [rrb-route-import](rrb-route-import.md) Import Red Rock Beta route lists for our walls [photo-topos](initiatives/photo-topos.md)
 - P3 [rrb-sun-check](rrb-sun-check.md) Check our sun model against Red Rock Beta's exposure notes
@@ -61,6 +60,7 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-11). Don'
 
 ## Done
 - [sun-strength-scale](sun-strength-scale.md) Sun strength as 0 to 10, with W/m² behind a switch; drop kWh/m² (2026-12-11)
+- [energy-year-calendar](energy-year-calendar.md) Year calendar can show energy, not just share lit (2026-12-11)
 - [birdland](birdland.md) (hands-on) Birdland on Brass Wall, the detailed way [photo-topos](initiatives/photo-topos.md) (2026-12-10)
 - [mt-wilson](mt-wilson.md) (hands-on) Mt. Wilson (Inti Watana, then Resolution Arete), the detailed way, on new terrain [photo-topos](initiatives/photo-topos.md) (2026-12-10)
 - [resolution-arete](resolution-arete.md) (hands-on) Resolution Arete on Mt. Wilson, from the two-route photo topo [photo-topos](initiatives/photo-topos.md) (2026-12-10)

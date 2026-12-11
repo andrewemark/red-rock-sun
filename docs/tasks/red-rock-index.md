@@ -44,6 +44,6 @@ about 45 MB. Sorting and filtering need one small file with a row per wall and p
   ([rrb-route-import](rrb-route-import.md)).
 - The W/m² formula stays the same in `day_energy()` and `eRock` (CLAUDE.md, "Keep in sync"); weekly energy in the
   index comes from `day_energy()`.
-- [energy-on-canyon-map](energy-on-canyon-map.md) wants energy in the wall list: it becomes easy once this exists.
+- [energy-on-canyon-map](energy-on-canyon-map.md) wants sun strength in the wall list (no daily energy: the site stopped showing kWh/m² on 2026-12-11, so check with the owner before the index carries weekly energy for display).
 
 ## Work log
