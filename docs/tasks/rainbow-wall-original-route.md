@@ -74,3 +74,7 @@ Filled in when the work is finished: see the worklist skill, "Finish".
   foot kept at 1785 to 1810 m): 213 positions, skyline 8 to 19 px over a patch 100 m across, the cast foot between
   635341,3997214 and 635380,3997189 (45 m), pitch error 19 to 31 %. Still not registered.
 - What is missing is anything low on the wall. Asked the owner for one or two pairs there.
+- The owner: "lower down was obstructed on the lidar". From the close camera the near ground fills the bottom third of the
+  lidar view. A pair is a photo pixel and a point on the ground, so the lidar view need not be the photo's: the page now
+  shows the lidar from `rw-010`'s standpoint (440 m out, whole wall from rim to base bench). `p` in `rw-004.json` is that
+  viewing camera for now, not a fit: do not cast from it. (The "farther" button moves the saved camera itself.)
