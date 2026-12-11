@@ -3,10 +3,15 @@ photo's edges. For a telephoto of a big wall from a kilometre or more (Mt. Wilso
 ribs stand in front of one another all over the frame. Run from the repo root:
   python tools/route_match/farfit.py <photo> <id> <out prefix> <x,y,yaw,pitch,roll,vfov: a rough camera, from standpoint.py>
          <x0,y0,x1,y1: ground to search> <step m> [--sky <copy with labels painted out of the sky>] [--fov lo,hi]
-         [--terrain pine-creek] [--rounds 2] [--mask x0,y0,x1,y1 ...] [--each] [--jump 15]
+         [--terrain pine-creek] [--rounds 2] [--mask x0,y0,x1,y1 ...] [--each] [--jump 15] [--crop] [--cliffs]
 --each: read the lidar's edges afresh at every ground position (slower). Without it every position is scored on the
 edges seen from the rough camera, which favours that camera: photo 015 of Mt. Wilson kept a camera that was right at the
 skyline and 30 m off at the wall's foot. Check a fit with localshift.py in the lower, middle and upper wall.
+--crop: the photo is a crop of its frame (its size is not the sensor's shape, or a band of sky was added): the image centre
+(cx, cy in the camera, shares of the image height) is fitted too. Without it a camera can hold the top of a wall and be
+10 m off at its foot (Crimson Chrysalis, 2026-12-11). The rough camera may carry cx,cy as a 7th and 8th number.
+--cliffs: also try positions on steep rock (over 45 degrees), which are skipped otherwise: a photo taken from a climb or a
+rock formation across a canyon (Crimson Chrysalis: the ground positions fitted the skyline and put the wall's foot 10 m low).
 --jump: metres of distance jump that make an edge (and that share of 500 m of distance; default 15 m, 3 %).
 How it works:
 - From the rough camera the lidar is drawn at half the photo's size; an occluding edge is where the distance jumps by
@@ -27,6 +32,7 @@ a = sys.argv[1:]; opt = lambda k, d=None: a[a.index(k) + 1] if k in a else d
 photo, pid, out = a[0], a[1], a[2]; cam = [float(v) for v in a[3].split(",")]; box = [float(v) for v in a[4].split(",")]; step = float(a[5])
 flo, fhi = [float(v) for v in opt("--fov", "3,90").split(",")]; ROUNDS = int(opt("--rounds", 2))
 JUMP = float(opt("--jump", 15)); EACH = "--each" in a
+CROP = "--crop" in a; CLIFFS = "--cliffs" in a
 rects = [[int(v) for v in a[i + 1].split(",")] for i, t in enumerate(a) if t == "--mask"]
 sys.argv = ["pick", opt("--sky", photo), pid] + (["--terrain", opt("--terrain")] if "--terrain" in a else []); sys.path.insert(0, "tools/route_match"); import pick as K
 from PIL import Image
@@ -51,25 +57,32 @@ def edge_px(p, P):
     return d if len(d) > 200 else np.full(1, 25.0)
 def cost(q, bse, P):
     if not (flo <= q[3] <= fhi): return 1e3
-    p = bse.copy(); p[2:6] = q; return float(np.minimum(np.abs(K.sky_err(p)), 40).mean() + 2.0 * edge_px(p, P).mean())
-pc = np.array(cam[:6] + [0, 0, 1.6])
+    p = bse.copy(); p[2:6] = q[:4]
+    if CROP: p[6:8] = q[4:6]
+    if CROP and max(abs(q[4]), abs(q[5])) > 0.3: return 1e3
+    return float(np.minimum(np.abs(K.sky_err(p)), 40).mean() + 2.0 * edge_px(p, P).mean())
+pc = np.array(cam[:6] + (cam[6:8] if len(cam) >= 8 else [0, 0]) + [1.6])
 for rnd in range(1, ROUNDS + 1):
     P = edges(pc); tgt = P.mean(0); resl = []; print(f"round {rnd}: {len(P)} edge points from {pc[0]:.0f},{pc[1]:.0f}", flush=True)
     for x in np.arange(box[0], box[2] + .1, step):
         for y in np.arange(box[1], box[3] + .1, step):
             ins = K.X0 + 30 < x < K.X0 + K.z.shape[1] - 30 and K.Y0 - K.z.shape[0] + 30 < y < K.Y0 - 30
-            if ins and K.B.slope[int(K.Y0 - y), int(x - K.X0)] > 45: continue
+            if ins and not CLIFFS and K.B.slope[int(K.Y0 - y), int(x - K.X0)] > 45: continue
             bse = np.array([x, y, 0, 0, 0, 0, 0, 0, 1.6]); v0 = tgt - K.basis(pc)[0]; v1 = tgt - np.array([x, y, K.ground(x, y) + 1.6])
             s0 = np.array(pc[2:6]); s0[0] += np.degrees(np.arctan2(v1[0], v1[1]) - np.arctan2(v0[0], v0[1])); s0[1] += np.degrees(np.arctan2(v1[2], np.hypot(*v1[:2])) - np.arctan2(v0[2], np.hypot(*v0[:2])))
             s0[3] = min(max(s0[3] * np.linalg.norm(v0) / np.linalg.norm(v1), flo + .05), fhi - .05)              # keep the wall the same size in the frame from the new distance
-            if EACH: pe = bse.copy(); pe[2:6] = s0; P = edges(pe)                                                # the edges as they are from here, not from the rough camera
-            sim = np.vstack([s0] + [s0 + np.array([0.3, 0.3, 0.5, 0.4]) * np.eye(4)[i] for i in range(4)])
-            res = optimize.minimize(cost, s0, args=(bse, P), method="Nelder-Mead", options=dict(initial_simplex=sim, xatol=3e-3, fatol=1e-3, maxiter=260))
-            p = bse.copy(); p[2:6] = res.x; resl.append((res.fun, p))
+            if EACH: pe = bse.copy(); pe[2:6] = s0; pe[6:8] = pc[6:8]; P = edges(pe)                                                # the edges as they are from here, not from the rough camera
+            dq = np.array([0.3, 0.3, 0.5, 0.4])
+            if CROP: s0 = np.r_[s0, pc[6:8]]; dq = np.r_[dq, 0.02, 0.02]
+            sim = np.vstack([s0] + [s0 + dq * np.eye(len(s0))[i] for i in range(len(s0))])
+            res = optimize.minimize(cost, s0, args=(bse, P), method="Nelder-Mead", options=dict(initial_simplex=sim, xatol=3e-3, fatol=1e-3, maxiter=420 if CROP else 260))
+            p = bse.copy(); p[2:6] = res.x[:4]
+            if CROP: p[6:8] = res.x[4:6]
+            resl.append((res.fun, p))
     resl.sort(key=lambda t: t[0]); pc = resl[0][1]
 P = edges(pc)
 for c, p in resl[:10]:
-    print(f"cost {c:.2f}  skyline {np.median(np.abs(K.sky_err(p))):.1f} px  edges {np.median(edge_px(p, P)):.1f} px median, {edge_px(p, P).mean():.1f} mean   --cam " + ",".join("%.2f" % v for v in p[:6]))
+    print(f"cost {c:.2f}  skyline {np.median(np.abs(K.sky_err(p))):.1f} px  edges {np.median(edge_px(p, P)):.1f} px median, {edge_px(p, P).mean():.1f} mean   --cam " + ",".join("%.2f" % v for v in p[:6]) + (",%.4f,%.4f" % (p[6], p[7]) if CROP else ""))
 p = resl[0][1]; e = K.sky_err(p); d = edge_px(p, P)
 json.dump(dict(p=[float(v) for v in p], top=[[float(v) for v in t[1]] for t in resl[:6]], skyline_px=float(np.median(np.abs(e))), edges_px=float(np.median(d))), open(out + ".json", "w"))
 cols = np.linspace(0, W - 1, K.NCOL)[K.SKYOK]; bad = [(int(c), int(-v)) for c, v in zip(cols, e) if abs(v) > 8]
