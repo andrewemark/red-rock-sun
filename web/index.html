@@ -215,7 +215,7 @@ function drawView(){const V=W.view,vw=V.w,vh=V.h;off.width=vw;off.height=vh;cons
   for(let p=0;p<vw*vh;p++){const t=V.tone[p];if(!t){d[p*4+3]=0;continue}const i=V.idx[p],k=t/200;d[p*4+3]=255;
     if(i<0){const g=26+118*k;d[p*4]=g*1.06;d[p*4+1]=g*.97;d[p*4+2]=g*.88;continue}let c;
     if(st.mode==='day'){const q=Math.min(1,hours[i]/Math.max(6,mx));c=q<.5?mix(PAL.dlo,PAL.dmid,q*2):mix(PAL.dmid,PAL.dhi,q*2-1)}
-    else{const e=irr[i];c=lit[i]>0?mix(PAL.graze,PAL.direct,Math.min(1,Math.max(0,(e-150)/750))):mix(PAL.shadeLo,PAL.shade,Math.min(1,e/250))}
+    else c=sCol(irr[i])
     const r=.42+.72*k;d[p*4]=c[0]*r;d[p*4+1]=c[1]*r;d[p*4+2]=c[2]*r}
   ox.putImageData(im,0,0);
   const dpr=devicePixelRatio||1,Wd=fc.clientWidth,Hd=fc.clientHeight;fc.width=Wd*dpr;fc.height=Hd*dpr;const g=fc.getContext('2d');g.scale(dpr,dpr);
@@ -234,7 +234,7 @@ function drawFace(){if(!W)return;if(W.view)return drawView();const fw=W.faceW,fh
   let mx=0;if(st.mode==='day')for(let i=0;i<W.n;i++)if(hours[i]>mx)mx=hours[i];
   for(let p=0;p<fw*fh;p++){const i=W.face[p];if(i<0){d[p*4+3]=0;continue}const r=relief[i];let c;
     if(st.mode==='day'){const t=Math.min(1,hours[i]/Math.max(6,mx));c=t<.5?mix(PAL.dlo,PAL.dmid,t*2):mix(PAL.dmid,PAL.dhi,t*2-1)}
-    else{const e=irr[i];c=lit[i]>0?mix(PAL.graze,PAL.direct,Math.min(1,Math.max(0,(e-150)/750))):mix(PAL.shadeLo,PAL.shade,Math.min(1,e/250))}
+    else c=sCol(irr[i])
     d[p*4]=c[0]*r;d[p*4+1]=c[1]*r;d[p*4+2]=c[2]*r;d[p*4+3]=255}
   ox.putImageData(im,0,0);
   const dpr=devicePixelRatio||1,Wd=fc.clientWidth,Hd=fc.clientHeight;fc.width=Wd*dpr;fc.height=Hd*dpr;const g=fc.getContext('2d');g.scale(dpr,dpr);
@@ -262,6 +262,9 @@ function dayRow(){const r=doy(st.y,st.m,st.d),Y=yr();return Array.from({length:1
 // only rock tilted square to the sun passes it (about 1,200), and because the score is then the W/m2 with two digits dropped.
 const STR10=1000;let UW=false;try{UW=localStorage.getItem('units')==='w'}catch(e){}
 const s10=v=>Math.min(10,Math.round(v/STR10*10));
+// One colour ramp for strength, used by the wall picture (flat and 3D) and the year calendar: e in W/m2, the shade colours up to 250,
+// through the grazing-sun colour at 400, to full sun at STR10. No separate ramps for shade and direct sun (owner, 2026-12-11).
+const sCol=e=>e<250?mix(PAL.shadeLo,PAL.shade,Math.max(0,e)/250):e<400?mix(PAL.shade,PAL.graze,(e-250)/150):mix(PAL.graze,PAL.direct,Math.min(1,(e-400)/(STR10-400)));
 const svfA=()=>st.th===80?W.svf80:st.th===90?W.svf90:W.svf,eRock=(c,v,s)=>c.dni*v+c.dhi*s+W.albedo*c.ghi*(1-s);
 // one pass over the day (10-minute steps): hours of direct sun per point, wall-average curves, route totals
 function computeDay(){const key=st.y+'-'+st.m+'-'+st.d+'-'+st.th;if(key===dayKey)return;dayKey=key;const n=W.n,S=svfA(),tmp=new Float32Array(n);hours=new Float32Array(n);
@@ -323,10 +326,9 @@ function drawPlan(a){if(!P)return;const n=P.size,off2=document.createElement('ca
 // --- year calendar
 const yc=$('year');let yImg=null;
 function prepYear(){const c=document.createElement('canvas');c.width=365;c.height=96;const g=c.getContext('2d'),im=g.createImageData(365,96),d=im.data;
-  for(let x=0;x<365;x++){const dt=new Date(Date.UTC(2027,0,1+x));for(let y=0;y<96;y++){const s=y+30,a=sunPos(toUtc(2027,dt.getUTCMonth(),dt.getUTCDate(),s*10),W.lat,W.lon);const v=yr()[x*144+s]/250,p=(y*365+x)*4;
-    const col=a.alt<=0?PAL.ynight:v<=0?PAL.ynone:v<.5?mix(PAL.ylo,PAL.graze,v*2):mix(PAL.graze,PAL.yhi,v*2-1);d[p]=col[0];d[p+1]=col[1];d[p+2]=col[2];d[p+3]=255}}
-  g.putImageData(im,0,0);yImg=c;
-  $('ykey').innerHTML=`<span><i style="background:${hx(PAL.ynone)}"></i>shade</span><span><i style="background:linear-gradient(90deg,${[PAL.ylo,PAL.graze,PAL.yhi].map(hx).join(',')})"></i>direct sun, on 1–100% of the wall</span><span><i style="background:${hx(PAL.ynight)}"></i>night</span>`}
+  for(let x=0;x<365;x++){const dt=new Date(Date.UTC(2027,0,1+x));for(let y=0;y<96;y++){const s=y+30,a=sunPos(toUtc(2027,dt.getUTCMonth(),dt.getUTCDate(),s*10),W.lat,W.lon);const e=W.yearE[x*144+s]*5,p=(y*365+x)*4;
+    const col=a.alt<=0?PAL.ynight:sCol(e);/* strength, wall average, in the wall picture's colours */d[p]=col[0];d[p+1]=col[1];d[p+2]=col[2];d[p+3]=255}}
+  g.putImageData(im,0,0);yImg=c}
 const yL=()=>yc.clientWidth<520?30:44;
 function drawYear(){if(!yImg)return;const dpr=devicePixelRatio||1,Wd=yc.clientWidth,Hd=yc.clientHeight;yc.width=Wd*dpr;yc.height=Hd*dpr;const g=yc.getContext('2d');g.scale(dpr,dpr);
   const l=yL(),b=22,pw=Wd-l-4,ph=Hd-b;g.imageSmoothingEnabled=false;g.drawImage(yImg,l,0,pw,ph);
@@ -413,10 +415,12 @@ let raf=0;function update(){syncUrl();dateWords();cancelAnimationFrame(raf);raf=
     const facing=((a.az-W.aspect+540)%360)-180;/* the sun's bearing and height, and the wall's in degrees, are numbers for the W/m² setting only */
     $('r1').innerHTML=a.alt>0?`Wall faces <b>${compass(W.aspect)}</b>${UW?' '+W.aspect.toFixed(0)+'°':''}, sun <b>${Math.abs(facing)<90?'in front of it':'behind it'}</b>`:'';$('r2').innerHTML=a.alt>0&&UW?sunTxt(a):'';
     $('r3').innerHTML=a.alt>0&&f===0&&Math.abs(facing)<90?'<b>blocked by terrain</b>':''}
-  const grad=(...c)=>`<i style="background:linear-gradient(90deg,${c.map(hx).join(',')})"></i>`;
+  const grad=(...c)=>`<i style="background:linear-gradient(90deg,${c.map(hx).join(',')})"></i>`,
+    ramp=`<i style="width:110px;background:linear-gradient(90deg,${hx(PAL.shadeLo)},${hx(PAL.shade)} 25%,${hx(PAL.graze)} 40%,${hx(PAL.direct)})"></i>`,
+    keyNow=`<span>${UW?'0':'sun strength 0'} ${ramp}${UW?'1,000+ W/m²':'10'}</span>`;
+  $('ykey').innerHTML=keyNow+`<span><i style="background:${hx(PAL.ynight)}"></i>night</span>`;
   $('key').innerHTML=st.mode==='day'?'<span><i style="background:'+hx(PAL.dlo)+'"></i>no direct sun</span><span><i style="background:'+hx(PAL.dmid)+'"></i>some</span><span><i style="background:'+hx(PAL.dhi)+'"></i>most (scale tops out at the day\'s max)</span>'
-    :UW?`<span>${grad(PAL.shadeLo,PAL.shade)}shade, 0–250 W/m² (sky and reflected light)</span><span>${grad(PAL.graze,PAL.direct)}direct sun, 150–900+ W/m²</span>`
-    :`<span>${grad(PAL.shadeLo,PAL.shade)}shade, strength 0–2 (sky and reflected light)</span><span>${grad(PAL.graze,PAL.direct)}direct sun, strength 2–9+</span>`;
+    :keyNow;
   $('unplaced').textContent=W.unplaced?' Not placed yet: '+W.unplaced:'';$('rbody').innerHTML=ROUTES.map((r,j)=>`<tr class="${r.n==='Peyote Power'?'me':''}"><td><span class="dot">${j+1}</span>${esc(r.n)} <span class="sm">${esc(r.g)}</span></td>${r.line===false?'<td class="n sm">–</td><td class="n sm">–</td>':`<td class="n">${a.alt>0?Math.round(routeLit(a,r)*100)+'%<br><span class="sm">'+(UW?Math.round(routeAvg(r,irr))+' W/m²':'strength '+s10(routeAvg(r,irr)))+'</span>':'night'}</td><td class="n">${rHours[j].toFixed(1)} h</td>`}</tr>`).join('');
   const in3=d3on&&window.Wall3D&&Wall3D.ready===cur&&cols3&&cols3.length===W.n*3;if(in3){cellCols(cols3);Wall3D.update(a,cols3)}else drawFace();/* the flat picture is hidden behind the 3D one: not drawn then */
   drawDay();drawSlider();drawPlan(a);drawYear()})}
@@ -430,7 +434,7 @@ let d3on=true,d3lib=null,cols3=null,cam3=null;const camV=()=>cam3&&cam3.split(',
 const d3load=()=>d3lib||(d3lib=new Promise((ok,no)=>{const s=document.createElement('script');s.src='/wall3d.js';s.onload=ok;s.onerror=()=>{d3lib=null;no(new Error('wall3d.js'))};document.head.appendChild(s)}));
 function cellCols(o){let mx=0;if(st.mode==='day')for(let i=0;i<W.n;i++)if(hours[i]>mx)mx=hours[i];
   for(let i=0;i<W.n;i++){let c;if(st.mode==='day'){const t=Math.min(1,hours[i]/Math.max(6,mx));c=t<.5?mix(PAL.dlo,PAL.dmid,t*2):mix(PAL.dmid,PAL.dhi,t*2-1)}
-    else{const e=irr[i];c=lit[i]>0?mix(PAL.graze,PAL.direct,Math.min(1,Math.max(0,(e-150)/750))):mix(PAL.shadeLo,PAL.shade,Math.min(1,e/250))}
+    else c=sCol(irr[i])
     o[i*3]=c[0]/255;o[i*3+1]=c[1]/255;o[i*3+2]=c[2]/255}}
 function d3ui(){const v=$('vnote');$('faceFig').classList.toggle('d3',d3on);$('d3b').setAttribute('aria-pressed',d3on);$('d3flat').setAttribute('aria-pressed',!d3on);
   if(!d3on&&window.Wall3D)Wall3D.close();v.textContent=''}
@@ -471,7 +475,7 @@ function blank(n){if(window.Wall3D)Wall3D.close();W=null;P=null;ROUTES=[];day=nu
 async function loadWall(id){$('status').textContent='Loading terrain…';
   try{const[w,p]=await Promise.all([fetch(`/walls/${id}.json`).then(r=>r.json()),fetch(`/walls/${id}.plan.json`).then(r=>r.json())]);w.key=id;
   w.nx=b64(w.nx,Int8Array);w.ny=b64(w.ny,Int8Array);w.nz=b64(w.nz,Int8Array);w.px=b64(w.px,Float32Array);w.py=b64(w.py,Float32Array);
-  w.hz=b64(w.hz,Uint8Array);w.nh=360/w.hzStep;w.face=b64(w.face,Int16Array);w.year=b64(w.year,Uint8Array);w.year80=b64(w.year80,Uint8Array);w.year90=b64(w.year90,Uint8Array);for(const k of['svf','svf80','svf90'])w[k]=Float32Array.from(b64(w[k],Uint8Array),v=>v/250);w.n0=[w.nx,w.ny,w.nz];if(w.view){w.view.idx=b64(w.view.idx,Int16Array);w.view.tone=b64(w.view.tone,Uint8Array)}if(cur!==id)return;W=w;applySteep();
+  w.hz=b64(w.hz,Uint8Array);w.nh=360/w.hzStep;w.face=b64(w.face,Int16Array);w.year=b64(w.year,Uint8Array);w.year80=b64(w.year80,Uint8Array);w.year90=b64(w.year90,Uint8Array);w.yearE=b64(w.yearE,Uint8Array);for(const k of['svf','svf80','svf90'])w[k]=Float32Array.from(b64(w[k],Uint8Array),v=>v/250);w.n0=[w.nx,w.ny,w.nz];if(w.view){w.view.idx=b64(w.view.idx,Int16Array);w.view.tone=b64(w.view.tone,Uint8Array)}if(cur!==id)return;W=w;applySteep();
   p.z=b64(p.z,Uint16Array);p.hzc=b64(p.hzc,Uint8Array);P=p;ROUTES=W.routes||[];dayKey='';
   lit=new Float32Array(W.n);irr=new Float32Array(W.n);relief=new Float32Array(W.n);for(let i=0;i<W.n;i++){const k=(W.nx[i]*-.5+W.ny[i]*.35+W.nz[i]*.55)/127;relief[i]=.62+.38*Math.max(0,k+.35)}
   prepRoutes();roughRoutes();prepPlan();prepYear();wallStatus();update();if(d3on)d3open()}

@@ -77,3 +77,13 @@ Worth doing next: nothing.
 - Year calendar (owner's question): a legend under it in the form of the wall picture's key ("shade", "direct sun, on 1–100% of the wall" as a gradient, "night"; the owner rejected a first wording) in place of
   the paragraph above it. Its colours already run on a fixed 0 to 100 % scale of the wall in direct sun; it does not show strength,
   which is not in the wall data (`year` holds the share lit). Staged for the owner's look before merging.
+- Year calendar as strength, and one colour ramp (owner, same day: "this plot is better as strength", then "one gradient for strength
+  on both, no separated components"). `pipeline/build_walls.py` `year_strength()` writes `yearE` to each wall file: wall-average W/m²
+  for every 10 minutes of the typical year, 5 W/m² a step. This is the pipeline change the task first said it would not make.
+  All 16 walls rebuilt (about 40 s for Pine Creek): every other key of every wall file is unchanged; files grow by about 70 KB.
+  Check: the map's rows summed give Dark Shadows 4.79 and 0.59 kWh/m² on Jun 21 and Dec 21 and Brass Wall 5.76 and 5.33, against
+  the build's own 4.79, 0.59, 5.76, 5.32.
+- `web/index.html`: `sCol(e)` is the one ramp (shade colours to 250 W/m², the grazing colour at 400, full sun at 1,000), used by
+  `drawFace`, `drawView`, `cellCols` and the calendar. The key under the wall and under the calendar is one gradient,
+  "sun strength 0 to 10" (or 0 to 1,000+ W/m²); the calendar's adds "night". The calendar no longer uses the share lit.
+  `data/build_stats.json` changed with the rebuild (timings and file sizes). Staged for the owner's look before merging.
