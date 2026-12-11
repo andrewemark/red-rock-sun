@@ -1,0 +1,63 @@
+---
+title: Sun strength as 0 to 10, with W/m² behind a switch; drop kWh/m²
+status: done        # todo | parked | done
+priority: 2         # 1 = first; the board orders Ready tasks by this, then by created
+depends: []   # task slugs that must be done first
+area: viewer
+kind: build         # build | explore (questions answered and findings written; ships no site changes)
+initiative:        # optional: the docs/tasks/initiatives/<slug>.md this task belongs to
+created: 2026-12-11
+done: 2026-12-11
+waiting:            # for parked tasks: what the user needs to decide or do
+user: check         # check (runs alone, ends with a staged check) | hands-on (needs the user throughout)
+checked:            # date the user approved the finished work
+---
+# Sun strength as 0 to 10, with W/m² behind a switch; drop kWh/m²
+
+## Why
+The owner (2026-12-11): the kWh/m² on a wall page is not something a climber can act on, and W/m² and kWh/m² are too
+technical. Hours of sun stay. Sun strength at a moment is still wanted, on a scale anyone can read, with the real
+numbers one tap away for those who want them.
+
+## Done when
+- [x] No kWh/m² anywhere in the viewer; the "Sun energy" colour view is gone and an old `view=energy` address opens "Hours of sun".
+- [x] Sun strength shows as a whole number 0 to 10 (10 = 1,000 W/m² or more) in the readout, the route table, the colour key and the day chart.
+- [x] A switch under the route table shows W/m² instead, and the choice is remembered in the browser.
+- [x] The pipeline and the wall data are untouched.
+- [x] web/how-it-works.html, README and CLAUDE.md say what the site now shows.
+
+## Notes
+- Where 10 sits: the site's clear-sky formula (direct + sky x 0.5 + 0.25 x GHI x 0.5), every 10 minutes through 2027 at 36.12 N:
+  rock square to the sun peaks at 1,160 W/m² (1,300 m) to 1,203 (1,900 m), late April; a vertical wall facing the sun peaks at
+  941 to 975, mid December, and 800 to 860 in June and July. 10 = 1,000 keeps the score equal to the W/m² with two digits dropped;
+  only rock tilted square to the sun passes it and reads 10. It is one constant, `STR10` in index.html.
+- Affects two open tasks: `energy-on-canyon-map` and `energy-year-calendar` both propose showing daily energy. Not edited here.
+
+## How to check
+About 2 minutes. The branch runs at http://localhost:8002 (launch entry `viewer-sun-strength`).
+
+1. [Ginger Buttress East, Jun 21, 11:30, flat](http://localhost:8002/juniper/ginger-buttress-east?date=2026-06-21&time=11:30&3d=0): the readout says "Sun strength 7 of 10"; the colour switch has two choices, no "Sun energy".
+2. Scroll to the route table: each route shows "strength 6", "7", "8" under its % and only hours in the last column. The chart below has a 0 to 10 scale and no kWh/m².
+3. Press "W/m²" under the table: the readout says 701 W/m², the routes 590, 748, 783, the chart's scale is in W/m². Reload: it is still W/m².
+4. [Dark Shadows, Jun 21, 11:30](http://localhost:8002/pine-creek/dark-shadows?date=2026-06-21&time=11:30): a north face in grazing sun reads strength 5 to 6 while 100 % lit.
+
+- Checked in the browser at desktop width and at 375 px: no console errors, no sideways scroll on the phone width.
+- `view=energy` in an address ends up as `view=hours`.
+- Not checked: `tests/check_sun.py` and the pipeline builds were not run (neither sun code nor pipeline changed); no proof pictures saved to the repo; not looked at on a real phone.
+
+## Work log
+### 2026-12-11
+- Plan: remove kWh/m² and the energy view from `web/index.html`, add `STR10`/`s10` and the `UW` switch (localStorage `units`), reword docs.
+- `web/index.html`: removed `energy`, `rEnergy`, `EMAX`, the `mEnergy` button and the energy branches of `drawFace`, `drawView` and
+  `cellCols` (the three stay the same as each other); `computeDay` no longer sums energy per cell, so the day pass does less work.
+  The readout, route table, key and chart axis read `UW`. The units tooltip is rewritten; the chart tooltip no longer names a unit.
+- `web/how-it-works.html`: the strength sentence now says 0 to 10 (W/m² divided by 100); the daily-energy sentence is gone.
+- README (address query, browser step) and CLAUDE.md (the "Sun energy" check line) reworded.
+- Decision: the units choice is in localStorage, not the address, so a shared link opens in the reader's own setting.
+- The main checkout's `.claude/launch.json` has a new uncommitted entry `viewer-sun-strength` (port 8002) that serves this worktree.
+
+**Review notes.** Viewer-only change; data byte-identical because nothing was rebuilt. Look at the wording "Sun strength 7 of 10"
+and the place of the switch.
+**What this changes.** Question answered: strongest clear-sky sun on rock here is about 1,200 W/m² square-on, about 950 on a vertical wall.
+Makes unnecessary: the daily-energy halves of `energy-on-canyon-map` and `energy-year-calendar`, if the owner keeps kWh off the site.
+Worth doing next: nothing.

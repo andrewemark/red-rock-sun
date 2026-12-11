@@ -83,7 +83,7 @@ skip it if the file is missing). What it is: `/Users/andrewmark/local-projects/r
 ## Validating changes
 1. `python tests/check_sun.py`
 2. `python pipeline/build_walls.py dark-shadows` (a bare face id, `pine-creek/dark-shadows`, or `pine-creek` for the whole canyon) should print sun_h_jun21 ≈ 10.1 and sun_h_dec21 ≈ 0.1,
-   kwh_jun21 ≈ 4.8 and kwh_dec21 ≈ 0.6, 6382 cells (the viewer's "Sun energy" for Jun 21 should show the same 4.8)
+   kwh_jun21 ≈ 4.8 and kwh_dec21 ≈ 0.6, 6382 cells (the viewer shows no daily energy; sun strength there is 0 to 10, or W/m² by the switch under the route table)
    (north face inside a set outline, `outline` in the canyon file: from the rib left of the route to 130 m right of it, to the top of Mescalito; guidebooks call it shady all day in winter). Challenger Wall should face ~355° with 0 h on Dec 21.
    `python pipeline/build_walls.py juniper` (Ginger Buttress's two faces, made from their routes, with a front view:
    `/juniper/ginger-buttress-east`) should print sun_h_dec21 ≈ 2.7 / sun_h_jun21 ≈ 7.8 and 0.6 / 6.8.

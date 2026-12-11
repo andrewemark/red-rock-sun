@@ -110,7 +110,7 @@ body.map .wallonly,body:not(.map) .maponly{display:none!important}
 .rt th{color:var(--vmut);font-weight:500;font-size:13px}.rt td.n{text-align:right;white-space:nowrap}.rt .dot{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--hot);color:var(--c-mark-ink);font-weight:600;font-size:13px;margin-right:8px}
 .rt tr.me td{background:var(--field)}.rt .sm{color:var(--vmut);font-size:13px}@media(max-width:600px){.rt{font-size:14px}.rt th:nth-child(2){width:108px}.rt th:nth-child(3){width:90px}}
 .tip{position:relative;display:inline-block;cursor:help;color:var(--hot)}.tip.star{font-weight:600;padding:0 6px;margin-left:2px}.tip.note{border-bottom:1px dotted currentColor;color:var(--vmut)}.tipbox{display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:5;width:max-content;max-width:min(320px,80vw);background:var(--field);color:var(--vink);border:1px solid var(--edge);border-radius:8px;padding:8px 10px;font-size:13px;font-weight:400;line-height:1.45;text-align:left;white-space:normal;box-shadow:0 4px 14px #0008}.tip:hover .tipbox,.tip:focus .tipbox,.tip.open .tipbox{display:block}
-.notes{display:flex;flex-wrap:wrap;gap:6px 18px}.tip.note.lt{color:var(--mut)}.more{font-size:13px;margin:10px 0 0}
+.notes{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}.units{margin-left:auto;white-space:nowrap}.seg.mini{vertical-align:middle;margin-left:6px;border-radius:8px}.seg.mini button{min-height:32px;padding:0 10px;font-size:13px}.tip.note.lt{color:var(--mut)}.more{font-size:13px;margin:10px 0 0}
 .unp{color:var(--vmut);font-size:13px;margin:10px 0 0;max-width:80ch}
 </style>
 <section class="band" id="top"><div class="wrap">
@@ -123,7 +123,7 @@ body.map .wallonly,body:not(.map) .maponly{display:none!important}
     <label>Wall <select id="wall"></select></label>
     <label>Date <input type="date" id="date"></label>
     <div class="seg wallonly" role="group" aria-label="Colour the wall by">
-      <button id="mNow" aria-pressed="true">At this time</button><button id="mDay" aria-pressed="false">Hours of sun</button><button id="mEnergy" aria-pressed="false">Sun energy</button>
+      <button id="mNow" aria-pressed="true">At this time</button><button id="mDay" aria-pressed="false">Hours of sun</button>
     </div>
     <div class="seg" role="group" aria-label="Face steepness" id="steep" style="display:none"><button data-th="0" aria-pressed="true">As measured</button><button data-th="80" aria-pressed="false">≥80°</button><button data-th="90" aria-pressed="false">Vertical</button></div>
     <button class="play nothome" id="play" aria-pressed="false">Play day</button>
@@ -141,7 +141,7 @@ body.map .wallonly,body:not(.map) .maponly{display:none!important}
   <div class="key wallonly" id="key"></div>
   <p class="vnote wallonly" id="vnote">&nbsp;</p>
   <table class="rt wallonly" id="rtab"><thead><tr><th>Route start<span class="tip star" tabindex="0" role="button" aria-label="About route positions">*<span class="tipbox" role="tooltip">Route positions are approximate: expect them to be off by 30&nbsp;ft or so.</span></span></th><th class="n"><span class="nb">Sun at <span class="tS"></span></span><br><span class="nb" id="thWhat">first ~100 ft</span></th><th class="n">Sun on <span class="dS"></span></th></tr></thead><tbody id="rbody"></tbody></table>
-  <p class="unp notes wallonly" id="unp"><span class="tip note" tabindex="0" role="button">* Route positions are approximate<span class="tipbox" role="tooltip">Route positions are approximate: expect them to be off by 30&nbsp;ft or so.<span id="unplaced"></span></span></span><span class="tip note" tabindex="0" role="button">* What W/m² and kWh/m² mean<span class="tipbox" role="tooltip">W/m² is how strongly the sun is hitting the rock at the chosen time; kWh/m² is the total over the day. Both count direct sun, light from the sky and light reflected off the canyon, for a clear sky. For scale, rock facing a midday summer sun gets about 1,000&nbsp;W/m²; a full day of that would be about 8&nbsp;kWh/m².</span></span></p>
+  <p class="unp notes wallonly" id="unp"><span class="tip note" tabindex="0" role="button">* Route positions are approximate<span class="tipbox" role="tooltip">Route positions are approximate: expect them to be off by 30&nbsp;ft or so.<span id="unplaced"></span></span></span><span class="tip note" tabindex="0" role="button">* What sun strength means<span class="tipbox" role="tooltip">Sun strength is how strongly the sun is hitting the rock at the chosen time, from 0 to 10, for a clear sky. It counts direct sun, light from the sky and light reflected off the canyon. Shaded rock is 1 or 2; rock facing a midday sun is 9 or 10. The number is the W/m² divided by 100: 7 is about 700&nbsp;W/m², and 10 is 1,000 or more.</span></span><span class="units">Strength as <span class="seg mini" role="group" aria-label="Show sun strength as"><button id="u10" aria-pressed="true">0–10</button><button id="uW" aria-pressed="false">W/m²</button></span></span></p>
 </div></section>
 
 <style>
@@ -153,7 +153,7 @@ body.map .wallonly,body:not(.map) .maponly{display:none!important}
 <section class="band wallonly"><div class="wrap two">
   <div><h2>Through the day</h2><p class="note">Sun on the rock, wall average, for a clear sky. Tap the chart to jump to a time.<span id="dayNote" style="display:block">&nbsp;</span></p><div class="fig" id="dayFig"><canvas id="day"></canvas></div>
     <div class="dkey"><span><i style="background:var(--c-chart-fill);border-top:2px solid var(--c-chart-line)"></i>direct sun</span><span><i style="background:var(--c-chart-sky)"></i>sky and reflected light</span><span><i class="dash"></i>share of the wall in direct sun (right scale)</span></div>
-    <p class="more"><span class="tip note lt" tabindex="0" role="button">* What the lines show, and why they differ<span class="tipbox" role="tooltip"><b>Orange:</b> direct sun on the rock, in W/m². <b>Blue-grey:</b> light from the open sky and reflected off the canyon, which reaches shaded rock too. <b>Dashed:</b> share of the wall in direct sun (right-hand scale).<br><br>They look different because the dashed line only asks whether the sun reaches the rock, so it jumps the moment the sun clears a ridge. Strength also depends on how high the sun is and how squarely it hits: low sun shines through far more air and strikes the rock at a slant, so strength ramps up gradually and can fall while most of the wall is still lit. All for a clear sky.</span></span></p></div>
+    <p class="more"><span class="tip note lt" tabindex="0" role="button">* What the lines show, and why they differ<span class="tipbox" role="tooltip"><b>Orange:</b> strength of direct sun on the rock. <b>Blue-grey:</b> light from the open sky and reflected off the canyon, which reaches shaded rock too. <b>Dashed:</b> share of the wall in direct sun (right-hand scale).<br><br>They look different because the dashed line only asks whether the sun reaches the rock, so it jumps the moment the sun clears a ridge. Strength also depends on how high the sun is and how squarely it hits: low sun shines through far more air and strikes the rock at a slant, so strength ramps up gradually and can fall while most of the wall is still lit. All for a clear sky.</span></span></p></div>
   <div><h2>From above</h2><p class="note">1-mile square around the wall, north up. Cast shadows at the chosen moment; the wall is outlined.</p><div class="fig" id="planFig"><canvas id="plan"></canvas></div></div>
 </div></section>
 
@@ -189,7 +189,7 @@ const zs=k=>k>0?`<span class="z" aria-hidden="true">${'0'.repeat(k)}</span>`:'',
 const fmtT=m=>{const h=Math.floor(m/60),mm=String(m%60).padStart(2,'0');return `${(h+11)%12+1}:${mm} ${h<12?'am':'pm'}`};
 const doy=(y,m,d)=>Math.min(364,Math.round((Date.UTC(y,m,d)-Date.UTC(y,0,1))/864e5));
 let ROUTES=[];
-let rHours=null,rEnergy=null,dayKey='',day=null,energy=null,irr=null;
+let rHours=null,dayKey='',day=null,irr=null;
 function prepRoutes(){for(const r of ROUTES){if(r.vl){r.base=0;continue}const c0=Math.round(r.u-W.umin),cells=new Set();let bot=0,cnt=0;
   for(let c=c0-3;c<=c0+3;c++){if(c<0||c>=W.faceW)continue;let b=-1;for(let y=W.faceH-1;y>=0;y--)if(W.face[y*W.faceW+c]>=0){b=y;break}if(b<0)continue;
     if(c===c0||cnt===0){bot=b}cnt++;const top=b-(r.up||0)-30,lo=b-(r.up||0);for(let y=Math.max(0,top);y<=lo;y++){const i=W.face[y*W.faceW+c];if(i>=0)cells.add(i)}}
@@ -207,7 +207,6 @@ function litCells(a,out){const n=W.n,s=sunVec(a),k=a.az/W.hzStep,k0=Math.floor(k
   for(let i=0;i<n;i++){let v=0;if(a.alt>0){const h=(W.hz[i*W.nh+k0]*(1-f)+W.hz[i*W.nh+k1]*f)/2.5;if(a.alt>h){const c=(W.nx[i]*s[0]+W.ny[i]*s[1]+W.nz[i]*s[2])/127;if(c>0){v=c;cnt++;cs+=c}}}out[i]=v}
   return cnt/n}
 // --- face view
-const EMAX=8000;// Wh/m2 at the top of the energy colour scale
 const fc=$('face'),off=document.createElement('canvas');let lit=null,relief=null;
 // A wall with a front view: the picture is the wall seen from in front (view.idx = face point per pixel, -1 = other rock,
 // view.tone = grey per pixel, 0 = sky). Other rock is drawn dim; routes are lines with pitch marks.
@@ -216,7 +215,6 @@ function drawView(){const V=W.view,vw=V.w,vh=V.h;off.width=vw;off.height=vh;cons
   for(let p=0;p<vw*vh;p++){const t=V.tone[p];if(!t){d[p*4+3]=0;continue}const i=V.idx[p],k=t/200;d[p*4+3]=255;
     if(i<0){const g=26+118*k;d[p*4]=g*1.06;d[p*4+1]=g*.97;d[p*4+2]=g*.88;continue}let c;
     if(st.mode==='day'){const q=Math.min(1,hours[i]/Math.max(6,mx));c=q<.5?mix(PAL.dlo,PAL.dmid,q*2):mix(PAL.dmid,PAL.dhi,q*2-1)}
-    else if(st.mode==='energy'){const q=Math.min(1,energy[i]/EMAX);c=q<.5?mix(PAL.dlo,PAL.dmid,q*2):mix(PAL.dmid,PAL.dhi,q*2-1)}
     else{const e=irr[i];c=lit[i]>0?mix(PAL.graze,PAL.direct,Math.min(1,Math.max(0,(e-150)/750))):mix(PAL.shadeLo,PAL.shade,Math.min(1,e/250))}
     const r=.42+.72*k;d[p*4]=c[0]*r;d[p*4+1]=c[1]*r;d[p*4+2]=c[2]*r}
   ox.putImageData(im,0,0);
@@ -236,7 +234,6 @@ function drawFace(){if(!W)return;if(W.view)return drawView();const fw=W.faceW,fh
   let mx=0;if(st.mode==='day')for(let i=0;i<W.n;i++)if(hours[i]>mx)mx=hours[i];
   for(let p=0;p<fw*fh;p++){const i=W.face[p];if(i<0){d[p*4+3]=0;continue}const r=relief[i];let c;
     if(st.mode==='day'){const t=Math.min(1,hours[i]/Math.max(6,mx));c=t<.5?mix(PAL.dlo,PAL.dmid,t*2):mix(PAL.dmid,PAL.dhi,t*2-1)}
-    else if(st.mode==='energy'){const t=Math.min(1,energy[i]/EMAX);c=t<.5?mix(PAL.dlo,PAL.dmid,t*2):mix(PAL.dmid,PAL.dhi,t*2-1)}
     else{const e=irr[i];c=lit[i]>0?mix(PAL.graze,PAL.direct,Math.min(1,Math.max(0,(e-150)/750))):mix(PAL.shadeLo,PAL.shade,Math.min(1,e/250))}
     d[p*4]=c[0]*r;d[p*4+1]=c[1]*r;d[p*4+2]=c[2]*r;d[p*4+3]=255}
   ox.putImageData(im,0,0);
@@ -260,14 +257,19 @@ const yr=()=>st.th===80?W.year80:st.th===90?W.year90:W.year;
 function dayRow(){const r=doy(st.y,st.m,st.d),Y=yr();return Array.from({length:144},(_,s)=>Y[r*144+s]/250)}
 // sun on the rock, W/m2, clear sky: direct (DNI x cos incidence, when lit) + diffuse sky (DHI x sky-view factor)
 // + light reflected off the terrain in view (albedo x GHI x the rest of the view)
+// How strength is shown: a whole number 0 to 10, where 10 is STR10 W/m2 or more, or the W/m2 itself (the switch under the route table;
+// the choice is kept in the browser, not in the address). 1,000 because a vertical wall facing the sun peaks at about 950 here and
+// only rock tilted square to the sun passes it (about 1,200), and because the score is then the W/m2 with two digits dropped.
+const STR10=1000;let UW=false;try{UW=localStorage.getItem('units')==='w'}catch(e){}
+const s10=v=>Math.min(10,Math.round(v/STR10*10));
 const svfA=()=>st.th===80?W.svf80:st.th===90?W.svf90:W.svf,eRock=(c,v,s)=>c.dni*v+c.dhi*s+W.albedo*c.ghi*(1-s);
-// one pass over the day (10-minute steps): hours of direct sun and energy (Wh/m2) per point, wall-average curves, route totals
-function computeDay(){const key=st.y+'-'+st.m+'-'+st.d+'-'+st.th;if(key===dayKey)return;dayKey=key;const n=W.n,S=svfA(),tmp=new Float32Array(n);hours=new Float32Array(n);energy=new Float32Array(n);
+// one pass over the day (10-minute steps): hours of direct sun per point, wall-average curves, route totals
+function computeDay(){const key=st.y+'-'+st.m+'-'+st.d+'-'+st.th;if(key===dayKey)return;dayKey=key;const n=W.n,S=svfA(),tmp=new Float32Array(n);hours=new Float32Array(n);
   day={share:new Float32Array(144),dir:new Float32Array(144),sky:new Float32Array(144)};let sm=0;for(let i=0;i<n;i++)sm+=S[i];sm/=n;
   for(let s=24;s<126;s++){const u=toUtc(st.y,st.m,st.d,s*10),a=sunPos(u,W.lat,W.lon);if(a.alt<=0)continue;const c=clearSky(u,a.alt,W.base,W.tl);day.share[s]=litCells(a,tmp);let ds=0;
-    for(let i=0;i<n;i++){const v=tmp[i];if(v>0){hours[i]+=1/6;ds+=c.dni*v}energy[i]+=eRock(c,v,S[i])/6}
+    for(let i=0;i<n;i++){const v=tmp[i];if(v>0){hours[i]+=1/6;ds+=c.dni*v}}
     day.dir[s]=ds/n;day.sky[s]=c.dhi*sm+W.albedo*c.ghi*(1-sm)}
-  const avg=(r,A)=>{let t=0;for(const i of r.cells)t+=A[i];return r.cells.length?t/r.cells.length:0};rHours=ROUTES.map(r=>avg(r,hours));rEnergy=ROUTES.map(r=>avg(r,energy))}
+  const avg=(r,A)=>{let t=0;for(const i of r.cells)t+=A[i];return r.cells.length?t/r.cells.length:0};rHours=ROUTES.map(r=>avg(r,hours))}
 const dc=$('day');
 // --- time slider: track coloured by the day's share of the wall in sun; ticks and a sentence at SUN_TH
 const SUN_TH=.25,THUMB=22;
@@ -290,16 +292,16 @@ function drawDay(){if(!W||!day)return;const dpr=devicePixelRatio||1,Wd=dc.client
   const ink=col('ink'),mut=col('mut'),line=col('line');let pk=0;for(let s=24;s<126;s++)pk=Math.max(pk,day.dir[s]+day.sky[s]);
   const top=Math.max(400,Math.ceil(pk/200)*200),stp=top>800?200:100,l=DL,r=DR,t=22,b=26,X=m=>l+(m-240)/(1230-240)*(Wd-l-r),Y=v=>t+(1-v/top)*(Hd-t-b),Yp=p=>t+(1-p)*(Hd-t-b);
   g.font='12px '+PAL.font;g.lineWidth=1;g.strokeStyle=line;g.fillStyle=mut;g.textBaseline='middle';
-  for(let v=0;v<=top;v+=stp){g.beginPath();g.moveTo(l,Y(v));g.lineTo(Wd-r,Y(v));g.stroke();g.textAlign='right';g.fillText(v,l-6,Y(v))}
-  g.textBaseline='alphabetic';g.fillText('W/m²',l-6,11);g.textAlign='left';g.textBaseline='middle';for(const p of[0,.5,1])g.fillText(Math.round(p*100)+'%',Wd-r+6,Yp(p));
+  for(let v=0;v<=top;v+=stp){g.beginPath();g.moveTo(l,Y(v));g.lineTo(Wd-r,Y(v));g.stroke();g.textAlign='right';g.fillText(UW?v:v*10/STR10,l-6,Y(v))}
+  g.textBaseline='alphabetic';if(UW)g.fillText('W/m²',l-6,11);g.textAlign='left';if(!UW)g.fillText('strength',2,11);g.textBaseline='middle';for(const p of[0,.5,1])g.fillText(Math.round(p*100)+'%',Wd-r+6,Yp(p));
   g.textAlign='center';g.textBaseline='top';for(let h=6;h<=20;h+=Wd<520?4:2)g.fillText(fmtT(h*60).replace(':00',''),X(h*60),Hd-b+8);g.textAlign='left';
   const path=(f,base)=>{g.beginPath();for(let s=24;s<126;s++)g.lineTo(X(s*10),Y(f(s)));for(let s=125;s>=24;s--)g.lineTo(X(s*10),Y(base(s)));g.closePath()};
   path(s=>day.sky[s],()=>0);g.fillStyle=PAL.chartSky;g.fill();path(s=>day.sky[s]+day.dir[s],s=>day.sky[s]);g.fillStyle=PAL.chartFill;g.fill();
   g.strokeStyle=PAL.chartLine;g.lineWidth=2;g.beginPath();for(let s=24;s<126;s++)g.lineTo(X(s*10),Y(day.sky[s]+day.dir[s]));g.stroke();
   g.strokeStyle=ink;g.lineWidth=1.5;g.setLineDash([5,4]);g.beginPath();for(let s=24;s<126;s++)g.lineTo(X(s*10),Yp(day.share[s]));g.stroke();g.setLineDash([]);
   g.lineWidth=1.5;g.beginPath();g.moveTo(X(st.min),t);g.lineTo(X(st.min),Hd-b);g.stroke();
-  let hrs=0,wh=0;for(let s=24;s<126;s++){hrs+=day.share[s]/6;wh+=(day.dir[s]+day.sky[s])/6}
-  $('dayNote').innerHTML=`${dLong()}: ${nb((wh/1000).toFixed(1),4,' kWh/m²')} in all, ${nb(hrs.toFixed(1),4,' h')} of direct sun.`}
+  let hrs=0;for(let s=24;s<126;s++)hrs+=day.share[s]/6;
+  $('dayNote').innerHTML=`${dLong()}: ${hrs.toFixed(1)} h of direct sun.`}
 dc.addEventListener('click',e=>{const R=dc.getBoundingClientRect(),l=DL,r=DR;setTime(Math.round((240+(e.clientX-R.left-l)/(R.width-l-r)*990)/5)*5)});
 // --- plan view
 const pc=$('plan');let hill=null,zf=null,wallPx=null;
@@ -404,16 +406,15 @@ mc.addEventListener('click',e=>{if(!O)return;const R=mc.getBoundingClientRect(),
 let raf=0;function update(){syncUrl();dateWords();cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{if(view==='home'){drawHome();return}if(view==='map'){drawMap();drawSlider();return}if(!W)return;const u=toUtc(st.y,st.m,st.d,st.min),a=sunPos(u,W.lat,W.lon);
   const cs=clearSky(u,a.alt,W.base,W.tl),S=svfA(),f=litCells(a,lit);let es=0;for(let i=0;i<W.n;i++){irr[i]=eRock(cs,lit[i],S[i]);es+=irr[i]}computeDay();$('tlabel').textContent=tLabel();
   // each line has its own cell (see .read), and what varies in a line comes last or sits in a number box, so nothing slides
-  if(st.mode==='energy'){let s=0;for(let i=0;i<W.n;i++)s+=energy[i];$('pct').textContent=(s/W.n/1000).toFixed(1)+' kWh/m²';$('r0').innerHTML='<b>average sun energy</b> on the rock';$('r1').textContent='on '+dLong()+', for a clear sky';$('r2').textContent='';$('r3').textContent=''}
-  else if(st.mode==='day'){let s=0;for(let i=0;i<W.n;i++)s+=hours[i];$('pct').textContent=(s/W.n).toFixed(1)+' h';$('r0').innerHTML='<b>average hours of direct sun</b>';$('r1').textContent='across the wall on '+dLong();$('r2').textContent='';$('r3').textContent=''}
-  else{$('pct').innerHTML=nb(Math.round(f*100),3,'%')+' in sun';$('r0').innerHTML=a.alt>0?`<b>${nb(Math.round(es/W.n),3,' W/m²')}</b> on the rock (wall average, clear sky)`:'<b>Sun below the horizon</b>';$('r1').innerHTML=a.alt>0?sunTxt(a):'';
+  if(st.mode==='day'){let s=0;for(let i=0;i<W.n;i++)s+=hours[i];$('pct').textContent=(s/W.n).toFixed(1)+' h';$('r0').innerHTML='<b>average hours of direct sun</b>';$('r1').textContent='across the wall on '+dLong();$('r2').textContent='';$('r3').textContent=''}
+  else{$('pct').innerHTML=nb(Math.round(f*100),3,'%')+' in sun';$('r0').innerHTML=a.alt<=0?'<b>Sun below the horizon</b>':UW?`<b>${nb(Math.round(es/W.n),3,' W/m²')}</b> on the rock (wall average, clear sky)`:`<b>Sun strength ${nb(s10(es/W.n),2)}</b> of 10 (wall average, clear sky)`;$('r1').innerHTML=a.alt>0?sunTxt(a):'';
     const facing=((a.az-W.aspect+540)%360)-180;$('r2').innerHTML=a.alt>0?`Wall faces ${W.aspect.toFixed(0)}°, sun <b>${Math.abs(facing)<90?'in front of it':'behind it'}</b>`:'';
     $('r3').innerHTML=a.alt>0&&f===0&&Math.abs(facing)<90?'<b>blocked by terrain</b>':''}
   const grad=(...c)=>`<i style="background:linear-gradient(90deg,${c.map(hx).join(',')})"></i>`;
   $('key').innerHTML=st.mode==='day'?'<span><i style="background:'+hx(PAL.dlo)+'"></i>no direct sun</span><span><i style="background:'+hx(PAL.dmid)+'"></i>some</span><span><i style="background:'+hx(PAL.dhi)+'"></i>most (scale tops out at the day\'s max)</span>'
-    :st.mode==='energy'?`<span>${grad(PAL.dlo,PAL.dmid,PAL.dhi)}0 to ${EMAX/1000}+ kWh/m² on ${dLong()} (direct, sky and reflected light, clear sky)</span>`
-    :`<span>${grad(PAL.shadeLo,PAL.shade)}shade, 0–250 W/m² (sky and reflected light)</span><span>${grad(PAL.graze,PAL.direct)}direct sun, 150–900+ W/m²</span>`;
-  $('unplaced').textContent=W.unplaced?' Not placed yet: '+W.unplaced:'';$('rbody').innerHTML=ROUTES.map((r,j)=>`<tr class="${r.n==='Peyote Power'?'me':''}"><td><span class="dot">${j+1}</span>${esc(r.n)} <span class="sm">${esc(r.g)}</span></td>${r.line===false?'<td class="n sm">–</td><td class="n sm">–</td>':`<td class="n">${a.alt>0?Math.round(routeLit(a,r)*100)+'%<br><span class="sm">'+Math.round(routeAvg(r,irr))+' W/m²</span>':'night'}</td><td class="n">${rHours[j].toFixed(1)} h<br><span class="sm">${(rEnergy[j]/1000).toFixed(1)} kWh/m²</span></td>`}</tr>`).join('');
+    :UW?`<span>${grad(PAL.shadeLo,PAL.shade)}shade, 0–250 W/m² (sky and reflected light)</span><span>${grad(PAL.graze,PAL.direct)}direct sun, 150–900+ W/m²</span>`
+    :`<span>${grad(PAL.shadeLo,PAL.shade)}shade, strength 0–2 (sky and reflected light)</span><span>${grad(PAL.graze,PAL.direct)}direct sun, strength 2–9+</span>`;
+  $('unplaced').textContent=W.unplaced?' Not placed yet: '+W.unplaced:'';$('rbody').innerHTML=ROUTES.map((r,j)=>`<tr class="${r.n==='Peyote Power'?'me':''}"><td><span class="dot">${j+1}</span>${esc(r.n)} <span class="sm">${esc(r.g)}</span></td>${r.line===false?'<td class="n sm">–</td><td class="n sm">–</td>':`<td class="n">${a.alt>0?Math.round(routeLit(a,r)*100)+'%<br><span class="sm">'+(UW?Math.round(routeAvg(r,irr))+' W/m²':'strength '+s10(routeAvg(r,irr)))+'</span>':'night'}</td><td class="n">${rHours[j].toFixed(1)} h</td>`}</tr>`).join('');
   const in3=d3on&&window.Wall3D&&Wall3D.ready===cur&&cols3&&cols3.length===W.n*3;if(in3){cellCols(cols3);Wall3D.update(a,cols3)}else drawFace();/* the flat picture is hidden behind the 3D one: not drawn then */
   drawDay();drawSlider();drawPlan(a);drawYear()})}
 // --- 3D view (beta), the picture a wall page opens with (owner, 2026-12-10); "Flat" on the switch, or 3d=0 in the address,
@@ -426,7 +427,6 @@ let d3on=true,d3lib=null,cols3=null,cam3=null;const camV=()=>cam3&&cam3.split(',
 const d3load=()=>d3lib||(d3lib=new Promise((ok,no)=>{const s=document.createElement('script');s.src='/wall3d.js';s.onload=ok;s.onerror=()=>{d3lib=null;no(new Error('wall3d.js'))};document.head.appendChild(s)}));
 function cellCols(o){let mx=0;if(st.mode==='day')for(let i=0;i<W.n;i++)if(hours[i]>mx)mx=hours[i];
   for(let i=0;i<W.n;i++){let c;if(st.mode==='day'){const t=Math.min(1,hours[i]/Math.max(6,mx));c=t<.5?mix(PAL.dlo,PAL.dmid,t*2):mix(PAL.dmid,PAL.dhi,t*2-1)}
-    else if(st.mode==='energy'){const t=Math.min(1,energy[i]/EMAX);c=t<.5?mix(PAL.dlo,PAL.dmid,t*2):mix(PAL.dmid,PAL.dhi,t*2-1)}
     else{const e=irr[i];c=lit[i]>0?mix(PAL.graze,PAL.direct,Math.min(1,Math.max(0,(e-150)/750))):mix(PAL.shadeLo,PAL.shade,Math.min(1,e/250))}
     o[i*3]=c[0]/255;o[i*3+1]=c[1]/255;o[i*3+2]=c[2]/255}}
 function d3ui(){const v=$('vnote');$('faceFig').classList.toggle('d3',d3on);$('d3b').setAttribute('aria-pressed',d3on);$('d3flat').setAttribute('aria-pressed',!d3on);
@@ -446,8 +446,10 @@ function applySteep(){const[a,b,c]=W.n0,n=W.n;W.nx=new Float32Array(n);W.ny=new 
   for(let i=0;i<n;i++){let x=a[i]/127,y=b[i]/127,z=c[i]/127;const L=Math.hypot(x,y,z);x/=L;y/=L;z/=L;const sl=Math.acos(z)*R2D;
     if(st.th&&sl<st.th){const h=Math.hypot(x,y)||1e-6,t=st.th*D2R;x=x/h*Math.sin(t);y=y/h*Math.sin(t);z=Math.cos(t)}W.nx[i]=x*127;W.ny[i]=y*127;W.nz[i]=z*127}}
 document.querySelectorAll('[data-th]').forEach(bt=>bt.addEventListener('click',()=>{st.th=+bt.dataset.th;document.querySelectorAll('[data-th]').forEach(o=>o.setAttribute('aria-pressed',o===bt));if(W){applySteep();prepYear()}dayKey='';update()}));
-const MODES={now:'mNow',day:'mDay',energy:'mEnergy'},pressMode=()=>{for(const m in MODES)$(MODES[m]).setAttribute('aria-pressed',st.mode===m)},setMode=m=>{st.mode=m;pressMode();update()};
+const MODES={now:'mNow',day:'mDay'},pressMode=()=>{for(const m in MODES)$(MODES[m]).setAttribute('aria-pressed',st.mode===m)},setMode=m=>{st.mode=m;pressMode();update()};
 for(const m in MODES)$(MODES[m]).addEventListener('click',()=>setMode(m));
+const pressUnits=()=>{$('u10').setAttribute('aria-pressed',!UW);$('uW').setAttribute('aria-pressed',UW)};pressUnits();
+for(const[id,w]of[['u10',false],['uW',true]])$(id).addEventListener('click',()=>{UW=w;try{localStorage.setItem('units',w?'w':'10')}catch(e){}pressUnits();update()});
 let timer=0;$('play').addEventListener('click',e=>{if(timer){clearInterval(timer);timer=0;e.target.textContent='Play day';e.target.setAttribute('aria-pressed','false');return}
   if(st.mode!=='now')setMode('now');e.target.textContent='Pause';e.target.setAttribute('aria-pressed','true');timer=setInterval(()=>setTime(st.min>=1230?300:st.min+10),160)});
 const ro=new ResizeObserver(()=>update());[fc,dc,pc,yc,mc].forEach(c=>ro.observe(c));
@@ -478,7 +480,7 @@ function nowPacific(){const u=Date.now();let p=new Date(u-8*36e5);if(offH(p.getU
 const setDateInput=()=>{$('date').value=`${st.y}-${pad(st.m+1)}-${pad(st.d)}`};
 function initDate(){if(st.y)return;const t=nowPacific();st.y=t.y;st.m=t.m;st.d=t.d;st.min=t.min>=420&&t.min<=1140?Math.round(t.min/5)*5:600;setDateInput();$('time').value=st.min}
 // --- addresses: / is the front page (every wall, by canyon), /<canyon> a canyon's map, /<canyon>/<wall id> a wall;
-// ?date=YYYY-MM-DD&time=HH:MM (Las Vegas time) [&view=hours|energy]. A place is '' | '<canyon>' | '<canyon>/<wall id>', and a wall's
+// ?date=YYYY-MM-DD&time=HH:MM (Las Vegas time) [&view=hours]. A place is '' | '<canyon>' | '<canyon>/<wall id>', and a wall's
 // place is also the path of its data under /walls/. Old addresses (/<wall id>, #<wall id>) are looked up across the canyons.
 // The steepness control (#steep, st.th, &steep=80|90) is hidden and steep= is ignored: results are as measured (user, 2026-12-08).
 // To bring it back: show #steep and set STEEP_UI=true.
@@ -492,10 +494,10 @@ function readQuery(){const q=new URLSearchParams(location.search),dt=/^(\d{4})-(
   if(dt&&!isNaN(Date.UTC(+dt[1],+dt[2]-1,+dt[3]))){st.y=+dt[1];st.m=+dt[2]-1;st.d=+dt[3];setDateInput()}
   if(tm){st.min=Math.max(240,Math.min(1230,(+tm[1])*60+(+tm[2])));$('time').value=st.min}
   const th=STEEP_UI?+q.get('steep'):0;st.th=th===80||th===90?th:0;document.querySelectorAll('[data-th]').forEach(o=>o.setAttribute('aria-pressed',+o.dataset.th===st.th));
-  st.mode={hours:'day',energy:'energy'}[q.get('view')]||'now';pressMode();d3on=q.get('3d')!=='0';cam3=/^-?\d{1,5}(,-?\d{1,5}){5}$/.test(q.get('cam')||'')?q.get('cam'):null;d3ui()}
+  st.mode={hours:'day',energy:'day'}[q.get('view')]||'now'/* view=energy is an old address: that view is gone, hours is the nearest */;pressMode();d3on=q.get('3d')!=='0';cam3=/^-?\d{1,5}(,-?\d{1,5}){5}$/.test(q.get('cam')||'')?q.get('cam'):null;d3ui()}
 // query values are plain (dates, times, numbers), so they are written unencoded to keep 10:30 readable
 function addr(id){const q=new URLSearchParams();if(st.y){q.set('date',`${st.y}-${pad(st.m+1)}-${pad(st.d)}`);q.set('time',`${pad(Math.floor(st.min/60))}:${pad(st.min%60)}`)}
-  if(st.th)q.set('steep',st.th);if(id.includes('/')&&st.mode!=='now')q.set('view',st.mode==='day'?'hours':'energy');if(id.includes('/')&&!d3on)q.set('3d',0);if(id===cur&&id.includes('/')&&cam3)q.set('cam',cam3);const qs=[...q].map(([k,v])=>k+'='+v).join('&');return '/'+id+(qs?'?'+qs:'')}
+  if(st.th)q.set('steep',st.th);if(id.includes('/')&&st.mode!=='now')q.set('view','hours');if(id.includes('/')&&!d3on)q.set('3d',0);if(id===cur&&id.includes('/')&&cam3)q.set('cam',cam3);const qs=[...q].map(([k,v])=>k+'='+v).join('&');return '/'+id+(qs?'?'+qs:'')}
 // keep the address in step with the controls; throttled because browsers limit how often it may change
 let urlT=0;function syncUrl(){if(!WALLS.length)return;clearTimeout(urlT);urlT=setTimeout(()=>{const u=addr(cur);if(u!==location.pathname+location.search)history.replaceState(null,'',u)},300)}
 function go(id){cam3=null;history.pushState(null,'',addr(id));route()}
