@@ -10,7 +10,7 @@ created: 2026-12-11
 done: 2026-12-11
 waiting:            # for parked tasks: what the user needs to decide or do
 user: check         # check (runs alone, ends with a staged check) | hands-on (needs the user throughout)
-checked:            # date the user approved the finished work
+checked: 2026-12-11 # date the user approved the finished work
 ---
 # Fit tools read the lidar once per ground position (about 20 times faster)
 
