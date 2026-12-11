@@ -10,7 +10,7 @@ created: 2026-12-11
 done: 2026-12-11
 waiting:            # for parked tasks: what the user needs to decide or do
 user: check         # check (runs alone, ends with a staged check) | hands-on (needs the user throughout)
-checked:            # date the user approved the finished work
+checked: 2026-12-11 # date the user approved the finished work
 ---
 # A Today button that resets the date
 
@@ -78,3 +78,4 @@ the label reads well. Not checked: Safari, a real phone, midnight rollover.
   on the date box's row and the page does not scroll sideways; no console errors. The screenshots under
   `checks/today-button/` show the earlier greyed look. Not checked: a canyon map with the new look, a real phone, how
   the arrow draws in Safari (it carries the text-style selector so it should not become an emoji).
+- Owner, after the restyle: "Merge and deploy".
