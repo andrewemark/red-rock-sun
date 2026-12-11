@@ -28,7 +28,7 @@ for x in np.arange(box[0], box[2] + 1, step):
         ins = K.X0 + 30 < x < K.X0 + K.z.shape[1] - 30 and K.Y0 - K.z.shape[0] + 30 < y < K.Y0 - 30    # outside the 1 m square the camera stands on the far grid
         if ins and K.B.slope[int(K.Y0 - y), int(x - K.X0)] > 45: continue
         best = None; yaw0 = np.degrees(np.arctan2(PIN[0] - x, PIN[1] - y)) % 360
-        for fov in np.linspace(flo + 6, fhi - 9, 4):
+        for fov in (np.linspace(flo + 6, fhi - 9, 4) if fhi - flo > 16 else [0.5 * (flo + fhi)]):   # a narrow range (the lens data's value held): one start in its middle
             for pit in PITS:
                 p0 = np.array([x, y, yaw0 + 4, pit, 0, fov, 0, 0, 1.6])
                 def cost(q):

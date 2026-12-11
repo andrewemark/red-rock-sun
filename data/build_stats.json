@@ -216,6 +216,24 @@
   "kwh_dec21": 0.56
  },
  {
+  "canyon": "juniper",
+  "id": "rainbow-wall",
+  "name": "The Rainbow Wall",
+  "cells": 972,
+  "face_m": "73x278",
+  "aspect": 70,
+  "t_select": 0.1,
+  "t_horizon": 0.6,
+  "t_year": 0.7,
+  "mb": 1.49,
+  "mb_gz": 0.27,
+  "sun_h_jun21": 8.8,
+  "sun_h_dec21": 0.3,
+  "svf": 0.58,
+  "kwh_jun21": 5.87,
+  "kwh_dec21": 0.67
+ },
+ {
   "canyon": "calico-basin",
   "id": "funk-rock",
   "name": "Funk Rock",

@@ -24,6 +24,8 @@ How it works:
   again from each round's best camera.
 The lidar is read once per ground position, not once per trial camera (pick.sky_err's table for the skyline, sweep.py for
 the edges; 2026-12-11, about 20 times faster). ROUTE_MATCH_SLOW=1 in the environment runs the old way, casting rays.
+A photo with no sky the tools can read (none in frame, or pale haze) is fitted on the edges alone, and says so: hold its
+position with a small box round a standpoint known from another photo (Rainbow Wall's closer topo, 2026-12-11).
 A telephoto cannot tell distance from zoom, so the best positions lie in a line towards the wall: that is expected, and
 spread.py on <out>.json shows how little the route lines move along it.
 Prints the best cameras and writes <out>.json (`p` the best, `top` the best six, for spread.py) and <out>-proof.jpg (the
@@ -64,8 +66,10 @@ def cost(q, bse, P):
     p = bse.copy(); p[2:6] = q[:4]
     if CROP: p[6:8] = q[4:6]
     if CROP and max(abs(q[4]), abs(q[5])) > 0.3: return 1e3
-    C, f, rt, up, fl = K.basis(p); return float(np.minimum(np.abs(K.sky_err(p)), 40).mean() + 2.0 * SW.edge_mean(P, C, f, rt, up, fl, p[6], p[7], K.ASP, D))   # edge_px(p, P).mean() in one call
+    C, f, rt, up, fl = K.basis(p); return float((np.minimum(np.abs(K.sky_err(p)), 40).mean() if NSKY else 0.0) + 2.0 * SW.edge_mean(P, C, f, rt, up, fl, p[6], p[7], K.ASP, D))   # edge_px(p, P).mean() in one call
 pc = np.array(cam[:6] + (cam[6:8] if len(cam) >= 8 else [0, 0]) + [1.6])
+NSKY = int(K.SKYOK.sum())
+if not NSKY: print('no skyline in this photo: fitting the rock edges alone. Edges do not fix the distance: keep the search box small, round a position known from another photo.')
 for rnd in range(1, ROUNDS + 1):
     P = edges(pc); tgt = P.mean(0); resl = []; print(f"round {rnd}: {len(P)} edge points from {pc[0]:.0f},{pc[1]:.0f}", flush=True)
     for x in np.arange(box[0], box[2] + .1, step):
