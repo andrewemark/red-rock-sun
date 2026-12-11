@@ -4,18 +4,26 @@
   3648,
   5472
  ],
+ "fields": "camera p = x, y, yaw, pitch, roll, vfov, cx, cy, height above ground (UTM 11N, degrees, cx/cy as a share of image height)",
  "p": [
-  635550.0,
-  3997360.0,
-  222.2202943500734,
-  44.869836286773676,
-  0.09509979818472013,
-  26.24548892895306,
+  635490.0,
+  3997330.0,
+  217.57650628135175,
+  47.8025211728643,
+  2.4985491712786843,
+  33.22943000057701,
   0.0,
   0.0,
   1.6
  ],
+ "camera_xyz": [
+  635490.0,
+  3997330.0,
+  1658.8979736328124
+ ],
+ "error": "NOT REGISTERED (2026-12-11). Two families of cameras fit the skyline (22 columns) and the few rock edges about equally: 240 m out with a 26 degree field of view (the corner of pitches 2 to 6 then sits 0.5 m from the line and those pitches come out at their published lengths, but the foot lands 45 m up a vertical wall, at 1843 m against a base bench at about 1797 m), and 170 to 200 m out with the lens data's 33.4 degrees (foot on the bench, top four pitches 89 m against 90 published, but no corner found and the cast changes wildly from one 3 m position to the next). Do not cast from `p`. Next: two or three clicked pairs, then posgrid.py.",
  "pairs": [],
+ "outlines": {},
  "traces": {
   "The Original Route": [
    [
@@ -917,6 +925,5 @@
     310
    ]
   ]
- },
- "error": "NOT REGISTERED (2026-12-11). Two families of cameras fit the skyline (22 columns) and the few rock edges about equally: 240 m out with a 26 degree field of view (the corner of pitches 2 to 6 then sits 0.5 m from the line and those pitches come out at their published lengths, but the foot lands 45 m up a vertical wall, at 1843 m against a base bench at about 1797 m), and 170 to 200 m out with the lens data's 33.4 degrees (foot on the bench, top four pitches 89 m against 90 published, but no corner found and the cast changes wildly from one 3 m position to the next). Do not cast from `p`. Next: two or three clicked pairs, then posgrid.py."
+ }
 }

@@ -66,6 +66,15 @@
         "635850,3998850,175,14,0,34"
       ],
       "port": 8013
+    },
+    {
+      "name": "pick-rw4",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/andrewmark/local-projects/red_rock_sun-rainbow-wall-original-route && exec .venv/bin/python tools/route_match/pick.py data/photos/trip-reports/juniper/rainbow-wall/004_overlay-rainbow-wall-1.jpg rw-004 8014 --colour --cam 635490,3997330,217.58,47.80,2.50,33.23"
+      ],
+      "port": 8014
     }
   ]
 }

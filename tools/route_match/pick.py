@@ -403,7 +403,7 @@ def errors(p, nfree=None):
 def save():
     C = basis(S["cam"])[0]
     json.dump(dict(photo=PHOTO, size=[PW, PH], fields="camera p = x, y, yaw, pitch, roll, vfov, cx, cy, height above ground (UTM 11N, degrees, cx/cy as a share of image height)",
-                   p=S["cam"], camera_xyz=[float(v) for v in C], error=S["err"], pairs=S["pairs"], outlines=S["outlines"], traces=S["traces"]), open(OUT, "w"), indent=1)
+                   p=S["cam"], camera_xyz=[float(v) for v in C], error=S["err"] if S["err"] is not None else S.get("note"), pairs=S["pairs"], outlines=S["outlines"], traces=S["traces"]), open(OUT, "w"), indent=1)
     if S["faces"]:                                                        # the cells of each face, as UTM cell centres, for the wall build
         nc = z.shape[1]; json.dump({n: dict(source=f"outline drawn on photo {PID}", fields="x, y of 1 m lidar cells (UTM 11N, cell centres)",
                                             cells=[[float(X0 + c % nc + 0.5), float(Y0 - c // nc - 0.5)] for c in cells.tolist()]) for n, cells in S["faces"].items()}, open(OUT.replace(".json", "-faces.json"), "w"))
@@ -546,7 +546,7 @@ if __name__ == "__main__":
     cam = None
     if "--cam" in args: v = [float(t) for t in args[args.index("--cam") + 1].split(",")]; cam = v[:6] + (v[6:8] if len(v) >= 8 else [0.0, 0.0]) + ([v[8]] if len(v) > 8 else [1.6])
     if os.path.exists(OUT):
-        d = json.load(open(OUT)); S["outlines"] = d.get("outlines", {}); S["traces"] = d.get("traces", {}); S["pairs"] = d.get("pairs", []); S["err"] = d.get("error"); cam = d.get("p") or cam                                          # a saved solve wins over the first guess
+        d = json.load(open(OUT)); S["outlines"] = d.get("outlines", {}); S["traces"] = d.get("traces", {}); S["pairs"] = d.get("pairs", []); S["err"] = d.get("error") if isinstance(d.get("error"), dict) else None; S["note"] = d.get("error") if isinstance(d.get("error"), str) else None; cam = d.get("p") or cam                                          # a saved solve wins over the first guess
     if cam is None: sys.exit("no camera guess: pass --cam x,y,yaw,pitch,roll,vfov[,cx,cy[,height]]")
     S["cam"] = cam; redraw(); save()
     print(f"picking page for {PID}: http://localhost:{PORT}", flush=True)

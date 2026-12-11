@@ -47,3 +47,15 @@ is the wall's classic and would bring the main wall onto the page.
 Filled in when the work is finished: see the worklist skill, "Finish".
 
 ## Work log
+
+### 2026-12-11
+- Picked up. Plan: the owner clicks two or three sure pairs on the picking page; `posgrid.py --cliffs` with the field of
+  view held at the lens data's 33.4 degrees; then the two checks for a topo from below (foot on the base bench at about
+  1797 m, the line drawn into `rw-010`); `pathcast.py`; proof pictures; the owner's check.
+- Picking page: launch entry `pick-rw4` (port 8014, `--colour`), run from this worktree. It starts from the best camera
+  of the fit with the field of view held (`rw-004-f2`: 635490, 3997330, 33.2 degrees), written into `rw-004.json` `p`
+  in place of the 26 degree camera, because a saved `p` wins over `--cam`.
+- `pick.py` fix: a note written by hand into `<id>.json` `error` (ours says why the photo is not registered) was handed
+  to the page as a solve's error and its pair list threw on load. A string there is now kept as a note and written back
+  until a solve replaces it.
+- Waiting for the owner's pairs.
