@@ -22,7 +22,22 @@
   1658.8979736328124
  ],
  "error": "NOT REGISTERED (2026-12-11). Two families of cameras fit the skyline (22 columns) and the few rock edges about equally: 240 m out with a 26 degree field of view (the corner of pitches 2 to 6 then sits 0.5 m from the line and those pitches come out at their published lengths, but the foot lands 45 m up a vertical wall, at 1843 m against a base bench at about 1797 m), and 170 to 200 m out with the lens data's 33.4 degrees (foot on the bench, top four pitches 89 m against 90 published, but no corner found and the cast changes wildly from one 3 m position to the next). Do not cast from `p`. Next: two or three clicked pairs, then posgrid.py.",
- "pairs": [],
+ "pairs": [
+  {
+   "px": 1907.6336349963176,
+   "py": 309.39041644330007,
+   "X": 635350.9229734499,
+   "Y": 3997159.998867198,
+   "Z": 2079.991616530191
+  },
+  {
+   "px": 2116.0414021309753,
+   "py": 153.590435187294,
+   "X": 635340.9991781185,
+   "Y": 3997164.484650824,
+   "Z": 2103.3935373079116
+  }
+ ],
  "outlines": {},
  "traces": {
   "The Original Route": [

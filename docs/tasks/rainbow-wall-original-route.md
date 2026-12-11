@@ -64,3 +64,13 @@ Filled in when the work is finished: see the worklist skill, "Finish".
   300 m below they would need to be about 60 m apart), and with it free the fits wanted 17 to 26 degrees. The owner:
   "i might have done it badly and chose different features". Pairs cleared; clicking again.
 - `posgrid.py --fov lo,hi` added: holds the field of view (and frees roll with two pairs).
+- The owner's second two pairs: the route's top (photo 1908,309: 635351, 3997160, 2080 m) and the rim above it
+  (2116,154: 635341, 3997164, 2103 m). They fit (0 to 7 px) but lie 26 m apart at the top of the wall: with the field
+  of view at 33.4 degrees, 389 of about 600 positions on a 10 m grid fit them, and the roll they give (5 to 10 degrees)
+  is not to be trusted (5 m of click error over 260 px is 8 degrees).
+- Two scratch searches, neither picks a camera. `scratch/rw004_pairs_grid.py` (both pairs, then foot and belays cast):
+  pitch chords are stable for pitches 2 to 6 (22, 21, 24, 14, 17 against 24, 21, 40 for two, 21 published) but the foot
+  lands anywhere from 1764 to 1807 m. `scratch/rw004_anchor_grid.py` (top pair holds the aim, roll from the skyline,
+  foot kept at 1785 to 1810 m): 213 positions, skyline 8 to 19 px over a patch 100 m across, the cast foot between
+  635341,3997214 and 635380,3997189 (45 m), pitch error 19 to 31 %. Still not registered.
+- What is missing is anything low on the wall. Asked the owner for one or two pairs there.
