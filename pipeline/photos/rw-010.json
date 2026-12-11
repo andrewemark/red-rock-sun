@@ -5,12 +5,12 @@
   1329
  ],
  "p": [
-  635545.0,
+  635540.0,
   3997750.0,
-  198.88149431321943,
-  20.571717728088736,
-  1.899161412296814,
-  45.68011878529548,
+  198.45708022196365,
+  20.642518962705264,
+  2.2494873465700964,
+  45.527987539144135,
   0.0,
   0.0,
   1.6
@@ -1247,5 +1247,6 @@
     128.3
    ]
   ]
- }
+ },
+ "error": "Camera chosen among farfit.py's six best (2026-12-11; they lie within 15 m and score 23.7 to 25.0): the third (635540, 3997750; skyline 2.6 px, rock edges 5.0 px median), because from it Bird Hunter Buttress's drawn line is one continuous path on the rock from its foot (pathcast.py --width 5) and its first three pitches measure 39, 14, 35 m against the published 40, 15, 34. From the best-scoring camera, 5 m east, the line's lowest 18 px pass a pillar's edge and land 35 m behind."
 }

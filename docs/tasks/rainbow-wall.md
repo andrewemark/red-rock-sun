@@ -99,3 +99,13 @@ Not finished: see the open boxes.
   no console errors; a small hook shows where the path rejoins the drawn line at belay 2.
   `tests/check_skyline_table.py` and `check_sun.py` pass.
 - Not verified: 3D view, phone width, the map page, a full "Validating changes" run.
+- **Owner, on the second proof picture (13:25):** "looks great except for the first pitch or two, where the lines dont
+  match one another". The shift onto the wall behind the pillar was the wrong repair. The right one: `pathcast.py
+  --width 5` from each of `farfit.py`'s six best cameras. From the third (635540, 3997750, 5 m west of the best; score
+  24.0 against 23.7) and the fourth the line is continuous from its foot on its own centre, and from the third pitches
+  1 to 3 measure 39, 14, 35 m against 40, 15, 34 published (the shifted path gave 26, 10, 43). The route starts beside
+  the pillar, on the ramp along its left flank, not on the wall behind its edge. Camera changed in `rw-010.json`, with
+  the reason in its `error`. Line: 333 m, 1766 to 2030 m, 0.7 px from the centre of the drawn line on average, 5 at
+  most; one 21 m step under the summit. Lesson for the procedure: when a line breaks at an edge, try the other
+  equally good cameras before moving the line.
+- Rebuilt and the proof redrawn: the cast line lies on the drawn line from foot to summit.
