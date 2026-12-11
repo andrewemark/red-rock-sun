@@ -79,3 +79,9 @@ the label reads well. Not checked: Safari, a real phone, midnight rollover.
   `checks/today-button/` show the earlier greyed look. Not checked: a canyon map with the new look, a real phone, how
   the arrow draws in Safari (it carries the text-style selector so it should not become an emoji).
 - Owner, after the restyle: "Merge and deploy".
+- Owner, after it went live: "i almost want that today back button the only show on the date picker widget when we are
+  off today. i.e. when on today, show nothing. the button is just huge". Now a small chip beside the date box (68 x 32
+  px, was 90 x 44; 13 px muted text, "↩ Today"), shown only when the date is not today. On today it is invisible but
+  keeps its place (`visibility:hidden`), so the row does not move: the controls block measured 154.8 px before and after
+  a press. Checked in the browser: wall page before and after a press; at 375 px on a canyon map it sits on the date
+  box's row with no sideways scrolling; no console errors. Not checked: Safari, a real phone.
