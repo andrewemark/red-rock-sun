@@ -132,3 +132,8 @@ Out of scope: per-pitch sun numbers (a follow-up once lines have pitch breaks), 
   new Cloud Tower page (Juniper), nine belays, no pairs, 56 minutes; the seventh detailed wall. The camera needed the
   image centre fitted (the photo is a crop) and positions on steep rock: `farfit.py --crop --cliffs`. The route Cloud
   Tower's photo (from the boulders below, clouds over the skyline) failed the view check and is not placed.
+- Merged [cloud-tower-route](../cloud-tower-route.md) (`a93f5c9`), approved by the owner in the conversation ("Looks right").
+  The route Cloud Tower's pitches 1 to 5 on the Cloud Tower page, from the photo that failed the view check in the
+  morning: the lens data fixed its field of view, `cast.py --steps 8` handled the traverse onto a higher tier, and the
+  owner's eye on the proof picture moved the line 2 to 3.4 m right (a camera 10 m west). Pitches 6 and 7 are out of
+  sight on the topo and not placed.
