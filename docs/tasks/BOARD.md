@@ -4,11 +4,12 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-11). Don'
 
 ## Initiatives
 - [one-area-well](initiatives/one-area-well.md) One area done well: Ginger Buttress as a topo with live sun — 3/3 done
-- [photo-topos](initiatives/photo-topos.md) Walls and routes placed from photos — 11/22 done, 4 ready, 4 blocked, 3 waiting on the user; next: world-anchored-routes
+- [photo-topos](initiatives/photo-topos.md) Walls and routes placed from photos — 11/23 done, 1 in progress, 4 ready, 4 blocked, 3 waiting on the user; next: world-anchored-routes
 - [red-rock-wide](initiatives/red-rock-wide.md) All of Red Rock: canyons, verified walls, and finding a wall or route by its sun — 7/22 done, 8 ready, 6 blocked, 1 waiting on the user; next: red-rock-index
 
 ## In progress
 - [true-rock-steepness](true-rock-steepness.md) Get rock steepness right (lidar makes cliffs look too gentle) — branch task/true-rock-steepness, 5 commits ahead of main, 1/5 done-when ticked, last log 2026-12-08
+- [black-velvet-wall](black-velvet-wall.md) (hands-on) Black Velvet Canyon on its own terrain: Black Velvet Wall and Whiskey Peak from the photo topos, the detailed way [photo-topos](initiatives/photo-topos.md) — branch task/black-velvet-wall, 0 commits ahead of main, 1/5 done-when ticked, last log 2026-12-11
 
 ## Awaiting review
 - [route-base-coordinates](route-base-coordinates.md) (explore) How to get good coordinates for route bases when GPS near the wall is bad — branch task/route-base-coordinates, 2 commits ahead of main, 6/6 done-when ticked, last log 2026-12-09; waiting for the user's check
