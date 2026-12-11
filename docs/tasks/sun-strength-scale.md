@@ -55,6 +55,9 @@ About 2 minutes. The branch runs at http://localhost:8002 (launch entry `viewer-
 - README (address query, browser step) and CLAUDE.md (the "Sun energy" check line) reworded.
 - Decision: the units choice is in localStorage, not the address, so a shared link opens in the reader's own setting.
 - The main checkout's `.claude/launch.json` has a new uncommitted entry `viewer-sun-strength` (port 8002) that serves this worktree.
+- Also here, at the owner's word in the same conversation: the front page's paragraph explaining the sun dial and what to tap is
+  removed (`web/index.html`), and CLAUDE.md gains "Words on the site": explanatory text cannot excuse bad UX. The dial itself is
+  unchanged, with its hours beside it and "Sun on <date>" as the column heading.
 
 **Review notes.** Viewer-only change; data byte-identical because nothing was rebuilt. Look at the wording "Sun strength 7 of 10"
 and the place of the switch.

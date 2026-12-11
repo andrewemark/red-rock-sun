@@ -53,6 +53,13 @@ skip it if the file is missing). What it is: `/Users/andrewmark/local-projects/r
   `web/how-it-works.html` never name a source for route or wall positions, and never say what is verified.
   `build_walls.py` drops `src` from what it writes. (User, 2026-12-08.)
 
+## Words on the site
+- Explanatory text cannot excuse bad UX (owner, 2026-12-11, on removing the front page's paragraph that explained the sun dial).
+  If a control, picture or number needs a sentence beside it to be understood, the design is wrong: fix the thing (its label,
+  its unit, its shape, what it sits next to) instead of writing the sentence. Do not add instructions ("Tap a wall for…"),
+  definitions of what a graphic means, or caveats as paragraphs on a page. A short label, a column heading or a tooltip is
+  the most a thing gets; how the method works belongs on `/how-it-works`.
+
 ## Adding an area
 - Two ways (user, 2026-12-08; decision in docs/tasks/initiatives/photo-topos.md). **Detailed** for big, popular multi-pitch
   trad walls: photos registered to the lidar (`tools/route_match/pick.py`), route lines traced with pitch marks, the
