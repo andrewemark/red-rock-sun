@@ -147,7 +147,7 @@ That sees the tops of cliffs and ridges well and vertical faces poorly.
 Arrays are base64 of little-endian typed arrays.
 `n` points; `nx ny nz` int8 normal ×127; `px py` float32 metres east/north of the anchor; `pz` float32 elevation;
 `hz` uint8 [n × 180] skyline ×2.5 (degrees); `face` int16 [faceH × faceW] point index or −1; `year year80 year90`
-uint8 [365 × 144] lit share ×250; `svf svf80 svf90` uint8 [n] tilted sky-view factor ×250 for each steepness
+uint8 [365 × 144] lit share ×250; `yearE` uint8 [365 × 144] wall-average sun on the rock in W/m² ÷5 (as measured only; `year_strength()` in build_walls.py, the formula of `day_energy()`; the year calendar is coloured from it); `svf svf80 svf90` uint8 [n] tilted sky-view factor ×250 for each steepness
 setting. Also `tl` (12 monthly Linke turbidities, Jan–Dec), `albedo`, `aspect` (deg, clockwise from north), `base`, `umin`, `vmin`, `cell`,
 `hzStep`, `routes` (`n` name, `g` grade, `u` metres along the face, `up` metres above the base, `range`; a route's `src` in the canyon's file is our own record of where its position comes from and is not written to the site), `unplaced` (text: routes on the wall not placed yet, and why).
 Walls made from their routes (`from_routes` in the canyon's file) also carry `canyon` and `view`: `w h` size of the front view,
@@ -241,7 +241,7 @@ to 450 m and the strip-shaped search area was added (faces now run to the top of
 3. One skyline pass for the whole region (horizon-sweep algorithm) instead of per wall.
 4. Trees: first-return surface model from the lidar point cloud (PDAL, USGS EPT on AWS).
 5. Radiation: clear-sky W/m² is in (see "How it works" 6). Still to do: clouds (Open-Meteo), reflected light from
-   only the terrain in view that is actually lit, and an energy version of the year calendar.
+   only the terrain in view that is actually lit. The wall picture and the year calendar use the same strength colours (`sCol`, `shCol`, `suCol` in index.html): blue for rock with no direct sun, orange to pale yellow for rock in direct sun, each graded by strength, with one key bar.
 6. Route starts: community-contributed positions, ideally fed back to OpenBeta.
 7. Comfort estimate: add the weather (temperature, wind, cloud) and combine it with the sun and radiation model into a
    crude "is it comfortable to climb this now" band per route. Notes: [docs/ideas/climbing-comfort.md](docs/ideas/climbing-comfort.md).

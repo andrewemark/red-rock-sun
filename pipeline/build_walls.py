@@ -62,7 +62,7 @@ def horizons(px, py, pz, loc, lx0, ly0, lres, lxmin, lxmax, lymin, lymax, far, f
 def use_terrain(name):
     """Load the terrain square `name` (region.json `terrain`). Everything below reads these globals, so every face of one
     square is built before the next square is loaded. The sun positions of the typical year are taken at the square's centre."""
-    global REG, z, T, zf, TF, lx0, ly0, fx0, fy0, lb, slope, aspect, nrm, up, S_alt, S_az, S_day, S_slot, S_vec, S_azi, _zs4
+    global REG, z, T, zf, TF, lx0, ly0, fx0, fy0, lb, slope, aspect, nrm, up, S_alt, S_az, S_day, S_slot, S_vec, S_azi, S_times, _zs4
     t0 = time.time(); REG = REGION["terrain"][name]; _zs4 = None
     L = rasterio.open(REG["local_dem"]); z = L.read(1).astype(np.float64); T = L.transform; n = z.shape[0]
     F = rasterio.open(REG["far_dem"]); zf = F.read(1).astype(np.float64); TF = F.transform
@@ -80,6 +80,7 @@ def use_terrain(name):
     alt_all, az_all = sp["apparent_elevation"].values, sp["azimuth"].values
     up = np.nonzero(alt_all > 0)[0]
     S_alt, S_az = alt_all[up], az_all[up]
+    S_times = times[up]
     S_day = (times.day_of_year.values - 1)[up] % 365; S_slot = (times.hour * 6 + times.minute // 10).values[up]
     S_vec = np.stack([np.sin(np.radians(S_az)) * np.cos(np.radians(S_alt)), np.cos(np.radians(S_az)) * np.cos(np.radians(S_alt)), np.sin(np.radians(S_alt))], 1)
     S_azi = np.round(S_az / 2).astype(int) % NAZ
@@ -98,6 +99,19 @@ def year_map(hz, N):
         lit = (S_alt[sl][None, :] > hz[:, S_azi[sl]]) & ((N @ S_vec[sl].T) > 0)
         frac[S_day[sl], S_slot[sl]] = lit.mean(0)
     return np.round(frac * 250).astype(np.uint8)
+
+def year_strength(hz, N, svf, base, lat, lon):
+    """Wall-average clear-sky sun on the rock (W/m2) for every 10 minutes of the typical year: the formula of day_energy(),
+    at the sun positions and with the lit test of year_map(). uint8, 5 W/m2 a step (255 = 1275 or more)."""
+    cs = pvlib.location.Location(lat, lon, "America/Los_Angeles", altitude=base).get_clearsky(S_times)
+    dni, dhi, ghi = cs.dni.values, cs.dhi.values, cs.ghi.values
+    E = np.zeros((365, 144), np.float32); sky = svf.mean(); 
+    for k in range(0, len(up), 2000):
+        sl = slice(k, k + 2000)
+        cosi = N @ S_vec[sl].T
+        lit = (S_alt[sl][None, :] > hz[:, S_azi[sl]]) & (cosi > 0)
+        E[S_day[sl], S_slot[sl]] = dni[sl] * (cosi * lit).mean(0) + dhi[sl] * sky + ALBEDO * ghi[sl] * (1 - sky)
+    return np.clip(np.round(E / 5), 0, 255).astype(np.uint8)
 
 ALBEDO = 0.25                                                # sandstone and desert ground; written to each wall JSON as `albedo`
 EL = np.radians(np.arange(0.5, 90, 1.0))                    # 1-degree elevation bands for the sky-view integral
@@ -338,6 +352,7 @@ def build(w):
     hzq = np.clip(np.round(hz * 2.5), 0, 255).astype(np.uint8)
     years = {k: year_map(hzq / 2.5, steepen(N, th)) for k, th in (("year", 0), ("year80", 80), ("year90", 90))}
     svfs = {k: sky_view(hzq / 2.5, steepen(N, th)) for k, th in (("svf", 0), ("svf80", 80), ("svf90", 90))}
+    years["yearE"] = year_strength(hzq / 2.5, N, np.round(svfs["svf"] * 250) / 250, base, w["lat"], w["lon"])
     tl = pvlib.clearsky.lookup_linke_turbidity(pd.date_range("2027-01-01", periods=12, freq="MS"), w["lat"], w["lon"],
                                                interp_turbidity=False).round(3).tolist()
     t4 = time.time()

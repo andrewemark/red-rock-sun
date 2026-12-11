@@ -74,3 +74,25 @@ Worth doing next: nothing.
 - Wall page readout (owner's question): "Wall faces SE, sun in front of it" with the compass word the front page uses, and
   no sun bearing or height. With the switch on W/m² the degrees come back: "Wall faces SE 140°" and "Sun 123° azimuth, 70° up".
   The canyon map's readout still shows the sun's bearing and height. Staged for the owner's look before merging.
+- Year calendar (owner's question): a legend under it in the form of the wall picture's key ("shade", "direct sun, on 1–100% of the wall" as a gradient, "night"; the owner rejected a first wording) in place of
+  the paragraph above it. Its colours already run on a fixed 0 to 100 % scale of the wall in direct sun; it does not show strength,
+  which is not in the wall data (`year` holds the share lit). Staged for the owner's look before merging.
+- Year calendar as strength, and one colour ramp (owner, same day: "this plot is better as strength", then "one gradient for strength
+  on both, no separated components"). `pipeline/build_walls.py` `year_strength()` writes `yearE` to each wall file: wall-average W/m²
+  for every 10 minutes of the typical year, 5 W/m² a step. This is the pipeline change the task first said it would not make.
+  All 16 walls rebuilt (about 40 s for Pine Creek): every other key of every wall file is unchanged; files grow by about 70 KB.
+  Check: the map's rows summed give Dark Shadows 4.79 and 0.59 kWh/m² on Jun 21 and Dec 21 and Brass Wall 5.76 and 5.33, against
+  the build's own 4.79, 0.59, 5.76, 5.32.
+- `web/index.html`: `sCol(e)` is the one ramp (shade colours to 250 W/m², the grazing colour at 400, full sun at 1,000), used by
+  `drawFace`, `drawView`, `cellCols` and the calendar. The key under the wall and under the calendar is one gradient,
+  "sun strength 0 to 10" (or 0 to 1,000+ W/m²); the calendar's adds "night". The calendar no longer uses the share lit.
+  `data/build_stats.json` changed with the rebuild (timings and file sizes). Staged for the owner's look before merging.
+- The single ramp was tried and dropped the same hour: weakly lit rock turned blue among the shade (Dark Shadows, Jun 21 11:30: 92 % in
+  sun, picture heavily blue), and a climber on grazing-lit rock is still in the sun. Now the colour family says sun or shade and the
+  strength grades it (`sCol(e, lit)`, the wall picture's colours as they were before today); the calendar blends from the shade colours
+  to the sun colours as the share of the wall in direct sun goes from 0 to a quarter. The key is one bar: "shade", then "direct sun,
+  weak to strong". Owner: "ya we can try it". Staged for the owner's look before merging.
+- Numbers under the key bar (owner's question): 0, 2, 10 (or 0, 200, 1,000+ W/m²). To make the bar the scale itself the two ramps
+  were moved to round numbers: shade over 0 to 200 W/m² (was 0 to 250), direct sun over 200 to 1,000 (was 150 to 900), `SHTOP` and
+  `STR10`; the shade stretch is the first fifth of the bar. Wall colours shift slightly from before.
+
