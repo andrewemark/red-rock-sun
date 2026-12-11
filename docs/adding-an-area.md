@@ -11,6 +11,8 @@ Two ways, decided by the owner on 2026-12-08 ([initiative](tasks/initiatives/pho
   Inti Watana on Mt. Wilson's Aeolian Wall (2026-12-10, on a new terrain square, 26 minutes for the terrain and the view check and
   10 more to a built page, one route, no pairs, a photo taken 2 km away).
   Crimson Chrysalis on Cloud Tower (Juniper, 2026-12-11, 56 minutes, one route, no pairs, a cropped photo taken from rock).
+  Bird Hunter Buttress on the Rainbow Wall (Juniper, 2026-12-11, 37 minutes to a first line and three rounds with the owner on it;
+  one route, no pairs, belays from a second topo; The Original Route's topo from below would not register).
   Tried and stopped on Dark Shadows Wall (2026-12-09): its topos look up from the creek bed and cannot be registered.
 - **Quick**, for sport crags, single-pitch areas and "I need an answer today": starts by eye, fall lines, published as a
   rough draft. Done on Funk Rock (Calico Basin, 2026-12-08, about eleven minutes), Running Man Wall (Calico Hills,
@@ -435,6 +437,47 @@ Cloud Tower's north side from 380 m, looking up 21 degrees. 56 minutes, 40 of th
 - **Do not reformat a canyon file** by loading and dumping it: the files are laid out by hand, one route a line.
 - A photo from the boulders below looking up 45 to 57 degrees, with clouds over the skyline, gave look-alikes 130 m
   apart (the route Cloud Tower): the view check fails, as on Dark Shadows Wall.
+
+### A line along a pillar's edge and up a crest; belays from a second topo (Bird Hunter Buttress, 2026-12-11)
+The Rainbow Wall's right-end buttress from 440 m, looking up 21 degrees. The registration took 6 minutes with no pairs
+(`standpoint.py`, then `farfit.py --each --cliffs`: skyline 2.5 px on 71 columns). The line took three rounds with the owner.
+- **Trace the centre of the drawn line, pixel by pixel: `pathcast.py --retrace <colour> <box>`.** `autotrace.py` leaves a
+  click every 25 px and can run along the band's edge; cast and drawn back, that cut the line's bends and sat beside
+  it. The owner: "we seem to be off her line quite a lot in many spots".
+- **Run the line from its foot to its top as the topo draws it.** A line cut short at the last belay, or started above a
+  hard foot, reads as wrong. The owner: "not super happy with the line not going to the top".
+- **A line beside a pillar's edge or along a crest: `pathcast.py`, not `cast.py`.** Single sight lines flip between the
+  near rock and rock 35 to 55 m behind. `pathcast.py` takes every pixel across the line within `--width` and chooses one
+  continuous path on the rock. Keep `--width` at about the drawn line's own width (5 px here).
+- **When the line still breaks at an edge, try the other equally good cameras before moving the line.** `farfit.py`
+  writes its best six (`top`); they lay within 15 m here and scored 23.7 to 25.0. From the best, the line's lowest
+  18 px passed the pillar's edge and landed 35 m behind; from the third, 5 m west, the whole line was continuous on
+  its own centre and pitches 1 to 3 measured 39, 14, 35 m against 40, 15, 34 published. Widening `--width` to 20 px
+  instead made a continuous path too, 4 m beside the drawn line with pitches of 26, 10, 43 m, and the owner saw it:
+  "the lines dont match one another". Write the choice and its reason into the photo file's `error`.
+- **Belays from a second topo that will not register: `line2line.py`.** The closer topo with the belay marks had a pale
+  sky the tools do not read, and its rock did not match the first photo's patch by patch (other light). Its drawn line
+  was laid on the registered photo's drawn line by a turn, a zoom and a shift, and the belays went with it (2.8 px
+  median, 15 px at the last belay). Hold the size near a guess: free, the line shrinks onto a straight piece (0.27).
+- **`farfit.py` on a photo with no readable sky** now fits the rock edges alone and says so. Edges did not fix that
+  camera: the best positions lay across the whole box.
+- **`localshift.py` gave shifts of tens of pixels in different directions** on this photo: a hard shadow edge crosses
+  the wall and its boxes held 120 to 680 lidar edge pixels. The overlay was right by eye; the pitch lengths settled it.
+
+### A topo from below a big wall: check the foot against the wall's base (The Original Route, not placed, 2026-12-11)
+The Rainbow Wall from the slabs below, looking up 45 to 50 degrees; 22 skyline columns, few rock edges.
+- **A fit can pass every check on the line and be 45 m high at the foot.** With the field of view free, `farfit.py`
+  settled 240 m out at 26 degrees: `control.py` found the corner of pitches 2 to 6 a steady 0.5 m from the line, those
+  pitches matched the published lengths, the proof picture looked right. Two things showed it was wrong: the line
+  drawn into the wall's other registered photo (`proof.py --lines`) started 50 m above the wall's base, and the lidar
+  under the cast foot was vertical for another 45 m (ground heights along a line out from the foot: a bench at 1797 m,
+  the rim at 2095 m, the published 1000 ft; the cast spanned 243 m). **Do both checks before trusting a camera fitted
+  from below.**
+- **An uncropped frame has its lens data's field of view: hold it** (`--fov 32.8,33.4`; `standpoint.py` now takes a
+  narrow range). Held, with the traced foot held on the base bench (`standpoint.py --near`), the cameras stood 170 to
+  200 m out, the top four pitches measured 89 m against 90, and the cast still changed wildly between positions 3 m
+  apart: from that close the upper wall lies back out of the lidar's sight. Not registered; the reason is in
+  `pipeline/photos/rw-004.json`. Next: the owner's two or three pairs.
 
 **A closer photo from the same standpoint** (a telephoto of part of the wall): `photo2photo.py` finds it inside the
 registered photo and solves its aim and zoom from matched patches (Brownstone's Hourglass strip: 61 patches, 5 px).

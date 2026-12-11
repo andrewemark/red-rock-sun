@@ -17,8 +17,8 @@ after every wall; this file only says how to use it and how to leave it better. 
    there and say so (Dark Shadows Wall, 2026-12-09).
 
 ## The detailed way, as it stands after five walls
-1. Trace the lines (`autotrace.py`, then by hand what it misses; belays by hand). Start each trace on the rock, a few
-   pixels above the topo's lowest point.
+1. Trace the lines (`autotrace.py`, then by hand what it misses; belays by hand; or `pathcast.py --retrace`, the centre of
+   the drawn line pixel by pixel, which is what the owner compares the result with). Trace from the topo's foot to its top.
 2. Try it with no pairs first. `standpoint.py` (skyline from every ground position, the route's foot held near the
    wall's map point) for a rough camera; then `gullyfit.py` if chimneys, corners or gullies run down the wall, or
    `edgefit.py` if the wall is seen from rock across a valley and shows rims against what is behind, or `farfit.py --each`
@@ -32,6 +32,10 @@ after every wall; this file only says how to use it and how to leave it better. 
 6. `cast.py` (`--steps 8` for an arete or a ridge of towers, where the route keeps stepping onto rock behind); compare pitch lengths and the total with the published ones. A line much shorter than published is a
    question, not a licence to extend it: never add to a line what no photo shows (Inti Watana, 32 m added and taken
    out again). If the topo marks no belays on the line, say so: pitch numbers written beside it are not positions.
+6a. A line beside a pillar's edge or along a crest: `pathcast.py` (one continuous path), and if it still breaks at an
+   edge, cast it from each of the fit's best six cameras before moving the line (Bird Hunter Buttress). A topo taken from
+   below a big wall: check the cast foot against the wall's base in the lidar and in a second registered photo (The
+   Original Route: every check on the line passed with the foot 45 m too high).
 6b. If a second photo from another place draws the same route, fit it too and project each cast line into the other
    photo, and compare along the whole line. A gap that grows down the wall is a camera, not a drawing (Mt. Wilson:
    first read as two drawings 15 to 37 m apart; it was the second camera, and refitted the lines agree to 1.5 m).
