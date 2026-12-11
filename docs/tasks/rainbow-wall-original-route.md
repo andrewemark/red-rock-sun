@@ -33,6 +33,15 @@ is the wall's classic and would bring the main wall onto the page.
   33.4 degrees held. Candidates for pairs seen in both photos: the left end of the big roof arch right of the route,
   the notch on the skyline at belay 13, the tree at belay 7.
 - The procedure's section "A topo from below a big wall" has the two checks that caught the wrong camera.
+- On disk for picking this up: the trace and belays (`pipeline/photos/rw-004.json`, in git); the two fits' best six
+  cameras each (`data/photos/scratch/rw-004-f1.json` with the field of view free, `rw-004-f2.json` with it held at 33;
+  not in git, on this machine only); the photo (`data/photos/trip-reports/juniper/rainbow-wall/004_overlay-rainbow-wall-1.jpg`,
+  not in git); `tools/route_match/scratch/rw004_score_cameras.py`, which scores any list of cameras by pitch lengths and
+  the corner. The registered whole-wall photo to cross-check against is `rw-010` (`proof.py <photo 010> rw-010 <out> --lines rw-004`).
+- Commands that gave the candidates: `standpoint.py <photo> rw-004 635455,3997285,635530,3997345 3 --foot 2073,4567 --near
+  635385,3997188,10 --fov 32.8,33.6 --pitch 44,48,52`; `farfit.py <photo> rw-004 <out> 635500,3997320,222,47,1,33.2
+  635400,3997220,635560,3997400 10 --fov 32.8,33.4 --each --jump 8 --cliffs --mask 117,3930,1693,5115 --mask 156,274,919,860
+  --mask 2600,58,3492,536 --mask 1200,5350,2500,5472`.
 
 ## How to check
 Filled in when the work is finished: see the worklist skill, "Finish".
