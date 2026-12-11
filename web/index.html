@@ -91,6 +91,7 @@ body.map .wallonly,body:not(.map) .maponly{display:none!important}
 .back{display:inline-block;color:var(--vmut);text-decoration:none;font-size:15px;margin-bottom:10px;padding:8px 0}.back:hover{color:var(--vink)}
 /* rough draft: a wall placed quickly and not checked (`rough` in its data). Banner on its page, tag in the lists, dashed map label. */
 .rough{margin:10px 0 4px;padding:10px 14px;border:2px dashed var(--sun);border-radius:8px;background:var(--field);color:var(--vink);max-width:68ch;font-size:15px}.rough[hidden]{display:none}
+.rt.nonum .n{display:none}
 .rough b,.tag{color:var(--hot);font-weight:600;text-transform:uppercase;letter-spacing:.05em}.rough b{margin-right:8px;white-space:nowrap}
 .tag{display:inline-block;margin-left:8px;padding:0 6px;border:1px dashed var(--sun);border-radius:4px;font-size:12px;white-space:nowrap;vertical-align:middle}
 /* detailed: a wall made the detailed way (`detailed` in the wall index and overview: a front view with route lines traced, pitches marked). Quiet, beside the name like the rough-draft tag. */
@@ -116,7 +117,7 @@ body.map .wallonly,body:not(.map) .maponly{display:none!important}
   <a class="back nothome" id="back" href="/" data-wall="">← All walls</a>
   <h1 id="h1">Wall sun and shade</h1>
   <script>/* the kind of page is set from the address before the first frame, so nothing appears late and pushes the page down: / is the front page, /<canyon> a map, /<canyon>/<wall> (or an old #wall link) a wall */{const n=location.pathname.split('/').filter(Boolean).length,h=/^#(?!map$)./.test(location.hash),c=document.body.classList;if(n>1||h)c.remove('map');else if(!n){c.remove('map');c.add('home')}}</script>
-  <p class="rough wallonly" id="rough" hidden><b>Rough draft</b>This wall's outline and its route positions were placed quickly and have not been checked. Treat the numbers as a first estimate.</p>
+  <p class="rough wallonly" id="rough" hidden><b>Rough draft</b>This wall's outline and its sun are a good guide. <span id="roughR">Route lines are approximate.</span></p>
   <p class="sub"><a href="/how-it-works">How it works</a> <span id="status">Loading terrain…</span></p>
   <div class="ctl">
     <label>Wall <select id="wall"></select></label>
@@ -193,6 +194,10 @@ function prepRoutes(){for(const r of ROUTES){if(r.vl){r.base=0;continue}const c0
   for(let c=c0-3;c<=c0+3;c++){if(c<0||c>=W.faceW)continue;let b=-1;for(let y=W.faceH-1;y>=0;y--)if(W.face[y*W.faceW+c]>=0){b=y;break}if(b<0)continue;
     if(c===c0||cnt===0){bot=b}cnt++;const top=b-(r.up||0)-30,lo=b-(r.up||0);for(let y=Math.max(0,top);y<=lo;y++){const i=W.face[y*W.faceW+c];if(i>=0)cells.add(i)}}
   r.base=bot-(r.up||0);r.cells=[...cells]}}
+// A rough draft's routes that are not placed well enough to draw come as their start alone (line:false): a mark, no numbers.
+// The banner says so, and the table drops its number columns when no route has any.
+function roughRoutes(){const k=ROUTES.filter(r=>r.line===false).length,all=k>0&&k===ROUTES.length;$('rtab').classList.toggle('nonum',all);
+  $('roughR').textContent=!k?'Route lines are approximate.':(all?'Where each route goes':'Where the routes without a line go')+' is not known well enough to draw: a numbered mark shows roughly where '+(all?'it':'each')+' starts, and the wall\'s sun is the one to go by.'}
 function routeAvg(r,A){if(!r.cells.length)return 0;let t=0;for(const i of r.cells)t+=A[i];return t/r.cells.length}
 function routeLit(a,r){if(!r.cells.length)return 0;let k=0;for(const i of r.cells)if(lit[i]>0)k++;return k/r.cells.length}
 let W,P,st={y:0,m:0,d:0,min:720,mode:'now',th:0},hours=null;
@@ -408,7 +413,7 @@ let raf=0;function update(){syncUrl();dateWords();cancelAnimationFrame(raf);raf=
   $('key').innerHTML=st.mode==='day'?'<span><i style="background:'+hx(PAL.dlo)+'"></i>no direct sun</span><span><i style="background:'+hx(PAL.dmid)+'"></i>some</span><span><i style="background:'+hx(PAL.dhi)+'"></i>most (scale tops out at the day\'s max)</span>'
     :st.mode==='energy'?`<span>${grad(PAL.dlo,PAL.dmid,PAL.dhi)}0 to ${EMAX/1000}+ kWh/m² on ${dLong()} (direct, sky and reflected light, clear sky)</span>`
     :`<span>${grad(PAL.shadeLo,PAL.shade)}shade, 0–250 W/m² (sky and reflected light)</span><span>${grad(PAL.graze,PAL.direct)}direct sun, 150–900+ W/m²</span>`;
-  $('unplaced').textContent=W.unplaced?' Not placed yet: '+W.unplaced:'';$('rbody').innerHTML=ROUTES.map((r,j)=>`<tr class="${r.n==='Peyote Power'?'me':''}"><td><span class="dot">${j+1}</span>${esc(r.n)} <span class="sm">${esc(r.g)}</span></td><td class="n">${a.alt>0?Math.round(routeLit(a,r)*100)+'%<br><span class="sm">'+Math.round(routeAvg(r,irr))+' W/m²</span>':'night'}</td><td class="n">${rHours[j].toFixed(1)} h<br><span class="sm">${(rEnergy[j]/1000).toFixed(1)} kWh/m²</span></td></tr>`).join('');
+  $('unplaced').textContent=W.unplaced?' Not placed yet: '+W.unplaced:'';$('rbody').innerHTML=ROUTES.map((r,j)=>`<tr class="${r.n==='Peyote Power'?'me':''}"><td><span class="dot">${j+1}</span>${esc(r.n)} <span class="sm">${esc(r.g)}</span></td>${r.line===false?'<td class="n sm">–</td><td class="n sm">–</td>':`<td class="n">${a.alt>0?Math.round(routeLit(a,r)*100)+'%<br><span class="sm">'+Math.round(routeAvg(r,irr))+' W/m²</span>':'night'}</td><td class="n">${rHours[j].toFixed(1)} h<br><span class="sm">${(rEnergy[j]/1000).toFixed(1)} kWh/m²</span></td>`}</tr>`).join('');
   const in3=d3on&&window.Wall3D&&Wall3D.ready===cur&&cols3&&cols3.length===W.n*3;if(in3){cellCols(cols3);Wall3D.update(a,cols3)}else drawFace();/* the flat picture is hidden behind the 3D one: not drawn then */
   drawDay();drawSlider();drawPlan(a);drawYear()})}
 // --- 3D view (beta), the picture a wall page opens with (owner, 2026-12-10); "Flat" on the switch, or 3d=0 in the address,
@@ -464,7 +469,7 @@ async function loadWall(id){$('status').textContent='Loading terrain…';
   w.hz=b64(w.hz,Uint8Array);w.nh=360/w.hzStep;w.face=b64(w.face,Int16Array);w.year=b64(w.year,Uint8Array);w.year80=b64(w.year80,Uint8Array);w.year90=b64(w.year90,Uint8Array);for(const k of['svf','svf80','svf90'])w[k]=Float32Array.from(b64(w[k],Uint8Array),v=>v/250);w.n0=[w.nx,w.ny,w.nz];if(w.view){w.view.idx=b64(w.view.idx,Int16Array);w.view.tone=b64(w.view.tone,Uint8Array)}if(cur!==id)return;W=w;applySteep();
   p.z=b64(p.z,Uint16Array);p.hzc=b64(p.hzc,Uint8Array);P=p;ROUTES=W.routes||[];dayKey='';
   lit=new Float32Array(W.n);irr=new Float32Array(W.n);relief=new Float32Array(W.n);for(let i=0;i<W.n;i++){const k=(W.nx[i]*-.5+W.ny[i]*.35+W.nz[i]*.55)/127;relief[i]=.62+.38*Math.max(0,k+.35)}
-  prepRoutes();prepPlan();prepYear();wallStatus();update();if(d3on)d3open()}
+  prepRoutes();roughRoutes();prepPlan();prepYear();wallStatus();update();if(d3on)d3open()}
  catch(err){$('status').textContent='Could not load the terrain data.';console.error(err)}}
 const pad=n=>String(n).padStart(2,'0');
 // "now" in Las Vegas time, whatever the visitor's own time zone

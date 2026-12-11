@@ -21,7 +21,11 @@ A wall's area in `pipeline/canyons/<canyon>.json` says how it was made: `"made":
 ## The quick way
 
 For a sport crag or a single-pitch area: route starts placed by eye to about 20 m along the wall, fall lines for the
-route lines, the face made from its routes, published as a rough draft, which the site labels. **Claude** does all of
+route lines, the face made from its routes, published as a rough draft, which the site labels. The page shows each route
+as its start only, with no line and no numbers of its own (owner, 2026-12-10: lines nobody has cross-checked are not
+shown); the fall lines only make the face, so they need to climb the right rock to its top, nothing more. An area whose
+lines the owner judges good enough gets `"show_lines": true` (Funk Rock: straight up a slab); a route traced beside a
+corner (below, "What goes wrong") keeps its line and numbers. **Claude** does all of
 it; **the owner** answers at most two questions (where the area sits on the site, if it is the first in its group; and
 "is the orange rock the crag?") and approves. No photo is registered and nothing is downloaded: photos and topos on other
 sites are looked at in the browser, not saved. Commands run from the repo root with `.venv/bin/python`; in a worktree,
@@ -99,8 +103,8 @@ in plan on the aerial and from in front, with the route lines numbered. Check: t
 in front of or behind it; each line climbs rock; no line stops after a few metres (a fall line ends where the rock
 drops away: move that start). Then the page (`python3 scripts/serve.py <port>`, `/<canyon>/<area>`): every route number
 inside the front view, the rough-draft banner under the title, phone width.
-This picture is what the owner is asked about: "is the orange rock the crag, and do the routes sit about where they
-should?"
+This picture is what the owner is asked about: "is the orange rock the crag, and do the route starts sit about where
+they should?"
 
 ### 6. Checks and the owner's check
 `git status` must show only this wall's files, `index.json`, the canyon's `overview.json` and `data/build_stats.json`

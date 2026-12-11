@@ -231,6 +231,12 @@ def view_hits(z, x0, y0, C, f, rt, up, fl, asp, cx, cy, W, H, near):
                 tp = t; t += 0.7 if t < 900 else 2.5
     return out
 
+def start_only(w, r):
+    """A rough draft's route is published as its start alone (no line, no points of its own, so no numbers of its own),
+    unless it was traced or its area has `show_lines` (owner, 2026-12-10). The face is still made from its whole line."""
+    return bool(w.get("rough")) and not w.get("show_lines") and r.get("fit", "approx") != "traced"
+
+
 def front_view(w, sel, R, C, X, Y, Zc):
     """The face seen from in front, wider than the face so the formation reads: per pixel the face point it shows (-1 =
     other rock, drawn dim), a grey tone for every pixel (0 = sky), and each route's line, pitch marks and points."""
@@ -284,8 +290,9 @@ def front_view(w, sel, R, C, X, Y, Zc):
         for a0 in range(0, len(L), 64): dmin = np.minimum(dmin, np.linalg.norm(P3[:, None, :] - L[None, a0:a0 + 64, :], axis=2).min(1))
         cells = np.nonzero(dmin <= wd)[0]
         if len(cells) == 0: cells = np.array([int(np.argmin(dmin))])
-        routes.append(dict(n=r["n"], g=r.get("g", ""), fit=r.get("fit", "approx"), len=round(float(seg[-1])), u=round(float((L[0, 0] - sel["ax"]) * right[0] + (L[0, 1] - sel["ay"]) * right[1]), 1),
-                           vl=np.column_stack([q.round(1), vis.astype(int)]).ravel().tolist(), vt=tk, cells=cells.tolist()))
+        u = round(float((L[0, 0] - sel["ax"]) * right[0] + (L[0, 1] - sel["ay"]) * right[1]), 1); vl = np.column_stack([q.round(1), vis.astype(int)]).ravel().tolist()
+        if start_only(w, r): routes.append(dict(n=r["n"], g=r.get("g", ""), fit=r.get("fit", "approx"), line=False, u=u, vl=vl[:3], vt=[], cells=[])); continue
+        routes.append(dict(n=r["n"], g=r.get("g", ""), fit=r.get("fit", "approx"), len=round(float(seg[-1])), u=u, vl=vl, vt=tk, cells=cells.tolist()))
     view = dict(w=VW, h=VH, idx=b64(idx.astype(np.int16)), tone=b64(tone), bearing=round(float(np.degrees(b)) % 360, 1), dist=D, fov=round(float(np.degrees(fov)), 1),
                 cam=[round(float(c), 1) for c in Cam])
     return view, routes
@@ -363,7 +370,7 @@ def build(w):
     for r, L in zip(w.get("routes", []), sel.get("lines", [])):
         seg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(L, axis=0), axis=1))]; tk = [L[np.searchsorted(seg, c)] for c in np.cumsum(r.get("pitches", []))[:-1] if c < seg[-1]]
         if r.get("top_belay") and r.get("pitches"): tk.append(L[-1])
-        r3.append(dict(l=rel(L), t=rel(np.array(tk)) if tk else []))
+        r3.append(dict(l=rel(L[:1]), t=[]) if start_only(w, r) else dict(l=rel(L), t=rel(np.array(tk)) if tk else []))
     json.dump(dict(x0=round(float(lx0 + ca + 0.5 - ax), 2), y0=round(float(ly0 - ra - 0.5 - ay), 2), w=int(cb - ca), h=int(rb - ra), zmin=z3min,
                    z=b64(np.round((z3 - z3min) * 10).astype(np.uint16)), routes=r3), open(path + ".3d.json", "w"))
     size = os.path.getsize(path + ".json"); gz = len(gzip.compress(open(path + ".json", "rb").read()))

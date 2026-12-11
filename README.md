@@ -73,7 +73,7 @@ How to add an area, the detailed way for big trad walls and the quick way for th
 pipeline/region.json       the region: `defaults` for face selection, `terrain` (named terrain squares: centre lat/lon, half-width,
                            1 m and far elevation files) and `canyons` (ids in the order the site lists them)
 pipeline/canyons/<id>.json one canyon: `id`, `name`, `terrain` (the square it lies in; canyons can share one) and `areas`. An area
-                           (what climbers call the place) has `id`, `name`, optional `rough`, `unplaced`, `rrb`, its `routes` and
+                           (what climbers call the place) has `id`, `name`, optional `rough` (and `show_lines`), `unplaced`, `rrb`, its `routes` and
                            its `faces`. A face is what is built and has a page: an anchor (`lat`/`lon`, selection params) or
                            `from_routes` {margin, near} (made from the routes it lists by name in `routes`), optional `view`
                            {bearing, dist, frame, aerial} for the front view, and `src`. With one face, the face has no id or
@@ -154,7 +154,10 @@ Walls made from their routes (`from_routes` in the canyon's file) also carry `ca
 `idx` int16 [h × w] point index per pixel (−1 = other rock or sky), `tone` uint8 [h × w] grey per pixel (0 = sky),
 `bearing` `dist` `fov` `cam` (where the camera is). Their `routes` have `fit` (`traced` | `approx`), `len` m,
 `vl` (the line in view pixels as x, y, 1 = in sight / 0 = hidden, repeated), `vt` (pitch marks, view pixels) and
-`cells` (indices of the points the route's numbers average over) besides `n g u`.
+`cells` (indices of the points the route's numbers average over) besides `n g u`. On a rough draft, a route that is not
+traced comes as its start alone, unless its area has `show_lines` (Funk Rock): `line: false`, `vl` one point, `vt` and `cells`
+empty, no `len`. The page then draws only its numbered start mark, flat and in 3D, and gives it no numbers of its own (the
+wall's sun is the one to go by); the face is still made from the whole line, so the outline and the wall's sun are the same.
 
 `web/walls/index.json` is `{region, lat, lon, canyons, walls}` (`lat`/`lon`: where the front page works out the day's length): `canyons` is `[{id, name}]` in the order the site lists them, and `walls` has one
 row per face in configuration order: `canyon` (id), `area` (id), `id`, `name aspect n`, `routes` (how many routes the face's file has),
@@ -165,7 +168,8 @@ rows alone, and draws a map page's wall list before the larger files arrive. Row
 `draft: true` are left out of the wall list and the maps (none at present). `rough: true` (on a wall in the config, its
 `<id>.json`, its `index.json` entry and its `overview.json` entry) is the opposite of hidden: the wall is shown, and labelled
 "Rough draft" on its page (banner under the title), in the wall menu and list, and on its map label: its outline and route
-positions were placed quickly and not checked. `detailed: true` (in `index.json` and `overview.json` only; never with `rough`) is worked out by the build
+positions were placed quickly and not checked; the banner says the outline and its sun are a good guide, and whether the
+routes have lines. `detailed: true` (in `index.json` and `overview.json` only; never with `rough`) is worked out by the build
 (`model.detailed()`) from the face's own file: it has a front view (`view`) and at least one route traced as a line with pitch
 marks (`fit: "traced"` and `vt`). The viewer tags it "Detailed" beside the name in the front page's and the map page's wall lists
 and in the wall page's title. 
@@ -180,7 +184,8 @@ face covers), `year year80 year90` as in the face's file, `rough`, `detailed`.
 before the face's first cell to 120 m past its last, row 0 north; sample (r, c) is `x0 + c` m east and `y0 − r` m north of the
 anchor, the origin of `px`/`py`. `routes`: one entry per route of the face, in the wall file's order, for faces made from their
 routes (empty otherwise): `l` = the line on the ground as flat [east, north, elevation] metres (east and north from the anchor),
-`t` = the pitch marks in the same form.
+`t` = the pitch marks in the same form. A route that comes as its start alone (`line: false` in the wall file) has one point in
+`l` and no `t`.
 What the 3D view shows (`web/wall3d.js`): the canyon's plan square at 4 m with this 1 m patch set into it. The wall's points take
 their colour from the per-cell sun test, the same numbers as the flat picture. Other rock is lit by the sun's direction and shaded
 with a shadow map of the square (4096 pixels across, 2048 on phones, cast from every second point: 2 m near the wall, 8 m beyond)
