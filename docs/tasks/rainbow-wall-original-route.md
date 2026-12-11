@@ -59,3 +59,8 @@ Filled in when the work is finished: see the worklist skill, "Finish".
   to the page as a solve's error and its pair list threw on load. A string there is now kept as a note and written back
   until a solve replaces it.
 - Waiting for the owner's pairs.
+- The owner's first two pairs (both on the rim: photo 2110,154 and 714,83) did not fit: with the field of view held at
+  32.8 to 33.6 degrees `posgrid.py` found no position within 40 px (the lidar points are 40 m apart; from 180 m out and
+  300 m below they would need to be about 60 m apart), and with it free the fits wanted 17 to 26 degrees. The owner:
+  "i might have done it badly and chose different features". Pairs cleared; clicking again.
+- `posgrid.py --fov lo,hi` added: holds the field of view (and frees roll with two pairs).

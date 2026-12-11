@@ -1,6 +1,6 @@
 """Where did the photographer stand? For a photo with a few pairs already picked (even clustered ones, or all on far cliffs).
 Run from the repo root:
-  python tools/route_match/posgrid.py <photo> <id> [--box x0,y0,x1,y1] [--step 20] [--roll 6] [--terrain pine-creek] [--cliffs] [--save]
+  python tools/route_match/posgrid.py <photo> <id> [--box x0,y0,x1,y1] [--step 20] [--roll 6] [--terrain pine-creek] [--cliffs] [--fov lo,hi] [--save]
 On a grid of ground positions (default: 700 m each way round the saved camera), aim, tilt, roll and zoom are fitted to the
 picked pairs at each position, and the position is scored by how well the lidar's skyline then lies on the photo's.
 Pairs on distant rock fix the aim and zoom almost whatever the position; the nearer skyline then moves against them as
@@ -16,13 +16,14 @@ from PIL import Image, ImageDraw
 d = json.load(open(K.OUT)); pairs = [q for q in d["pairs"] if not q.get("hold")]; P = np.array([[q["X"], q["Y"], q["Z"]] for q in pairs]); px = np.array([[q["px"], q["py"]] for q in pairs])
 c = d["p"]; box = [float(v) for v in opt("--box", f"{c[0] - 700},{c[1] - 700},{c[0] + 700},{c[1] + 700}").split(",")]; step = float(opt("--step", 20))
 EF = K.exif_fov(); flo, fhi = (0.5 * EF, 1.05 * EF) if EF else (5, 90); out = []
-ROLL = float(opt("--roll", 6)); free = [2, 3, 5] + ([4] if len(P) >= 3 else [])
+if "--fov" in a: flo, fhi = [float(v) for v in opt("--fov").split(",")]      # an uncropped frame has its lens data's field of view: hold it (Rainbow Wall, 2026-12-11)
+ROLL = float(opt("--roll", 6)); free = [2, 3, 5] + ([4] if len(P) >= 3 or "--fov" in a else [])
 for x in np.arange(box[0], box[2] + 1, step):
     for y in np.arange(box[1], box[3] + 1, step):
         if not (K.X0 + 30 < x < K.X0 + K.z.shape[1] - 30 and K.Y0 - K.z.shape[0] + 30 < y < K.Y0 - 30): continue
         g = K.ground(x, y); v = P.mean(0) - np.array([x, y, g + 1.6])
         if (K.B.slope[int(K.Y0 - y), int(x - K.X0)] > 40 and "--cliffs" not in a) or np.hypot(v[0], v[1]) < 60: continue      # nobody stands on a cliff, unless the photo was taken from a route (--cliffs)
-        p0 = np.array([x, y, np.degrees(np.arctan2(v[0], v[1])) % 360, np.degrees(np.arctan2(v[2], np.hypot(v[0], v[1]))), 0, min(fhi, max(flo, 28)), 0, 0, 1.6])
+        p0 = np.array([x, y, np.degrees(np.arctan2(v[0], v[1])) % 360, np.degrees(np.arctan2(v[2], np.hypot(v[0], v[1]))), 0, min(fhi, max(flo, 28.0)), 0, 0, 1.6])
         def res(q):
             p = p0.copy(); p[free] = q; uv, zc = K.project(p, P); return np.where(zc[:, None] > 1, uv - px, 3000.0).ravel()
         lo = np.array([-720, -30, -ROLL, flo]); hi = np.array([720, 89, ROLL, fhi]); ix = [[2, 3, 4, 5].index(i) for i in free]
