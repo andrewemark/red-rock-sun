@@ -39,6 +39,8 @@ button,input,select{font:inherit;font-size:16px}
    Every readout has a reserved box: fixed widths for controls, fixed grid cells for the readout lines, fixed table columns,
    .nb boxes for numbers whose digit count changes, min-heights for lines that come and go. Check with docs/tasks/checks/viewer-layout-shift/measure.js. */
 .ctl select{width:17.5em;max-width:calc(100vw - 2*max(5vw,16px) - 3.4em)}.ctl input[type=date]{width:10.5em}
+/* Today: sets the date to today in Las Vegas, keeping the time; greyed out (not hidden, so nothing moves) when the date already is today */
+.dpair{display:flex;gap:8px;align-items:center}.today{background:transparent;color:var(--vink);border:1px solid var(--edge);border-radius:8px;padding:0 12px;min-height:44px;cursor:pointer}.today:disabled{color:var(--vmut);opacity:.5;cursor:default}
 .nb{white-space:nowrap}.z{visibility:hidden;user-select:none}
 body.boot #top .wrap{visibility:hidden}
 .seg{display:inline-flex;border:1px solid var(--edge);border-radius:10px;overflow:hidden}
@@ -122,7 +124,7 @@ body.map .wallonly,body:not(.map) .maponly{display:none!important}
   <p class="sub"><a href="/how-it-works">How it works</a> <span id="status">Loading terrain…</span></p>
   <div class="ctl">
     <label>Wall <select id="wall"></select></label>
-    <label>Date <input type="date" id="date"></label>
+    <span class="dpair"><label>Date <input type="date" id="date"></label><button type="button" class="today" id="today">Today</button></span>
     <div class="seg wallonly" role="group" aria-label="Colour the wall by">
       <button id="mNow" aria-pressed="true">At this time</button><button id="mDay" aria-pressed="false">Hours of sun</button>
     </div>
@@ -410,7 +412,7 @@ $('find').addEventListener('input',()=>drawHome());
 mc.addEventListener('click',e=>{if(!O)return;const R=mc.getBoundingClientRect(),n=O.size,j=Math.floor((e.clientX-R.left)/R.width*n),i=Math.floor((e.clientY-R.top)/R.height*n);let best=0,bd=1e9;
   for(let di=-10;di<=10;di++)for(let dj=-10;dj<=10;dj++){const ii=i+di,jj=j+dj;if(ii<0||jj<0||ii>=n||jj>=n)continue;const k=O.wid[ii*n+jj];if(k&&di*di+dj*dj<bd){bd=di*di+dj*dj;best=k}}
   if(best)go(O.walls[best-1].key)});
-let raf=0;function update(){syncUrl();dateWords();cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{if(view==='home'){drawHome();return}if(view==='map'){drawMap();drawSlider();return}if(!W)return;const u=toUtc(st.y,st.m,st.d,st.min),a=sunPos(u,W.lat,W.lon);
+let raf=0;function update(){syncUrl();dateWords();todayBtn();cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{if(view==='home'){drawHome();return}if(view==='map'){drawMap();drawSlider();return}if(!W)return;const u=toUtc(st.y,st.m,st.d,st.min),a=sunPos(u,W.lat,W.lon);
   const cs=clearSky(u,a.alt,W.base,W.tl),S=svfA(),f=litCells(a,lit);let es=0;for(let i=0;i<W.n;i++){irr[i]=eRock(cs,lit[i],S[i]);es+=irr[i]}computeDay();$('tlabel').textContent=tLabel();
   // each line has its own cell (see .read), and what varies in a line comes last or sits in a number box, so nothing slides
   if(st.mode==='day'){let s=0;for(let i=0;i<W.n;i++)s+=hours[i];$('pct').textContent=(s/W.n).toFixed(1)+' h';$('r0').innerHTML='<b>average hours of direct sun</b>';$('r1').textContent='across the wall on '+dLong();$('r2').textContent='';$('r3').textContent=''}
@@ -452,6 +454,9 @@ function fitTip(t){const b=t&&t.querySelector('.tipbox');if(!b)return;b.style.le
 document.addEventListener('click',e=>{const t=e.target.closest('.tip');document.querySelectorAll('.tip.open').forEach(o=>{if(o!==t)o.classList.remove('open')});if(t&&!e.target.closest('.tipbox')){t.classList.toggle('open');fitTip(t)}});
 ['mouseover','focusin'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target.closest&&e.target.closest('.tip');if(t)fitTip(t)}));
 $('date').addEventListener('change',e=>{const[y,m,d]=e.target.value.split('-').map(Number);if(!y)return;st.y=y;st.m=m-1;st.d=d;update()});
+// Today: the same as picking today's date (Las Vegas) in the date box; the time of day stays
+function todayBtn(){const t=nowPacific();$('today').disabled=st.y===t.y&&st.m===t.m&&st.d===t.d}
+$('today').addEventListener('click',()=>{const t=nowPacific();st.y=t.y;st.m=t.m;st.d=t.d;setDateInput();update()});
 function applySteep(){const[a,b,c]=W.n0,n=W.n;W.nx=new Float32Array(n);W.ny=new Float32Array(n);W.nz=new Float32Array(n);
   for(let i=0;i<n;i++){let x=a[i]/127,y=b[i]/127,z=c[i]/127;const L=Math.hypot(x,y,z);x/=L;y/=L;z/=L;const sl=Math.acos(z)*R2D;
     if(st.th&&sl<st.th){const h=Math.hypot(x,y)||1e-6,t=st.th*D2R;x=x/h*Math.sin(t);y=y/h*Math.sin(t);z=Math.cos(t)}W.nx[i]=x*127;W.ny[i]=y*127;W.nz[i]=z*127}}
