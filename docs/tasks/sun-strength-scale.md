@@ -74,6 +74,6 @@ Worth doing next: nothing.
 - Wall page readout (owner's question): "Wall faces SE, sun in front of it" with the compass word the front page uses, and
   no sun bearing or height. With the switch on W/m² the degrees come back: "Wall faces SE 140°" and "Sun 123° azimuth, 70° up".
   The canyon map's readout still shows the sun's bearing and height. Staged for the owner's look before merging.
-- Year calendar (owner's question): a legend under it (night, no direct sun, a little to all of the wall in direct sun) in place of
+- Year calendar (owner's question): a legend under it in the form of the wall picture's key ("shade", "direct sun, on 1–100% of the wall" as a gradient, "night"; the owner rejected a first wording) in place of
   the paragraph above it. Its colours already run on a fixed 0 to 100 % scale of the wall in direct sun; it does not show strength,
   which is not in the wall data (`year` holds the share lit). Staged for the owner's look before merging.
