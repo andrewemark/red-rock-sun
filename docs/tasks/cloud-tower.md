@@ -10,7 +10,7 @@ created: 2026-12-11
 done: 2026-12-11
 waiting:            # for parked tasks: what the user needs to decide or do
 user: hands-on      # check (runs alone, ends with a staged check) | hands-on (needs the user throughout)
-checked:            # date the user approved the finished work
+checked: 2026-12-11 # date the user approved the finished work
 ---
 # Cloud Tower (Crimson Chrysalis, then the route Cloud Tower), the detailed way
 
@@ -31,7 +31,7 @@ looks up from the boulders below, only if it passes the view check.
       lengths compared with the published ones.
 - [x] The route Cloud Tower: either on the site the same way (its own face if its rock faces another way), or the
       view check's result written down with the reason it was left out.
-- [ ] The owner has checked the page against the topo.
+- [x] The owner has checked the page against the topo.
 - [x] Checks from CLAUDE.md "Validating changes" pass; `docs/adding-an-area.md` has this wall's times and surprises.
 
 ## Notes
@@ -116,3 +116,4 @@ route Cloud Tower is not on the page: its photo cannot be registered.
 - Times: 07:26 start; 07:53 first cast (wrong); 08:12 the camera that works; 08:20 page built; 08:22 written up.
   56 minutes, of which about 40 went on the camera.
 - A launch entry `viewer-cloud-tower` (port 8031) was added to `.claude/launch.json` in the main checkout, uncommitted.
+- Owner, in the conversation, on the proof picture and the page: "Yeah merge it".
