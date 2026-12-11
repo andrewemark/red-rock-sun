@@ -1,13 +1,13 @@
 ---
 title: The route Cloud Tower (5.12a) on its tower: place it from more photos and descriptions
-status: todo        # todo | parked | done
+status: done        # todo | parked | done
 priority: 1         # 1 = first; the board orders Ready tasks by this, then by created
 depends: []   # task slugs that must be done first
 area: routes
 kind: build         # build | explore (questions answered and findings written; ships no site changes)
 initiative: photo-topos       # optional: the docs/tasks/initiatives/<slug>.md this task belongs to
 created: 2026-12-11
-done:
+done: 2026-12-11
 waiting:            # for parked tasks: what the user needs to decide or do
 user: hands-on      # check (runs alone, ends with a staged check) | hands-on (needs the user throughout)
 checked:            # date the user approved the finished work
