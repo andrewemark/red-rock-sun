@@ -128,4 +128,7 @@ Out of scope: per-pitch sun numbers (a follow-up once lines have pitch breaks), 
   refitted; the earlier note that the two photos' drawings of Inti Watana differed was wrong, they agree to 1.5 m.
   New: `cast.py --steps`, `farfit.py --each`, `localshift.py`, `linefit.py`. Overlays for Woman of Mountain Dreams
   and Dogma are fetched and not placed.
-
+- Merged [cloud-tower](../cloud-tower.md) (`1c53402`), approved by the owner in the conversation. Crimson Chrysalis on a
+  new Cloud Tower page (Juniper), nine belays, no pairs, 56 minutes; the seventh detailed wall. The camera needed the
+  image centre fitted (the photo is a crop) and positions on steep rock: `farfit.py --crop --cliffs`. The route Cloud
+  Tower's photo (from the boulders below, clouds over the skyline) failed the view check and is not placed.

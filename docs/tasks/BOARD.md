@@ -4,7 +4,7 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-11). Don'
 
 ## Initiatives
 - [one-area-well](initiatives/one-area-well.md) One area done well: Ginger Buttress as a topo with live sun — 3/3 done
-- [photo-topos](initiatives/photo-topos.md) Walls and routes placed from photos — 7/18 done, 4 ready, 4 blocked, 3 waiting on the user; next: world-anchored-routes
+- [photo-topos](initiatives/photo-topos.md) Walls and routes placed from photos — 8/19 done, 4 ready, 4 blocked, 3 waiting on the user; next: world-anchored-routes
 - [red-rock-wide](initiatives/red-rock-wide.md) All of Red Rock: canyons, verified walls, and finding a wall or route by its sun — 7/22 done, 8 ready, 6 blocked, 1 waiting on the user; next: red-rock-index
 
 ## In progress
@@ -59,6 +59,7 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-11). Don'
 - [topo-photo-permission](topo-photo-permission.md) Ask the trip-report site's author before showing anything traced from their topos [photo-topos](initiatives/photo-topos.md) — User to say whether the permission also covers showing the photos themselves, and how the author wants to be credited (lines traced from the topos are cleared, 2026-12-08).
 
 ## Done
+- [cloud-tower](cloud-tower.md) (hands-on) Cloud Tower (Crimson Chrysalis, then the route Cloud Tower), the detailed way [photo-topos](initiatives/photo-topos.md) (2026-12-11)
 - [sun-strength-scale](sun-strength-scale.md) Sun strength as 0 to 10, with W/m² behind a switch; drop kWh/m² (2026-12-11)
 - [energy-year-calendar](energy-year-calendar.md) Year calendar can show energy, not just share lit (2026-12-11)
 - [birdland](birdland.md) (hands-on) Birdland on Brass Wall, the detailed way [photo-topos](initiatives/photo-topos.md) (2026-12-10)

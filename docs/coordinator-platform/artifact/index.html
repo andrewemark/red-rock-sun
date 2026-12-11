@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Coordinator Project</title>
+<meta name="claude:search" content="A design brief for a coordinator that directs many AI coding agent sessions on behalf of one person. It explains the intent, the features, the architecture and what has been tested, with diagrams of the parts, a day's timeline, the life of a work item and a mock of the main screen. A long single-column document with inline diagrams, also describable as an agent orchestrator or mission control design overview.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one reading column (about 68 characters) with diagrams allowed to run wider; a slate page, one teal accent that marks the coordinator wherever it appears. */
+:root{
+  --bg:#f3f5f6; --panel:#ffffff; --ink:#17232b; --muted:#56666f; --line:#cfd7db;
+  --accent:#0b6e6e; --accent-soft:#d9eeec; --warn:#8a5a00; --warn-soft:#f6ead0; --ok:#256b3c; --ok-soft:#dcefe1;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;
+  --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#10181d; --panel:#18232a; --ink:#e4ebee; --muted:#9aaab3; --line:#31414a;
+    --accent:#5cc9c0; --accent-soft:#143c3b; --warn:#e6b85a; --warn-soft:#3a2f14; --ok:#7fd09a; --ok-soft:#173524;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#10181d; --panel:#18232a; --ink:#e4ebee; --muted:#9aaab3; --line:#31414a;
+  --accent:#5cc9c0; --accent-soft:#143c3b; --warn:#e6b85a; --warn-soft:#3a2f14; --ok:#7fd09a; --ok-soft:#173524;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body)}
+main{max-width:1000px;margin:0 auto;padding:40px 20px 96px}
+.col{max-width:68ch}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(34px,6vw,52px);font-weight:650;letter-spacing:-0.02em}
+h2{font-size:27px;font-weight:650;margin-top:64px;padding-top:20px;border-top:1px solid var(--line)}
+h3{font-size:19px;font-weight:500;margin-top:28px}
+p{margin:12px 0 0}
+ul,ol{margin:10px 0 0;padding-left:22px}
+li{margin:6px 0}
+li b,p b,td b{font-weight:600}
+.kicker{font:500 13px/1 var(--mono);color:var(--accent);letter-spacing:.04em;margin-bottom:14px}
+.lede{font-size:20px;color:var(--muted);margin-top:16px}
+.status{display:inline-flex;gap:8px;align-items:center;margin-top:20px;padding:6px 12px;border-radius:999px;background:var(--warn-soft);color:var(--warn);font:500 13px/1.2 var(--mono)}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:28px;font:400 14px/1.3 var(--mono)}
+nav.toc a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--accent);border-color:var(--accent);outline:none}
+figure{margin:24px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+figure .scroll{overflow-x:auto}
+figure svg{display:block;min-width:640px;width:100%;height:auto;color:var(--ink)}
+figcaption{margin-top:12px;font-size:15px;color:var(--muted);max-width:72ch}
+.d-box{fill:var(--bg);stroke:currentColor;stroke-width:1}
+.d-acc{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.d-wrap{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4}
+.d-bar{fill:var(--line);stroke:var(--muted);stroke-width:1}
+.d-line{stroke:currentColor;stroke-width:1.2;fill:none}
+.d-t{font:600 14px var(--body);fill:currentColor}
+.d-s{font:400 12.5px var(--body);fill:var(--muted)}
+.d-m{font:400 12px var(--mono);fill:var(--muted)}
+.d-at{font:600 14px var(--body);fill:var(--accent)}
+table{border-collapse:collapse;width:100%;margin-top:16px;font-size:16px}
+.tablewrap{overflow-x:auto}
+th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+th{font:500 12.5px/1.3 var(--mono);color:var(--muted);letter-spacing:.03em}
+td:first-child{white-space:nowrap;font-weight:600}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font:500 12px/1.6 var(--mono);white-space:nowrap}
+.p-you{background:var(--warn-soft);color:var(--warn)}
+.p-mind{background:var(--accent-soft);color:var(--accent)}
+.p-code{background:var(--line);color:var(--ink)}
+.p-ok{background:var(--ok-soft);color:var(--ok)}
+.steps{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.steps li{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px}
+.steps .n{font:500 12px var(--mono);color:var(--muted)}
+.steps .t{font:500 17px var(--display);display:block;margin:2px 0 6px}
+.steps .d{font-size:14.5px;color:var(--muted);line-height:1.4;display:block;margin-top:8px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card h3{margin-top:0}
+.card p,.card ul{font-size:16px}
+.dial{counter-reset:d -1;list-style:none;padding:0;margin:18px 0 0}
+.dial li{counter-increment:d;display:grid;grid-template-columns:34px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);margin:0}
+.dial li::before{content:counter(d);font:500 15px var(--mono);color:var(--muted)}
+.dial li.now::before{color:var(--accent)}
+.mock{font-size:15px}
+.mock .bar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center}
+.mock .tabs{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font:400 13px var(--mono);border-bottom:1px solid var(--line);padding:12px 0 8px;margin-bottom:12px}
+.mock .tabs b{color:var(--ink);font-weight:500}
+.mock .read{font-size:17px;border-left:3px solid var(--accent);padding-left:12px;margin:0 0 14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.tile{background:var(--bg);border-radius:8px;padding:10px 12px}
+.tile .k{font:400 12px var(--mono);color:var(--muted)}
+.tile .v{font:650 22px var(--display);font-variant-numeric:tabular-nums}
+.tile .s{font-size:13px;color:var(--muted)}
+.mock h4{font:500 12.5px var(--mono);color:var(--muted);margin:18px 0 0;letter-spacing:.03em}
+.row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.row .l{flex:1 1 280px;min-width:0}
+.row .l small{display:block;color:var(--muted);font-size:13.5px}
+.fake{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:3px 10px;font-size:13px;margin-left:4px;background:var(--panel)}
+code{font:400 .88em var(--mono);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+footer{margin-top:64px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+@media (max-width:480px){body{font-size:16px}h2{font-size:23px}figure{padding:12px}}
+</style>
+</head>
+<body>
+<main>
+<header class="col">
+  <div class="kicker">DESIGN BRIEF · 9 DECEMBER 2026</div>
+  <h1>The Coordinator Project</h1>
+  <p class="lede">One person can now direct a dozen AI coding sessions at once. Nothing holds the whole picture except that person. This project builds the second holder: a coordinator with a memory, a point of view, and one screen where its owner sees everything and answers it.</p>
+  <div class="status">Status: designed and spiked. Nothing is built yet.</div>
+  <nav class="toc" aria-label="Sections">
+    <a href="#problem">The problem</a><a href="#intent">Intent</a><a href="#parts">Architecture</a><a href="#day">A day</a><a href="#memory">Memory</a><a href="#work">Life of a work item</a><a href="#ideas">Ideas</a><a href="#autonomy">Autonomy</a><a href="#screen">The screen</a><a href="#tested">What we tested</a><a href="#slice">First build</a>
+  </nav>
+</header>
+
+<section id="problem" class="col">
+  <h2>The problem</h2>
+  <p>On the project where this started, one person ran eleven agent sessions in five hours. Each session sees its own task and keeps going. Building a feature took minutes. Deciding what to build, checking it, and remembering what had been decided took the person's whole day.</p>
+  <p>The first attempt at a coordinator was a prompt plus a folder of notes, run inside one long chat session. A day of use showed where that breaks:</p>
+  <ul>
+    <li><b>It has no body.</b> It exists only while someone is talking to it. One afternoon the main piece of work landed and nothing ran for four and a half hours, because the question "what next?" had nobody awake to ask it.</li>
+    <li><b>Its mind is prose that a model rewrites.</b> After one day its standing view held three stacked versions of the central question, and each status rewrite erased the last one's recommendations.</li>
+    <li><b>There is no ideas layer.</b> An idea was either a bullet that got overwritten or a task file. Fifty task files appeared in a day.</li>
+    <li><b>The owner's decisions are not a thing.</b> They sat in six different places. The coordinator's two worst mistakes were both failing to find a decision already made.</li>
+    <li><b>A model is being used as the workflow engine.</b> The steps for starting, reviewing, landing and cleaning up work were instructions it had to remember to follow.</li>
+    <li><b>The owner has no single surface.</b> What needed them was split across a notes file, a review page, a sidebar and a terminal.</li>
+    <li><b>It runs out of context.</b> A long-lived chat fills up, and a restart loses the thread.</li>
+  </ul>
+</section>
+
+<section id="intent" class="col">
+  <h2>Intent</h2>
+  <p>The coordinator is closer to a chief of staff than to a monitor. It should:</p>
+  <ol>
+    <li>Keep the project's mind outside any session: what it is for, the central open question, positions held, and every decision the owner has made.</li>
+    <li>Always have a ranked, argued view of what to do next, and say where it disagrees with the owner.</li>
+    <li>Run the machine: start work, follow it through review and landing, close loops, clean up. It does this inside limits the owner sets.</li>
+    <li>Bring the owner only decisions, in a form that takes seconds to answer, and never forget the answer.</li>
+    <li>Be visible in one place, on the desk and on the phone.</li>
+  </ol>
+  <h3>The guiding principle: loose mind, firm rails</h3>
+  <p>The owner's instruction was direct: do not over-structure it, because the value is an agent that thinks about the whole. But how work starts, how it is coordinated, what "done" means and how it is cleaned up must be defined. So structure goes in exactly two places.</p>
+  <div class="grid2">
+    <div class="card"><h3>Stays as prose</h3><p>The picture of the project, the coordinator's read of where things stand, the reasoning behind an idea, its side of an argument, its lessons. Written however it thinks best.</p></div>
+    <div class="card"><h3>Gets a thin envelope</h3><p>Ideas, asks, decisions, work items and runs each carry an id, a state, an owner and dates. The body is still prose. The envelope lets the screen list them and lets the owner answer in place.</p></div>
+    <div class="card"><h3>Is a defined flow</h3><p>Start, coordinate, done, land, clean up, absorb. Written once per project. Code enforces the steps where prose has already failed.</p></div>
+  </div>
+</section>
+
+<section id="parts">
+  <div class="col">
+    <h2>Architecture</h2>
+    <p>The earlier design fused three things into one chat session: a memory, a set of rails, and a mind. This design separates them. The teal box is the only part that is a language model thinking, and it is the only part that is short-lived.</p>
+  </div>
+  <figure>
+    <div class="scroll">
+    <svg viewBox="0 0 880 430" role="img" aria-label="The parts: an always-on hub holds the record and wakes a short-lived coordinator; a runner starts background workers that report back by hooks; the owner uses a web page and can take a worker over in the desktop app.">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="currentColor" stroke-width="1.5"/></marker></defs>
+      <rect class="d-wrap" x="230" y="20" width="390" height="232" rx="10"/>
+      <text class="d-m" x="244" y="42">HUB · always on · plain code, no model</text>
+      <rect class="d-box" x="250" y="60" width="150" height="60" rx="6"/>
+      <text class="d-t" x="325" y="86" text-anchor="middle">The record</text>
+      <text class="d-s" x="325" y="104" text-anchor="middle">files on disk</text>
+      <rect class="d-box" x="450" y="60" width="150" height="60" rx="6"/>
+      <text class="d-t" x="525" y="86" text-anchor="middle">Wake rules</text>
+      <text class="d-s" x="525" y="104" text-anchor="middle">is thinking needed?</text>
+      <rect class="d-acc" x="350" y="170" width="150" height="60" rx="6"/>
+      <text class="d-at" x="425" y="196" text-anchor="middle">Coordinator</text>
+      <text class="d-s" x="425" y="214" text-anchor="middle">fresh agent, minutes</text>
+      <line class="d-line" x1="345" y1="120" x2="390" y2="168" marker-end="url(#ah)" marker-start="url(#ah)"/>
+      <text class="d-s" x="252" y="150">reads briefing,</text>
+      <text class="d-s" x="252" y="165">writes back</text>
+      <line class="d-line" x1="515" y1="120" x2="468" y2="168" marker-end="url(#ah)"/>
+      <text class="d-s" x="508" y="152">wakes</text>
+
+      <rect class="d-box" x="20" y="60" width="150" height="60" rx="6"/>
+      <text class="d-t" x="95" y="86" text-anchor="middle">Web page</text>
+      <text class="d-s" x="95" y="104" text-anchor="middle">Mac and phone</text>
+      <line class="d-line" x1="170" y1="78" x2="228" y2="78" marker-end="url(#ah)"/>
+      <text class="d-s" x="199" y="70" text-anchor="middle">taps</text>
+      <line class="d-line" x1="230" y1="104" x2="172" y2="104" marker-end="url(#ah)"/>
+      <text class="d-s" x="199" y="122" text-anchor="middle">asks, push</text>
+
+      <rect class="d-box" x="250" y="310" width="150" height="60" rx="6"/>
+      <text class="d-t" x="325" y="336" text-anchor="middle">Runner</text>
+      <text class="d-s" x="325" y="354" text-anchor="middle">beside the code</text>
+      <line class="d-line" x1="300" y1="252" x2="300" y2="308" marker-end="url(#ah)"/>
+      <text class="d-s" x="218" y="278">start, stop,</text>
+      <text class="d-s" x="218" y="293">clean up</text>
+
+      <rect class="d-box" x="460" y="310" width="170" height="60" rx="6"/>
+      <text class="d-t" x="545" y="336" text-anchor="middle">Workers</text>
+      <text class="d-s" x="545" y="354" text-anchor="middle">background sessions</text>
+      <line class="d-line" x1="400" y1="340" x2="458" y2="340" marker-end="url(#ah)"/>
+      <text class="d-s" x="429" y="332" text-anchor="middle">runs</text>
+      <line class="d-line" x1="560" y1="310" x2="560" y2="254" marker-end="url(#ah)"/>
+      <text class="d-s" x="570" y="278">hooks: turn ended,</text>
+      <text class="d-s" x="570" y="293">waiting on you</text>
+
+      <rect class="d-box" x="710" y="310" width="150" height="60" rx="6"/>
+      <text class="d-t" x="785" y="336" text-anchor="middle">Git repository</text>
+      <text class="d-s" x="785" y="354" text-anchor="middle">one worktree each</text>
+      <line class="d-line" x1="630" y1="340" x2="708" y2="340" marker-end="url(#ah)"/>
+      <text class="d-s" x="669" y="332" text-anchor="middle">commits</text>
+
+      <rect class="d-box" x="20" y="310" width="150" height="60" rx="6"/>
+      <text class="d-t" x="95" y="336" text-anchor="middle">Claude desktop</text>
+      <text class="d-s" x="95" y="354" text-anchor="middle">you, hands-on</text>
+      <path class="d-line" d="M95 370 L95 400 L545 400 L545 372" marker-end="url(#ah)" marker-start="url(#ah)"/>
+      <text class="d-s" x="320" y="418" text-anchor="middle">hand-over: a worker is held by the hub or by you, never both</text>
+    </svg>
+    </div>
+    <figcaption>The hub and the record are permanent. The coordinator is started by the hub, reads a briefing built from the record, thinks, writes back and exits. Workers report to the hub by themselves, so nothing needs to be polled or scraped.</figcaption>
+  </figure>
+  <div class="tablewrap col">
+  <table>
+    <thead><tr><th>PART</th><th>LIFETIME</th><th>WHAT IT IS</th></tr></thead>
+    <tbody>
+      <tr><td>Hub and web page</td><td>Always on</td><td>Ordinary code with no model in it. Serves the page, keeps the record, receives events, and decides when the coordinator needs to think. Idle, it costs nothing.</td></tr>
+      <tr><td>The record</td><td>Permanent</td><td>Files: the picture, decisions, open asks, ideas, work items, the log, and the last coordinator's note to the next.</td></tr>
+      <tr><td>Coordinator</td><td>Minutes</td><td>A fresh agent each time. Its continuity comes entirely from the record.</td></tr>
+      <tr><td>Runner</td><td>Always on</td><td>Sits on the machine that has the code. Starts and stops workers and does the mechanical clean-up.</td></tr>
+      <tr><td>Workers</td><td>One task</td><td>Agent sessions, each in its own git worktree. They run in the background and can be handed to the desktop app.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="col">The hub and the runner are separate from the first day. Both run on the owner's Mac now, with the phone reaching the hub over a private link. Later the hub moves to the cloud and runners sit wherever workers run, with no other change.</p>
+</section>
+
+<section id="day">
+  <div class="col">
+    <h2>A day</h2>
+    <p>The question people ask first is whether the coordinator is one long-running thing. The page is. The thinking is not.</p>
+  </div>
+  <figure>
+    <div class="scroll">
+    <svg viewBox="0 0 880 300" role="img" aria-label="Across one day the hub and web page run continuously, the coordinator thinks in four short bursts, workers run for the length of their tasks, and the owner taps or answers at five moments.">
+      <text class="d-m" x="220" y="30">06:00</text>
+      <text class="d-m" x="427" y="30" text-anchor="middle">12:00</text>
+      <text class="d-m" x="633" y="30" text-anchor="middle">18:00</text>
+      <text class="d-m" x="840" y="30" text-anchor="end">24:00</text>
+      <line class="d-line" x1="220" y1="40" x2="840" y2="40" style="stroke:var(--line)"/>
+      <text class="d-t" x="20" y="74">Hub and web page</text>
+      <text class="d-s" x="20" y="92">always on</text>
+      <rect class="d-bar" x="220" y="62" width="620" height="30" rx="4"/>
+      <text class="d-at" x="20" y="136">Coordinator</text>
+      <text class="d-s" x="20" y="154">minutes at a time</text>
+      <rect class="d-acc" x="226" y="124" width="7" height="30" rx="2"/>
+      <rect class="d-acc" x="275" y="124" width="7" height="30" rx="2"/>
+      <rect class="d-acc" x="384" y="124" width="7" height="30" rx="2"/>
+      <rect class="d-acc" x="806" y="124" width="7" height="30" rx="2"/>
+      <text class="d-t" x="20" y="198">Workers</text>
+      <text class="d-s" x="20" y="216">as long as a task</text>
+      <rect class="d-bar" x="289" y="186" width="92" height="14" rx="3"/>
+      <rect class="d-bar" x="306" y="204" width="40" height="12" rx="3"/>
+      <rect class="d-bar" x="392" y="186" width="86" height="14" rx="3"/>
+      <rect class="d-bar" x="496" y="186" width="60" height="14" rx="3"/>
+      <text class="d-t" x="20" y="260">You</text>
+      <text class="d-s" x="20" y="278">taps and answers</text>
+      <circle class="d-box" cx="272" cy="264" r="6"/>
+      <circle class="d-box" cx="289" cy="264" r="6"/>
+      <circle class="d-box" cx="329" cy="264" r="6"/>
+      <circle class="d-box" cx="382" cy="264" r="6"/>
+      <circle class="d-box" cx="496" cy="264" r="6"/>
+    </svg>
+    </div>
+    <figcaption>Between the teal ticks no model is running, and the page still works because it is drawn from the record.</figcaption>
+  </figure>
+  <div class="tablewrap col">
+  <table>
+    <thead><tr><th>TIME</th><th>WHAT HAPPENS</th><th>WHO ACTS</th></tr></thead>
+    <tbody>
+      <tr><td>06:10</td><td>Morning read. The coordinator wakes, re-ranks what to do next, writes its read and exits.</td><td><span class="pill p-mind">coordinator</span></td></tr>
+      <tr><td>07:30</td><td>On the phone, the owner taps through four asks. Two are mechanical and the hub just does them. One changes direction, so the hub wakes the coordinator to finish that item's brief.</td><td><span class="pill p-you">you</span> <span class="pill p-code">code</span></td></tr>
+      <tr><td>08:00</td><td>The owner taps Start. The runner starts a worker in a fresh worktree with the brief.</td><td><span class="pill p-you">you</span> <span class="pill p-code">code</span></td></tr>
+      <tr><td>09:10</td><td>A worker stops with a question. Its hook tells the hub. The question is in the inbox and on the phone in seconds. No model ran.</td><td><span class="pill p-code">code</span></td></tr>
+      <tr><td>10:40</td><td>A worker finishes and its check appears in the inbox. The owner approves. It merges and deploys, and the hub confirms it is live. The coordinator wakes, reads what the work changed, updates the picture, and asks "what next?" with its pick.</td><td><span class="pill p-you">you</span> <span class="pill p-code">code</span> <span class="pill p-mind">coordinator</span></td></tr>
+      <tr><td>14:00</td><td>The owner disagrees with the pick and argues it out. Where the argument lands is written onto the idea, with the owner's view recorded as theirs.</td><td><span class="pill p-you">you</span> <span class="pill p-mind">coordinator</span></td></tr>
+      <tr><td>23:00</td><td>Nightly pass. The coordinator rewrites the picture from scratch within its size cap.</td><td><span class="pill p-mind">coordinator</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="col">Most events need no thinking at all. The hub wakes the coordinator only when judgement is needed: work landed, an answer changed direction, nothing is running on the main line, or the two scheduled passes. That comes to six to ten wakes a day.</p>
+</section>
+
+<section id="memory" class="col">
+  <h2>Memory: every wake is a cold start</h2>
+  <p>A coordinator that lives in one conversation will run out of context. This one never has a long conversation to lose. Each wake is a new agent that reads a briefing of fixed size and picks up where the last one stopped, like a shift handover: the next shift reads the chart and the note, it does not replay the last shift.</p>
+  <h3>What the briefing holds</h3>
+  <ul>
+    <li>The role and the flows.</li>
+    <li>The picture, current version only, about two pages.</li>
+    <li>The owner's decisions in force, in the owner's own words.</li>
+    <li>Everything open, in full: asks, ideas in play, running work.</li>
+    <li>What happened since the last wake.</li>
+    <li>A note from the previous instance: what it was thinking and about to do.</li>
+    <li>Ten lines of lessons about its own mistakes.</li>
+  </ul>
+  <h3>The compaction rules</h3>
+  <ul>
+    <li>Open things are carried whole. Closed things collapse to one line of outcome.</li>
+    <li>Beliefs are replaced, not stacked. The old version goes to history.</li>
+    <li>The owner's words are never summarised.</li>
+    <li>Compaction happens at the end of every wake, not when a window fills. A session can die at any moment and lose one wake at most.</li>
+    <li>A nightly pass rewrites the picture from scratch within its cap.</li>
+  </ul>
+  <p>The test is simple. A fresh instance holding only the briefing must be able to say what the project is for, the central question, what is running, what needs the owner, what it would do next, and which decisions bind it. If it cannot, the record is missing something. "Start it anew" becomes a button.</p>
+  <p>Conversations are scoped the same way. There is no single endless coordinator chat. A conversation is attached to one thing (an idea, a work item, a review) and its result is written onto that thing.</p>
+</section>
+
+<section id="work">
+  <div class="col">
+    <h2>The life of a work item</h2>
+    <p>Features are often noted down long before they are understood well enough to build. The old setup had one state for all of that, so half-formed items were sharpened inside the session that was about to build them. One was agreed from a description, built, and sent back the moment the owner saw it. The new lifecycle gives planning its own stages.</p>
+  </div>
+  <ol class="steps">
+    <li><span class="n">1</span><span class="t">Banked</span><span class="pill p-you">anyone</span><span class="d">A title and a sentence. Cheap and plentiful. Not scheduled.</span></li>
+    <li><span class="n">2</span><span class="t">Shaping</span><span class="pill p-mind">coordinator</span> <span class="pill p-you">you</span><span class="d">Open questions, options, a sketch, a brief that grows. No code. Can sit for days.</span></li>
+    <li><span class="n">3</span><span class="t">Ready</span><span class="pill p-code">start rule</span><span class="d">Says what it delivers, what done means, what it will ask of you, and collides with nothing running.</span></li>
+    <li><span class="n">4</span><span class="t">Running</span><span class="pill p-code">worker</span><span class="d">Its own session and worktree. Questions go to the inbox. One writer per area.</span></li>
+    <li><span class="n">5</span><span class="t">In review</span><span class="pill p-you">you</span><span class="d">A staged check with evidence and one yes-or-no question. Approval is tied to a commit.</span></li>
+    <li><span class="n">6</span><span class="t">Landed</span><span class="pill p-code">code</span><span class="d">Merged, deployed, and verified live by comparing versions.</span></li>
+    <li><span class="n">7</span><span class="t">Cleaned up</span><span class="pill p-code">code</span><span class="d">Nothing unmerged or unsaved. Session archived, worktree and branch removed.</span></li>
+    <li><span class="n">8</span><span class="t">Absorbed</span><span class="pill p-mind">coordinator</span><span class="d">What did this change? The picture is updated, ideas re-ranked, "what next?" raised.</span></li>
+  </ol>
+  <div class="col">
+    <p>The coordinator's judgement sits at the two ends: is this the right thing to start, and what did it teach us. Code carries the middle, which is where the old setup kept dropping steps.</p>
+    <h3>Three ways to shape</h3>
+    <ul>
+      <li><b>The coordinator alone.</b> It reads the code, earlier findings and the owner's decisions, drafts the brief, and brings back only the questions it could not answer.</li>
+      <li><b>With the owner.</b> A few questions at a time on the item, answerable from the phone.</li>
+      <li><b>A planning session.</b> For big items: design and sketch only, ending in a check of the plan instead of the code.</li>
+    </ul>
+    <p>Shaping can also end in "do not do this", "split it" or "merge it into another". Ready is not a promise to start. A shaped item can wait on the shelf.</p>
+    <h3>Definition of done, by kind of work</h3>
+    <ul>
+      <li><b>Build:</b> checks pass, the check is staged with evidence, and a short note says what this changes.</li>
+      <li><b>Explore:</b> each question is answered or marked "cannot tell, because", with a recommendation and follow-ups filed.</li>
+      <li><b>Hands-on:</b> what the owner accepted along the way, in their words.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="ideas" class="col">
+  <h2>Ideas: a standing view of what is next</h2>
+  <p>Between why (the picture) and what (work items) there is a layer the old setup lacked: a ranked set of directions the coordinator would take, kept alive between wakes.</p>
+  <ul>
+    <li>An idea is a paragraph: what, why now, what it buys, what it costs the owner in minutes, and what would make it wrong.</li>
+    <li>There is always a ranked few, including one thing to stop and one contrarian ("if I am wrong about the central question, do this instead").</li>
+    <li>The owner accepts, defers or declines. The reason is kept. A "no" is not brought back unless what it rested on has changed, and then the coordinator says so.</li>
+    <li>Arguing is expected. The coordinator holds a position until given a reason, and records what changed its mind.</li>
+  </ul>
+</section>
+
+<section id="autonomy" class="col">
+  <h2>Autonomy: a dial, per project</h2>
+  <p>The owner's position: prepare only for now, with starting safe work as the clear destination. So autonomy is a setting that moves, not a rewrite.</p>
+  <ol class="dial">
+    <li class="now"><div><b>Prepare only.</b> <span class="pill p-mind">now</span><br>Observe, absorb, rank, shape items to ready, raise asks, relay the owner's decisions. Starts nothing.</div></li>
+    <li><div><b>Mechanical clean-up.</b><br>Tidy merged work and keep the board in order without asking, with a note.</div></li>
+    <li><div><b>Start safe work.</b><br>Start items that run alone, inside a direction the owner already accepted, within a budget. The owner is told and can stop it.</div></li>
+    <li><div><b>Explore its own ideas.</b><br>Small spikes within a budget, so an idea arrives with evidence.</div></li>
+  </ol>
+  <p><b>Never, at any level:</b> override a decision of the owner's, open a new direction, publish, or change its own limits.</p>
+</section>
+
+<section id="screen">
+  <div class="col">
+    <h2>The screen</h2>
+    <p>One page replaces the notes file, the review page, the session sidebar and the terminal board. In the first version it is for seeing, tapping and short answers. It is not a chat application.</p>
+  </div>
+  <figure class="mock" aria-label="Static mock of the Today screen">
+    <div class="bar">
+      <div><span class="pill p-code">Climbing-wall sun site</span> <span class="pill" style="color:var(--muted)">second project</span></div>
+      <div><span class="pill p-you">Prepare only</span> <span style="color:var(--muted);font-size:13px">Last thought 18:20</span></div>
+    </div>
+    <div class="tabs"><b>Today</b><span>Inbox 6</span><span>Direction</span><span>Picture</span><span>Work</span><span>Log</span><span>Coordinator</span></div>
+    <p class="read">The main line landed at 12:35 and nothing has replaced it. What limits the product now is how few walls it covers. My pick for next is below. It waits on your shortlist.</p>
+    <div class="tiles">
+      <div class="tile"><div class="k">On the main line</div><div class="v">No</div><div class="s">idle 4.5 h</div></div>
+      <div class="tile"><div class="k">Waiting on you</div><div class="v">6</div><div class="s">about 9 minutes</div></div>
+      <div class="tile"><div class="k">Running</div><div class="v">0 of 3</div><div class="s">lines of work</div></div>
+      <div class="tile"><div class="k">Backlog</div><div class="v">39</div><div class="s">open, 11 done</div></div>
+    </div>
+    <h4>NEEDS YOU</h4>
+    <div class="row"><div class="l">What is next?<small>My pick: the detailed treatment on the first big wall. Nothing is running.</small></div><div><span class="fake">Start my pick</span><span class="fake">See the three</span></div></div>
+    <div class="row"><div class="l">The crag you visited this afternoon: in shade from 11:30 to sunset?<small>The first real-world check of a rough draft.</small></div><div><span class="fake">Yes</span><span class="fake">Partly</span><span class="fake">No</span></div></div>
+    <div class="row"><div class="l">Clean up the data-model session<small>Merged and live, checked. Session, worktree and branch remain.</small></div><div><span class="fake">Clean up</span></div></div>
+    <h4>DIRECTION</h4>
+    <div class="row"><div class="l">1 · The detailed treatment on the first big wall<small>Where the site differs from what exists. Hands-on.</small></div><div><span class="pill p-you">Waits on shortlist</span></div></div>
+    <div class="row"><div class="l">2 · Five quick areas as rough drafts<small>Coverage. Runs alone, about 11 minutes each.</small></div><div><span class="fake">Accept</span><span class="fake">Not now</span><span class="fake">Argue</span></div></div>
+    <div class="row"><div class="l">Not yet · Search and filters<small>With 11 walls there is little to sort.</small></div><div><span class="pill p-code">Parked by me</span></div></div>
+    <figcaption>A static mock, filled with one real evening from the first project. The minutes estimate is illustrative. Other screens: Inbox, Direction, Picture and decisions, Work, Log, and Coordinator (its lessons, its settings, and "start fresh").</figcaption>
+  </figure>
+</section>
+
+<section id="tested">
+  <div class="col">
+    <h2>What we tested</h2>
+    <p>The design depends on a process outside the Claude desktop app being able to start, watch and hand over agent sessions. We tested that on the owner's Mac with throwaway workers before committing to it.</p>
+  </div>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>QUESTION</th><th>RESULT</th><th>WHAT IT MEANS</th></tr></thead>
+    <tbody>
+      <tr><td>Start a worker from outside</td><td><span class="pill p-ok">yes</span></td><td>One command (<code>claude --bg</code>) starts a background session in a worktree and returns its id at once. "Start" on the web page can be a real button, from the phone too.</td></tr>
+      <tr><td>See every session's state</td><td><span class="pill p-ok">yes</span></td><td>One command lists all live sessions on the machine, desktop ones included, with working, blocked or done. No transcript scraping.</td></tr>
+      <tr><td>Hear from workers</td><td><span class="pill p-ok">yes</span></td><td>Hooks post to a local address when a turn ends (with the worker's closing reply) and when it stops at a permission prompt. The session-start hook never arrived, so the design does not rely on it.</td></tr>
+      <tr><td>Stop mid-task and resume</td><td><span class="pill p-ok">yes</span></td><td>A worker stopped after two of five steps resumed under the same id and finished without redoing anything.</td></tr>
+      <tr><td>Answer a blocked worker</td><td><span class="pill p-ok">yes</span></td><td>Stop it, then resume the same id with the answer as the message. A permission prompt cannot be approved in place from outside.</td></tr>
+      <tr><td>Open a worker in desktop</td><td><span class="pill p-ok">yes</span></td><td>After stopping it in the background, one command opens it in the desktop app with the same id and history.</td></tr>
+      <tr><td>Send it back afterwards</td><td><span class="pill p-ok">yes</span></td><td>Once desktop lets go, the same id returns to the background and carries on.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <figure>
+    <div class="scroll">
+    <svg viewBox="0 0 880 150" role="img" aria-label="A worker is held either by the hub in the background or by the owner in the desktop app. It moves between them by an explicit stop and reopen, keeping one id and one history.">
+      <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="currentColor" stroke-width="1.5"/></marker></defs>
+      <rect class="d-box" x="60" y="40" width="240" height="70" rx="6"/>
+      <text class="d-t" x="180" y="70" text-anchor="middle">In the background</text>
+      <text class="d-s" x="180" y="90" text-anchor="middle">the hub holds it</text>
+      <rect class="d-box" x="580" y="40" width="240" height="70" rx="6"/>
+      <text class="d-t" x="700" y="70" text-anchor="middle">In Claude desktop</text>
+      <text class="d-s" x="700" y="90" text-anchor="middle">you hold it</text>
+      <line class="d-line" x1="300" y1="60" x2="578" y2="60" marker-end="url(#ah2)"/>
+      <text class="d-s" x="440" y="50" text-anchor="middle">stop, then open in desktop</text>
+      <line class="d-line" x1="580" y1="92" x2="302" y2="92" marker-end="url(#ah2)"/>
+      <text class="d-s" x="440" y="112" text-anchor="middle">release in desktop, then resume</text>
+      <text class="d-m" x="440" y="140" text-anchor="middle">one id · one history · one holder at a time</text>
+    </svg>
+    </div>
+    <figcaption>The rule the tests produced. If the hub resumes a session someone else is holding, the tool quietly starts a copy under a new id, so the hub must check who holds a worker first.</figcaption>
+  </figure>
+  <div class="col">
+    <h3>Constraints the tests exposed</h3>
+    <ul>
+      <li><b>Permissions are the practical limit on background work.</b> What a worker may do is fixed when it starts. Anything outside that stops it, and its options cannot be changed later without forking it. Our test worker stopped because it ran <code>ls</code>, which had not been allowed. The allowed set per kind of work needs designing.</li>
+      <li><b>If the hub is down, workers carry on</b> and their events are missed. The hub catches up from the session list when it starts.</li>
+      <li><b>The command-line tool needs its own sign-in.</b> Sessions inside the desktop app borrow the app's sign-in; sessions started from outside do not.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="slice" class="col">
+  <h2>The first build</h2>
+  <p>The design is large on purpose and the first build is small on purpose. It is capped at a week and used on one real project straight away.</p>
+  <ol>
+    <li><b>The record and the briefing.</b> The existing coordinator notes move in, and every wake starts fresh.</li>
+    <li><b>The inbox.</b> Reviews, questions, "what next?" and blocked workers in one list, answered in place.</li>
+    <li><b>The direction board.</b> Ranked ideas with the owner's reactions.</li>
+    <li><b>Banked, shaping, ready</b> as states of a work item, with a brief that grows.</li>
+    <li><b>The six flows in one file,</b> with code only where prose has already failed: clean-up, the live check, and decisions nobody acted on.</li>
+  </ol>
+  <p><b>Not in it:</b> the coordinator starting work by itself, the cloud, a second project.</p>
+  <p><b>How we will judge it:</b> when the next piece of work lands, "what next?" reaches the owner's phone within a minute, and restarting the coordinator loses nothing.</p>
+  <h3>Still open</h3>
+  <ul>
+    <li>What a background worker is allowed to do, per kind of work.</li>
+    <li>How the phone reaches the hub, and what carries the push.</li>
+    <li>Where the record lives so it has history and a backup. The leading option is its own private git repository per project.</li>
+    <li>How a second project with a different task tracker plugs in.</li>
+    <li>What the hub sees when a worker asks a real question, as opposed to hitting a permission prompt.</li>
+  </ul>
+</section>
+
+<footer class="col">Written from the design sessions of 9 December 2026. Everything described as tested was run on one Mac with the Claude Code command-line tool, version 2.1.340.</footer>
+</main>
+</body>
+</html>
