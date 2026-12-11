@@ -64,6 +64,7 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-11). Don'
 - [sun-strength-scale](sun-strength-scale.md) Sun strength as 0 to 10, with W/m² behind a switch; drop kWh/m² (2026-12-11)
 - [today-button](today-button.md) A Today button that resets the date (2026-12-11)
 - [energy-year-calendar](energy-year-calendar.md) Year calendar can show energy, not just share lit (2026-12-11)
+- [fast-fit](fast-fit.md) Fit tools read the lidar once per ground position (about 20 times faster) (2026-12-11)
 - [birdland](birdland.md) (hands-on) Birdland on Brass Wall, the detailed way [photo-topos](initiatives/photo-topos.md) (2026-12-10)
 - [mt-wilson](mt-wilson.md) (hands-on) Mt. Wilson (Inti Watana, then Resolution Arete), the detailed way, on new terrain [photo-topos](initiatives/photo-topos.md) (2026-12-10)
 - [resolution-arete](resolution-arete.md) (hands-on) Resolution Arete on Mt. Wilson, from the two-route photo topo [photo-topos](initiatives/photo-topos.md) (2026-12-10)
