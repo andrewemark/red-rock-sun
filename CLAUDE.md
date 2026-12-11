@@ -37,6 +37,10 @@ skip it if the file is missing). What it is: `/Users/andrewmark/local-projects/r
   the inline copy's output, see docs/implementation-log/2026-12-08.md).
 - The front page's sun dial (`sunDial`/`drawHome` in index.html: `sun` hours from `index.json` over the day's daylight, one ray per
   eighth, none under 5 %) is described in README (`index.json`); change the two together.
+- The fit tools' skyline exists twice in `tools/route_match/pick.py`: cast rays (`sky_rows`) and a table read once per ground
+  position (`Horizon`, which `sky_err` uses from the fourth camera in a row at one place; `farfit.py` reads its edges the same
+  way from `sweep.py`). Change one and `python tests/check_skyline_table.py` must still pass on every terrain square.
+  `ROUTE_MATCH_SLOW=1` in the environment runs any fit tool the old way, casting rays, to compare.
 - The W/m² formula (direct + DHI × svf + albedo × GHI × (1 − svf)) exists in `day_energy()` in build_walls.py and
   `eRock` in index.html; keep them the same.
 - The 3D view (beta): `web/wall3d.js` draws it, `d3open`/`cellCols` in index.html load it on demand and hand it the wall's colours

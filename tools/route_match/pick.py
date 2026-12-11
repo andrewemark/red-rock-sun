@@ -166,9 +166,131 @@ def sky_rows(z, x0, y0, C, f, rt, up, fl, cx, cy, asp, nc):
         out[i] = hi
     return out
 
+# The skyline from one place, read once. What a camera can see from a place does not depend on where it points or how far
+# it zooms, so a tool that tries many cameras at one ground position (standpoint.py, farfit.py, gullyfit.py, linefit.py) need
+# not cast rays for each: one march outward per compass direction gives the skyline's height in that direction, and each
+# trial camera only looks it up. ROUTE_MATCH_SLOW=1 in the environment casts rays every time, as before 2026-12-11.
+SLOW = bool(os.environ.get("ROUTE_MATCH_SLOW"))
+
+@njit
+def march(z, x0, y0, C, sx, sy, s0, tlo, thi, tanel, row):
+    """One march outward from C in the map direction sx, sy, from s0 metres out: returns the tangent of the skyline's
+    height there (it stops once that passes thi) and fills row[r] with the distance to the rock seen at height tanel[r]
+    (on a surface with one height per map point the distance only grows as a ray tilts up, so one march fills a whole
+    vertical slice of the view). Over the 1 m square where the line crosses it and the far grid before and after, as hits()."""
+    ne = len(row); r = 0; top = tlo - 1e-9; lo = s0; hi = 1e12
+    for k in range(2):                                                     # where the line is inside the square (2 cells in from its edge)
+        d = sx if k == 0 else sy; a = x0 + 2.0 if k == 0 else y0 - z.shape[0] + 2.0; b = x0 + z.shape[1] - 2.0 if k == 0 else y0 - 2.0
+        if abs(d) < 1e-12:
+            if C[k] < a or C[k] > b: hi = -1.0
+        else:
+            t1 = (a - C[k]) / d; t2 = (b - C[k]) / d; lo = max(lo, min(t1, t2)); hi = min(hi, max(t1, t2))
+    if hi <= lo: lo = 1e12; hi = 1e12
+    s = s0
+    for ph in range(3):
+        if ph == 1:
+            s = max(s, lo)
+            while top < thi and s < hi:
+                tn = (z[int(y0 - (C[1] + sy * s)), int(C[0] + sx * s - x0)] - C[2]) / s
+                if tn > top:
+                    top = tn
+                    while r < ne and tanel[r] <= tn: row[r] = s * np.sqrt(1 + tanel[r] ** 2); r += 1
+                s += 0.5
+        else:
+            lim = min(lo, FAR_MAX) if ph == 0 else FAR_MAX
+            while top < thi and s < lim:
+                fc = (C[0] + sx * s - FX0) / FRES - 0.5; fr = (FY0 - (C[1] + sy * s)) / FRES - 0.5; c0 = int(fc); r0 = int(fr)
+                if r0 < 0 or c0 < 0 or r0 >= ZF.shape[0] - 1 or c0 >= ZF.shape[1] - 1: break
+                p = fc - c0; q = fr - r0
+                h = (ZF[r0, c0] * (1 - p) + ZF[r0, c0 + 1] * p) * (1 - q) + (ZF[r0 + 1, c0] * (1 - p) + ZF[r0 + 1, c0 + 1] * p) * q
+                tn = (h - s * s / 1.46e7 - C[2]) / s                       # earth's curve and refraction, as far_hit
+                if tn > top:
+                    top = tn
+                    while r < ne and tanel[r] <= tn: row[r] = s * np.sqrt(1 + tanel[r] ** 2); r += 1
+                s += 10.0
+    return top
+
+SKIP = NEAR + 2.0                                                         # a cast ray first meets the ground this far along it (hits() starts 2 m on)
+NN = int(SKIP / 0.25) + 1
+
+@njit(parallel=True)
+def horizon(z, x0, y0, C, az0, daz, tlo, thi, HZ, NR):
+    """HZ[i]: tangent of the skyline's height in the compass direction az0 + i * daz (radians), seen from C, over the
+    ground further than SKIP metres out on the map. NR[i, j]: the same over the ground from 0.25 * j metres out to SKIP:
+    a cast ray ignores what lies within SKIP metres along it, which on the map is less far the steeper it points."""
+    none = np.zeros(0); nor = np.zeros(0, np.float32)
+    for i in prange(len(HZ)):
+        az = az0 + i * daz; sx = np.sin(az); sy = np.cos(az); HZ[i] = march(z, x0, y0, C, sx, sy, SKIP, tlo, thi, none, nor); top = -1e9
+        for j in range(NN - 1, 0, -1):
+            NR[i, j] = top; s = 0.25 * j - 0.125; cc = int(C[0] + sx * s - x0); rr = int(y0 - (C[1] + sy * s))
+            if rr >= 1 and cc >= 1 and rr < z.shape[0] - 1 and cc < z.shape[1] - 1: top = max(top, (z[rr, cc] - C[2]) / s)
+        NR[i, 0] = top
+
+@njit
+def sees_ground(HZ, NR, az0, daz, thi, d):
+    """Does the ray d meet the ground? 1 yes, 0 no (sky), -1 the table does not reach there."""
+    g = np.sqrt(d[0] ** 2 + d[1] ** 2)
+    if d[2] > 5.6 * g: return 0                                            # within 10 degrees of straight up
+    tn = d[2] / g; x = ((np.arctan2(d[0], d[1]) - az0) % (2 * np.pi)) / daz; n = len(HZ)
+    if x > n - 1: return -1
+    i = min(int(x), n - 2); w = x - i; j = min(int(np.ceil(SKIP * g / np.sqrt(g * g + d[2] * d[2]) / 0.25)), NN - 1)
+    hz = max(HZ[i], NR[i, j]) * (1 - w) + max(HZ[i + 1], NR[i + 1, j]) * w
+    if tn > thi: return 0 if hz < thi else -1                              # above the table: sky if the skyline is inside it
+    return 1 if tn <= hz else 0
+
+@njit
+def sky_rows_table(HZ, NR, az0, daz, thi, f, rt, up, fl, cx, cy, asp, out):
+    """sky_rows, asking the table instead of casting rays. False if a ray left the table."""
+    nc = len(out)
+    for i in range(nc):
+        u = (i / (nc - 1)) * asp - 0.5 * asp - cx
+        k = sees_ground(HZ, NR, az0, daz, thi, f * fl + rt * u + up * (0.5 + cy))
+        if k < 0: return False
+        if k == 1: out[i] = -0.05; continue
+        k = sees_ground(HZ, NR, az0, daz, thi, f * fl + rt * u + up * (-0.5 + cy))
+        if k < 0: return False
+        if k == 0: out[i] = 1.05; continue
+        lo = 0.0; hi = 1.0
+        for _ in range(14):
+            m = 0.5 * (lo + hi)
+            if sees_ground(HZ, NR, az0, daz, thi, f * fl + rt * u + up * (0.5 - m + cy)) == 1: hi = m
+            else: lo = m
+        out[i] = hi
+    return True
+
+def frame_span(p):
+    """The compass directions (from, to; radians, to > from) and the heights (lowest, highest; radians) inside camera p's frame."""
+    C, f, rt, up, fl = basis(p); t = np.linspace(-0.5, 0.5, 41); uu = np.r_[t * ASP, t * ASP, np.full(41, -0.5 * ASP), np.full(41, 0.5 * ASP)] - p[6]; vv = np.r_[np.full(41, 0.5), np.full(41, -0.5), t, t] + p[7]
+    d = f * fl + rt * uu[:, None] + up * vv[:, None]; c = np.radians(p[2]); az = (np.arctan2(d[:, 0], d[:, 1]) - c + np.pi) % (2 * np.pi) - np.pi; el = np.arctan2(d[:, 2], np.hypot(d[:, 0], d[:, 1]))
+    return c + az.min(), c + az.max(), el.min(), el.max()
+
+class Horizon:
+    """The skyline from where camera p stands, over p's frame and a margin; given `old` (the same place), over both."""
+    def __init__(s, p, old=None):
+        a0, a1, _, top = frame_span(p); m = np.radians(max(4.0, 0.25 * p[5])); a0 -= m; a1 += m; top += m; fov = p[5]
+        if old is not None:
+            lo = (a0 - old.a0 + np.pi) % (2 * np.pi) - np.pi; hi = lo + (a1 - a0); a0 = old.a0 + min(0.0, lo); a1 = old.a0 + max(old.a1 - old.a0, hi); top = max(top, old.top); fov = min(fov, old.fov)
+        s.a0, s.a1, s.top, s.fov = a0, min(a1, a0 + 2 * np.pi - 1e-6), min(top, 1.4), fov; s.C = basis(p)[0]
+        s.daz = np.radians(fov) / PH; s.thi = np.tan(s.top); s.HZ = np.zeros(int((s.a1 - s.a0) / s.daz) + 2); s.NR = np.zeros((len(s.HZ), NN)); s.buf = np.zeros(NCOL)
+        horizon(z, X0, Y0, s.C, s.a0, s.daz, np.tan(-1.4), s.thi, s.HZ, s.NR)
+    def rows(s, p, f, rt, up, fl):
+        """sky_rows for camera p (standing at this place), or None if p looks out of the table or zooms far past its detail."""
+        return s.buf if p[5] > 0.6 * s.fov and sky_rows_table(s.HZ, s.NR, s.a0, s.daz, s.thi, f, rt, up, fl, p[6], p[7], ASP, s.buf) else None
+
+_HZ = dict(key=None, n=0, h=None)                                         # the place asked about last, how often in a row, its table
 def sky_err(p):
-    """Photo skyline minus lidar skyline, pixels, for the columns that have sky."""
-    C, f, rt, up, fl = basis(p); return (sky_rows(z, X0, Y0, C, f, rt, up, fl, p[6], p[7], ASP, NCOL) - SKY)[SKYOK] * PH
+    """Photo skyline minus lidar skyline, pixels, for the columns that have sky. From the fourth camera in a row at one
+    place it is read from that place's table; a search that moves the camera each time (the picking page's) casts rays."""
+    C, f, rt, up, fl = basis(p)
+    if not SLOW:
+        key = (float(p[0]), float(p[1]), float(p[8]))
+        if key != _HZ["key"]: _HZ.update(key=key, n=1, h=None)
+        else: _HZ["n"] += 1
+        if _HZ["n"] > 3:
+            r = _HZ["h"].rows(p, f, rt, up, fl) if _HZ["h"] is not None else None
+            if r is None: _HZ["h"] = Horizon(p, _HZ["h"]); r = _HZ["h"].rows(p, f, rt, up, fl)
+            if r is not None: return (r - SKY)[SKYOK] * PH
+    return (sky_rows(z, X0, Y0, C, f, rt, up, fl, p[6], p[7], ASP, NCOL) - SKY)[SKYOK] * PH
 
 _AER = {}
 def aerial():

@@ -88,6 +88,7 @@ pipeline/build_overview.py one map per canyon -> web/walls/<canyon>/overview.jso
 pipeline/openbeta_areas.py list walls under an OpenBeta area as stubs for a canyon file
 pipeline/overview_map.py   review image: the faces of one terrain square on a hillshade (data/overview.png)
 tests/check_sun.py         web/sun.js vs pvlib
+tests/check_skyline_table.py  the fit tools' skyline table vs cast rays, on every terrain square (needs data/)
 tools/route_match/pick.py  picking page: match a photo to the lidar by clicking pairs, solve its camera -> pipeline/photos/<id>.json
 tools/quick_area.py        the quick way's helper: an area's routes and map point, pictures to find the crag, starts on the cliff foot,
                            and the picture of the selected rock for the owner's check (docs/adding-an-area.md)
