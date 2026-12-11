@@ -87,3 +87,4 @@ the label reads well. Not checked: Safari, a real phone, midnight rollover.
   box's row with no sideways scrolling; no console errors. Not checked: Safari, a real phone.
 - Owner: "why not use white on the text". Text now the page's main text colour (`--vink`), not muted; the hover rule dropped.
 - Owner: "the calendar icon is too dark btw". The date box is a dark field on every theme, but its icon followed the system's light or dark setting: `color-scheme:dark` on the date input, so the icon is light.
+- Owner, after the chip and the icon: "Merge and deploy".
