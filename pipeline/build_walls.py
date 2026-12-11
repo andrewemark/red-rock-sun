@@ -218,6 +218,7 @@ def select_routes(w):
     dang = np.abs((A - a0 + 180) % 360 - 180)
     m &= (S > w["min_slope"]) & (dang < tol); m |= ndimage.binary_dilation(lnm, iterations=near) & (S > 35); m = ndimage.binary_closing(m, iterations=2)
     lab, _ = ndimage.label(m); keep = np.unique(lab[ndimage.binary_dilation(lnm, iterations=4) & m]); m = ndimage.binary_fill_holes(np.isin(lab, keep[keep > 0]))
+    if "below" in fr: m &= Z > allp[:, 2].min() - fr["below"]   # a route that starts high on a vertical wall: 20 m in plan reaches 150 m down it (Epinephrine above the Black Tower)
     st = m & (S > w["min_slope"]); a = np.radians(A[st]); wt = S[st]; asp0 = (np.degrees(np.arctan2((np.sin(a) * wt).sum(), (np.cos(a) * wt).sum())) + 360) % 360
     k = int(np.argmin(allp[:, 2])); ax, ay = float(allp[k, 0]), float(allp[k, 1]); col0, row0 = int(ax - lx0), int(ly0 - ay)   # anchor: the lowest point of any route
     if "lat" not in w: w["lon"], w["lat"] = (round(float(v), 6) for v in TO_LL.transform(ax, ay))

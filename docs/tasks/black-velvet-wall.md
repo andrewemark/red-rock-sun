@@ -1,0 +1,140 @@
+---
+title: Black Velvet Canyon on its own terrain: Black Velvet Wall and Whiskey Peak from the photo topos, the detailed way
+status: todo        # todo | parked | done
+priority: 1         # 1 = first; the board orders Ready tasks by this, then by created
+depends: []   # task slugs that must be done first
+area: routes
+kind: build         # build | explore (questions answered and findings written; ships no site changes)
+initiative: photo-topos       # optional: the docs/tasks/initiatives/<slug>.md this task belongs to
+created: 2026-12-11
+done:
+waiting:            # for parked tasks: what the user needs to decide or do
+user: hands-on      # check (runs alone, ends with a staged check) | hands-on (needs the user throughout)
+checked:            # date the user approved the finished work
+---
+# Black Velvet Canyon on its own terrain: Black Velvet Wall and Whiskey Peak from the photo topos, the detailed way
+
+## Why
+Black Velvet Wall is one of Red Rock's great walls (Epinephrine, Dream of Wild Turkeys, Prince of Darkness, Sour Mash)
+and faces north-east: when it has sun, and how cold it is in the shoulder season, is the question for a day on it. It
+is not on the site: the canyon lies 4 km south of Mt. Wilson's terrain square. The owner, 2026-12-11: "we've done lots
+of fits now against stephs topos. i'd love to start on black velvet wall and see how far we can get. if prepping a good
+fit is taking more than 10 min, just stop your work." Also: a few Opus subagents may work on different walls at once;
+"epinephrine will be hard due to chimneys!".
+
+Stage 1 (this session): the terrain square, the view check and a first fit of each of the four photos we hold. It ends
+with what registered and what did not, for the owner. Stage 2, on their go: lines cast, faces, pages.
+
+## Done when
+Stage 1
+- [x] A terrain square for Black Velvet Canyon is fetched and named in `pipeline/region.json` (`black-velvet`).
+- [ ] Each of the four photos (Sour Mash 006, Epinephrine 007, Refried Brains 016, Frogland 011) has a view check and
+      either a fitted camera with its proof picture or the reason it does not register.
+- [ ] The owner has the fits' proof pictures and says which walls to build.
+Stage 2 (on the owner's go)
+- [ ] Routes cast, canyon file `pipeline/canyons/black-velvet.json`, faces built, map, pages; proof pictures; the owner's check.
+- [ ] Checks from CLAUDE.md "Validating changes" pass; web/how-it-works.html updated if a calculation changed.
+
+## Notes
+- Terrain: `fetch_dem.py 36.0350 -115.4680 2300 data/bv_local.tif data/bv_far.tif` (73 s). Centre UTM 638020, 3988916.
+  The wall's map point (638040, 3989042) is 126 m from the centre; Whiskey Peak is inside the square.
+- Photos (all in `data/photos/trip-reports/pine-creek/`): `red-rocks-2015-2/006` Sour Mash, `red-rocks-2019/007`
+  Epinephrine, `red-rocks-2018/016` Refried Brains, `red-rocks-2018/011` Frogland. Ids `bv-sm-006`, `bv-epi-007`,
+  `bv-rb-016`, `wp-frog-011`. No photo we hold draws Dream of Wild Turkeys or Prince of Darkness.
+- The two Canon photos (006, 007) carry the same GPS tag (638164, 3989008) though taken six hours apart: not a standpoint.
+- Open: the canyon's id and name on the site (`black-velvet`, "Black Velvet Canyon"), one face or several for the wall.
+
+## How to check
+Stage 2, Epinephrine's upper pitches only (the task is not finished: three photos are not registered). About 3 minutes.
+1. [The page, flat, Jun 21 10:30](http://localhost:8005/black-velvet/epinephrine?date=2026-06-21&time=10:30&3d=0): a strip
+   of rock up the dome above the Black Tower, the line on it with seven dots (belays 6 to 12), 99 % in sun.
+2. [The same in 3D](http://localhost:8005/black-velvet/epinephrine?date=2026-06-21&time=10:30): the line climbs from the
+   Black Tower's top to the last belay under the summit ridge; turn it and compare with the topo.
+3. [The canyon's map](http://localhost:8005/black-velvet?date=2026-06-21&time=10:30): one wall, on the upper north-east
+   face of Black Velvet Peak.
+- Proof pictures shown in the conversation (they show the photo, so they are not in git): `data/quick/bv-epi-007-proof-route.jpg`
+  and `-whole.jpg`.
+- Numbers: 634 cells, facing 54 degrees; 8.0 h of sun on Jun 21, 1.4 h on Dec 21.
+- Accepted by the owner along the way: three pairs clicked, "the last one was really good!" (14:25); "Build upper pitches" (14:30).
+- Not checked: each belay; why pitches 9 to 12 measure 13 to 21 % short of the lengths printed on the topo; the page on a
+  phone; the name and id of the page ("Epinephrine, upper pitches", `black-velvet/epinephrine`) are my choice.
+- Not placed: pitch 1 and the chimney pitches 2 to 6; Sour Mash, Refried Brains (photos not registered); Frogland (in progress).
+
+## Work log
+
+### 2026-12-11
+Plan: terrain square; view check and first fit of the four photos, three of them by Opus subagents in this worktree
+(each writes only its own `pipeline/photos/<id>*.json`); stop any fit that runs past about 10 minutes.
+- 13:47 start. 13:48 to 13:49 terrain fetched (73 s); `black-velvet` added to `pipeline/region.json`.
+- `quick_area.py look black-velvet 36.036133 -115.467755 400`: the map point is on the wall's foot; the steep band
+  there is 584 m from lowest to highest and faces 32 to 41 degrees.
+- Sour Mash 006, view check: fails. Canon ELPH 160 at 5.479 mm, uncropped 3:4 upright, so 61 degrees top to bottom,
+  taken from the boulders at the wall's foot looking up; the sky is a washed-out strip and `standpoint.py` read 0
+  skyline columns. Same case as The Original Route's topo and Dark Shadows Wall. Not fitted. Next for it: two or three
+  of the owner's pairs on `pick.py --colour`, with the lidar drawn from the Epinephrine photo's camera once that is fitted.
+
+- Epinephrine 007 (subagent, 13:55 to 14:04, no pairs): a rough camera, not a registration. 638330, 3989015, yaw 250.8,
+  pitch 34.1, roll -3.7, vfov 44.9 (held 44 to 47 from the lens data; frame uncropped). Skyline 1.7 px on 50 columns,
+  edges 2.8 px; position settled to about 30 m; `spread.py` 5 to 8 m on pitches 7 to 12; `localshift.py` flat in all
+  three boxes; pitches 7 to 12 cast 217 m against 256 m published. Only the solid line above belay 6 is traced;
+  pitches 2 to 6 are in the chimneys behind the Black Tower and are not placed (the owner said so beforehand).
+  Proof: `data/quick/bv-epi-007-proof-whole.jpg`, looked at: skyline and the Black Tower's edge sit on the photo's.
+- Refried Brains 016 (subagent, 13:55 to 14:05): look-alikes, not registered. The sky is blown out white (painted blue
+  on a copy); skyline 6 px on 41 columns with the next 13 cameras at 9 to 13 px; vfov pressed against the 75 degree
+  ceiling; the six best cameras move the line 10 to 47 m; the lidar shows no leaning pillar or corner from that close.
+  Trace and five belays are in `pipeline/photos/bv-rb-016.json`; its lines file must not be used.
+- The owner, 14:08: "can we keep working on epi?" Picking page started (launch entry `pick-epi`, port 8015, `--colour
+  --terrain black-velvet`) from the rough camera, for two or three pairs spread in height; then a grid of positions
+  with the field of view held (`posgrid.py --fov`), ranked by pairs plus skyline, as on The Original Route.
+- Frogland 011 (subagent, 13:53 to 14:05): not registered, stopped on time; 11 of its minutes were one coarse
+  `standpoint.py` run on a CPU shared with the other two fits. View check passes (summit pyramid, skyline notch, Black
+  Velvet Peak's dome, the foreground band, Lazy Buttress). Best rough camera 638650, 3989050, yaw 233.4, pitch 31.3,
+  roll -5.0 (at the search limit), vfov 37.7; skyline 8 to 13 px; cast 116 m against 213 m published: wrong. Trace
+  (dark red, by a scratch retrace) and six belays are in `pipeline/photos/wp-frog-011.json`; its lines file must not be used.
+  14:20: fine pass started with the CPU free (`standpoint.py`, 10 m, `--roll 10`).
+- Epinephrine 007 registered with three of the owner's pairs (14:25; "the last one was really good": the right-hand
+  skyline tower). Page stopped; `posgrid.py --fov 44,47` on a 10 m grid: one winner at 638330, 3989020 (skyline 4 px,
+  pairs 5 px; the next cluster 18 and 24 px). Then `scratch/pairs_grid.py` (rw004_pairs_grid.py made general) at 3 m:
+  best 638321, 3989017, yaw 250.12, pitch 34.73, roll -3.88, vfov 45.07; pairs 1.5, 1.9, 2.1 px, skyline 2.6 px; the
+  six best within 9 m; grid median 29.6. The no-pairs camera was 9 m from it: the pairs confirmed it and tightened it.
+  `spread.py` over the six: 0.1 to 1.8 m along the line (was 5 to 8 m without pairs); only the very top point flips
+  (8 m, 43 m from one camera): the last metres at belay 12 are on a rim.
+  `cast.py`: 246 m from 1507 m (just below belay 6) to 1726 m, 2 points slipped. Pitches 7 to 12: 35, 40, 40, 39, 34,
+  41 m (229 m) against 55, 24, 37, 49, 43, 49 published (256 m): 89 %. 7 and 8 together 75 against 79; 9 to 12 are
+  154 against 178 (87 %), not explained (the dome lies back above belay 9; published lengths are round rope lengths).
+  Proof `data/quick/bv-epi-007-proof-route.jpg`, looked at: skyline on the photo's, the dome's rims on its edges, the
+  Black Tower's edge beside the dotted chimney line, the yellow line on the drawn line.
+  Not placed: pitch 1 (out of frame), pitches 2 to 6 (chimneys).
+- 14:27 the owner: "spawn another task on frogland to continue". A second subagent picked up from the fine standpoint
+  pass (10 m, roll to 10: best 638680, 3989020, skyline 3 px, score 4.3; a ridge of similar scores east-west, zoom
+  trading against distance).
+- 14:30 the owner: "Build upper pitches". `pipeline/canyons/black-velvet.json` (new canyon `black-velvet`, "Black Velvet
+  Canyon", last in `region.json`), one area `epinephrine`, "Epinephrine, upper pitches": a page of its own, as
+  Resolution Arete, because the rest of Black Velvet Wall faces its own way and is not placed. `pitches` measured
+  along the smoothed line between the topo's belay marks (11.5, 29.6, 39.5, 39.0, 37.6, 34.2, 31.3, 7.7: the first is
+  the stub below belay 6, the last the few metres past belay 12), so the seven dots are belays 6 to 12.
+- First build: 741 cells, face 43 x 336 m, 7.8 h Jun 21, 1.2 h Dec 21. The picture showed the coloured rock running
+  130 m down the Black Tower's front below the line's foot: `from_routes` takes rock within 20 m of the line in plan,
+  and on a vertical wall 20 m in plan is the whole wall below. Added `from_routes.below` (optional: metres under the
+  lowest route point that still count; `select_routes` in `build_walls.py`, README "Layout"), set to 15 here.
+  Rebuilt: 634 cells, 43 x 259 m, facing 54, 8.0 h Jun 21, 1.4 h Dec 21, kWh 5.26 and 0.97. No other face sets it.
+- Page looked at flat and 3D (Jun 21 10:30, 99 % in sun), the canyon's map, the front page's wall list: no console
+  errors; the line is on coloured rock from foot to top with its dots. Launch entries `pick-epi` (8015) and
+  `viewer-bv` (8005) added to `.claude/launch.json` in the main checkout (uncommitted there).
+
+- Frogland 011 registered with no pairs (second subagent, 14:10 to 14:14 of fitting). `farfit.py --each --crop --cliffs`
+  on a 10 m grid from the fine standpoint pass: 638670, 3989020, yaw 237.97, pitch 31.12, roll -8.97, vfov 34.38
+  (image centre fitted at about 0: not a crop). Skyline 2.9 px on 69 columns, edges 3.6 px; `gullyfit.py` chose the
+  same ground position (aim within 0.5 degrees). About 0.17 m a pixel on the route.
+  `pathcast.py` (the line runs on the left edge of Frogland Buttress: `cast.py` slipped 90 points and stopped at
+  1501 m): 248 m raw, 211 m smoothed, against 213 m in the database and 235 m (770 ft) on the topo. Foot 638507,
+  3988894, 1388 m: 2 m from the database's start, which the fit did not use. Top 1574 m, 13 m from the summit point.
+  `spread.py` over farfit's six: 1.1 to 4.3 m on average, up to 10 m at pitches 3 to 4 and at the top (the edge).
+  `localshift.py` said nothing either way (few edges, flat scores). No gully was held out of the gully fit.
+  Proof `data/quick/wp-frog-011-proof-whole.jpg` and `-route.jpg`, looked at: skyline on the summit pyramid, the notch
+  and Black Velvet Peak; edges on Ixtlan Buttress and the foreground band; the line up the buttress's left side.
+  Not built yet: waits for the owner's look at the proof.
+- Full rebuild of every wall and map (14:40): only this wall's files, `web/walls/index.json` and `data/build_stats.json`
+  changed; every other wall byte-identical (Dark Shadows 10.1 / 0.1 h, 6382 cells; the rest as in CLAUDE.md).
+  `tasks.py check` OK. Committed on the branch; `bv-rb-016-lines.json` (a cast from a camera that is not registered)
+  is left out of git on purpose.
