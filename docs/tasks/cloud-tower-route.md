@@ -42,9 +42,9 @@ About 4 minutes. Branch `task/cloud-tower-route`, served from the worktree on po
 
 - Proof pictures (the photo, the lidar on it, the lidar alone, with the cast line; and the line drawn into Crimson
   Chrysalis's photo) were shown in the conversation; they hold the photos and are not in git.
-- The five belays move 3 to 6 m between the six best cameras. The foot is 41 m west of and 18 m below Crimson
-  Chrysalis's (descriptions: 100 to 130 ft right and downhill). On pitch 3 a corner in the lidar is 0.4 m from the line.
-- The wall's numbers with the wider face: 939 points (was 545), facing 355 degrees (was 8), Jun 21 6.3 h (was 6.5),
+- The line moves 3 to 8 m between equally good cameras. The first line was 2 to 3.4 m too far left (owner); corrected. The foot is 41 m west of and 18 m below Crimson
+  Chrysalis's (descriptions: 100 to 130 ft right and downhill). Along the trace a groove in the lidar lies within 0.5 m on every pitch; on pitch 3 the corner is 1.6 m left of the line.
+- The wall's numbers with the wider face: 943 points (was 545), facing 356 degrees (was 8), Jun 21 6.3 h (was 6.5),
   Dec 21 0.1 h (was 0.2).
 
 Not checked: pitches 6 and 7 are not drawn (out of sight on the topo: the tunnel and the west face, the part that gets
@@ -79,3 +79,15 @@ afternoon sun). The lowest 20 m or so is hidden by trees and not drawn. The came
 - Canyon file: the route added to `cloud-tower` (`fit: traced`, `top_belay`), `unplaced` and the face's `src`
   rewritten. Full `juniper` rebuild: the other three walls unchanged. Page looked at flat at 900 px: two lines, no
   console errors.
+- **Sent back by the owner on the proof picture:** "it route looks like it should be further right. Esp obvious around
+  first pitch which clibs a crack". Measured: with the first camera (635900, 3997670) `gullyfit.py`'s reading of the
+  pitch 1 corner put the photo's dark line 27 px left of the lidar's groove; a nearest-groove measure along the trace
+  gave 10 px on pitch 1 and 0 on pitch 3. Pitch 1 is on a tier about 30 m nearer the camera than pitch 3, so a
+  camera further west moves the lower line right and leaves the upper line. `farfit.py` on a 5 m grid west of the
+  first: cameras at x 635890 to 635895 put a groove within 5 px of the trace on all five pitches. Taken: 635890,
+  3997665. (635895, 3997665 scored a little better but stands behind a boulder in the lidar.) The line moved 3.4 m
+  west at the foot, 2.3 m at belay 2, 2 m at belays 3 and 4, 1.1 m at belay 5. Pitch 3's corner is now 1.6 m left
+  of the line by `control.py`: the two corners cannot both be met to better than about 1.5 m.
+- Tried and dropped: `gullyfit.py` on the pitch 1 and pitch 3 corners and a chimney (it lost the pitch 1 corner in
+  its later rounds and put pitch 3 5.5 m off).
+- Smoothed pitches now 13, 29, 43, 36, 35; face 943 points, facing 356 degrees, 6.3 h and 0.1 h. Proofs redrawn.
