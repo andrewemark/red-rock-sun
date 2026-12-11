@@ -22,6 +22,8 @@ How it works:
 - At each ground position of the grid, aim, tilt, roll and zoom are fitted to the skyline (as standpoint.py) plus those
   edges, the camera 1.6 m above the ground; --fov holds the zoom inside what the lens data allows. The edges are read
   again from each round's best camera.
+The lidar is read once per ground position, not once per trial camera (pick.sky_err's table for the skyline, sweep.py for
+the edges; 2026-12-11, about 20 times faster). ROUTE_MATCH_SLOW=1 in the environment runs the old way, casting rays.
 A telephoto cannot tell distance from zoom, so the best positions lie in a line towards the wall: that is expected, and
 spread.py on <out>.json shows how little the route lines move along it.
 Prints the best cameras and writes <out>.json (`p` the best, `top` the best six, for spread.py) and <out>-proof.jpg (the
@@ -37,6 +39,7 @@ rects = [[int(v) for v in a[i + 1].split(",")] for i, t in enumerate(a) if t == 
 sys.argv = ["pick", opt("--sky", photo), pid] + (["--terrain", opt("--terrain")] if "--terrain" in a else []); sys.path.insert(0, "tools/route_match"); import pick as K
 from PIL import Image
 from scipy import ndimage, optimize
+import sweep as SW
 IM = Image.open(photo).convert("RGB"); A = np.asarray(IM).astype(np.float32); r, g, b = A[..., 0], A[..., 1], A[..., 2]; W, H = K.PW, K.PH
 mx = A.max(2); mn = A.min(2); drawn = ((mx - mn > 150) & ((g > 180) | (b > 170))) | (mn > 235) | (mx < 25)      # green, yellow, magenta, cyan paint; white and black lettering
 drawn = ndimage.binary_dilation(ndimage.binary_opening(drawn, iterations=1), iterations=10)
@@ -45,6 +48,7 @@ G = ndimage.gaussian_gradient_magnitude(A.mean(2), 2.0); G[drawn] = 0; E = G > n
 D = np.minimum(ndimage.distance_transform_edt(~E), 25.0).astype(np.float32); D[drawn] = np.nan
 def edges(p):
     """The lidar's occluding edges from camera p: world points on the nearer side of each jump in distance."""
+    if not K.SLOW: return SW.edges(p, JUMP)                                # read once from where p stands (sweep.py); the render below is the old way
     h2, w2 = H // 2, W // 2; C, f, rt, up, fl = K.basis(p); h = K.render(K.z, K.X0, K.Y0, C, f, rt, up, fl, p[6], p[7], K.ASP, w2, h2); t = np.where(np.isfinite(h[..., 3]), h[..., 3], 9e4); pts = []
     for ax in (0, 1):
         tt = t if ax == 0 else t.T; hh = h if ax == 0 else h.transpose(1, 0, 2); near = np.minimum(tt[:-1], tt[1:]); far = np.maximum(tt[:-1], tt[1:])
@@ -60,7 +64,7 @@ def cost(q, bse, P):
     p = bse.copy(); p[2:6] = q[:4]
     if CROP: p[6:8] = q[4:6]
     if CROP and max(abs(q[4]), abs(q[5])) > 0.3: return 1e3
-    return float(np.minimum(np.abs(K.sky_err(p)), 40).mean() + 2.0 * edge_px(p, P).mean())
+    C, f, rt, up, fl = K.basis(p); return float(np.minimum(np.abs(K.sky_err(p)), 40).mean() + 2.0 * SW.edge_mean(P, C, f, rt, up, fl, p[6], p[7], K.ASP, D))   # edge_px(p, P).mean() in one call
 pc = np.array(cam[:6] + (cam[6:8] if len(cam) >= 8 else [0, 0]) + [1.6])
 for rnd in range(1, ROUNDS + 1):
     P = edges(pc); tgt = P.mean(0); resl = []; print(f"round {rnd}: {len(P)} edge points from {pc[0]:.0f},{pc[1]:.0f}", flush=True)
