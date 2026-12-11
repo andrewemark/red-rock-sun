@@ -158,8 +158,9 @@ body.map .wallonly,body:not(.map) .maponly{display:none!important}
 
 <style>#yearFig{height:clamp(260px,32vw,380px)}</style>
 <section class="band wallonly" style="padding-top:0"><div class="wrap">
-  <h2>The whole year</h2><p class="note">Each column is a day, each row a time of day. Brighter means more of the wall in direct sun; black is night. Tap to jump to that date and time.</p>
+  <h2>The whole year</h2>
   <div class="fig" id="yearFig"><canvas id="year"></canvas></div>
+  <div class="dkey" id="ykey"></div>
 </div></section>
 
 <style>
@@ -324,7 +325,8 @@ const yc=$('year');let yImg=null;
 function prepYear(){const c=document.createElement('canvas');c.width=365;c.height=96;const g=c.getContext('2d'),im=g.createImageData(365,96),d=im.data;
   for(let x=0;x<365;x++){const dt=new Date(Date.UTC(2027,0,1+x));for(let y=0;y<96;y++){const s=y+30,a=sunPos(toUtc(2027,dt.getUTCMonth(),dt.getUTCDate(),s*10),W.lat,W.lon);const v=yr()[x*144+s]/250,p=(y*365+x)*4;
     const col=a.alt<=0?PAL.ynight:v<=0?PAL.ynone:v<.5?mix(PAL.ylo,PAL.graze,v*2):mix(PAL.graze,PAL.yhi,v*2-1);d[p]=col[0];d[p+1]=col[1];d[p+2]=col[2];d[p+3]=255}}
-  g.putImageData(im,0,0);yImg=c}
+  g.putImageData(im,0,0);yImg=c;
+  $('ykey').innerHTML=`<span><i style="background:${hx(PAL.ynight)}"></i>night</span><span><i style="background:${hx(PAL.ynone)}"></i>no direct sun</span><span><i style="width:66px;background:linear-gradient(90deg,${[PAL.ylo,PAL.graze,PAL.yhi].map(hx).join(',')})"></i>a little of the wall in direct sun, to all of it</span>`}
 const yL=()=>yc.clientWidth<520?30:44;
 function drawYear(){if(!yImg)return;const dpr=devicePixelRatio||1,Wd=yc.clientWidth,Hd=yc.clientHeight;yc.width=Wd*dpr;yc.height=Hd*dpr;const g=yc.getContext('2d');g.scale(dpr,dpr);
   const l=yL(),b=22,pw=Wd-l-4,ph=Hd-b;g.imageSmoothingEnabled=false;g.drawImage(yImg,l,0,pw,ph);
