@@ -143,3 +143,7 @@ Out of scope: per-pitch sun numbers (a follow-up once lines have pitch breaks), 
   trace had cut the drawn line's bends and stopped short of its ends, and then the first two pitches sat beside it.
   The Original Route's topo, taken from below, would not register: new task
   [rainbow-wall-original-route](../rainbow-wall-original-route.md).
+- Merged [rainbow-wall-original-route](../rainbow-wall-original-route.md) (`a93eb16`), approved by the owner in the
+  conversation ("Passes, merge it"). The Original Route placed from the topo taken below the wall with three clicked
+  pairs and the field of view held; the Rainbow Wall's face now runs from it to Bird Hunter Buttress (4518 points).
+  First topo from below a big wall to register: pairs spread in height, clicked on a lidar view from another standpoint.
