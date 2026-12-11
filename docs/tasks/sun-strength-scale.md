@@ -58,6 +58,8 @@ About 2 minutes. The branch runs at http://localhost:8002 (launch entry `viewer-
 - Also here, at the owner's word in the same conversation: the front page's paragraph explaining the sun dial and what to tap is
   removed (`web/index.html`), and CLAUDE.md gains "Words on the site": explanatory text cannot excuse bad UX. The dial itself is
   unchanged, with its hours beside it and "Sun on <date>" as the column heading.
+- Day chart: one curve for sun strength (direct, sky and reflected light together, the sum the readout shows) instead of two
+  stacked bands labelled as if they were separate series (owner's question, same day). `PAL.chartSky` and `--c-chart-sky` are now unused.
 
 **Review notes.** Viewer-only change; data byte-identical because nothing was rebuilt. Look at the wording "Sun strength 7 of 10"
 and the place of the switch.
