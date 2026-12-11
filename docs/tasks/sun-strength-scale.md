@@ -92,4 +92,7 @@ Worth doing next: nothing.
   strength grades it (`sCol(e, lit)`, the wall picture's colours as they were before today); the calendar blends from the shade colours
   to the sun colours as the share of the wall in direct sun goes from 0 to a quarter. The key is one bar: "shade", then "direct sun,
   weak to strong". Owner: "ya we can try it". Staged for the owner's look before merging.
+- Numbers under the key bar (owner's question): 0, 2, 10 (or 0, 200, 1,000+ W/m²). To make the bar the scale itself the two ramps
+  were moved to round numbers: shade over 0 to 200 W/m² (was 0 to 250), direct sun over 200 to 1,000 (was 150 to 900), `SHTOP` and
+  `STR10`; the shade stretch is the first fifth of the bar. Wall colours shift slightly from before.
 

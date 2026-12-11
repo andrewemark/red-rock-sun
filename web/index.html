@@ -85,6 +85,7 @@ body.map :is(#r1,#r2,#r3){display:none}
 .w3z{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px}.w3z button{width:40px;height:40px;padding:0;border-radius:8px;border:1px solid var(--label-edge);background:var(--label-bg);color:var(--label-ink);font-size:20px;line-height:1;cursor:pointer}
 .key{display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px 18px;color:var(--vmut);font-size:13px;margin-top:10px;min-height:1.55em}@media(max-width:600px){.key{min-height:calc(3.1em + 6px)}}
 .vnote{color:var(--vmut);font-size:13px;margin:6px 0 0;max-width:80ch}
+.kbar{display:inline-block;width:130px;margin:0 8px;vertical-align:top}.kbar i{display:block!important;width:100%!important;margin:4px 0 1px!important}.kn{position:relative;display:block;height:1.2em;font-size:11px}.kn b{position:absolute;font-weight:400;transform:translateX(-50%)}.kn b:first-child{transform:none;left:0}.kn b.e{right:0;transform:none}
 .key i{display:inline-block;width:22px;height:10px;border-radius:2px;vertical-align:middle;margin-right:6px}
 #status{color:var(--hot)}
 body.map .wallonly,body:not(.map) .maponly{display:none!important}
@@ -265,7 +266,8 @@ const s10=v=>Math.min(10,Math.round(v/STR10*10));
 // Strength colours for the wall picture (flat and 3D) and the year calendar, e in W/m2. The colour family says sun or shade, so the
 // shadow line stays sharp: blue for rock with no direct sun, orange to pale yellow for rock in direct sun, each graded by strength.
 // The key shows them as one bar (owner, 2026-12-11: one legend, and a single ramp hid weakly lit rock among the shade).
-const shCol=e=>mix(PAL.shadeLo,PAL.shade,Math.min(1,Math.max(0,e)/250)),suCol=e=>mix(PAL.graze,PAL.direct,Math.min(1,Math.max(0,(e-150)/750))),sCol=(e,l)=>l>0?suCol(e):shCol(e);
+// The key bar is the 0 to 10 scale itself: shade runs over 0 to 2 (SHTOP W/m2), direct sun over 2 to 10 (SHTOP to STR10).
+const SHTOP=200,shCol=e=>mix(PAL.shadeLo,PAL.shade,Math.min(1,Math.max(0,e)/SHTOP)),suCol=e=>mix(PAL.graze,PAL.direct,Math.min(1,Math.max(0,(e-SHTOP)/(STR10-SHTOP)))),sCol=(e,l)=>l>0?suCol(e):shCol(e);
 const svfA=()=>st.th===80?W.svf80:st.th===90?W.svf90:W.svf,eRock=(c,v,s)=>c.dni*v+c.dhi*s+W.albedo*c.ghi*(1-s);
 // one pass over the day (10-minute steps): hours of direct sun per point, wall-average curves, route totals
 function computeDay(){const key=st.y+'-'+st.m+'-'+st.d+'-'+st.th;if(key===dayKey)return;dayKey=key;const n=W.n,S=svfA(),tmp=new Float32Array(n);hours=new Float32Array(n);
@@ -417,7 +419,8 @@ let raf=0;function update(){syncUrl();dateWords();cancelAnimationFrame(raf);raf=
     $('r1').innerHTML=a.alt>0?`Wall faces <b>${compass(W.aspect)}</b>${UW?' '+W.aspect.toFixed(0)+'°':''}, sun <b>${Math.abs(facing)<90?'in front of it':'behind it'}</b>`:'';$('r2').innerHTML=a.alt>0&&UW?sunTxt(a):'';
     $('r3').innerHTML=a.alt>0&&f===0&&Math.abs(facing)<90?'<b>blocked by terrain</b>':''}
   const grad=(...c)=>`<i style="background:linear-gradient(90deg,${c.map(hx).join(',')})"></i>`,
-    keyNow=`<span>shade <i style="width:120px;margin-left:6px;background:linear-gradient(90deg,${hx(PAL.shadeLo)},${hx(PAL.shade)} 25%,${hx(PAL.graze)} 25%,${hx(PAL.direct)})"></i>direct sun, weak to strong</span>`;
+    kp=SHTOP/STR10*100,kn=v=>UW?v.toLocaleString('en-US'):v*10/STR10,
+    keyNow=`<span>shade<span class="kbar"><i style="background:linear-gradient(90deg,${hx(PAL.shadeLo)},${hx(PAL.shade)} ${kp}%,${hx(PAL.graze)} ${kp}%,${hx(PAL.direct)})"></i><span class="kn"><b>0</b><b style="left:${kp}%">${kn(SHTOP)}</b><b class="e">${kn(STR10)}${UW?'+':''}</b></span></span>direct sun, by ${UW?'W/m²':'strength'}</span>`;
   $('ykey').innerHTML=keyNow+`<span><i style="background:${hx(PAL.ynight)}"></i>night</span>`;
   $('key').innerHTML=st.mode==='day'?'<span><i style="background:'+hx(PAL.dlo)+'"></i>no direct sun</span><span><i style="background:'+hx(PAL.dmid)+'"></i>some</span><span><i style="background:'+hx(PAL.dhi)+'"></i>most (scale tops out at the day\'s max)</span>'
     :keyNow;
