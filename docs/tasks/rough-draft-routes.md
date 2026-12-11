@@ -10,7 +10,7 @@ created: 2026-12-09
 done: 2026-12-10
 waiting:            # for parked tasks: what the user needs to decide or do
 user: hands-on        # check (runs alone, ends with a staged check) | hands-on (needs the user throughout)
-checked:            # date the user approved the finished work
+checked: 2026-12-10 # date the user approved the finished work
 ---
 # Rough-draft areas: what to show for routes, so the page earns trust
 
@@ -135,3 +135,5 @@ good line on Great Red Book, but the other ones we haven't cross-checked with an
   - Makes unnecessary: placing quick-way route lines carefully. Fall lines now only have to make the face.
   - Makes worth doing: `sport-crag-out-of-draft` (what would lift the label), and `world-anchored-routes`/photo
     registration for the two Calico Hills walls if their lines are wanted back.
+
+- Owner approved in the session, 2026-12-10: "Yes, merge it". Merging; deploy waits for the owner's word.
