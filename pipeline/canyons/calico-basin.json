@@ -1,7 +1,7 @@
 {
  "id": "calico-basin", "name": "Calico Basin", "terrain": "calico-basin",
  "areas": [
-  {"id": "funk-rock", "name": "Funk Rock", "rough": true,
+  {"id": "funk-rock", "name": "Funk Rock", "rough": true, "show_lines": true,
    "routes": [
     {"n": "Ahh...The Name Is Bootsy, Baby!", "g": "5.10a", "fit": "approx", "pitches": [26], "lat": 36.158025, "lon": -115.43225, "src": "Start set by eye along the foot of the slab in the lidar, in the left-to-right order and spacing of Mountain Project's area topo photo (looked at, not registered); good to about 15 m along the wall. Length from Red Rock Beta. The line is the fall line, not traced."},
     {"n": "Every 1's a Winner", "g": "5.9", "fit": "approx", "pitches": [26], "lat": 36.158026, "lon": -115.432284, "src": "Start set by eye along the foot of the slab in the lidar, in the left-to-right order and spacing of Mountain Project's area topo photo (looked at, not registered); good to about 15 m along the wall. Length from Red Rock Beta. The line is the fall line, not traced."},
