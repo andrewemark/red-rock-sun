@@ -252,3 +252,14 @@ Plan: terrain square; view check and first fit of the four photos, three of them
   Same lesson as The Original Route: pairs must be spread in height. `photopairs.py` now zooms at the pointer (wheel
   or pinch), pans by drag, and a drag does not count as a click; tested in the pane. Asked the owner for two or three
   more pairs low on the wall. Sour Mash stays off main until then.
+- Sour Mash not registered; stopped. The owner added three pairs low on the wall with the new zoom (five in all, one
+  more held). They do not agree with each other: best camera for all five 23 to 177 px (rms 109 px, about 5 m), no
+  four better than 44 px, three-pair fits 30 m apart with roll at the +-15 limit (a subset search on a 5 m grid,
+  field of view held). Likely cause: clicks on the Epinephrine photo around the arch are cast onto a height grid
+  that does not hold the roof, so their ground points are metres off in depth; the Epinephrine camera itself is good
+  to 1 to 2 m. `photopairs.py` works as a tool; it needs features on plain rock, not at roofs. Sour Mash taken out of
+  the canyon file, its lines file deleted, `pipeline/photos/bv-sm-006.json` marked NOT REGISTERED with the trace kept.
+  What would place it: a photo of the wall's right side from farther out (as Epinephrine's), or pairs away from the arch.
+- The wall rebuilt with Refried Brains alone: 473 cells, 44 x 218 m, facing 24, 6.1 h of sun on Jun 21 and 0.0 h on
+  Dec 21 (with Sour Mash in: 2465 cells, 7.5 h). A strip at the left edge under the name "Black Velvet Wall": put to
+  the owner before anything is merged (publish as a page named for the route, or hold).

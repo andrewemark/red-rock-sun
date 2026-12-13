@@ -21,7 +21,7 @@
   3989040.0,
   1347.274658203125
  ],
- "error": "2026-12-13: camera from two of the owner's pairs clicked through the Epinephrine photo (photopairs.py) and a painted skyline; see docs/tasks/black-velvet-wall.md. The owner found the first line 'completely wrong' (hand waypoints, belays read by eye). Trace now by image processing: the see-through green band found as greenness above the local rock, its centre followed through the seven belay marks (a magenta mark beside each red numeral); pitch 1 by the left-hand loop of the two drawn starts (raw 31 m against 100 ft; the direct one 16 m). Awaiting the owner's look.",
+ "error": "NOT REGISTERED (2026-12-13). Do not cast for the site. Five pairs clicked by the owner between this photo and the registered Epinephrine photo (photopairs.py; a sixth, on the skyline, in pairs_held) do not agree: the best camera for all five leaves 23 to 177 px (rms 109, about 5 m at 0.05 m a pixel), no four agree better than 44 px, and the three-pair fits put the camera 30 m apart with roll at +-15. A camera from the first two pairs and a painted skyline cast a line the owner found about 10 m right at the bottom. Likely cause: the clicks on the Epinephrine photo are cast onto the lidar around the big arch, a roof the height grid does not hold, so their ground points are off in depth by metres. The trace (the green band's centre through the seven belay marks, by image processing, left-hand start) is good and kept. Next: a photo of the wall's right side from farther out, or pairs on rock away from the arch.",
  "pairs": [
   {
    "px": 820,
@@ -42,6 +42,36 @@
    "via": "bv-epi-007",
    "bpx": 622.2222222222222,
    "bpy": 600
+  },
+  {
+   "px": 990.620749872827,
+   "py": 1493.387410023337,
+   "X": 638117.9961192718,
+   "Y": 3988948.6810986786,
+   "Z": 1407.5576100921248,
+   "via": "bv-epi-007",
+   "bpx": 617.5431639738774,
+   "bpy": 1027.147265477596
+  },
+  {
+   "px": 227.94929083095158,
+   "py": 1203.6574702755854,
+   "X": 638140.999948908,
+   "Y": 3988935.9446190605,
+   "Z": 1416.1545724405742,
+   "via": "bv-epi-007",
+   "bpx": 452.62597649754446,
+   "bpy": 914.2148436188027
+  },
+  {
+   "px": 1131.2249853386477,
+   "py": 1774.5958809549782,
+   "X": 638118.9953218625,
+   "Y": 3988955.421873567,
+   "Z": 1389.1011188949294,
+   "via": "bv-epi-007",
+   "bpx": 676.8950471301263,
+   "bpy": 1148.55626912205
   }
  ],
  "outlines": {},
