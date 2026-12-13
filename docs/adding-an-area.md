@@ -16,7 +16,7 @@ Two ways, decided by the owner on 2026-12-08 ([initiative](tasks/initiatives/pho
   Tried and stopped on Dark Shadows Wall (2026-12-09): its topos look up from the creek bed and cannot be registered.
 - **Quick**, for sport crags, single-pitch areas and "I need an answer today": starts by eye, fall lines, published as a
   rough draft. Done on Funk Rock (Calico Basin, 2026-12-08, about eleven minutes), Running Man Wall (Calico Hills,
-  2026-12-09, 15 routes) and the Great Red Book area (Calico Hills, 2026-12-09, 19 routes, about 4 minutes to a built page). Steps: [The quick way](#the-quick-way) below.
+  2026-12-09, 15 routes) and the Great Red Book area (Calico Hills, 2026-12-09, 19 routes, about 4 minutes to a built page) and Cactus Massacre (Calico Hills, 2026-12-13, 19 routes, 5 minutes to a built page). Steps: [The quick way](#the-quick-way) below.
 - Unsure which a wall is: ask the owner. Do not give a big trad wall the quick treatment because it is faster.
 
 A wall's area in `pipeline/canyons/<canyon>.json` says how it was made: `"made": "detailed"`, or `"rough": true` for the quick way.
@@ -136,6 +136,12 @@ check", give the sun numbers for today and Jun 21 and say plainly what is a gues
   lies beyond the square from the far grid (it used to stop with an error).
 - **A long crag.** The front view was cut off at the sides for a wall much wider than tall; it now widens to 2:1 and
   then steps back, so every route is in the picture.
+- **The band does not run across the bearing `look` prints.** `look` takes the facing of all the rock near the point. On
+  Cactus Massacre that was 211 and the band itself faces 242: starts along bearing 31 fell off its left half. Read the
+  band's own direction off the plan picture and give `starts` that; a route with its own point makes the best origin.
+- **A wall within 300 m of its terrain square's edge.** The front view's camera must stand inside the square, or the build
+  stops with an IndexError in `front_view` (Cactus Massacre, 155 m from the edge). Give the face a smaller `"dist"`, and
+  try several: a near camera can stand among ribs that hide the wall (50 to 200 m showed a third to two thirds of it, 270 m all of it).
 - **The selection is taller than the routes.** The face is the steep rock round the route lines plus 20 m, so on a
   70 m band with 35 m routes the wall's average includes rock above the anchors. Route rows use only the rock beside
   each line.
