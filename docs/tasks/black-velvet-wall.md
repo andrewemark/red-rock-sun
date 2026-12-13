@@ -181,3 +181,13 @@ Plan: terrain square; view check and first fit of the four photos, three of them
   out of the Epinephrine photo: about 638145, 3988934, 1413 m) are a smooth lump: the arch is a roof, which a height
   grid cannot hold. New tool `tools/route_match/photopairs.py`: pairs clicked between the photo and the registered
   Epinephrine photo, each click on that photo cast through its camera to the ground. Launch entry `pairs-sm` (8018).
+- Refried Brains, the owner on the first proof: "the area near the pitch 2 belay looks a little off to my eye? ... it
+  looks like it goes on a pillar, whereas it seems to go into a little corner in the photo." Right. Between belays 1
+  and 2 the cast points lay on rock facing 326 to 360 degrees (the leaning pillar's flank), 8 to 10 m nearer the camera
+  than the wall, and stepped back at the belay; seen from the north the line bulged 10 m out and back (side views:
+  `data/quick/bv-rb-016-side.jpg`, a scratch script). Both the skyline-best and the pairs-only camera did it. With the
+  trace moved right by 14 px (1.8 m) or more the path runs smoothly from 234 to 244 m range with no step over 2 m;
+  `control.py` had already put the rim 12 px right. Aim turned +0.35 degrees (14 px), `pathcast.py --width 4`:
+  153 m, pitches 19, 41, 52, 25 + 16 against 46, 46, 46, 55. The owner's pairs then read 2, 15 and 12 px (0.3 to 2 m).
+  Lesson: a line beside a pillar that lands on rock facing a different way from the wall, with a step back at a belay,
+  is on the pillar; check aspect and range along the line, and look from the side, before showing a proof.

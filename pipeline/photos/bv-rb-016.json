@@ -8,10 +8,10 @@
  "p": [
   638363.0,
   3989065.0,
-  219.52849223902362,
-  33.082269246631526,
-  -9.506972208600425,
-  38.66393618243311,
+  219.88236979166666,
+  33.08,
+  -9.51,
+  38.66,
   0.0,
   0.0,
   1.6
@@ -21,7 +21,7 @@
   3989050.0,
   1331.30703125
  ],
- "error": "2026-12-13: three of the owner's pairs ('feeling pretty good about'): a tower top at 1637 m, a skyline point at 1728 m, a point low on the wall at 1485 m. No lens data, field of view free: scratch/pairs_grid.py on a 3 m grid, aim, tilt, roll and zoom fitted to the pairs, ranked by pairs plus skyline (sky painted blue on a copy): best 638363, 3989065, yaw 219.5, pitch 33.1, roll -9.5, vfov 38.7; pairs 7, 6, 2.5 px, skyline 8 px (about 0.1 m a pixel on the wall); the pairs alone fit to 0.5 px 21 m away (638345, 3989053) with the skyline at 16 px. The no-pairs camera (2026-12-11) was 100 m away with a 74 degree field of view: wrong. The trace's lowest 12 px were cut: they land on the rock in front of the wall (a 66 m jump). The line starts where the wall comes into sight above that rock, at 1409 m; the lidar is steep below it down to a ledge at about 1383 m, so about 26 m of pitch 1 is hidden and not drawn.",
+ "error": "2026-12-13: three of the owner's pairs ('feeling pretty good about'): a tower top at 1637 m, a skyline point at 1728 m, a point low on the wall at 1485 m. No lens data, field of view free: scratch/pairs_grid.py on a 3 m grid, aim, tilt, roll and zoom fitted to the pairs, ranked by pairs plus skyline (sky painted blue on a copy): best 638363, 3989065, yaw 219.5, pitch 33.1, roll -9.5, vfov 38.7; pairs 7, 6, 2.5 px, skyline 8 px (about 0.1 m a pixel on the wall); the pairs alone fit to 0.5 px 21 m away (638345, 3989053) with the skyline at 16 px. The no-pairs camera (2026-12-11) was 100 m away with a 74 degree field of view: wrong. The trace's lowest 12 px were cut: they land on the rock in front of the wall (a 66 m jump). The line starts where the wall comes into sight above that rock, at 1409 m; the lidar is steep below it down to a ledge at about 1383 m, so about 26 m of pitch 1 is hidden and not drawn. The owner, on the first proof: 'the area near the pitch 2 belay looks a little off ... it looks like it goes on a pillar, whereas it seems to go into a little corner in the photo'. Right: below belay 2 the cast points lay on the leaning pillar's north-facing flank, 8 to 10 m nearer than the wall, and stepped back at the belay. With the trace moved 14 px (1.8 m) right or more the path runs smoothly into the corner behind the pillar (range 233 to 244 m, no step over 2 m); control.py had put the rim 12 px right of the line. Aim turned +0.35 degrees (14 px).",
  "pairs": [
   {
    "px": 452.90786657806797,
