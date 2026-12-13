@@ -2,9 +2,10 @@
 and the field of view held to a range, fit aim, tilt, roll and zoom at every ground position on a fine grid and rank by
 pairs plus skyline (photo pixels). Prints the best 12 with each pair's error and writes the best six as
 data/photos/scratch/<id>-pairs-grid.json ({"top": [...]}, which spread.py reads).
-Run from the repo root: .venv/bin/python tools/route_match/scratch/pairs_grid.py <photo, sky clean> <id> <x0,y0,x1,y1> <step> <fov lo,hi> [--terrain <square>]"""
+Run from the repo root: .venv/bin/python tools/route_match/scratch/pairs_grid.py <photo, sky clean> <id> <x0,y0,x1,y1> <step> <fov lo,hi> [--terrain <square>] [--roll 10]"""
 import sys, json, numpy as np
 a = sys.argv[1:]; box = [float(v) for v in a[2].split(",")]; step = float(a[3]); flo, fhi = [float(v) for v in a[4].split(",")]
+ROLL = float(a[a.index("--roll") + 1]) if "--roll" in a else 10.0
 sys.argv = ["pick", a[0], a[1]] + (["--terrain", a[a.index("--terrain") + 1]] if "--terrain" in a else [])
 sys.path.insert(0, "tools/route_match"); import pick as K
 from scipy import optimize
@@ -15,7 +16,7 @@ for x in np.arange(box[0], box[2] + 0.1, step):
         p0 = np.array([x, y, np.degrees(np.arctan2(v[0], v[1])) % 360, np.degrees(np.arctan2(v[2], np.hypot(v[0], v[1]))), 0, (flo + fhi) / 2, 0, 0, 1.6])
         def res(q):
             p = p0.copy(); p[[2, 3, 4, 5]] = q; uv, zc = K.project(p, P); return np.where(zc[:, None] > 1, uv - px, 3000.0).ravel()
-        r = optimize.least_squares(res, p0[[2, 3, 4, 5]], bounds=([-720, -30, -10, flo], [720, 89, 10, fhi]), x_scale=[2, 2, 1, 3], max_nfev=100)
+        r = optimize.least_squares(res, p0[[2, 3, 4, 5]], bounds=([-720, -30, -ROLL, flo], [720, 89, ROLL, fhi]), x_scale=[2, 2, 1, 3], max_nfev=100)
         p = p0.copy(); p[[2, 3, 4, 5]] = r.x; each = np.hypot(*(K.project(p, P)[0] - px).T); sk = np.abs(K.sky_err(p))
         out.append((float(np.sqrt((each ** 2).mean())) + float(np.median(sk)), float(np.median(sk)), each, p, float(K.B.slope[int(K.Y0 - y), int(x - K.X0)])))
 out.sort(key=lambda t: t[0])

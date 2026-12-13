@@ -1,0 +1,28 @@
+{
+ "photo": "data/photos/trip-reports/pine-creek/red-rocks-2015-2/006_overlay-sour-mash-updated-again-scaled.jpg",
+ "size": [
+  1920,
+  2560
+ ],
+ "fields": "camera p = x, y, yaw, pitch, roll, vfov, cx, cy, height above ground (UTM 11N, degrees, cx/cy as a share of image height)",
+ "p": [
+  638420.0,
+  3989040.0,
+  255.0,
+  34.0,
+  0.0,
+  60.0,
+  0.0,
+  0.0,
+  60.0
+ ],
+ "camera_xyz": [
+  638420.0,
+  3989040.0,
+  1347.274658203125
+ ],
+ "error": null,
+ "pairs": [],
+ "outlines": {},
+ "traces": {}
+}

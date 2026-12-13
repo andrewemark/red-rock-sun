@@ -159,3 +159,25 @@ Plan: terrain square; view check and first fit of the four photos, three of them
   looked at flat and 3D: line on coloured rock, foot to top, six dots, no console errors. No full rebuild after this
   (no code changed since the last one).
 
+
+### 2026-12-13
+- The owner: "I think I could help with Sour Mash and Refried Brains, both of which would be great to do if possible."
+  Picking pages `pick-rb` (8017) and `pick-sm` (8016). `pick.py` takes the saved `p` over `--cam`: to change the lidar
+  view of a photo that has a file, write `p` (page stopped), and reload the browser page (it keeps the old picture).
+- Refried Brains 016 registered with three of the owner's pairs ("feeling pretty good about"). No lens data, so the
+  field of view was free: `scratch/pairs_grid.py` (now with `--roll`) on a 10 m then a 3 m grid: best 638363, 3989065,
+  yaw 219.5, pitch 33.1, roll -9.5, vfov 38.7; pairs 7, 6, 2.5 px, skyline 8 px; the pairs alone fit to 0.5 px 21 m
+  away with the skyline at 16 px. About 0.13 m a pixel. The no-pairs camera of 12-11 was 100 m off with a 74 degree
+  field of view. `cast.py` slipped 242 points; `pathcast.py --width 6` gave one path with a 66 m jump at the foot: the
+  trace's lowest 12 px land on the rock in front of the wall. Trace cut at py 1045: 155 m, foot 638207, 3988896 at
+  1409 m, top 1543 m, no jump. Pitches 19, 47, 51, 21 + 16 m against 46, 46, 46, 55 published: 2 and 3 agree; under
+  the cast foot the lidar is steep for 26 m down to a ledge at about 1383 m, so pitch 1's hidden part makes up its
+  46 m (19 + 26); pitch 4 is 37 against 55, not explained. `spread.py` over the six best and the pairs-only camera:
+  2 to 3 m along the line above the foot (single rays at the foot still flip onto the rock in front). `control.py`:
+  a corner 0.5 m from the line; rays stop passing a rim 1.6 m to the right. Proof `data/quick/bv-rb-016-proof-whole.jpg`.
+- Sour Mash 006: the owner could not use the lidar view from the wash ("too far off"), nor a raised one ("doesn't look
+  good at all ... Sour Mash starts up on a rock shelf that you have to scramble up, and it feels like the photo was
+  taken from on top of that"). Views drawn from 20 to 125 m in front of the route's base (found by casting the arch
+  out of the Epinephrine photo: about 638145, 3988934, 1413 m) are a smooth lump: the arch is a roof, which a height
+  grid cannot hold. New tool `tools/route_match/photopairs.py`: pairs clicked between the photo and the registered
+  Epinephrine photo, each click on that photo cast through its camera to the ground. Launch entry `pairs-sm` (8018).
