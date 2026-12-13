@@ -1,6 +1,6 @@
 # Board
 
-Generated on main by `python3 scripts/tasks.py board --write` (2026-12-11). Don't edit by hand: edit the task files. How this works: [README.md](README.md).
+Generated on main by `python3 scripts/tasks.py board --write` (2026-12-13). Don't edit by hand: edit the task files. How this works: [README.md](README.md).
 
 ## Initiatives
 - [one-area-well](initiatives/one-area-well.md) One area done well: Ginger Buttress as a topo with live sun — 3/3 done
@@ -9,7 +9,7 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-11). Don'
 
 ## In progress
 - [true-rock-steepness](true-rock-steepness.md) Get rock steepness right (lidar makes cliffs look too gentle) — branch task/true-rock-steepness, 5 commits ahead of main, 1/5 done-when ticked, last log 2026-12-08
-- [black-velvet-wall](black-velvet-wall.md) (hands-on) Black Velvet Canyon on its own terrain: Black Velvet Wall and Whiskey Peak from the photo topos, the detailed way [photo-topos](initiatives/photo-topos.md) — branch task/black-velvet-wall, 0 commits ahead of main, 1/5 done-when ticked, last log 2026-12-11
+- [black-velvet-wall](black-velvet-wall.md) (hands-on) Black Velvet Canyon on its own terrain: Black Velvet Wall and Whiskey Peak from the photo topos, the detailed way [photo-topos](initiatives/photo-topos.md) — branch task/black-velvet-wall, 0 commits ahead of main, 1/5 done-when ticked, last log 2026-12-13
 
 ## Awaiting review
 - [route-base-coordinates](route-base-coordinates.md) (explore) How to get good coordinates for route bases when GPS near the wall is bad — branch task/route-base-coordinates, 2 commits ahead of main, 6/6 done-when ticked, last log 2026-12-09; waiting for the user's check
