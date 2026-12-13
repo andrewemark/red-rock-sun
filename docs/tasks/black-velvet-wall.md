@@ -61,7 +61,19 @@ Stage 2, Epinephrine's upper pitches only (the task is not finished: three photo
 - Not placed: pitch 1 and the chimney pitches 2 to 6; Sour Mash, Refried Brains (photos not registered).
 - Epinephrine is merged and live (the owner, 14:50: "we could even deploy epi first"): https://red-rock-sun.vercel.app/black-velvet/epinephrine
 
-Frogland (on the branch, not merged). About 3 minutes.
+Refried Brains (2026-12-13). About 3 minutes.
+1. [The page, flat, Jun 21 09:30](http://localhost:8005/black-velvet/refried-brains?date=2026-06-21&time=09:30&3d=0): a strip
+   at the wall's left edge, the line on it with four dots, 85 % in sun.
+2. [The same in 3D](http://localhost:8005/black-velvet/refried-brains?date=2026-06-21&time=09:30): below belay 2 the line
+   runs in the corner behind the leaning pillar; above, left of the crack.
+- Proof pictures shown in the conversation: `data/quick/bv-rb-016-proof-route.jpg`, `bv-rb-016-side.jpg`.
+- Numbers: 473 cells, facing 24 degrees; 6.1 h of sun on Jun 21, 0.0 h on Dec 21.
+- Accepted by the owner: three pairs; "goes on a pillar ... a little corner" and "slightly left of an obvious crack"
+  (both acted on); "Refried Brains looks good, I think"; "Publish as Refried Brains".
+- Not checked: each belay; the hidden lowest 26 m of pitch 1; why pitch 4 is 37 m against 55; a phone.
+- Sour Mash: not registered, not on the site.
+
+Frogland (merged and live 2026-12-11). About 3 minutes.
 1. [The page, flat, Jun 21 10:30](http://localhost:8005/black-velvet/frogland-buttress?date=2026-06-21&time=10:30&3d=0): a
    strip up the left side of Frogland Buttress, the line on it with six dots, 96 % in sun.
 2. [The same in 3D](http://localhost:8005/black-velvet/frogland-buttress?date=2026-06-21&time=10:30): the line from the
@@ -263,3 +275,8 @@ Plan: terrain square; view check and first fit of the four photos, three of them
 - The wall rebuilt with Refried Brains alone: 473 cells, 44 x 218 m, facing 24, 6.1 h of sun on Jun 21 and 0.0 h on
   Dec 21 (with Sour Mash in: 2465 cells, 7.5 h). A strip at the left edge under the name "Black Velvet Wall": put to
   the owner before anything is merged (publish as a page named for the route, or hold).
+- The owner: "Publish as Refried Brains". Area renamed `refried-brains`, "Refried Brains" (address
+  `/black-velvet/refried-brains`); the `black-velvet-wall` files removed. Full rebuild of every wall and map: only this
+  page's files, `index.json`, the canyon's `overview.json` and `data/build_stats.json` changed. Page looked at flat
+  and 3D (85 % in sun at 09:30 on Jun 21, 6.1 h that day): line on coloured rock, four dots, no console errors.
+
