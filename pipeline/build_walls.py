@@ -218,6 +218,17 @@ def select_routes(w):
     dang = np.abs((A - a0 + 180) % 360 - 180)
     m &= (S > w["min_slope"]) & (dang < tol); m |= ndimage.binary_dilation(lnm, iterations=near) & (S > 35); m = ndimage.binary_closing(m, iterations=2)
     lab, _ = ndimage.label(m); keep = np.unique(lab[ndimage.binary_dilation(lnm, iterations=4) & m]); m = ndimage.binary_fill_holes(np.isin(lab, keep[keep > 0]))
+    if "above" in fr:                                           # a crag under a taller cliff: no rock higher than the top of the nearest route's line, plus this (Cactus Massacre)
+        li = np.zeros(m.shape, np.int32)
+        for i, L in enumerate(lines): li[np.clip((ly0 - L[:, 1]).astype(int) - r0, 0, m.shape[0] - 1), np.clip((L[:, 0] - lx0).astype(int) - c0, 0, m.shape[1] - 1)] = i + 1
+        tops = np.array([L[:, 2].max() for L in lines]); ft = np.array([L[0, :2] for L in lines])   # a fall line that strays onto the cliff behind ends too high: each top is the median of its own and its two nearest neighbours'
+        if len(lines) > 2: tops = np.array([np.median(tops[np.argsort(np.hypot(*(ft - f).T))[:3]]) for f in ft])
+        _, ind = ndimage.distance_transform_edt(li == 0, return_indices=True); m &= Z < ndimage.gaussian_filter(tops[li[ind[0], ind[1]] - 1], 8.0) + fr["above"]   # smoothed over 8 m, so the top edge has no steps between routes
+    if w.get("outline"):                                        # a set outline, as in select(): rock outside it is not this crag (Cactus Massacre: the towers beyond its end routes)
+        im = Image.new("L", (c1 - c0, r1 - r0), 0); ImageDraw.Draw(im).polygon([(float(c - c0), float(r - r0)) for c, r in (~T * TO_UTM.transform(lo, la) for la, lo in w["outline"])], fill=1); m &= np.asarray(im).astype(bool)
+    if "above" in fr or w.get("outline"):                       # what those cuts left hanging: keep only the pieces a route runs through
+        m = ndimage.binary_opening(m, np.ones((3, 3), bool))    # and no teeth or necks narrower than 3 m along the cut edges
+        lab, _ = ndimage.label(m); keep = np.unique(lab[ndimage.binary_dilation(lnm, iterations=4) & m]); m = np.isin(lab, keep[keep > 0])
     if "below" in fr: m &= Z > allp[:, 2].min() - fr["below"]   # a route that starts high on a vertical wall: 20 m in plan reaches 150 m down it (Epinephrine above the Black Tower)
     st = m & (S > w["min_slope"]); a = np.radians(A[st]); wt = S[st]; asp0 = (np.degrees(np.arctan2((np.sin(a) * wt).sum(), (np.cos(a) * wt).sum())) + 360) % 360
     k = int(np.argmin(allp[:, 2])); ax, ay = float(allp[k, 0]), float(allp[k, 1]); col0, row0 = int(ax - lx0), int(ly0 - ay)   # anchor: the lowest point of any route
@@ -247,9 +258,9 @@ def view_hits(z, x0, y0, C, f, rt, up, fl, asp, cx, cy, W, H, near):
     return out
 
 def start_only(w, r):
-    """A rough draft's route is published as its start alone (no line, no points of its own, so no numbers of its own),
+    """A rough draft's route (or any route of an area with `starts_only`: a sport crag out of draft, owner 2026-12-13) is published as its start alone (no line, no points of its own, so no numbers of its own),
     unless it was traced or its area has `show_lines` (owner, 2026-12-10). The face is still made from its whole line."""
-    return bool(w.get("rough")) and not w.get("show_lines") and r.get("fit", "approx") != "traced"
+    return bool(w.get("rough") or w.get("starts_only")) and not w.get("show_lines") and r.get("fit", "approx") != "traced"
 
 
 def front_view(w, sel, R, C, X, Y, Zc):
