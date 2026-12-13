@@ -141,7 +141,17 @@ check", give the sun numbers for today and Jun 21 and say plainly what is a gues
   band's own direction off the plan picture and give `starts` that; a route with its own point makes the best origin.
 - **A wall within 300 m of its terrain square's edge.** The front view's camera must stand inside the square, or the build
   stops with an IndexError in `front_view` (Cactus Massacre, 155 m from the edge). Give the face a smaller `"dist"`, and
-  try several: a near camera can stand among ribs that hide the wall (50 to 200 m showed a third to two thirds of it, 270 m all of it).
+  try several: a near camera can stand among ribs that hide the wall (50 to 200 m showed a third to two thirds of it, 270 m all of it; 250 m after the outline was set).
+- **A taller cliff above the crag, the top and back of the formation, or rock beyond the end routes.** The 20 m margin takes
+  them in (Cactus Massacre: 441 points, of which 160 were the crag, after four rounds with the owner). A smaller margin does
+  not help: lidar leans a steep wall back, so the tier above is in the same plan strip. In the face:
+  `"from_routes": {..., "above": 2}` keeps no rock more than 2 m higher than the nearby routes' tops, and
+  `"outline": [[lat, lon], ...]` keeps only rock inside it. Draw the outline's back edge along the wall's crest, read from
+  cross-sections of the lidar (elevation against distance into the wall, every few metres along it), not a round number
+  behind the foot: where the next tier rises straight off the top, a height limit alone leaves a jagged edge.
+  Changing the outline moves the face's centre, and so the front view's camera (see the line on the square's edge).
+- **A sport crag the owner takes out of draft.** `"starts_only": true` on the area in place of `"rough": true`: no label,
+  routes still shown as starts only (Cactus Massacre, owner 2026-12-13).
 - **The selection is taller than the routes.** The face is the steep rock round the route lines plus 20 m, so on a
   70 m band with 35 m routes the wall's average includes rock above the anchors. Route rows use only the rock beside
   each line.

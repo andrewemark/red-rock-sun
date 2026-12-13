@@ -10,7 +10,7 @@ created: 2026-12-13
 done: 2026-12-13
 waiting:            # for parked tasks: what the user needs to decide or do
 user: check         # check (runs alone, ends with a staged check) | hands-on (needs the user throughout)
-checked:            # date the user approved the finished work
+checked: 2026-12-13 # date the user approved the finished work
 ---
 # Cactus Massacre (Calico Hills, First Pullout), the quick way
 
@@ -20,8 +20,7 @@ mountain project as needed". A popular winter sport wall at the First Pullout, a
 
 ## Done when
 - [x] The wall lies inside terrain on disk, with the distance to the edge stated (Calico Basin's square, 155 m from its edge).
-- [x] Cactus Massacre has a page in the Calico Hills group and is on its map, labelled as a rough draft, with the
-      routes left out named.
+- [x] Cactus Massacre has a page in the Calico Hills group and is on its map, with the routes left out named (first labelled a rough draft; the owner took the label off).
 - [x] One picture shows the selected rock and the route starts for the owner to judge.
 - [x] Checks from CLAUDE.md "Validating changes" pass; every other wall's files are byte-identical after a full rebuild; the
       page and the map show no console errors, and the page fits a phone. No calculation changed, so `web/how-it-works.html` is untouched.
@@ -30,7 +29,7 @@ mountain project as needed". A popular winter sport wall at the First Pullout, a
 ## Notes
 - Address: `/calico-hills/cactus-massacre`. It went into the existing Calico Hills group (which already shares Calico Basin's
   square), so no new group was needed. The owner may prefer a "First Pullout" group later; the address would change.
-- Routes are starts only (rough draft), 19 of 22.
+- Routes are starts only, 19 of 22. Not labelled a rough draft (owner, 2026-12-13).
 
 ## How to check
 About 2 minutes. The viewer is running from this branch on port 8006 (launch entry `viewer-cm`).
@@ -39,15 +38,15 @@ About 2 minutes. The viewer is running from this branch on port 8006 (launch ent
    at the left end by the corridor and End of the Cactus (19) at the right end?
    ![Selected rock in plan and from in front, routes numbered left to right](checks/cactus-massacre/selected-rock.png)
 2. Open [Cactus Massacre today at 10 am](http://localhost:8006/calico-hills/cactus-massacre?date=2026-12-13&time=10:00):
-   the rough-draft box, 71% in sun, and sun on at least a quarter of the wall from 8:00 am to 3:45 pm (6.2 h today). Does
+   no rough-draft box, sun on at least a quarter of the wall from 8:45 am to 3:45 pm (6.4 h today). Does
    "sun from mid-morning on" match what you know of it?
 3. Open [the same wall on Jun 21 at 1 pm](http://localhost:8006/calico-hills/cactus-massacre?date=2027-06-21&time=13:00):
-   100% in sun; a quarter of the wall lit from 8:40 am to 7:20 pm, 8.3 h.
+   8.4 h of direct sun.
 4. Open [the Calico Hills map](http://localhost:8006/calico-hills?date=2026-12-13&time=13:00): three walls, Cactus
-   Massacre the south-eastern one, labelled as a draft.
+   Massacre the south-eastern one, with no draft label.
 
 Evidence:
-- Build: 441 points, faces 231 degrees, 8.3 h on Jun 21 and 6.2 h on Dec 21.
+- Build: 160 points, 71 x 30 m, faces 237 degrees, 8.4 h on Jun 21 and 6.5 h on Dec 21 (first selection: 441 points, 231 degrees, 8.3 and 6.2).
 - Full rebuild of every wall and every map: `git status` shows only this wall's three files, `index.json`, Calico Hills'
   `overview.json`, `data/build_stats.json` and the canyon file. `tests/check_sun.py` passes (1.53 W/m2).
 - Page flat and in 3D, the map, and the page at 375 px wide: no console errors, no sideways scroll.
@@ -59,8 +58,8 @@ Not checked:
 - Every start but End of the Cactus is evenly spaced in the published left-to-right order: a guess, perhaps 10 m off
   along the wall. Two labelled photos of the wall show wider gaps (Peyote to Agave, Cactus Hugger to Cactus Pete) that
   were not measured.
-- The left end is "a cleft taken to be Cactus Corridor". The selection also takes in the tower left of that cleft and a
-  piece round the right end's corner (rock within 20 m of the routes); both face much the same way.
+- The left end is "a cleft taken to be Cactus Corridor".
+- The outline is not perfect (the owner: "good enough, but still not perfect"): a short arm at the upper left, above routes 1 to 5, still has a stepped edge.
 - The wall is said to overhang in its middle. Lidar cannot show an overhang; the model treats it as vertical.
 
 ## Work log
@@ -82,11 +81,30 @@ Plan: the quick way as written, with `tools/quick_area.py`; Mountain Project loo
   `index.json`, `calico-hills/overview.json`, `build_stats.json`): rebuild on merge instead of hand-merging.
 - `.claude/launch.json` in the main checkout got a `viewer-cm` entry (port 8006); not committed, as the other entries there.
 
-**Review notes.** One new rough-draft area in `pipeline/canyons/calico-hills.json` and its built files; two lines added to
+- The owner, on the staged check, in four rounds: "there is a cliff above that we've included thats not really part of the
+  crag, so we should refine the area"; "no need to mark as rough draft for this one"; "we have some far left and far right
+  stuff on walls that have no routes so we can prob remove"; "there are still some patches off the main wall lit above...
+  remove those"; "still some jagged edges on the teir above that show as a thin ismus in your top down image".
+  - A smaller margin did nothing (margin 5: 1339 of 1412 plan cells left): in the lidar the wall leans back, so the cliff
+    above is in the same plan strip. New `"above"` in `from_routes` (`select_routes`): no rock higher than the top of the
+    nearest route's line plus this; each top is the median of its own and its two nearest neighbours' (Cactus Juice's fall line
+    strayed onto the tier behind and ended 10 m too high), and the limit is smoothed over 8 m. `"above": 2`.
+  - `select_routes` now honours `outline`, as `select` does. After either cut it drops necks narrower than 3 m and keeps only
+    the pieces a route runs through. The outline here: 3 m beyond Cholla and End of the Cactus; its back edge along the wall's
+    crest from lidar cross-sections (2 m behind End of the Cactus's start along most of the wall, 4 to 6 m at the left end).
+    A first box 25 m deep, then 10 m, still held the flat top, the back of the formation and the corridor's wall.
+  - Each change of outline moved the face's centre; the 270 m camera then stood 7 m outside the square. Now 250 m.
+  - `"starts_only": true` on the area in place of `"rough": true` (`start_only`, `model.py`): no label on the page, the map
+    or the wall list; routes stay starts.
+  - Result: 160 points (was 441), faces 237, 8.4 h Jun 21, 6.5 h Dec 21. Full rebuild: every other wall byte-identical.
+  - The owner, 15:0x: "i think this is good enough, but still not perfect. good neough to merge i suppose"; before that,
+    "after you own review of the pages, ship it. deploy".
+
+**Review notes.** One new area in `pipeline/canyons/calico-hills.json` and its built files; in `build_walls.py`, `above` and `outline` for faces made from routes and `starts_only` for an area (none used by any other wall: all byte-identical); lines added to
 "What goes wrong" in `docs/adding-an-area.md`. Look at the picture above first. Left as it is: `front_view` still stops
 with an IndexError when a camera falls outside the square (worked round with the distance).
 
 **What this changes**
-- Answered: a First Pullout wall fits on Calico Basin's square (155 m from the edge) and builds in about 5 minutes: 6.2 h on Dec 21.
+- Answered: a First Pullout wall fits on Calico Basin's square (155 m from the edge) and builds in about 5 minutes (6.5 h on Dec 21); getting the selection down to the crag itself took four more rounds with the owner.
 - Makes unnecessary: nothing.
-- Worth doing next: the other First Pullout walls near it are closer still to the square's edge; a batch there wants the square widened first.
+- Worth doing next: a way to draw a face's outline by hand on the plan picture (the outline here was typed from cross-sections); the other First Pullout walls near it are closer still to the square's edge; a batch there wants the square widened first.

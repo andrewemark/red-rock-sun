@@ -5,7 +5,7 @@ pipeline/region.json            name, `defaults` for face selection, `terrain` (
 pipeline/canyons/<canyon>.json  id, name, `terrain` (which square it lies in; canyons can share one) and `areas`
 
 An area is what climbers call the place. It has `id`, `name`, optionally `rough` (placed quickly, not checked: shown and
-labelled "Rough draft"; its routes that are not traced are published as starts only, unless `show_lines`), `unplaced` (text) and `rrb` (its Red Rock Beta path), its `routes`, and its `faces`.
+labelled "Rough draft"; its routes that are not traced are published as starts only, unless `show_lines`), `starts_only` (not labelled a draft, but routes still published as starts only: a sport crag), `unplaced` (text) and `rrb` (its Red Rock Beta path), its `routes`, and its `faces`.
 A face is one stretch of rock facing one way: the thing that is built and has a page. It has either an anchor (`lat`, `lon`
 and selection parameters) or `from_routes` (made from the routes it lists), optionally `view`, and `src` (our own record,
 never written to the site). An area with one face leaves the face's `id` and `name` out; with several, each face has both
