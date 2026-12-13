@@ -5,7 +5,7 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-13). Don'
 ## Initiatives
 - [one-area-well](initiatives/one-area-well.md) One area done well: Ginger Buttress as a topo with live sun — 3/3 done
 - [photo-topos](initiatives/photo-topos.md) Walls and routes placed from photos — 11/23 done, 1 in progress, 4 ready, 4 blocked, 3 waiting on the user; next: world-anchored-routes
-- [red-rock-wide](initiatives/red-rock-wide.md) All of Red Rock: canyons, verified walls, and finding a wall or route by its sun — 7/22 done, 8 ready, 6 blocked, 1 waiting on the user; next: red-rock-index
+- [red-rock-wide](initiatives/red-rock-wide.md) All of Red Rock: canyons, verified walls, and finding a wall or route by its sun — 8/23 done, 8 ready, 6 blocked, 1 waiting on the user; next: red-rock-index
 
 ## In progress
 - [true-rock-steepness](true-rock-steepness.md) Get rock steepness right (lidar makes cliffs look too gentle) — branch task/true-rock-steepness, 5 commits ahead of main, 1/5 done-when ticked, last log 2026-12-08
@@ -60,6 +60,7 @@ Generated on main by `python3 scripts/tasks.py board --write` (2026-12-13). Don'
 - [topo-photo-permission](topo-photo-permission.md) Ask the trip-report site's author before showing anything traced from their topos [photo-topos](initiatives/photo-topos.md) — User to say whether the permission also covers showing the photos themselves, and how the author wants to be credited (lines traced from the topos are cleared, 2026-12-08).
 
 ## Done
+- [cactus-massacre](cactus-massacre.md) Cactus Massacre (Calico Hills, First Pullout), the quick way [red-rock-wide](initiatives/red-rock-wide.md) (2026-12-13)
 - [cloud-tower](cloud-tower.md) (hands-on) Cloud Tower (Crimson Chrysalis, then the route Cloud Tower), the detailed way [photo-topos](initiatives/photo-topos.md) (2026-12-11)
 - [cloud-tower-route](cloud-tower-route.md) (hands-on) The route Cloud Tower (5.12a) on its tower: place it from more photos and descriptions [photo-topos](initiatives/photo-topos.md) (2026-12-11)
 - [rainbow-wall-original-route](rainbow-wall-original-route.md) (hands-on) The Original Route on the Rainbow Wall: register its topo with two or three clicked pairs [photo-topos](initiatives/photo-topos.md) (2026-12-11)

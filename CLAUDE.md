@@ -107,6 +107,8 @@ skip it if the file is missing). What it is: `/Users/andrewmark/local-projects/r
    `python pipeline/build_walls.py calico-hills` (Running Man Wall, a rough draft on Calico Basin's square, 414 m from its edge, with a front
    view wider than the usual shape) should print sun_h_jun21 ≈ 8.9 and sun_h_dec21 ≈ 7.1, 1907 cells, facing 218°; and for the
    Great Red Book area (a slab, rough draft; Great Red Book's own line follows its corner) 9.0 and 6.7, 1669 cells, facing 237°.
+   The same command builds Cactus Massacre (First Pullout, starts only, inside a set outline and under a height limit, 155 m from the square's edge):
+   8.4 and 6.5, 160 cells, facing 237°.
    `python pipeline/build_walls.py mt-wilson` (the pillar of the Aeolian Wall that Inti Watana climbs, on Mt. Wilson's own terrain square, one
    route from a photo taken 2 km away, front view from there) should print sun_h_jun21 ≈ 7.3 and sun_h_dec21 ≈ 0.8, 945 cells, facing 51°;
    and for Resolution Arete beside it (a page of its own, one route from a photo 3 km away, no pitch marks) 8.0 and 2.9, 5163 cells, facing 81°.

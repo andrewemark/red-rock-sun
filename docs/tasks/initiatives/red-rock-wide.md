@@ -149,3 +149,4 @@ Out of scope: boulders and the short sport crags of Calico (1 m lidar is margina
   cross-checked the line (all of Running Man Wall, 18 of the Great Red Book area's 19). Funk Rock's lines and Great Red
   Book's corner line stay, and all three keep the Rough draft label (owner). Outlines and sun are unchanged. Follow-up:
   [sport-crag-out-of-draft](../sport-crag-out-of-draft.md).
+- Merged [cactus-massacre](../cactus-massacre.md) (`681e694`, 2026-12-13): Cactus Massacre in the Calico Hills, the first First Pullout wall, starts only and not labelled a draft; faces made from routes can now take a height limit and an outline.
