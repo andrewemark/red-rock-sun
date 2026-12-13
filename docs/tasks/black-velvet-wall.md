@@ -227,3 +227,20 @@ Plan: terrain square; view check and first fit of the four photos, three of them
   photo: `data/quick/bv-sm-006-pairs-on-photo.jpg`) starts right of the arch, passes above its right end and runs up
   and left over it. Put to the owner as the question: is that where the route goes? The skyline is weak evidence
   here and I leaned on it: 12 to 20 px on a painted sky, tens of px off left of the dome.
+- The owner on the line drawn into the Epinephrine photo: "the Sour Mash line at the bottom needs to shift left, and also
+  the belay locations don't seem to be right. I think you are confused because in the Sour Mash topo, there is a faint
+  green line painted over the route rather than a distinct line like before. Maybe we can do some image processing to
+  identify that green shading ... The belay location should be pretty clear." Then: "there are two options for the
+  line on the first pitch, so we should probably just pick one or allow both options to be painted!"
+  Done by image processing (`tools/route_match/scratch/sm_band_trace.py`, a scratch script with this photo's numbers in
+  it): greenness g - (r + b) / 2 against its local median (41 px on a quarter-size copy), over 14 = the band, text
+  colours masked, pieces over 1500 px kept; the centre followed by a shortest path through the band (cost falls with
+  distance from its edge) from the foot through each belay mark in turn; belays = the magenta mark nearest each red
+  numeral (belay 1's is a single dot, found by position). The band is found along the whole route, both starts.
+  Recast (same camera), `pathcast.py --width 8`: left-hand start 259 m raw, 223 m smoothed, pitches (smoothed) 22, 30,
+  50, 19, 41, 35, 27 against 30, 21, 52, 18, 40, 27, 23; pitch 1 raw 31 m = the printed 100 ft, so the left loop is
+  the route's line and the direct start (16 m raw) a second entry, "Sour Mash (direct start)", foot to belay 1.
+  Wall rebuilt on the branch: 2465 cells, 7.5 h and 0.0 h; three lines on the page, both starts drawn; no console
+  errors. The camera is unchanged: still two pairs, a weak skyline and the pitch lengths. Not merged.
+  Lesson: a see-through band is traced by its colour against the rock beside it, and belays by their marks, not by
+  eye from a reduced picture; my first belays were up to 40 px from the marks.
