@@ -61,7 +61,19 @@ Stage 2, Epinephrine's upper pitches only (the task is not finished: three photo
 - Not placed: pitch 1 and the chimney pitches 2 to 6; Sour Mash, Refried Brains (photos not registered).
 - Epinephrine is merged and live (the owner, 14:50: "we could even deploy epi first"): https://red-rock-sun.vercel.app/black-velvet/epinephrine
 
-Frogland (on the branch, not merged). About 3 minutes.
+Refried Brains (2026-12-13). About 3 minutes.
+1. [The page, flat, Jun 21 09:30](http://localhost:8005/black-velvet/refried-brains?date=2026-06-21&time=09:30&3d=0): a strip
+   at the wall's left edge, the line on it with four dots, 85 % in sun.
+2. [The same in 3D](http://localhost:8005/black-velvet/refried-brains?date=2026-06-21&time=09:30): below belay 2 the line
+   runs in the corner behind the leaning pillar; above, left of the crack.
+- Proof pictures shown in the conversation: `data/quick/bv-rb-016-proof-route.jpg`, `bv-rb-016-side.jpg`.
+- Numbers: 473 cells, facing 24 degrees; 6.1 h of sun on Jun 21, 0.0 h on Dec 21.
+- Accepted by the owner: three pairs; "goes on a pillar ... a little corner" and "slightly left of an obvious crack"
+  (both acted on); "Refried Brains looks good, I think"; "Publish as Refried Brains".
+- Not checked: each belay; the hidden lowest 26 m of pitch 1; why pitch 4 is 37 m against 55; a phone.
+- Sour Mash: not registered, not on the site.
+
+Frogland (merged and live 2026-12-11). About 3 minutes.
 1. [The page, flat, Jun 21 10:30](http://localhost:8005/black-velvet/frogland-buttress?date=2026-06-21&time=10:30&3d=0): a
    strip up the left side of Frogland Buttress, the line on it with six dots, 96 % in sun.
 2. [The same in 3D](http://localhost:8005/black-velvet/frogland-buttress?date=2026-06-21&time=10:30): the line from the
@@ -158,4 +170,113 @@ Plan: terrain square; view check and first fit of the four photos, three of them
   59 x 204 m, facing 30, 8.7 h Jun 21, 0.3 h Dec 21, kWh 4.63 and 0.58. Epinephrine's files did not change. Page
   looked at flat and 3D: line on coloured rock, foot to top, six dots, no console errors. No full rebuild after this
   (no code changed since the last one).
+
+
+### 2026-12-13
+- The owner: "I think I could help with Sour Mash and Refried Brains, both of which would be great to do if possible."
+  Picking pages `pick-rb` (8017) and `pick-sm` (8016). `pick.py` takes the saved `p` over `--cam`: to change the lidar
+  view of a photo that has a file, write `p` (page stopped), and reload the browser page (it keeps the old picture).
+- Refried Brains 016 registered with three of the owner's pairs ("feeling pretty good about"). No lens data, so the
+  field of view was free: `scratch/pairs_grid.py` (now with `--roll`) on a 10 m then a 3 m grid: best 638363, 3989065,
+  yaw 219.5, pitch 33.1, roll -9.5, vfov 38.7; pairs 7, 6, 2.5 px, skyline 8 px; the pairs alone fit to 0.5 px 21 m
+  away with the skyline at 16 px. About 0.13 m a pixel. The no-pairs camera of 12-11 was 100 m off with a 74 degree
+  field of view. `cast.py` slipped 242 points; `pathcast.py --width 6` gave one path with a 66 m jump at the foot: the
+  trace's lowest 12 px land on the rock in front of the wall. Trace cut at py 1045: 155 m, foot 638207, 3988896 at
+  1409 m, top 1543 m, no jump. Pitches 19, 47, 51, 21 + 16 m against 46, 46, 46, 55 published: 2 and 3 agree; under
+  the cast foot the lidar is steep for 26 m down to a ledge at about 1383 m, so pitch 1's hidden part makes up its
+  46 m (19 + 26); pitch 4 is 37 against 55, not explained. `spread.py` over the six best and the pairs-only camera:
+  2 to 3 m along the line above the foot (single rays at the foot still flip onto the rock in front). `control.py`:
+  a corner 0.5 m from the line; rays stop passing a rim 1.6 m to the right. Proof `data/quick/bv-rb-016-proof-whole.jpg`.
+- Sour Mash 006: the owner could not use the lidar view from the wash ("too far off"), nor a raised one ("doesn't look
+  good at all ... Sour Mash starts up on a rock shelf that you have to scramble up, and it feels like the photo was
+  taken from on top of that"). Views drawn from 20 to 125 m in front of the route's base (found by casting the arch
+  out of the Epinephrine photo: about 638145, 3988934, 1413 m) are a smooth lump: the arch is a roof, which a height
+  grid cannot hold. New tool `tools/route_match/photopairs.py`: pairs clicked between the photo and the registered
+  Epinephrine photo, each click on that photo cast through its camera to the ground. Launch entry `pairs-sm` (8018).
+- Refried Brains, the owner on the first proof: "the area near the pitch 2 belay looks a little off to my eye? ... it
+  looks like it goes on a pillar, whereas it seems to go into a little corner in the photo." Right. Between belays 1
+  and 2 the cast points lay on rock facing 326 to 360 degrees (the leaning pillar's flank), 8 to 10 m nearer the camera
+  than the wall, and stepped back at the belay; seen from the north the line bulged 10 m out and back (side views:
+  `data/quick/bv-rb-016-side.jpg`, a scratch script). Both the skyline-best and the pairs-only camera did it. With the
+  trace moved right by 14 px (1.8 m) or more the path runs smoothly from 234 to 244 m range with no step over 2 m;
+  `control.py` had already put the rim 12 px right. Aim turned +0.35 degrees (14 px), `pathcast.py --width 4`:
+  153 m, pitches 19, 41, 52, 25 + 16 against 46, 46, 46, 55. The owner's pairs then read 2, 15 and 12 px (0.3 to 2 m).
+  Lesson: a line beside a pillar that lands on rock facing a different way from the wall, with a step back at a belay,
+  is on the pillar; check aspect and range along the line, and look from the side, before showing a proof.
+- Refried Brains, the owner again: "on the upper pitches, we're always slightly left of an obvious crack, whereas in
+  the lidar, it almost looks like we're teetering closer to the edge of it." Right again: measured row by row (photo
+  rows 220 to 400), the lidar's groove beside pitch 4 falls on the photo's dark crack within 5 px with the camera as
+  fitted (median +2) and 5 to 15 px off (median -9) after the 14 px turn. The turn was undone. The pillar is a lidar
+  matter, not a camera one (a leaning block comes out about 1.8 m fat): for casting only, the trace between belays 1
+  and 2 is moved up to 14 px right (tapered over 31 px above belay 1 and 6 px below belay 2), which puts the path in
+  the corner behind the pillar with no step (range 233 to 244 m). 158 m raw, 139 m smoothed; pitches (smoothed) 18,
+  38, 49, 34. Lesson: one sideways miss is not a reason to turn the whole camera; check a second feature first.
+- Sour Mash 006 registered. The owner clicked three pairs on `photopairs.py` ("the first two ... pretty good, the last
+  ... less perfect"; zooming was awkward). The third is on the skyline and does not cast (1859 m, a ray grazing the
+  rim): held out (`pairs_held`). Two pairs alone fit an arc of positions 75 to 125 m out, so the skyline was needed:
+  the washed-out sky painted (70, 110, 200) on `data/photos/scratch/bv-sm-006-notitle.jpg` (title side left as rock),
+  read with `scratch/pairs_grid.py --thin-sky` (pick.py's sky mask gives up under 2 % of the frame; the copy's top
+  rows must be painted too). 4 m then 1.5 m grid, field of view held 59.5 to 62: best 638182, 3989038 (on a steep
+  outcrop above the wash, ground 1345 m), yaw 218.4, pitch 33.2, roll +4.1, vfov 62.0; pairs 3 px, skyline 12 to 20 px
+  on 42 columns; six best within 8 m. The owner's sense that it was taken "from on top of" a rock shelf fits; it is
+  about 110 m from the route's foot, not at it.
+  Trace by hand: 34 waypoints read off a 900 px view, snapped sideways to the green band's centre, belays at the
+  topo's marks. `pathcast.py --width 8`: 230 m raw, 219 m smoothed, against 212 m published; no jumps, nothing
+  slipped; foot 638127, 3988969 at 1358 m, top 1547 m. Pitches (smoothed) 15, 31, 49, 19, 42, 28, 35 against 30, 21,
+  52, 18, 40, 27, 23: 1 + 2 and 3 to 6 agree, 7 is long. `spread.py`: 0.1 to 3 m, 8 m at the top.
+  Proof `data/quick/bv-sm-006-proof-whole.jpg`: the line on the band; the lidar's skyline near the photo's but tens
+  of px off in the dip left of the dome.
+- Built on the branch: area `black-velvet-wall`, "Black Velvet Wall", both routes, one face from them: 2467 cells,
+  164 x 306 m, facing 29, 7.5 h of sun on Jun 21 and 0.0 h on Dec 21. Epinephrine's and Frogland's files unchanged.
+  Flat page looked at (Jun 21 09:30, 97 % in sun): both lines on coloured rock with their dots, no console errors.
+  3D loaded without errors, not looked at closely. No full rebuild yet.
+- The owner on the Sour Mash proof: "Refried Brains looks good, I think. However, Sour Mash honestly looks completely
+  wrong, and the skyline matching doesn't look that great in the overlay photo you drew." Not deployed; the wall page
+  on the branch still holds both routes and must not be merged as it is. Checks made: the camera casts the owner's
+  three clicked pixels back to their own ground points (0, 1 and 34 m, the last at 550 m range), so the fit is true
+  to the pairs; whether the pairs name the same features in both photos is what is open. The cast line drawn into
+  the Epinephrine photo (`data/quick/bv-sm-006-in-epi-photo.jpg`, with the pairs marked; the pairs on the Sour Mash
+  photo: `data/quick/bv-sm-006-pairs-on-photo.jpg`) starts right of the arch, passes above its right end and runs up
+  and left over it. Put to the owner as the question: is that where the route goes? The skyline is weak evidence
+  here and I leaned on it: 12 to 20 px on a painted sky, tens of px off left of the dome.
+- The owner on the line drawn into the Epinephrine photo: "the Sour Mash line at the bottom needs to shift left, and also
+  the belay locations don't seem to be right. I think you are confused because in the Sour Mash topo, there is a faint
+  green line painted over the route rather than a distinct line like before. Maybe we can do some image processing to
+  identify that green shading ... The belay location should be pretty clear." Then: "there are two options for the
+  line on the first pitch, so we should probably just pick one or allow both options to be painted!"
+  Done by image processing (`tools/route_match/scratch/sm_band_trace.py`, a scratch script with this photo's numbers in
+  it): greenness g - (r + b) / 2 against its local median (41 px on a quarter-size copy), over 14 = the band, text
+  colours masked, pieces over 1500 px kept; the centre followed by a shortest path through the band (cost falls with
+  distance from its edge) from the foot through each belay mark in turn; belays = the magenta mark nearest each red
+  numeral (belay 1's is a single dot, found by position). The band is found along the whole route, both starts.
+  Recast (same camera), `pathcast.py --width 8`: left-hand start 259 m raw, 223 m smoothed, pitches (smoothed) 22, 30,
+  50, 19, 41, 35, 27 against 30, 21, 52, 18, 40, 27, 23; pitch 1 raw 31 m = the printed 100 ft, so the left loop is
+  the route's line and the direct start (16 m raw) a second entry, "Sour Mash (direct start)", foot to belay 1.
+  Wall rebuilt on the branch: 2465 cells, 7.5 h and 0.0 h; three lines on the page, both starts drawn; no console
+  errors. The camera is unchanged: still two pairs, a weak skyline and the pitch lengths. Not merged.
+  Lesson: a see-through band is traced by its colour against the rock beside it, and belays by their marks, not by
+  eye from a reduced picture; my first belays were up to 40 px from the marks.
+- The owner on the retraced line: "it still seems to be about 10 m to the right of where it should be at the bottom.
+  That 10 m is quite approximate." And: "we can get rid of the direct start" (removed; the wall rebuilt, 2465 cells).
+  The trace is now the band's centre, so the 10 m is the camera. Both pairs that hold it are mid-height (1424 and
+  1511 m) and the foot is at 1358 m: nothing holds the bottom, and positions along the arc that fits the two pairs
+  move the foot only 3 m, so it is the pairs' own accuracy (clicked without a working zoom) carried down a lever arm.
+  Same lesson as The Original Route: pairs must be spread in height. `photopairs.py` now zooms at the pointer (wheel
+  or pinch), pans by drag, and a drag does not count as a click; tested in the pane. Asked the owner for two or three
+  more pairs low on the wall. Sour Mash stays off main until then.
+- Sour Mash not registered; stopped. The owner added three pairs low on the wall with the new zoom (five in all, one
+  more held). They do not agree with each other: best camera for all five 23 to 177 px (rms 109 px, about 5 m), no
+  four better than 44 px, three-pair fits 30 m apart with roll at the +-15 limit (a subset search on a 5 m grid,
+  field of view held). Likely cause: clicks on the Epinephrine photo around the arch are cast onto a height grid
+  that does not hold the roof, so their ground points are metres off in depth; the Epinephrine camera itself is good
+  to 1 to 2 m. `photopairs.py` works as a tool; it needs features on plain rock, not at roofs. Sour Mash taken out of
+  the canyon file, its lines file deleted, `pipeline/photos/bv-sm-006.json` marked NOT REGISTERED with the trace kept.
+  What would place it: a photo of the wall's right side from farther out (as Epinephrine's), or pairs away from the arch.
+- The wall rebuilt with Refried Brains alone: 473 cells, 44 x 218 m, facing 24, 6.1 h of sun on Jun 21 and 0.0 h on
+  Dec 21 (with Sour Mash in: 2465 cells, 7.5 h). A strip at the left edge under the name "Black Velvet Wall": put to
+  the owner before anything is merged (publish as a page named for the route, or hold).
+- The owner: "Publish as Refried Brains". Area renamed `refried-brains`, "Refried Brains" (address
+  `/black-velvet/refried-brains`); the `black-velvet-wall` files removed. Full rebuild of every wall and map: only this
+  page's files, `index.json`, the canyon's `overview.json` and `data/build_stats.json` changed. Page looked at flat
+  and 3D (85 % in sun at 09:30 on Jun 21, 6.1 h that day): line on coloured rock, four dots, no console errors.
 
