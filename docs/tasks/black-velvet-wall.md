@@ -191,3 +191,30 @@ Plan: terrain square; view check and first fit of the four photos, three of them
   153 m, pitches 19, 41, 52, 25 + 16 against 46, 46, 46, 55. The owner's pairs then read 2, 15 and 12 px (0.3 to 2 m).
   Lesson: a line beside a pillar that lands on rock facing a different way from the wall, with a step back at a belay,
   is on the pillar; check aspect and range along the line, and look from the side, before showing a proof.
+- Refried Brains, the owner again: "on the upper pitches, we're always slightly left of an obvious crack, whereas in
+  the lidar, it almost looks like we're teetering closer to the edge of it." Right again: measured row by row (photo
+  rows 220 to 400), the lidar's groove beside pitch 4 falls on the photo's dark crack within 5 px with the camera as
+  fitted (median +2) and 5 to 15 px off (median -9) after the 14 px turn. The turn was undone. The pillar is a lidar
+  matter, not a camera one (a leaning block comes out about 1.8 m fat): for casting only, the trace between belays 1
+  and 2 is moved up to 14 px right (tapered over 31 px above belay 1 and 6 px below belay 2), which puts the path in
+  the corner behind the pillar with no step (range 233 to 244 m). 158 m raw, 139 m smoothed; pitches (smoothed) 18,
+  38, 49, 34. Lesson: one sideways miss is not a reason to turn the whole camera; check a second feature first.
+- Sour Mash 006 registered. The owner clicked three pairs on `photopairs.py` ("the first two ... pretty good, the last
+  ... less perfect"; zooming was awkward). The third is on the skyline and does not cast (1859 m, a ray grazing the
+  rim): held out (`pairs_held`). Two pairs alone fit an arc of positions 75 to 125 m out, so the skyline was needed:
+  the washed-out sky painted (70, 110, 200) on `data/photos/scratch/bv-sm-006-notitle.jpg` (title side left as rock),
+  read with `scratch/pairs_grid.py --thin-sky` (pick.py's sky mask gives up under 2 % of the frame; the copy's top
+  rows must be painted too). 4 m then 1.5 m grid, field of view held 59.5 to 62: best 638182, 3989038 (on a steep
+  outcrop above the wash, ground 1345 m), yaw 218.4, pitch 33.2, roll +4.1, vfov 62.0; pairs 3 px, skyline 12 to 20 px
+  on 42 columns; six best within 8 m. The owner's sense that it was taken "from on top of" a rock shelf fits; it is
+  about 110 m from the route's foot, not at it.
+  Trace by hand: 34 waypoints read off a 900 px view, snapped sideways to the green band's centre, belays at the
+  topo's marks. `pathcast.py --width 8`: 230 m raw, 219 m smoothed, against 212 m published; no jumps, nothing
+  slipped; foot 638127, 3988969 at 1358 m, top 1547 m. Pitches (smoothed) 15, 31, 49, 19, 42, 28, 35 against 30, 21,
+  52, 18, 40, 27, 23: 1 + 2 and 3 to 6 agree, 7 is long. `spread.py`: 0.1 to 3 m, 8 m at the top.
+  Proof `data/quick/bv-sm-006-proof-whole.jpg`: the line on the band; the lidar's skyline near the photo's but tens
+  of px off in the dip left of the dome.
+- Built on the branch: area `black-velvet-wall`, "Black Velvet Wall", both routes, one face from them: 2467 cells,
+  164 x 306 m, facing 29, 7.5 h of sun on Jun 21 and 0.0 h on Dec 21. Epinephrine's and Frogland's files unchanged.
+  Flat page looked at (Jun 21 09:30, 97 % in sun): both lines on coloured rock with their dots, no console errors.
+  3D loaded without errors, not looked at closely. No full rebuild yet.
