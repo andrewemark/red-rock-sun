@@ -218,3 +218,12 @@ Plan: terrain square; view check and first fit of the four photos, three of them
   164 x 306 m, facing 29, 7.5 h of sun on Jun 21 and 0.0 h on Dec 21. Epinephrine's and Frogland's files unchanged.
   Flat page looked at (Jun 21 09:30, 97 % in sun): both lines on coloured rock with their dots, no console errors.
   3D loaded without errors, not looked at closely. No full rebuild yet.
+- The owner on the Sour Mash proof: "Refried Brains looks good, I think. However, Sour Mash honestly looks completely
+  wrong, and the skyline matching doesn't look that great in the overlay photo you drew." Not deployed; the wall page
+  on the branch still holds both routes and must not be merged as it is. Checks made: the camera casts the owner's
+  three clicked pixels back to their own ground points (0, 1 and 34 m, the last at 550 m range), so the fit is true
+  to the pairs; whether the pairs name the same features in both photos is what is open. The cast line drawn into
+  the Epinephrine photo (`data/quick/bv-sm-006-in-epi-photo.jpg`, with the pairs marked; the pairs on the Sour Mash
+  photo: `data/quick/bv-sm-006-pairs-on-photo.jpg`) starts right of the arch, passes above its right end and runs up
+  and left over it. Put to the owner as the question: is that where the route goes? The skyline is weak evidence
+  here and I leaned on it: 12 to 20 px on a painted sky, tens of px off left of the dome.
