@@ -6,7 +6,7 @@ camera onto the lidar, so the pair saved is a pixel of the new photo and a point
 Run from the repo root:
   python tools/route_match/photopairs.py <photo> <id> <registered photo> <registered id> [port=8018] [--terrain pine-creek]
 Open http://localhost:<port>. Left: the photo to place. Right: the registered photo. Click a feature on the left, then the
-same feature on the right (either order). Each pane has its own zoom. Pairs go to pipeline/photos/<id>.json (`pairs`, with
+same feature on the right (either order). Scroll or pinch over a photo to zoom at the pointer, drag to move it, click to mark. Pairs go to pipeline/photos/<id>.json (`pairs`, with
 `via`, `bpx`, `bpy`: the registered photo's id and pixel). Then posgrid.py or scratch/pairs_grid.py as after pick.py.
 A click on the registered photo that meets no ground (sky) is refused. The pair is only as good as the registered
 photo's camera there: say in the route's record which photo the pairs came through.
@@ -34,10 +34,10 @@ def load():
 PAGE = """<!doctype html><meta charset=utf-8><title>Photo pairs</title><style>
 body{margin:0;background:#16130f;color:#eee;font:14px system-ui}#bar{padding:8px;display:flex;gap:14px;align-items:center}
 .wrap{display:flex;gap:6px;padding:0 6px}.pane{flex:1;min-width:0}.sc{overflow:auto;height:calc(100vh - 110px);background:#000}
-canvas{display:block;cursor:crosshair}button{font:inherit;padding:4px 10px}h3{margin:4px 0;font-size:13px;font-weight:600}</style>
-<div id=bar><b>__IDA__</b><span id=n></span><button id=undo>Undo last</button><span id=msg style="color:#f6c177"></span></div>
-<div class=wrap><div class=pane><h3>Photo to place <input type=range id=za min=0.15 max=4 step=0.05 value=0.25></h3><div class=sc><canvas id=ca></canvas></div></div>
-<div class=pane><h3>Registered photo (__IDB__) <input type=range id=zb min=0.2 max=5 step=0.05 value=0.45></h3><div class=sc><canvas id=cb></canvas></div></div></div>
+canvas{display:block;cursor:crosshair;image-rendering:auto}button{font:inherit;padding:4px 10px}h3{margin:4px 0;font-size:13px;font-weight:600}</style>
+<div id=bar><b>__IDA__</b><span id=n></span><button id=undo>Undo last</button><span style='color:#aaa'>scroll or pinch over a photo to zoom where the pointer is; drag to move; click to mark</span><span id=msg style="color:#f6c177"></span></div>
+<div class=wrap><div class=pane><h3>Photo to place <input type=range id=za min=0.15 max=8 step=0.05 value=0.25></h3><div class=sc><canvas id=ca></canvas></div></div>
+<div class=pane><h3>Registered photo (__IDB__) <input type=range id=zb min=0.2 max=8 step=0.05 value=0.45></h3><div class=sc><canvas id=cb></canvas></div></div></div>
 <script>
 const im={a:new Image(),b:new Image()},z={a:.25,b:.45},pend={a:null,b:null};let pairs=[];
 im.a.src='/a.jpg';im.b.src='/b.jpg';im.a.onload=im.b.onload=draw;
@@ -47,8 +47,14 @@ function draw(){for(const k of['a','b']){const c=document.getElementById('c'+k),
  if(pend[k]){g.strokeStyle='#fc3';g.beginPath();g.arc(pend[k][0]*z[k],pend[k][1]*z[k],7,0,7);g.stroke()}}
  document.getElementById('n').textContent=pairs.length+' pair(s)'}
 async function state(){pairs=(await (await fetch('/state')).json()).pairs;draw()}
-for(const k of['a','b']){document.getElementById('z'+k).oninput=e=>{z[k]=+e.target.value;draw()};
- document.getElementById('c'+k).onclick=async e=>{pend[k]=[e.offsetX/z[k],e.offsetY/z[k]];
+for(const k of['a','b']){const c=document.getElementById('c'+k),sc=c.parentElement,sl=document.getElementById('z'+k);let drag=null,moved=0;
+ function zoomAt(f,cx,cy){const r=sc.getBoundingClientRect(),ix=(sc.scrollLeft+cx-r.left)/z[k],iy=(sc.scrollTop+cy-r.top)/z[k];z[k]=Math.min(8,Math.max(.15,z[k]*f));sl.value=z[k];draw();sc.scrollLeft=ix*z[k]-(cx-r.left);sc.scrollTop=iy*z[k]-(cy-r.top)}
+ sl.oninput=e=>{const r=sc.getBoundingClientRect();zoomAt(+e.target.value/z[k],r.left+r.width/2,r.top+r.height/2)};
+ sc.addEventListener('wheel',e=>{e.preventDefault();zoomAt(Math.exp(-e.deltaY*(e.ctrlKey?.01:.002)),e.clientX,e.clientY)},{passive:false});
+ c.onmousedown=e=>{drag=[e.clientX,e.clientY,sc.scrollLeft,sc.scrollTop];moved=0};
+ window.addEventListener('mousemove',e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));sc.scrollLeft=drag[2]-dx;sc.scrollTop=drag[3]-dy});
+ window.addEventListener('mouseup',()=>{drag=null});
+ c.onclick=async e=>{if(moved>5)return;pend[k]=[e.offsetX/z[k],e.offsetY/z[k]];
   if(pend.a&&pend.b){const r=await (await fetch('/pair',{method:'POST',body:JSON.stringify(pend)})).json();document.getElementById('msg').textContent=r.error||'';pend.a=pend.b=null;await state()}else draw()}}
 document.getElementById('undo').onclick=async()=>{await fetch('/undo',{method:'POST'});pend.a=pend.b=null;state()};state();
 </script>""".replace("__IDA__", IDA).replace("__IDB__", IDB)

@@ -244,3 +244,11 @@ Plan: terrain square; view check and first fit of the four photos, three of them
   errors. The camera is unchanged: still two pairs, a weak skyline and the pitch lengths. Not merged.
   Lesson: a see-through band is traced by its colour against the rock beside it, and belays by their marks, not by
   eye from a reduced picture; my first belays were up to 40 px from the marks.
+- The owner on the retraced line: "it still seems to be about 10 m to the right of where it should be at the bottom.
+  That 10 m is quite approximate." And: "we can get rid of the direct start" (removed; the wall rebuilt, 2465 cells).
+  The trace is now the band's centre, so the 10 m is the camera. Both pairs that hold it are mid-height (1424 and
+  1511 m) and the foot is at 1358 m: nothing holds the bottom, and positions along the arc that fits the two pairs
+  move the foot only 3 m, so it is the pairs' own accuracy (clicked without a working zoom) carried down a lever arm.
+  Same lesson as The Original Route: pairs must be spread in height. `photopairs.py` now zooms at the pointer (wheel
+  or pinch), pans by drag, and a drag does not count as a click; tested in the pane. Asked the owner for two or three
+  more pairs low on the wall. Sour Mash stays off main until then.
