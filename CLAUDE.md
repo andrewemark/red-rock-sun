@@ -55,7 +55,8 @@ skip it if the file is missing). What it is: `/Users/andrewmark/local-projects/r
 - Where a wall, route start or line comes from (which database, whose photo or topo, a named climber or guidebook) is
   our own record: it lives in `pipeline/canyons/*.json` (`src`), `pipeline/photos/` and the task logs. The viewer and
   `web/how-it-works.html` never name a source for route or wall positions, and never say what is verified.
-  `build_walls.py` drops `src` from what it writes. (User, 2026-12-08.)
+  `build_walls.py` drops `src` from what it writes. (User, 2026-12-08.) Mountain Project in particular may be named in our notes
+  but never under `web/` (user, 2026-12-16).
 
 ## Words on the site
 - Explanatory text cannot excuse bad UX (owner, 2026-12-11, on removing the front page's paragraph that explained the sun dial).

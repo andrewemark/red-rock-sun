@@ -65,5 +65,5 @@ log then. Parameters, numbers and feature details belong here in the log and in 
 - Personal details: email addresses, account names beyond what the repo already shows, anything about people other
   than public data sources. Don't name individual climbers or topo authors (user's decision, 2026-12-08); say "a climber's
   published photo topo" instead.
-- Mountain Project: by the user's decision it is not named anywhere in this repo. Describe such sources generically
-  ("climber-shared GPS points", "published route descriptions").
+- Nothing here about Mountain Project any more: it may be named in this repo's notes and `src` fields, never on the site itself
+  (user, 2026-12-16, relaxing the 2026-12-07 rule; CLAUDE.md, "Never on the site").
