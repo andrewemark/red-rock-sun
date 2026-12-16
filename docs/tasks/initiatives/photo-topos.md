@@ -147,3 +147,7 @@ Out of scope: per-pitch sun numbers (a follow-up once lines have pitch breaks), 
   conversation ("Passes, merge it"). The Original Route placed from the topo taken below the wall with three clicked
   pairs and the field of view held; the Rainbow Wall's face now runs from it to Bird Hunter Buttress (4518 points).
   First topo from below a big wall to register: pairs spread in height, clicked on a lidar view from another standpoint.
+### 2026-12-16
+- Merged [icebox-canyon](../icebox-canyon.md) (`c2ec35c`), approved by the owner in the conversation ("Yes, deploy both"). Frigid Air Buttress (no pairs) and
+  La Cierta Edad (three pairs, a photo looking up 45 degrees) on a new terrain square. The second topo from below to register; its skyline, with
+  far towers beside the near summit, fixed the standpoint once the skyline error was counted in full.

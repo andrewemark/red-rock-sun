@@ -2,6 +2,7 @@
 
 One file per day, newest first. How to keep it: [.claude/skills/implementation-log/SKILL.md](../../.claude/skills/implementation-log/SKILL.md).
 
+- [2026-12-16](2026-12-16.md): Icebox Canyon on its own terrain: Frigid Air Buttress and La Cierta Edad; "Detailed" means a carefully traced topo line.
 - [2026-12-13](2026-12-13.md): Refried Brains on Black Velvet Wall with three of the owner's pairs, corrected twice by their eye; Sour Mash tried through a registered photo (`photopairs.py`) and not placed.
 - [2026-12-11](2026-12-11.md): Black Velvet Canyon on its own terrain: Epinephrine's upper pitches and Frogland; earlier that day Cloud Tower and the Rainbow Wall.
 - [2026-12-10](2026-12-10.md): wall pages open as a 3D model you can turn (beta, `wall-3d-view`), with a switch to the flat picture; tasks for slider speed on phones and taking 3D out of beta. Birdland traced on Brass Wall with no clicked pairs (`standpoint.py`, `gullyfit.py`); captions under the wall picture removed.
