@@ -39,9 +39,10 @@ def faces(canyon, area):
 
 def detailed(wall):
     """A face made the detailed way, read from what its built file has (`<id>.json`): a front view, at least one route
-    traced as a line (`fit` "traced", with pitch marks `vt`), and not a rough draft. Marked `detailed` in index.json and
+    with a carefully mapped topo line (`fit` "traced" and its line `vl`), and not a rough draft. Pitch marks are not needed: a
+    topo may mark no belays (owner, 2026-12-16: "anything with a carefully mapped topo line is!"). Marked `detailed` in index.json and
     the canyon's overview.json, and "Detailed" in the viewer's wall lists."""
-    return bool(wall.get("view")) and not wall.get("rough") and any(r.get("fit") == "traced" and r.get("vt") for r in wall.get("routes", []))
+    return bool(wall.get("view")) and not wall.get("rough") and any(r.get("fit") == "traced" and r.get("vl") for r in wall.get("routes", []))
 
 
 def load():

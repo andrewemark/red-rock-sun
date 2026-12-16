@@ -19,6 +19,8 @@ pip install -r requirements.txt                       # numpy scipy pandas raste
 python pipeline/fetch_dem.py 36.1240 -115.4930 2300 data/pc_local.tif data/pc_far.tif      # Pine Creek and Juniper
 python pipeline/fetch_dem.py 36.1572 -115.4326 1300 data/cb_local.tif data/cb_far.tif      # Calico Basin and Calico Hills
 python pipeline/fetch_dem.py 36.0935 -115.4800 2300 data/mw_local.tif data/mw_far.tif      # Mt. Wilson (also holds Oak Creek and First Creek)
+python pipeline/fetch_dem.py 36.0350 -115.4680 2300 data/bv_local.tif data/bv_far.tif      # Black Velvet Canyon
+python pipeline/fetch_dem.py 36.1437 -115.4950 2300 data/ib_local.tif data/ib_far.tif      # Icebox Canyon
 # 2. build every face in pipeline/canyons/*.json (~1 min), or name a canyon, canyon/face or face:
 #    build_walls.py juniper | build_walls.py pine-creek/brass-wall | build_walls.py brass-wall   (the rest is left as built)
 python pipeline/build_walls.py
@@ -175,8 +177,8 @@ rows alone, and draws a map page's wall list before the larger files arrive. Row
 "Rough draft" on its page (banner under the title), in the wall menu and list, and on its map label: its outline and route
 positions were placed quickly and not checked; the banner says the outline and its sun are a good guide, and whether the
 routes have lines. `detailed: true` (in `index.json` and `overview.json` only; never with `rough`) is worked out by the build
-(`model.detailed()`) from the face's own file: it has a front view (`view`) and at least one route traced as a line with pitch
-marks (`fit: "traced"` and `vt`). The viewer tags it "Detailed" beside the name in the front page's and the map page's wall lists
+(`model.detailed()`) from the face's own file: it has a front view (`view`) and at least one route with a carefully mapped
+topo line (`fit: "traced"` and `vl`), with or without pitch marks. The viewer tags it "Detailed" beside the name in the front page's and the map page's wall lists
 and in the wall page's title. 
 `<canyon>/overview.json` is one canyon's map: `id name lat lon` (the box's centre), `res` (m per cell: 4, or 2 when the box is under
 1.3 km), `size`, `zmin`, `z` uint16 [size²] (m − zmin) ×10, north up, a square around the canyon's faces plus 350 m, kept inside its terrain

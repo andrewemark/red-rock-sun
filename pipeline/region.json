@@ -5,7 +5,8 @@
   "pine-creek": {"lat": 36.124, "lon": -115.493, "local_half_m": 2300, "local_dem": "data/pc_local.tif", "far_dem": "data/pc_far.tif"},
   "calico-basin": {"lat": 36.1572, "lon": -115.4326, "local_half_m": 1300, "local_dem": "data/cb_local.tif", "far_dem": "data/cb_far.tif"},
   "mt-wilson": {"lat": 36.0935, "lon": -115.48, "local_half_m": 2300, "local_dem": "data/mw_local.tif", "far_dem": "data/mw_far.tif"},
-  "black-velvet": {"lat": 36.035, "lon": -115.468, "local_half_m": 2300, "local_dem": "data/bv_local.tif", "far_dem": "data/bv_far.tif"}
+  "black-velvet": {"lat": 36.035, "lon": -115.468, "local_half_m": 2300, "local_dem": "data/bv_local.tif", "far_dem": "data/bv_far.tif"},
+  "icebox": {"lat": 36.1437, "lon": -115.4950, "local_half_m": 2300, "local_dem": "data/ib_local.tif", "far_dem": "data/ib_far.tif"}
  },
- "canyons": ["pine-creek", "juniper", "calico-basin", "calico-hills", "mt-wilson", "black-velvet"]
+ "canyons": ["pine-creek", "juniper", "calico-basin", "calico-hills", "mt-wilson", "black-velvet", "icebox"]
 }

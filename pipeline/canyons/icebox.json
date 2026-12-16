@@ -1,0 +1,21 @@
+{
+ "id": "icebox", "name": "Icebox Canyon", "terrain": "icebox",
+ "areas": [
+  {"id": "frigid-air-buttress", "name": "Frigid Air Buttress", "made": "detailed", "rrb": "red-rock/icebox-canyon/frigid-air-buttress",
+   "unplaced": "This page covers the rock of one route, Frigid Air Buttress (the rock within 20 m of its line). The other routes of the buttress are not placed, and these numbers are not for them.",
+   "routes": [
+    {"n": "Frigid Air Buttress", "g": "5.9+", "fit": "traced", "line": "pipeline/photos/ib-fab-005-lines.json#Frigid Air Buttress", "src": "Line traced along the centre of the drawn line on a climber's photo topo taken from the approach, 340 m from the buttress, looking up 17 degrees (pipeline/photos/ib-fab-005.json; no lens data). No clicked pairs: camera fitted (standpoint.py, farfit.py --each) to the skyline (3.0 px) and the lidar's rock edges (4.1 px); about 0.22 m a pixel. Cast with pathcast.py: 269 m along the rock from 1382 to 1599 m, against 244 m in the route database and 940 ft (287 m) on the topo; it moves 0.8 to 3.9 m on average, 6.1 m at most, between the six best cameras. One 11 m step near 1466 m, where the route crosses a ledge out of the camera's sight. Foot 8 m from the area's approximate map point. The topo marks no belays, so none are given. Not checked: any belay."}
+   ],
+   "faces": [
+    {"from_routes": {"margin": 20, "near": 9}, "view": {"dist": 337, "bearing": 32}, "src": "Face made from its one route: steep rock within 20 m of Frigid Air Buttress' line, in plan (as Brass Wall, Mt. Wilson and Frogland Buttress: the page is the route's rock until more of the buttress is placed). View from where the photo topo was taken. Area point in the route database: 36.14396, -115.49249 (approximate, shared by every route)."}
+   ]},
+  {"id": "la-cierta-edad", "name": "La Cierta Edad", "made": "detailed", "rrb": "red-rock/icebox-canyon/refrigerator-wall",
+   "unplaced": "This page covers the rock of one route, La Cierta Edad, near the right end of the Refrigerator Wall (the rock within 20 m of its line). The wall's other routes are not placed, and these numbers are not for them.",
+   "routes": [
+    {"n": "La Cierta Edad", "top_belay": true, "g": "5.10c", "fit": "traced", "pitches": [33.1, 27.2, 19.5, 38.3, 17.3], "line": "pipeline/photos/ib-lce-007-lines.json#La Cierta Edad", "src": "Line traced along the centre of the drawn line on a climber's photo topo taken from about 45 m out, looking up 45 degrees (pipeline/photos/ib-lce-007.json; no lens data). Camera from three of the owner's clicked pairs (2026-12-16: 8, 0, 4 px) and the whole skyline (4 px median, the far towers at the left included), about 5 cm a pixel; the skyline alone lands within 4 m of the same place. The owner's first pair, the base, is held out: 8 m from the cast foot. Cast with pathcast.py: 148 m along the rock from 1429 to 1556 m (135 m smoothed), against 560 ft on the topo, 162 m as the sum of its pitches and 169 m in the route database. Cast pitches 43, 28, 20, 38, 19 m; printed 34, 30, 24, 49, 24: pitches 2 to 5 run 8 to 22 % short and pitch 1 long, not explained (belay 1 and the foot are the loosest; lidar rounds steps). Belays are the topo's marks; pitch marks measured along the smoothed line. Between the six best cameras the line moves 0.6 to 1.2 m on average, 3.6 m at most. Not used in the fit: the owner says much of the route is a crack in a corner, and the lidar has a corner a median 1.4 m right of the line on pitches 2 to 4; the route database puts it at the wall's right end. Not checked: each belay."}
+   ],
+   "faces": [
+    {"from_routes": {"margin": 20, "near": 9, "below": 5}, "view": {"dist": 110, "bearing": 10}, "src": "Face made from its one route: steep rock within 20 m of La Cierta Edad's line, in plan, and no lower than 5 m below its foot (the rock under the starting ledge is not climbed). A page named for the route, as Refried Brains (the owner, 2026-12-13): a strip at the right end is not the Refrigerator Wall. View from across the canyon floor. Area point in the route database: 36.1437, -115.49583 (approximate, shared by every route of the wall)."}
+   ]}
+ ]
+}
