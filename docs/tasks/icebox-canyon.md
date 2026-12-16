@@ -40,6 +40,7 @@ Frigid Air Buttress only (La Cierta Edad is not built). About 2 minutes.
 3. [The canyon's map](http://localhost:8007/icebox?date=2026-06-21&time=09:30): one wall.
 - Proof pictures (they show the photo, so not in git): `data/quick/ib-fab-005-proof-route.jpg` and `-whole.jpg`.
 - Numbers: 975 cells, facing 61 degrees; 8.4 h of sun on Jun 21, 0.0 h on Dec 21. Line 269 m; published 244 m, 940 ft (287 m) on the topo.
+- Approved by the owner, 2026-12-16 06:44: "frigid arie looks great and is done IMO".
 - Not checked: belays (the topo marks none, so the page gives none).
 
 ## Work log
@@ -59,3 +60,9 @@ Frigid Air Buttress only (La Cierta Edad is not built). About 2 minutes.
   drawn line's centre and needs redoing before a cast. Next: the owner's two or three pairs on the picking page (launch entry `pick-lce`, port 8019), spread in height.
 - Checks: `check_sun.py`, `check_skyline_table.py` (all five squares) pass; Dark Shadows rebuilds unchanged; only `icebox` files, `index.json` and
   `build_stats.json` changed. The other walls were not rebuilt (no code changed).
+- 06:44 the owner approved Frigid Air Buttress ("looks great and is done IMO") and clicked one pair for La Cierta Edad, the route's base: 635298, 4000931,
+  1426 m, 10 to 15 m higher than the foot the searches had used. With that pair fixing the aim, only roll and zoom are searched (`scratch/lce_pair.py`):
+  still no camera (best skyline 11 px median on a position at the box's north edge, with no corner on the line; closer in, 20 px and up).
+- The owner: "the angle is steep and looks up the wall, so maybe a bit of camera adjustment would allow me to do better picking points on the skyline".
+  The page's lidar view moved from 635306, 4001012 looking up 28 degrees to 635311, 4000985 looking up 36, the searched standpoint whose skyline
+  steps most like the photo's. It is a view to click on, not a registration.
