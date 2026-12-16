@@ -21,7 +21,7 @@ should have a few great topos to work from!" She has two: Frigid Air Buttress an
 ## Done when
 - [x] Icebox Canyon has its own terrain square (`icebox`) in `pipeline/region.json`; Pine Creek's numbers do not change.
 - [x] Frigid Air Buttress has a page, its line cast from the registered topo, with proof pictures.
-- [ ] La Cierta Edad is registered from the owner's pairs and has a page (Refrigerator Wall), or the reason it cannot be is written down.
+- [x] La Cierta Edad is registered from the owner's pairs and has a page, or the reason it cannot be is written down.
 - [x] Checks from CLAUDE.md "Validating changes" pass for what is built; no calculation changed.
 - [ ] The owner has checked the pages.
 
@@ -34,14 +34,22 @@ should have a few great topos to work from!" She has two: Frigid Air Buttress an
 - Not placed, no topo from the same source: Linda's Route, Middle Earth, Swing Shift, Cold Standard, Unfinished Symphony, Breakaway.
 
 ## How to check
-Frigid Air Buttress only (La Cierta Edad is not built). About 2 minutes.
+Frigid Air Buttress (approved, see below). About 2 minutes.
 1. [The page, flat, Jun 21 09:30](http://localhost:8007/icebox/frigid-air-buttress?date=2026-06-21&time=09:30&3d=0): the line up the buttress to its summit, 99 % in sun.
 2. [The same in 3D](http://localhost:8007/icebox/frigid-air-buttress?date=2026-06-21&time=09:30): turn it and compare with the topo.
-3. [The canyon's map](http://localhost:8007/icebox?date=2026-06-21&time=09:30): one wall.
+3. [The canyon's map](http://localhost:8007/icebox?date=2026-06-21&time=09:30): two walls.
 - Proof pictures (they show the photo, so not in git): `data/quick/ib-fab-005-proof-route.jpg` and `-whole.jpg`.
 - Numbers: 975 cells, facing 61 degrees; 8.4 h of sun on Jun 21, 0.0 h on Dec 21. Line 269 m; published 244 m, 940 ft (287 m) on the topo.
 - Approved by the owner, 2026-12-16 06:44: "frigid arie looks great and is done IMO".
 - Not checked: belays (the topo marks none, so the page gives none).
+
+La Cierta Edad. About 2 minutes.
+1. [The page, flat, Jun 21 08:30](http://localhost:8007/icebox/la-cierta-edad?date=2026-06-21&time=08:30&3d=0): the line up the corner with five dots, 72 % in sun.
+2. [The same in 3D](http://localhost:8007/icebox/la-cierta-edad?date=2026-06-21&time=08:30): compare the corner and the ledge of belay 1 with the topo.
+- Proof pictures: `data/quick/ib-lce-007-proof-whole.jpg` and `-route.jpg`.
+- Numbers: 391 cells, facing 12 degrees; 6.4 h of sun on Jun 21, 0.0 h on Dec 21.
+- Not checked: each belay; why the cast line is shorter than printed (148 m against 162 m, pitches 2 to 5 by 8 to 22 %); the route database's
+  "in the shade all day" against our summer mornings in sun.
 
 ## Work log
 
@@ -66,3 +74,12 @@ Frigid Air Buttress only (La Cierta Edad is not built). About 2 minutes.
 - The owner: "the angle is steep and looks up the wall, so maybe a bit of camera adjustment would allow me to do better picking points on the skyline".
   The page's lidar view moved from 635306, 4001012 looking up 28 degrees to 635311, 4000985 looking up 36, the searched standpoint whose skyline
   steps most like the photo's. It is a view to click on, not a registration.
+- 06:49 the owner clicked three more pairs on the steeper view ("2 im pretty sure of, 3 and 4, less so but might help").
+- **La Cierta Edad registered.** All four pairs first agreed on a standpoint 35 m out with the corner and the ledge in place, but the far towers at the photo's
+  left edge were 80 to 150 px off, hidden by a cap of 60 px in the skyline score. Counted up to 200 px: 635313, 4000974, looking up 45 degrees, field of
+  view 40, roll 1 degree; skyline 4 px median on 37 columns, pairs 2, 3, 4 at 8, 0, 4 px. Pair 1 (the base) is held out. With no pairs the
+  skyline alone lands within 4 m. The earlier note that 15 to 26 px "is not good enough" was right for the wrong reason: a pixel is 5 cm here.
+- Line: the trace redone by hand from a 2.5x crop. Six best cameras: 0.6 to 1.2 m mean, 3.6 m at most. 148 m; pitches 43, 28, 20, 38, 19 raw,
+  33, 27, 20, 38, 17 smoothed (used for the dots); printed 34, 30, 24, 49, 24. `control.py`: a corner 1.4 m right of the line on pitches 2 to 4 (median;
+  quartiles 0.7 to 2.6), not used in the fit and not applied: about what 1 m lidar can tell.
+- Page named for the route, as Refried Brains. Rock more than 5 m below the foot left out (`below`: 435 cells to 391, 6.8 h to 6.4 h on Jun 21).

@@ -15,6 +15,7 @@ Two ways, decided by the owner on 2026-12-08 ([initiative](tasks/initiatives/pho
   one route, no pairs, belays from a second topo; The Original Route's topo from below would not register).
   Tried and stopped on Dark Shadows Wall (2026-12-09): its topos look up from the creek bed and cannot be registered.
   Frigid Air Buttress (Icebox Canyon, 2026-12-16, on a new terrain square, about 10 minutes to a built page, one route, no pairs).
+  La Cierta Edad (same canyon and day, about 80 minutes by the clock, one route, three of the owner's four pairs, a photo looking up 45 degrees).
 - **Quick**, for sport crags, single-pitch areas and "I need an answer today": starts by eye, fall lines, published as a
   rough draft. Done on Funk Rock (Calico Basin, 2026-12-08, about eleven minutes), Running Man Wall (Calico Hills,
   2026-12-09, 15 routes) and the Great Red Book area (Calico Hills, 2026-12-09, 19 routes, about 4 minutes to a built page) and Cactus Massacre (Calico Hills, 2026-12-13, 19 routes, 5 minutes to a built page). Steps: [The quick way](#the-quick-way) below.
@@ -448,6 +449,15 @@ standpoint searches.
 - **Printed pitch lengths between marked belays rule cameras out fast.** La Cierta Edad's best skyline fits made every pitch twice too
   long. Lengths alone left two places 60 m apart; the owner's "a lot of this route is a crack in a corner", scored as a groove in the lidar
   along the line, picked one. It found the part of the wall, not the camera: the best positions still stood 70 m apart, skyline 15 to 25 px off.
+- **A photo from 45 m out looking up 45 degrees did register, with the owner's three pairs on the skyline** (La Cierta Edad). What made it work: sky
+  across most of the frame, with far towers at one edge beside the near summit. Their offset is what fixes the standpoint.
+- **Do not cap the skyline error low when a standpoint is in doubt.** Capped at 60 px, cameras with the far towers 80 to 150 px off scored as well as any,
+  and one of them gave pitch lengths close to the printed ones. Counted up to 200 px, one camera fitted everything (4 px) except one pair.
+- **One pair that disagrees with everything else is the wrong one, also when it was clicked first.** The base of a steep wall is the hardest thing to
+  find in the lidar: that click was 8 m off along the ledge and 330 px in the photo, and it held the fit at a wrong standpoint for an hour. Fit
+  with each pair left out before trusting any.
+- **The picking view decides what the owner can click.** From a view level with the canyon floor they found only the base; moved closer and tilted up like the
+  photo ("the angle is steep and looks up the wall"), they clicked three skyline points good to 0 to 8 px.
 
 ### A cropped photo, taken from rock across a canyon (Crimson Chrysalis, 2026-12-11)
 Cloud Tower's north side from 380 m, looking up 21 degrees. 56 minutes, 40 of them on the camera; no pairs.

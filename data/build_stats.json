@@ -402,9 +402,9 @@
   "cells": 975,
   "face_m": "91x227",
   "aspect": 61,
-  "t_select": 0.1,
-  "t_horizon": 0.7,
-  "t_year": 1.1,
+  "t_select": 0.0,
+  "t_horizon": 0.4,
+  "t_year": 0.7,
   "mb": 1.49,
   "mb_gz": 0.27,
   "sun_h_jun21": 8.4,
@@ -412,5 +412,23 @@
   "svf": 0.51,
   "kwh_jun21": 5.75,
   "kwh_dec21": 0.55
+ },
+ {
+  "canyon": "icebox",
+  "id": "la-cierta-edad",
+  "name": "La Cierta Edad",
+  "cells": 391,
+  "face_m": "46x158",
+  "aspect": 12,
+  "t_select": 0.0,
+  "t_horizon": 0.1,
+  "t_year": 0.3,
+  "mb": 1.45,
+  "mb_gz": 0.21,
+  "sun_h_jun21": 6.4,
+  "sun_h_dec21": 0.0,
+  "svf": 0.42,
+  "kwh_jun21": 3.78,
+  "kwh_dec21": 0.58
  }
 ]

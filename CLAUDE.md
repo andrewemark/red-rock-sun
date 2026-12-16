@@ -113,7 +113,8 @@ skip it if the file is missing). What it is: `/Users/andrewmark/local-projects/r
    route from a photo taken 2 km away, front view from there) should print sun_h_jun21 ≈ 7.3 and sun_h_dec21 ≈ 0.8, 945 cells, facing 51°;
    and for Resolution Arete beside it (a page of its own, one route from a photo 3 km away, no pitch marks) 8.0 and 2.9, 5163 cells, facing 81°.
    `python pipeline/build_walls.py icebox` (Frigid Air Buttress, one route from a photo taken on the approach 340 m out, no pitch marks, on
-   Icebox Canyon's own terrain square) should print sun_h_jun21 ≈ 8.4 and sun_h_dec21 ≈ 0.0, 975 cells, facing 61°.
+   Icebox Canyon's own terrain square) should print sun_h_jun21 ≈ 8.4 and sun_h_dec21 ≈ 0.0, 975 cells, facing 61°; and for La Cierta Edad
+   (Refrigerator Wall, a page named for the route, from a photo looking up 45 degrees placed with three clicked pairs) 6.4 and 0.0, 391 cells, facing 12°.
    A restructuring that should not change numbers: every `web/walls/<canyon>/<id>.json` and `.plan.json` must come out byte-identical (`git status` clean after a rebuild).
 3. `python pipeline/overview_map.py` (Pine Creek's terrain square; `overview_map.py calico-basin 400` for another canyon's), then look at
    data/overview.png: each colour must sit on the named face.
