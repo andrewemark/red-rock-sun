@@ -15,7 +15,7 @@ Two ways, decided by the owner on 2026-12-08 ([initiative](tasks/initiatives/pho
   one route, no pairs, belays from a second topo; The Original Route's topo from below would not register).
   Tried and stopped on Dark Shadows Wall (2026-12-09): its topos look up from the creek bed and cannot be registered.
   Frigid Air Buttress (Icebox Canyon, 2026-12-16, on a new terrain square, about 10 minutes to a built page, one route, no pairs).
-  La Cierta Edad (same canyon and day, about 80 minutes by the clock, one route, three of the owner's four pairs, a photo looking up 45 degrees).
+  La Cierta Edad (same canyon and day, about 50 minutes by the clock with the owner's clicking, one route, three of the owner's four pairs, a photo looking up 45 degrees).
 - **Quick**, for sport crags, single-pitch areas and "I need an answer today": starts by eye, fall lines, published as a
   rough draft. Done on Funk Rock (Calico Basin, 2026-12-08, about eleven minutes), Running Man Wall (Calico Hills,
   2026-12-09, 15 routes) and the Great Red Book area (Calico Hills, 2026-12-09, 19 routes, about 4 minutes to a built page) and Cactus Massacre (Calico Hills, 2026-12-13, 19 routes, 5 minutes to a built page). Steps: [The quick way](#the-quick-way) below.
@@ -454,7 +454,7 @@ standpoint searches.
 - **Do not cap the skyline error low when a standpoint is in doubt.** Capped at 60 px, cameras with the far towers 80 to 150 px off scored as well as any,
   and one of them gave pitch lengths close to the printed ones. Counted up to 200 px, one camera fitted everything (4 px) except one pair.
 - **One pair that disagrees with everything else is the wrong one, also when it was clicked first.** The base of a steep wall is the hardest thing to
-  find in the lidar: that click was 8 m off along the ledge and 330 px in the photo, and it held the fit at a wrong standpoint for an hour. Fit
+  find in the lidar: that click was 8 m off along the ledge and 330 px in the photo, and it held the fit at a wrong standpoint until it was left out. Fit
   with each pair left out before trusting any.
 - **The picking view decides what the owner can click.** From a view level with the canyon floor they found only the base; moved closer and tilted up like the
   photo ("the angle is steep and looks up the wall"), they clicked three skyline points good to 0 to 8 px.
