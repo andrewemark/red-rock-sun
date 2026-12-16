@@ -13,3 +13,6 @@ their pictures contain the photo). Run from the repo root with `.venv/bin/python
   each spot, to see how well the position is pinned and whether the page's solver stopped short.
 
 To do properly: fold both into `pick.py` (trace a line on the page, hold pairs out as check points).
+- `ib_fab_prep.py`, `lce_search.py`, `lce_corner.py`, `lce_fine.py`, `lce_view.py` (2026-12-16, docs/tasks/icebox-canyon.md): repainting a pale sky blue so
+  the skyline tools read it, and tracing a see-through red line row by row (Frigid Air Buttress); a camera search on skyline, printed pitch
+  lengths between marked belays, and a corner the route follows (La Cierta Edad: found the part of the wall, not the camera).

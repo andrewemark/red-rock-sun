@@ -19,6 +19,8 @@ pip install -r requirements.txt                       # numpy scipy pandas raste
 python pipeline/fetch_dem.py 36.1240 -115.4930 2300 data/pc_local.tif data/pc_far.tif      # Pine Creek and Juniper
 python pipeline/fetch_dem.py 36.1572 -115.4326 1300 data/cb_local.tif data/cb_far.tif      # Calico Basin and Calico Hills
 python pipeline/fetch_dem.py 36.0935 -115.4800 2300 data/mw_local.tif data/mw_far.tif      # Mt. Wilson (also holds Oak Creek and First Creek)
+python pipeline/fetch_dem.py 36.0350 -115.4680 2300 data/bv_local.tif data/bv_far.tif      # Black Velvet Canyon
+python pipeline/fetch_dem.py 36.1437 -115.4950 2300 data/ib_local.tif data/ib_far.tif      # Icebox Canyon
 # 2. build every face in pipeline/canyons/*.json (~1 min), or name a canyon, canyon/face or face:
 #    build_walls.py juniper | build_walls.py pine-creek/brass-wall | build_walls.py brass-wall   (the rest is left as built)
 python pipeline/build_walls.py

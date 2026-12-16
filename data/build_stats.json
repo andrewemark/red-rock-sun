@@ -7,7 +7,7 @@
   "face_m": "229x361",
   "aspect": 16,
   "t_select": 0.1,
-  "t_horizon": 3.0,
+  "t_horizon": 2.7,
   "t_year": 3.9,
   "mb": 2.19,
   "mb_gz": 0.85,
@@ -394,5 +394,23 @@
   "svf": 0.59,
   "kwh_jun21": 4.63,
   "kwh_dec21": 0.58
+ },
+ {
+  "canyon": "icebox",
+  "id": "frigid-air-buttress",
+  "name": "Frigid Air Buttress",
+  "cells": 975,
+  "face_m": "91x227",
+  "aspect": 61,
+  "t_select": 0.1,
+  "t_horizon": 0.7,
+  "t_year": 1.1,
+  "mb": 1.49,
+  "mb_gz": 0.27,
+  "sun_h_jun21": 8.4,
+  "sun_h_dec21": 0.0,
+  "svf": 0.51,
+  "kwh_jun21": 5.75,
+  "kwh_dec21": 0.55
  }
 ]

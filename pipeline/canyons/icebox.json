@@ -1,0 +1,13 @@
+{
+ "id": "icebox", "name": "Icebox Canyon", "terrain": "icebox",
+ "areas": [
+  {"id": "frigid-air-buttress", "name": "Frigid Air Buttress", "made": "detailed", "rrb": "red-rock/icebox-canyon/frigid-air-buttress",
+   "unplaced": "This page covers the rock of one route, Frigid Air Buttress (the rock within 20 m of its line). The other routes of the buttress are not placed, and these numbers are not for them.",
+   "routes": [
+    {"n": "Frigid Air Buttress", "g": "5.9+", "fit": "traced", "line": "pipeline/photos/ib-fab-005-lines.json#Frigid Air Buttress", "src": "Line traced along the centre of the drawn line on a climber's photo topo taken from the approach, 340 m from the buttress, looking up 17 degrees (pipeline/photos/ib-fab-005.json; no lens data). No clicked pairs: camera fitted (standpoint.py, farfit.py --each) to the skyline (3.0 px) and the lidar's rock edges (4.1 px); about 0.22 m a pixel. Cast with pathcast.py: 269 m along the rock from 1382 to 1599 m, against 244 m in the route database and 940 ft (287 m) on the topo; it moves 0.8 to 3.9 m on average, 6.1 m at most, between the six best cameras. One 11 m step near 1466 m, where the route crosses a ledge out of the camera's sight. Foot 8 m from the area's approximate map point. The topo marks no belays, so none are given. Not checked: any belay."}
+   ],
+   "faces": [
+    {"from_routes": {"margin": 20, "near": 9}, "view": {"dist": 337, "bearing": 32}, "src": "Face made from its one route: steep rock within 20 m of Frigid Air Buttress' line, in plan (as Brass Wall, Mt. Wilson and Frogland Buttress: the page is the route's rock until more of the buttress is placed). View from where the photo topo was taken. Area point in the route database: 36.14396, -115.49249 (approximate, shared by every route)."}
+   ]}
+ ]
+}
