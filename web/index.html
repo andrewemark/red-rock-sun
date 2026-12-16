@@ -97,7 +97,7 @@ body.map .wallonly,body:not(.map) .maponly{display:none!important}
 .rt.nonum .n{display:none}
 .rough b,.tag{color:var(--hot);font-weight:600;text-transform:uppercase;letter-spacing:.05em}.rough b{margin-right:8px;white-space:nowrap}
 .tag{display:inline-block;margin-left:8px;padding:0 6px;border:1px dashed var(--sun);border-radius:4px;font-size:12px;white-space:nowrap;vertical-align:middle}
-/* detailed: a wall made the detailed way (`detailed` in the wall index and overview: a front view with route lines traced, pitches marked). Quiet, beside the name like the rough-draft tag. */
+/* detailed: a wall made the detailed way (`detailed` in the wall index and overview: a front view with at least one carefully mapped topo line, pitch marks or not). Quiet, beside the name like the rough-draft tag. */
 .tag.det{color:var(--vmut);border:1px solid var(--edge);font-weight:500}h1 .tag{font-size:12px;position:relative;top:-2px}
 .wl.rough{border-style:dashed;border-color:var(--sun)}.wl.rough span::after{content:' · draft'}.wt .grp td{color:var(--vmut);font-size:13px;padding-top:14px}.wt .grp a{color:var(--hot);font-weight:500;margin-left:8px;white-space:nowrap}.wt .grp b{color:var(--vink);font-weight:600}
 .mapgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
@@ -392,7 +392,7 @@ function drawMap(){if(!O)return;const a=sunPos(toUtc(st.y,st.m,st.d,st.min),O.la
 const sunTxt=a=>`Sun <b>${nb(a.az.toFixed(0),3,'°')}</b> azimuth, <b>${nb(a.alt.toFixed(0),2,'°')}</b> up`;
 // A map page's wall list: the walls of the canyon on the map, numbered and coloured as on the map. Before the map data arrives the rows
 // are drawn from the wall index with dashes for the numbers, so the list keeps its size.
-const TAG='<span class="tag">Rough draft</span>',DET='<span class="tag det" title="Front view with route lines and pitches">Detailed</span>',mark=w=>w.rough?TAG:w.detailed?DET:'',esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const TAG='<span class="tag">Rough draft</span>',DET='<span class="tag det" title="Front view with route lines">Detailed</span>',mark=w=>w.rough?TAG:w.detailed?DET:'',esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function listRows(rows){const ws=O?O.walls:INDEX.filter(w=>w.canyon===curC&&!w.draft);
   $('wbody').innerHTML=ws.map((w,k)=>{const r=rows&&rows[k];return `<tr><td><span class="num" style="background:${COLS[k%COLS.length]}">${k+1}</span><a href="${addr(w.key)}" data-wall="${w.key}">${esc(w.name)}</a>${mark(w)}</td><td class="sm">${compass(w.aspect)} ${Math.round(w.aspect)}°</td><td class="n">${r&&r.sun?Math.round(r.now*100)+'%':'–'}</td><td class="n">${r?r.h.toFixed(1)+' h':'–'}</td></tr>`}).join('')}
 // The front page: every wall under its canyon, filtered by the box above it. Sun that day = the wall's hours of direct sun (wall average, from

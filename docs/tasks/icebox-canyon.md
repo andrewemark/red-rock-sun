@@ -1,29 +1,30 @@
 ---
 title: Ice Box Canyon on its own terrain: Frigid Air Buttress and La Cierta Edad from the photo topos, the detailed way
-status: todo        # todo | parked | done
+status: done        # todo | parked | done
 priority: 1         # 1 = first; the board orders Ready tasks by this, then by created
 depends: []   # task slugs that must be done first
 area: routes
 kind: build         # build | explore (questions answered and findings written; ships no site changes)
 initiative: photo-topos       # optional: the docs/tasks/initiatives/<slug>.md this task belongs to
 created: 2026-12-16
-done:
+done: 2026-12-16
 waiting:            # for parked tasks: what the user needs to decide or do
 user: hands-on      # check (runs alone, ends with a staged check) | hands-on (needs the user throughout)
-checked:            # date the user approved the finished work
+checked: 2026-12-16 # date the user approved the finished work
 ---
 # Ice Box Canyon on its own terrain: Frigid Air Buttress and La Cierta Edad from the photo topos, the detailed way
 
 ## Why
-Icebox Canyon is the shady canyon next to Pine Creek, and none of it was on the site. The owner, 2026-12-16: "let's do ice box canyon next; steph
-should have a few great topos to work from!" She has two: Frigid Air Buttress and La Cierta Edad. The owner chose both.
+Icebox Canyon is the shady canyon next to Pine Creek, and none of it was on the site. The owner asked for it on 2026-12-16, to work from a climber's
+published photo topos. There are two: Frigid Air Buttress and La Cierta Edad. The owner chose both.
 
 ## Done when
 - [x] Icebox Canyon has its own terrain square (`icebox`) in `pipeline/region.json`; Pine Creek's numbers do not change.
 - [x] Frigid Air Buttress has a page, its line cast from the registered topo, with proof pictures.
 - [x] La Cierta Edad is registered from the owner's pairs and has a page, or the reason it cannot be is written down.
 - [x] Checks from CLAUDE.md "Validating changes" pass for what is built; no calculation changed.
-- [ ] The owner has checked the pages.
+- [x] The owner has checked the pages.
+- [x] A wall with a carefully mapped topo line is marked "Detailed", with or without pitch marks.
 
 ## Notes
 - Terrain: `fetch_dem.py 36.1437 -115.4950 2300 data/ib_local.tif data/ib_far.tif` (19 s). Both walls were 86 to 119 m inside the north edge of
@@ -48,6 +49,7 @@ La Cierta Edad. About 2 minutes.
 2. [The same in 3D](http://localhost:8007/icebox/la-cierta-edad?date=2026-06-21&time=08:30): compare the corner and the ledge of belay 1 with the topo.
 - Proof pictures: `data/quick/ib-lce-007-proof-whole.jpg` and `-route.jpg`.
 - Numbers: 391 cells, facing 12 degrees; 6.4 h of sun on Jun 21, 0.0 h on Dec 21.
+- Approved by the owner, 2026-12-16: "Yes, deploy both".
 - Not checked: each belay; why the cast line is shorter than printed (148 m against 162 m, pitches 2 to 5 by 8 to 22 %); the route database's
   "in the shade all day" against our summer mornings in sun.
 
@@ -83,3 +85,19 @@ La Cierta Edad. About 2 minutes.
   33, 27, 20, 38, 17 smoothed (used for the dots); printed 34, 30, 24, 49, 24. `control.py`: a corner 1.4 m right of the line on pitches 2 to 4 (median;
   quartiles 0.7 to 2.6), not used in the fit and not applied: about what 1 m lidar can tell.
 - Page named for the route, as Refried Brains. Rock more than 5 m below the foot left out (`below`: 435 cells to 391, 6.8 h to 6.4 h on Jun 21).
+- The owner approved both ("Yes, deploy both"), then: "we should mark fridig air as detailed. anything with a carefully mapped topo line is! taht's the
+  rule to encode it". `model.detailed()` asked for pitch marks as well as a traced line; it now asks for the line only. Two walls gain the
+  mark: Frigid Air Buttress and Resolution Arete (Mt. Wilson), whose topo line was traced without pitch marks. Rule in CLAUDE.md and README.
+  The owner, to be exact about it: "a line is only detailed with a carefully traced topo line. a rough draft page like funk rock probably doesnt meet
+  that bar". It does not: its lines are fall lines (`fit` "approx") and it is a rough draft; nor do the other quick-way crags.
+- Full rebuild of every canyon: see the review notes.
+
+**Review notes**
+- Changed: the `icebox` terrain square and canyon with two pages; the rule for "Detailed"; lessons in `docs/adding-an-area.md`; scratch tools.
+- Checked: `check_sun.py`, `check_skyline_table.py`; full rebuild, every other wall's `.json`, `.plan.json` and `.3d.json` byte-identical, only Resolution
+  Arete's `detailed` mark new in `index.json` and Mt. Wilson's `overview.json`; pages flat, in 3D and at 375 px, no console errors.
+- Left: the two casts that run short (La Cierta Edad's pitches 2 to 5); Linda's Route, Middle Earth, Swing Shift, Cold Standard, Unfinished Symphony
+  and Breakaway have no topo we hold.
+- **What this changes.** Answered: a topo looking up 45 degrees from 45 m can be registered, with three pairs on the skyline (4 px, line good to about
+  1 m, 3.6 m at most). Unnecessary: nothing. Worth doing next: try Sour Mash and the route Cloud Tower's upper pitches again with the skyline error
+  counted in full and a picking view tilted up like the photo, if their photos show sky.

@@ -65,6 +65,9 @@ skip it if the file is missing). What it is: `/Users/andrewmark/local-projects/r
   the most a thing gets; how the method works belongs on `/how-it-works`.
 
 ## Adding an area
+- **A wall is "Detailed" only with a carefully traced topo line** (owner, 2026-12-16), whether or not the topo marks its pitches. Approximate
+  lines, fall lines and starts by eye do not count, so a rough draft such as Funk Rock is not. The build decides it from the
+  wall's own file (`detailed()` in `pipeline/model.py`: a front view and a route with `fit: "traced"` and its line); never set it by hand.
 - Two ways (user, 2026-12-08; decision in docs/tasks/initiatives/photo-topos.md). **Detailed** for big, popular multi-pitch
   trad walls: photos registered to the lidar (`tools/route_match/pick.py`), route lines traced with pitch marks, the
   face made from those lines, a front view, the user's check. Ginger Buttress is the example. **Quick** for sport
